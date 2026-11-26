@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주식회사 와이엘솔루션 | 현장을 아는 인력 도급·아웃소싱 파트너</title>
+<meta name="description" content="물류센터 입고·피킹·출고, 제조·생산·포장, 단기·상용 현장 인력 공급. 인력을 맡기시면 자체 개발한 급여·임금명세서 관리 앱을 무료로 지원합니다. 주식회사 와이엘솔루션.">
+<meta name="theme-color" content="#0a1730">
+<meta property="og:type" content="website">
+<meta property="og:title" content="주식회사 와이엘솔루션 | 인력 도급·아웃소싱 파트너">
+<meta property="og:description" content="현장을 아는 인력 도급·아웃소싱. 물류·제조·포장 인력 공급과 급여·임금명세서 관리 앱 무료 지원.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1730'/%3E%3Cpath d='M15 19l9 26 8-19 8 19 9-26' fill='none' stroke='%233b8bff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --navy-900:#060f22;
+    --navy-800:#0a1730;
+    --navy-700:#0f2244;
+    --navy-600:#16305c;
+    --blue-500:#2f7bff;
+    --blue-400:#5a9bff;
+    --blue-100:#dbe9ff;
+    --white:#ffffff;
+    --ink:#0e1a2f;
+    --ink-2:#3d4c63;
+    --ink-3:#66758c;
+    --line:#e3e9f2;
+    --line-dark:rgba(255,255,255,.12);
+    --bg-soft:#f5f8fd;
+    --radius:18px;
+    --shadow:0 18px 48px -22px rgba(10,23,48,.35);
+    --max:1180px;
+    --font:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;font-family:var(--font);color:var(--ink);background:var(--white);
+    line-height:1.68;letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,h4,p,ul{margin:0}
+  ul{padding:0;list-style:none}
+  button{font:inherit}
+  :focus-visible{outline:3px solid var(--blue-400);outline-offset:3px;border-radius:8px}
+  .wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:22px}
+
+  /* 앵커 이동 시 고정 헤더에 가리지 않도록 */
+  #services,#diff,#process,#contact{scroll-margin-top:84px}
+
+  /* ── 헤더 ─────────────────────────────── */
+  .site-header{
+    position:sticky;top:0;z-index:60;
+    background:rgba(6,15,34,.82);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .hd-in{display:flex;align-items:center;gap:18px;height:70px}
+  .brand{display:flex;align-items:center;gap:11px;margin-right:auto;color:#fff}
+  .brand-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(150deg,#2f7bff,#0b3ea8);display:grid;place-items:center;flex:0 0 auto}
+  .brand-mark svg{width:22px;height:22px}
+  .brand-txt{display:flex;flex-direction:column;line-height:1.2}
+  .brand-txt b{font-size:15px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .brand-txt span{font-size:10.5px;color:#8fa8cd;letter-spacing:.12em;font-weight:600;white-space:nowrap}
+  .nav{display:flex;align-items:center;gap:4px}
+  .nav a{
+    color:#c3d2e8;font-size:14.5px;font-weight:600;padding:9px 13px;border-radius:9px;
+    transition:color .18s,background .18s;
+  }
+  .nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+  .hd-call{
+    display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 17px;
+    border-radius:11px;background:linear-gradient(135deg,#2f7bff,#1657d8);color:#fff;
+    font-weight:800;font-size:14.5px;box-shadow:0 10px 24px -12px rgba(47,123,255,.9);
+    transition:transform .18s,box-shadow .18s;white-space:nowrap;
+  }
+  .hd-call:hover{transform:translateY(-1px);box-shadow:0 14px 28px -12px rgba(47,123,255,.95)}
+  .hd-call svg{width:16px;height:16px;flex:0 0 auto}
+  .nav-toggle{
+    display:none;width:42px;height:42px;border:1px solid rgba(255,255,255,.2);
+    background:transparent;border-radius:11px;cursor:pointer;place-items:center;
+  }
+  .nav-toggle span{display:block;width:19px;height:2px;background:#dbe7fa;border-radius:2px;position:relative}
+  .nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;width:19px;height:2px;background:#dbe7fa;border-radius:2px}
+  .nav-toggle span::before{top:-6px}
+  .nav-toggle span::after{top:6px}
+
+  /* ── 히어로 ───────────────────────────── */
+  .hero{
+    position:relative;overflow:hidden;color:#fff;
+    background:
+      radial-gradient(1100px 520px at 82% -10%,rgba(47,123,255,.40),transparent 62%),
+      radial-gradient(760px 420px at 8% 8%,rgba(30,90,190,.32),transparent 60%),
+      linear-gradient(178deg,#0a1730 0%,#081428 52%,#0a1a36 100%);
+    padding:clamp(46px,7vw,92px) 0 clamp(52px,7vw,96px);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(72% 62% at 50% 26%,#000 0%,transparent 78%);
+    -webkit-mask-image:radial-gradient(72% 62% at 50% 26%,#000 0%,transparent 78%);
+  }
+  .hero-in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(28px,4.4vw,64px);align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:7px 14px 7px 11px;border-radius:999px;
+    background:rgba(90,155,255,.14);border:1px solid rgba(122,175,255,.34);
+    color:#bcd7ff;font-size:12.8px;font-weight:700;letter-spacing:.01em;
+  }
+  .eyebrow i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.18)}
+  .hero h1{
+    margin-top:22px;font-size:clamp(29px,4.05vw,50px);line-height:1.28;
+    font-weight:800;letter-spacing:-.035em;word-break:keep-all;
+  }
+  .hero h1 .hl{
+    background:linear-gradient(100deg,#7fb6ff,#4b8dff 62%,#2f7bff);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-sub{margin-top:20px;color:#b9cae4;font-size:clamp(14.6px,1.35vw,16.6px);line-height:1.78;max-width:40em;word-break:keep-all}
+  .hero-sub strong{color:#e8f1ff;font-weight:700}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    height:54px;padding:0 26px;border-radius:13px;font-weight:800;font-size:15.5px;
+    transition:transform .18s,box-shadow .18s,background .18s,border-color .18s;white-space:nowrap;
+  }
+  .btn svg{width:18px;height:18px;flex:0 0 auto}
+  .btn-primary{background:linear-gradient(135deg,#2f7bff,#1557d6);color:#fff;box-shadow:0 16px 34px -16px rgba(47,123,255,.95)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 22px 40px -16px rgba(47,123,255,1)}
+  .btn-ghost{background:rgba(255,255,255,.07);color:#eaf2ff;border:1px solid rgba(255,255,255,.26)}
+  .btn-ghost:hover{background:rgba(255,255,255,.13);transform:translateY(-2px)}
+  .hero-note{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:24px;color:#8ba4c8;font-size:12.8px;font-weight:600}
+  .hero-note span{display:inline-flex;align-items:center;gap:7px}
+  .hero-note svg{width:14px;height:14px;color:#5a9bff;flex:0 0 auto}
+
+  /* 히어로 우측 비주얼 */
+  .hero-visual{position:relative}
+  .hv-card{
+    position:relative;border-radius:22px;padding:22px;
+    background:linear-gradient(160deg,rgba(24,48,92,.92),rgba(10,23,48,.92));
+    border:1px solid rgba(120,170,255,.24);
+    box-shadow:0 34px 70px -34px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .hv-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+  .hv-top b{font-size:13px;color:#cfe0f8;letter-spacing:.01em}
+  .hv-live{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#7ee2a8;background:rgba(74,222,128,.13);border:1px solid rgba(74,222,128,.3);padding:4px 9px;border-radius:999px}
+  .hv-live i{width:6px;height:6px;border-radius:50%;background:#4ade80}
+  .hv-rows{display:grid;gap:9px}
+  .hv-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:11px;padding:11px 13px;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07)}
+  .hv-ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(47,123,255,.2);color:#8bbcff}
+  .hv-ic svg{width:17px;height:17px}
+  .hv-rows .nm{font-size:13px;font-weight:700;color:#e6eefb;display:block;line-height:1.35}
+  .hv-rows .dt{font-size:11.2px;color:#7d94b6;display:block;margin-top:1px}
+  .hv-state{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap}
+  .st-ok{color:#8bf0b6;background:rgba(74,222,128,.14)}
+  .st-run{color:#9cc4ff;background:rgba(47,123,255,.18)}
+  .st-wait{color:#f2c97a;background:rgba(245,180,60,.15)}
+  .hv-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:15px;border-top:1px dashed rgba(255,255,255,.14)}
+  .hv-foot span{font-size:11.5px;color:#8ba1c2;font-weight:600}
+  .hv-foot b{font-size:13.5px;color:#a8cbff;font-weight:800}
+
+  /* ── 신뢰 스트립 ──────────────────────── */
+  .strip{background:var(--navy-900);color:#fff;border-top:1px solid rgba(255,255,255,.07)}
+  .strip-in{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.09)}
+  .strip-cell{background:var(--navy-900);padding:24px 20px;display:flex;gap:12px;align-items:flex-start}
+  .strip-cell svg{width:20px;height:20px;color:var(--blue-400);flex:0 0 auto;margin-top:3px}
+  .strip-cell b{display:block;font-size:14px;font-weight:800;letter-spacing:-.02em}
+  .strip-cell span{display:block;font-size:12.3px;color:#8ba4c8;margin-top:3px;line-height:1.5}
+
+  /* ── 공통 섹션 ────────────────────────── */
+  .sec{padding:clamp(58px,7vw,104px) 0}
+  .sec-soft{background:var(--bg-soft)}
+  .sec-head{max-width:44em;margin-bottom:clamp(30px,3.6vw,50px)}
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12.6px;font-weight:800;letter-spacing:.14em;color:var(--blue-500);text-transform:uppercase;
+  }
+  .kicker::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--blue-500)}
+  .sec-head h2{
+    margin-top:13px;font-size:clamp(23px,2.85vw,36px);line-height:1.34;
+    font-weight:800;letter-spacing:-.035em;word-break:keep-all;
+  }
+  .sec-head p{margin-top:13px;color:var(--ink-2);font-size:15.2px;line-height:1.75;word-break:keep-all}
+
+  /* 사업 영역 */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .svc{
+    position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px 26px 26px;box-shadow:0 1px 0 rgba(16,40,80,.02);
+    transition:transform .22s,box-shadow .22s,border-color .22s;
+  }
+  .svc:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c9dcff}
+  .svc-ic{
+    width:52px;height:52px;border-radius:14px;display:grid;place-items:center;
+    background:linear-gradient(150deg,#eaf2ff,#d7e7ff);color:#1657d8;margin-bottom:19px;
+  }
+  .svc-ic svg{width:26px;height:26px}
+  .svc h3{font-size:18.5px;font-weight:800;letter-spacing:-.025em}
+  .svc p{margin-top:9px;color:var(--ink-2);font-size:14.2px;line-height:1.72;word-break:keep-all}
+  .svc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .svc-tags li{font-size:11.8px;font-weight:700;color:#3f5d8c;background:#eef4ff;border:1px solid #dbe8ff;padding:4px 10px;border-radius:999px}
+
+  /* 차별점 */
+  .diff{background:linear-gradient(168deg,#0a1730,#081326 58%,#0b1d3d);color:#fff;position:relative;overflow:hidden}
+  .diff::before{
+    content:"";position:absolute;width:620px;height:620px;right:-190px;top:-230px;border-radius:50%;
+    background:radial-gradient(circle,rgba(47,123,255,.34),transparent 66%);pointer-events:none;
+  }
+  .diff-in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(30px,4.5vw,64px);align-items:center}
+  .diff .kicker{color:#7fb4ff}
+  .diff .kicker::before{background:#4b8dff}
+  .diff h2{color:#fff;margin-top:13px;font-size:clamp(23px,2.9vw,35px);line-height:1.36;font-weight:800;letter-spacing:-.035em;word-break:keep-all}
+  .diff-lead{margin-top:16px;color:#adc2e0;font-size:15px;line-height:1.78;word-break:keep-all}
+  .diff-lead b{color:#fff;font-weight:800}
+  .diff-list{margin-top:26px;display:grid;gap:14px}
+  .diff-list li{display:flex;gap:13px;align-items:flex-start}
+  .diff-list .tick{
+    width:26px;height:26px;border-radius:8px;flex:0 0 auto;display:grid;place-items:center;
+    background:rgba(74,222,128,.14);color:#6ee7a2;margin-top:1px;
+  }
+  .diff-list .tick svg{width:14px;height:14px}
+  .diff-list b{display:block;font-size:14.8px;font-weight:800;color:#eef4ff}
+  .diff-list span{display:block;font-size:13.4px;color:#9db4d4;line-height:1.65;margin-top:2px;word-break:keep-all}
+  .badge-free{
+    display:inline-flex;align-items:center;gap:8px;margin-top:26px;
+    padding:9px 16px;border-radius:11px;font-size:13px;font-weight:800;color:#0b2a12;
+    background:linear-gradient(135deg,#7bf0ae,#4ade80);box-shadow:0 12px 26px -14px rgba(74,222,128,.85);
+  }
+
+  /* 앱 카드 목업 */
+  .app-mock{
+    background:linear-gradient(165deg,rgba(255,255,255,.10),rgba(255,255,255,.035));
+    border:1px solid rgba(140,180,255,.28);border-radius:20px;padding:18px;
+    box-shadow:0 30px 64px -30px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.14);
+  }
+  .am-head{display:flex;align-items:center;gap:11px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .am-logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(150deg,#4ade80,#16a34a);display:grid;place-items:center;flex:0 0 auto}
+  .am-logo svg{width:20px;height:20px;color:#08240f}
+  .am-ttl b{display:block;font-size:13.6px;font-weight:800;color:#fff;line-height:1.3}
+  .am-ttl span{display:block;font-size:11px;color:#93aacb;margin-top:1px}
+  .am-badge{margin-left:auto;font-size:10.5px;font-weight:800;color:#7ee2a8;background:rgba(74,222,128,.13);border:1px solid rgba(74,222,128,.28);padding:4px 9px;border-radius:999px;white-space:nowrap}
+  .am-body{display:grid;gap:8px;margin-top:14px}
+  .am-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 13px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06)}
+  .am-row span{font-size:12.6px;color:#c6d7ee;font-weight:600}
+  .am-row b{font-size:13px;color:#fff;font-weight:800;font-variant-numeric:tabular-nums}
+  .am-row.hi{background:rgba(47,123,255,.16);border-color:rgba(120,175,255,.3)}
+  .am-foot{margin-top:14px;padding-top:13px;border-top:1px dashed rgba(255,255,255,.14);display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .am-foot span{font-size:11px;color:#8ba3c4;font-weight:600}
+  .am-foot b{font-size:15px;color:#8bbcff;font-weight:800;font-variant-numeric:tabular-nums}
+  .am-note{margin-top:12px;font-size:11px;color:#7f96b6;line-height:1.55}
+
+  /* 도입 절차 */
+  .step-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:st}
+  .step{
+    position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px 26px 26px;overflow:hidden;
+  }
+  .step::before{
+    content:counter(st,decimal-leading-zero);counter-increment:st;
+    position:absolute;right:18px;top:8px;font-size:52px;font-weight:900;color:#eef4ff;
+    letter-spacing:-.05em;line-height:1;pointer-events:none;
+  }
+  .step-ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:#0a1730;color:#8bbcff;margin-bottom:17px}
+  .step-ic svg{width:22px;height:22px}
+  .step h3{position:relative;font-size:17.5px;font-weight:800;letter-spacing:-.025em}
+  .step p{position:relative;margin-top:8px;color:var(--ink-2);font-size:14px;line-height:1.72;word-break:keep-all}
+  .step-arrow{display:none}
+
+  /* 문의 */
+  .contact{background:linear-gradient(180deg,#f5f8fd,#eef4fd)}
+  .contact-card{
+    background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;
+    box-shadow:0 26px 60px -34px rgba(10,23,48,.3);
+    display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+  }
+  .cc-left{padding:clamp(28px,3.6vw,48px)}
+  .cc-left h2{margin-top:12px;font-size:clamp(22px,2.6vw,31px);font-weight:800;letter-spacing:-.035em;line-height:1.36;word-break:keep-all}
+  .cc-left p{margin-top:13px;color:var(--ink-2);font-size:14.6px;line-height:1.75;word-break:keep-all}
+  .cc-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .cc-tel{
+    display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 24px;border-radius:13px;
+    background:#0a1730;color:#fff;font-weight:800;font-size:15.5px;font-variant-numeric:tabular-nums;
+    transition:transform .18s,box-shadow .18s;
+  }
+  .cc-tel:hover{transform:translateY(-2px);box-shadow:0 18px 34px -18px rgba(10,23,48,.7)}
+  .cc-tel svg{width:18px;height:18px;color:#7fb4ff}
+  .cc-form{
+    display:inline-flex;align-items:center;gap:8px;height:54px;padding:0 24px;border-radius:13px;
+    background:#fff;border:1.5px solid #cfdcf0;color:#12325f;font-weight:800;font-size:15px;
+    transition:border-color .18s,background .18s,transform .18s;
+  }
+  .cc-form:hover{border-color:#8fb4ee;background:#f7fbff;transform:translateY(-2px)}
+  .cc-form svg{width:17px;height:17px;color:#2f7bff}
+  .cc-meta{display:grid;grid-template-columns:max-content 1fr;gap:9px 14px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line);font-size:13.4px;line-height:1.6}
+  .cc-meta div{display:contents}
+  .cc-meta b{color:#0a1730;font-weight:800}
+  .cc-meta span{color:var(--ink-2);min-width:0;overflow-wrap:anywhere}
+  .cc-meta svg{display:none}
+  .cc-right{
+    background:linear-gradient(160deg,#0a1730,#0d2450 62%,#123a7a);color:#fff;
+    padding:clamp(28px,3.6vw,44px);display:flex;flex-direction:column;justify-content:center;gap:16px;
+  }
+  .cc-right h3{font-size:16px;font-weight:800;color:#fff;letter-spacing:-.02em}
+  .cc-right ul{display:grid;gap:13px;margin-top:2px}
+  .cc-right li{display:flex;gap:11px;align-items:flex-start;font-size:13.6px;color:#bccfe9;line-height:1.65}
+  .cc-right li b{color:#fff;font-weight:800;display:block;font-size:13.8px}
+  .cc-right li svg{width:17px;height:17px;color:#6ee7a2;flex:0 0 auto;margin-top:2px}
+  .cc-hours{margin-top:6px;padding:12px 15px;border-radius:11px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:12.6px;color:#cfe0f8;line-height:1.6}
+  .cc-hours b{color:#fff}
+
+  /* 푸터 */
+  .site-footer{background:var(--navy-900);color:#93a9c7;padding:44px 0 34px;font-size:13px}
+  .ft-top{display:flex;flex-wrap:wrap;gap:22px;justify-content:space-between;align-items:flex-start;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .ft-brand{display:flex;align-items:center;gap:11px;color:#fff}
+  .ft-brand .brand-mark{width:34px;height:34px;border-radius:9px}
+  .ft-brand b{font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+  .ft-brand span{display:block;font-size:10.5px;color:#7f96b6;letter-spacing:.12em;font-weight:600;margin-top:1px}
+  .ft-nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}
+  .ft-nav a{color:#a8bcda;font-weight:600}
+  .ft-nav a:hover{color:#fff}
+  .ft-info{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 8px;line-height:1.9;color:#8098ba}
+  .ft-info span{display:inline-flex;align-items:center;gap:8px}
+  .ft-info i{width:1px;height:11px;background:rgba(255,255,255,.18);display:inline-block}
+  .ft-copy{margin-top:16px;color:#66799a;font-size:12.2px}
+
+  /* 등장 애니메이션 — JS가 없으면 처음부터 보이도록 html.js 아래에서만 숨깁니다 */
+  html.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.3,1)}
+  html.js .reveal.on{opacity:1;transform:none}
+
+  /* ── 반응형 ───────────────────────────── */
+  @media (max-width:1040px){
+    .nav{display:none}
+    .nav-toggle{display:grid}
+    .site-header.open .nav{
+      display:flex;position:absolute;top:70px;left:0;right:0;flex-direction:column;align-items:stretch;
+      gap:2px;padding:12px 22px 18px;background:#071328;border-bottom:1px solid rgba(255,255,255,.1);
+    }
+    .site-header.open .nav a{padding:13px 12px}
+    .hero-in{grid-template-columns:1fr;gap:34px}
+    .hero-visual{max-width:520px}
+    .diff-in{grid-template-columns:1fr;gap:32px}
+    .contact-card{grid-template-columns:1fr}
+    .strip-in{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:860px){
+    .svc-grid{grid-template-columns:1fr}
+    .step-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:620px){
+    .wrap{padding-inline:18px}
+    .hd-in{height:64px;gap:10px}
+    .brand-mark{width:34px;height:34px;border-radius:10px}
+    .brand-txt b{font-size:13.6px}
+    .brand-txt span{font-size:9.5px;letter-spacing:.08em}
+    .hd-call{height:38px;padding:0 13px;font-size:13px;gap:6px;border-radius:10px}
+    .hd-call svg{width:14px;height:14px}
+    .site-header.open .nav{top:64px;padding:10px 18px 16px}
+    .hero{padding:38px 0 46px}
+    .hero h1{font-size:clamp(26px,7.6vw,32px);line-height:1.32;margin-top:18px}
+    .hero-sub{font-size:14.2px;margin-top:16px}
+    .hero-cta{gap:10px;margin-top:26px}
+    .btn{height:50px;font-size:14.6px;padding:0 20px;flex:1 1 auto;min-width:0}
+    .hero-note{font-size:12px;gap:6px 14px;margin-top:20px}
+    .hv-card{padding:17px;border-radius:18px}
+    .hv-row{grid-template-columns:30px minmax(0,1fr) auto;gap:9px;padding:10px 11px}
+    .hv-ic{width:30px;height:30px}
+    .hv-rows .nm{font-size:12.4px}
+    .hv-rows .dt{font-size:10.6px}
+    .hv-state{font-size:10px;padding:3px 7px}
+    .strip-cell{padding:19px 16px;gap:10px}
+    .strip-cell b{font-size:13.2px}
+    .strip-cell span{font-size:11.6px}
+    .sec{padding:52px 0}
+    .sec-head h2,.diff h2{font-size:clamp(21px,5.9vw,26px)}
+    .sec-head p,.diff-lead{font-size:14px}
+    .svc{padding:23px 21px}
+    .svc h3{font-size:17px}
+    .svc p{font-size:13.6px}
+    .step{padding:24px 21px}
+    .step::before{font-size:44px;right:14px}
+    .diff-list b{font-size:14px}
+    .diff-list span{font-size:12.8px}
+    .app-mock{padding:15px;border-radius:17px}
+    .badge-free{font-size:12.2px;padding:8px 13px}
+    .cc-left,.cc-right{padding:24px 20px}
+    .cc-left h2{font-size:clamp(20px,5.6vw,25px)}
+    .cc-actions{flex-direction:column;gap:10px;margin-top:22px}
+    .cc-tel,.cc-form{height:50px;justify-content:center;width:100%;font-size:14.6px}
+    .cc-meta{font-size:12.9px}
+    .ft-top{gap:16px}
+    .ft-info{font-size:12.2px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    html.js .reveal{opacity:1;transform:none;transition:none}
+    *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+  }
+</style>
+</head>
+<body>
+
+<!-- 헤더 -->
+<header class="site-header" id="hd">
+  <div class="wrap hd-in">
+    <a class="brand" href="#top" aria-label="주식회사 와이엘솔루션 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M15 19l9 26 8-19 8 19 9-26" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-txt"><b>주식회사 와이엘솔루션</b><span>YL SOLUTION</span></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="주요 메뉴">
+      <a href="#services">사업 영역</a>
+      <a href="#diff">차별점</a>
+      <a href="#process">도입 절차</a>
+      <a href="#contact">문의</a>
+    </nav>
+    <a class="hd-call" href="tel:01050904865">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+      전화 상담
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 히어로 -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <span class="eyebrow"><i aria-hidden="true"></i>물류 · 제조 · 포장 인력 도급 전문</span>
+        <h1>현장을 아는 인력 도급·아웃소싱 파트너,<br><span class="hl">주식회사 와이엘솔루션</span></h1>
+        <p class="hero-sub">
+          물류센터 입고·피킹·출고부터 제조·생산·포장, 단기 현장 인력까지.
+          <strong>현장을 직접 겪어 본 사람이 인력을 짜고 관리</strong>합니다.
+          인력만 보내고 끝나는 도급이 아니라, 근태와 급여·명세서까지 함께 정리해 드립니다.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="tel:01050904865">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+            바로 전화 상담
+          </a>
+          <a class="btn btn-ghost" href="https://forms.gle/X8fLcv4JhwbA4MVcA" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>
+            도급 문의 남기기
+          </a>
+        </div>
+
+        <p class="hero-note">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>맞춤 인력 배치</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>근태·급여 투명 정산</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>급여 앱 무료 지원</span>
+        </p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hv-card">
+          <div class="hv-top">
+            <b>오늘의 현장 인력 운영</b>
+            <span class="hv-live"><i aria-hidden="true"></i>정상 가동</span>
+          </div>
+          <div class="hv-rows">
+            <div class="hv-row">
+              <span class="hv-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></svg></span>
+              <span><b class="nm">물류센터 입고·피킹</b><span class="dt">오전 조 · 12명 배치</span></span>
+              <span class="hv-state st-run">진행</span>
+            </div>
+            <div class="hv-row">
+              <span class="hv-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M4 20V9l6-4 6 4v11M14 20V6l6 4v10"/><path d="M7 13h2M7 17h2M17 13h1M17 17h1"/></svg></span>
+              <span><b class="nm">제조·생산·포장</b><span class="dt">주간 조 · 8명 배치</span></span>
+              <span class="hv-state st-ok">완료</span>
+            </div>
+            <div class="hv-row">
+              <span class="hv-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+              <span><b class="nm">단기 현장 인력</b><span class="dt">주말 물량 · 6명 대기</span></span>
+              <span class="hv-state st-wait">배정</span>
+            </div>
+          </div>
+          <div class="hv-foot">
+            <span>근태 기록 · 명세서 발행</span>
+            <b>앱으로 무료 지원</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 신뢰 스트립 -->
+  <section class="strip" aria-label="핵심 특징">
+    <div class="wrap">
+      <div class="strip-in">
+        <div class="strip-cell">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 4.5V12c0 5-3.8 8.7-9 10-5.2-1.3-9-5-9-10V6.5z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span><b>현장 경험 기반 배치</b><span>물류·제조 현장을 직접 겪은 운영진이 인력을 짭니다.</span></span>
+        </div>
+        <div class="strip-cell">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+          <span><b>근태·일정 함께 관리</b><span>출근 기록과 현장 일정을 매일 확인합니다.</span></span>
+        </div>
+        <div class="strip-cell">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span><b>급여·명세서 투명 정산</b><span>임금 계산과 명세서 발행을 앱으로 정리합니다.</span></span>
+        </div>
+        <div class="strip-cell">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+          <span><b>한 번의 전화로 상담</b><span>인력이 급할 때 바로 연결해 상황을 듣습니다.</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 사업 영역 -->
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Business</span>
+        <h2>필요한 자리에, 필요한 만큼<br>사람을 맞춰 보내드립니다</h2>
+        <p>물량이 몰리는 시기, 갑자기 비는 자리, 상시로 필요한 인원 — 현장 상황을 먼저 듣고 인력 구성과 일정을 함께 짭니다.</p>
+      </div>
+
+      <div class="svc-grid">
+        <article class="svc reveal">
+          <span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></svg></span>
+          <h3>물류센터 입고·피킹·출고</h3>
+          <p>냉장·냉동·상온 창고의 입고 정리, 오더 피킹, 출고 상차까지. 물량 피크에 맞춰 인원과 조를 조정합니다.</p>
+          <ul class="svc-tags"><li>입고 정리</li><li>오더 피킹</li><li>출고·상차</li><li>재고 서포트</li></ul>
+        </article>
+
+        <article class="svc reveal">
+          <span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M4 20V9l6-4 6 4v11M14 20V6l6 4v10"/><path d="M7 13h2M7 17h2M17 13h1M17 17h1"/></svg></span>
+          <h3>제조·생산·포장</h3>
+          <p>생산 라인 투입, 검수, 포장, 상자 조립 등 반복 업무에 강한 인력을 공급합니다. 안전 교육과 현장 적응까지 챙깁니다.</p>
+          <ul class="svc-tags"><li>라인 투입</li><li>검수</li><li>포장·조립</li><li>현장 교육</li></ul>
+        </article>
+
+        <article class="svc reveal">
+          <span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+          <h3>단기·상용 현장 인력 공급</h3>
+          <p>하루·주 단위 단기 인력부터 상시 상용 인력까지. 대체 인력이 갑자기 필요할 때도 당일 상담으로 대응합니다.</p>
+          <ul class="svc-tags"><li>단기(일·주)</li><li>상용 인력</li><li>대체 인력</li><li>주말 물량</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 핵심 차별점 -->
+  <section class="sec diff" id="diff">
+    <div class="wrap diff-in">
+      <div class="diff-copy reveal">
+        <span class="kicker">Why YL Solution</span>
+        <h2>인력을 맡기시면,<br>급여·임금명세서 관리 앱을<br>무료로 지원합니다</h2>
+        <p class="diff-lead">
+          자체 개발한 <b>‘딜러리의 입금대장’</b> 급여·임금명세서 관리 앱을 함께 씁니다.
+          누가 며칠 일했는지, 얼마를 받아야 하는지가 화면에 그대로 남기 때문에,
+          <b>노무 분쟁과 과태료로 이어지기 쉬운 지점을 미리 정리</b>할 수 있습니다.
+        </p>
+
+        <ul class="diff-list">
+          <li>
+            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span><b>근무일·근무시간이 그대로 기록됩니다</b><span>출근 기록과 일당 계산이 자동으로 쌓여, 월말에 다시 세지 않아도 됩니다.</span></span>
+          </li>
+          <li>
+            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span><b>임금명세서를 빠짐없이 챙깁니다</b><span>교부 의무가 있는 임금명세서를 근로자별로 만들어 전달합니다.</span></span>
+          </li>
+          <li>
+            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span><b>현장과 사무실이 같은 숫자를 봅니다</b><span>작업자·관리자가 같은 기록을 보니 “얼마 받기로 했더라”로 시간 쓰지 않습니다.</span></span>
+          </li>
+          <li>
+            <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span><b>도급을 맡기신 사업장에는 별도 비용 없음</b><span>앱 사용료를 따로 청구하지 않습니다. 도급 계약에 포함해 지원합니다.</span></span>
+          </li>
+        </ul>
+
+        <span class="badge-free">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#0b2a12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          도급 거래처 앱 사용료 0원
+        </span>
+      </div>
+
+      <div class="app-mock reveal" role="img" aria-label="딜러리의 입금대장 앱 화면 예시: 근무일, 지급액, 임금명세서 발행 상태">
+        <div class="am-head">
+          <span class="am-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+          <span class="am-ttl"><b>딜러리의 입금대장</b><span>급여 · 임금명세서 관리</span></span>
+          <span class="am-badge">무료 지원</span>
+        </div>
+        <div class="am-body">
+          <div class="am-row hi"><span>이번 달 근무일</span><b>22일</b></div>
+          <div class="am-row"><span>총 근무시간</span><b>203시간</b></div>
+          <div class="am-row"><span>연장 근무</span><b>29시간</b></div>
+          <div class="am-row"><span>정산 예정 금액</span><b>₩3,602,671</b></div>
+          <div class="am-row"><span>임금명세서 발행</span><b>완료 22건</b></div>
+        </div>
+        <div class="am-foot">
+          <span>근로자별 명세서 전달</span>
+          <b>자동 정리</b>
+        </div>
+        <p class="am-note">※ 화면은 예시입니다. 금액은 근무 조건에 따라 달라집니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 도입 절차 -->
+  <section class="sec sec-soft" id="process">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Process</span>
+        <h2>상담에서 정산까지, 세 단계</h2>
+        <p>전화 한 통이면 충분합니다. 현장 상황을 듣고 인력과 일정을 맞춘 뒤, 근태와 급여까지 이어서 관리합니다.</p>
+      </div>
+
+      <div class="step-grid">
+        <article class="step reveal">
+          <span class="step-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8A8.5 8.5 0 0 1 12.5 20a8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7A8.4 8.4 0 0 1 4 11.5a8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></span>
+          <h3>① 현장 인력·일정 상담</h3>
+          <p>필요한 인원, 업무 내용, 근무 시간과 기간을 먼저 확인합니다. 급하면 당일 일정도 조정합니다.</p>
+        </article>
+
+        <article class="step reveal">
+          <span class="step-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+          <h3>② 맞춤 인력 배치·근태 관리</h3>
+          <p>현장에 맞는 인력을 배치하고, 출근과 근무 시간을 매일 확인해 기록으로 남깁니다.</p>
+        </article>
+
+        <article class="step reveal">
+          <span class="step-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></span>
+          <h3>③ 투명한 급여·명세서 정산</h3>
+          <p>근무 기록을 기준으로 급여를 계산하고, 임금명세서를 근로자에게 전달합니다. 숫자가 서로 어긋나지 않습니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 문의 -->
+  <section class="sec contact" id="contact">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <div class="cc-left">
+          <span class="kicker">Contact</span>
+          <h2>인력이 필요하신가요?<br>지금 바로 상담받으세요</h2>
+          <p>현장 상황과 필요한 인원만 알려 주시면, 언제 투입할 수 있는지 바로 확인해 드립니다. 통화가 어려우시면 문의를 남겨 주셔도 됩니다.</p>
+
+          <div class="cc-actions">
+            <a class="cc-tel" href="tel:01050904865">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+              010-5090-4865
+            </a>
+            <a class="cc-form" href="https://forms.gle/X8fLcv4JhwbA4MVcA" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>
+              도급 문의 남기기
+            </a>
+          </div>
+
+          <div class="cc-meta">
+            <div><b>상호</b><span>주식회사 와이엘솔루션</span></div>
+            <div><b>대표자</b><span>임숙경</span></div>
+            <div><b>사업자등록번호</b><span>743-86-03239</span></div>
+            <div><b>소재지</b><span>경기도 평택시 고덕면</span></div>
+            <div><b>업종</b><span>도급업 (기타)</span></div>
+          </div>
+        </div>
+
+        <div class="cc-right">
+          <h3>이런 상황에서 연락 주세요</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>물량이 갑자기 늘었을 때</b>주말·연휴 전 피크 물량 인력</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>사람이 비어 라인이 설 때</b>당일~주 단위 대체 인력</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>급여·명세서 정리가 밀렸을 때</b>도급 계약 시 앱 무료 지원</span></li>
+          </ul>
+          <div class="cc-hours">
+            <b>상담 안내</b> — 전화를 받지 못한 경우 확인 후 바로 연락드립니다. 문자로 현장·인원·일정을 남겨 주셔도 됩니다.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 푸터 -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none"><path d="M15 19l9 26 8-19 8 19 9-26" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span><b>주식회사 와이엘솔루션</b><span>YL SOLUTION</span></span>
+      </div>
+      <nav class="ft-nav" aria-label="바로가기">
+        <a href="#services">사업 영역</a>
+        <a href="#diff">차별점</a>
+        <a href="#process">도입 절차</a>
+        <a href="#contact">문의</a>
+      </nav>
+    </div>
+
+    <div class="ft-info">
+      <span>주식회사 와이엘솔루션</span><i aria-hidden="true"></i>
+      <span>대표자: 임숙경</span><i aria-hidden="true"></i>
+      <span>사업자등록번호: 743-86-03239</span><i aria-hidden="true"></i>
+      <span>소재지: 경기도 평택시 고덕면</span><i aria-hidden="true"></i>
+      <span>업태: 기타 · 종목: 도급업</span>
+    </div>
+    <p class="ft-copy">© 2026 주식회사 와이엘솔루션. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 모바일 메뉴 */
+  var hd = document.getElementById('hd');
+  var tg = document.getElementById('navToggle');
+  if (tg && hd) {
+    tg.addEventListener('click', function(){
+      var open = hd.classList.toggle('open');
+      tg.setAttribute('aria-expanded', open ? 'true' : 'false');
+      tg.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    });
+    hd.querySelectorAll('#nav a').forEach(function(a){
+      a.addEventListener('click', function(){
+        hd.classList.remove('open');
+        tg.setAttribute('aria-expanded','false');
+        tg.setAttribute('aria-label','메뉴 열기');
+      });
+    });
+    window.addEventListener('resize', function(){
+      if (window.innerWidth > 1040 && hd.classList.contains('open')) {
+        hd.classList.remove('open');
+        tg.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+
+  /* 등장 애니메이션 */
+  var items = document.querySelectorAll('.reveal');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function(el){ el.classList.add('on'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(function(el){ io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
