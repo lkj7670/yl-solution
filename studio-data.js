@@ -1,0 +1,238 @@
+/* ============================================================
+   YL솔루션 작업장 — 진행 현황 자료
+   ------------------------------------------------------------
+   이 파일만 고치면 작업장 화면의 카드 내용이 바뀝니다.
+   (studio.html 은 이 파일을 읽어서 화면을 그립니다.)
+
+   tone 표시 색
+     live = 라이브(초록) · ops = 운영 중(파랑)
+     soon = 준비 중(주황) · warn = 개선 중(빨강) · hold = 보류(회색)
+
+   앱 하나에 들어가는 값
+     name    앱 이름            file   파일명(작업실 기준)
+     icon    아이콘(이모지)      badge  현재 상태 배지 글자
+     tone    배지 색             version 버전 표시
+     done    완료된 일 [ ]       todo   남은 일 [ ]
+     links   바로가기 [{label, url, primary?}]
+     note    카드 아래 한 줄 안내
+   ============================================================ */
+window.STUDIO_DATA = {
+  updatedAt: "2026-11-29T07:20:00+09:00",
+  version: "1.1",
+
+  home: {
+    title: "YL솔루션 공식 홈페이지",
+    url: "https://lkj7670.github.io/yl-solution/",
+    desc: "현장을 아는 인력 도급·아웃소싱 파트너. 인력을 맡기면 자체 개발한 사내앱·급여앱을 무료로 지원합니다.",
+    chips: ["주식회사 와이엘솔루션", "등록번호 743-86-03239", "사내앱·급여앱 무료 지원"]
+  },
+
+  apps: [
+    {
+      id: "company",
+      icon: "🏢",
+      name: "사내앱",
+      file: "company.html",
+      badge: "재공개 준비",
+      tone: "soon",
+      version: "2026-11-28f",
+      done: [
+        "1~3단계 기능 완성",
+        "가게 전용 모드",
+        "보안표식(워터마크·발급 코드) 완료"
+      ],
+      todo: [
+        "홈페이지에서 보안 정리 후 재공개"
+      ],
+      links: [
+        { label: "사내앱 열기", url: "https://lkj7670.github.io/Dealer-studio/company.html", primary: true }
+      ],
+      note: "지금은 링크로 바로 열립니다. 홈페이지에는 정리 후 다시 올립니다."
+    },
+    {
+      id: "daily-pay",
+      icon: "🧮",
+      name: "급여앱",
+      file: "daily-pay.html · daily-pay-admin.html",
+      badge: "출시 준비",
+      tone: "soon",
+      version: "직원용 2026-11-28h",
+      done: [
+        "직원용 일급계산기 — 직군 6종·매출 인센티브·15개 언어",
+        "관리자용 입금대장 — 법정 임금명세서 보완 완료"
+      ],
+      todo: [
+        "영업·스토어 출시 준비"
+      ],
+      links: [
+        { label: "직원용 계산기", url: "https://lkj7670.github.io/Dealer-studio/daily-pay.html", primary: true },
+        { label: "관리자용 입금대장", url: "https://lkj7670.github.io/Dealer-studio/daily-pay-admin.html" }
+      ],
+      note: "관리자용(입금대장)은 비밀번호를 넣어야 열립니다."
+    },
+    {
+      id: "haru",
+      icon: "👵",
+      name: "시니어앱 · 쉬운비서 하루",
+      file: "haru/index.html",
+      badge: "라이브",
+      tone: "live",
+      version: "v9",
+      done: [
+        "쉬운비서 하루 v9 완성",
+        "시니어 소통·트렌드 매일 갱신"
+      ],
+      todo: [
+        "사랑의 열매 공모전 결과 대기"
+      ],
+      links: [
+        { label: "하루 열기", url: "https://lkj7670.github.io/Dealer-studio/haru/", primary: true }
+      ],
+      note: "매일 아침 새 소식으로 갱신됩니다."
+    },
+    {
+      id: "tarot",
+      icon: "🔮",
+      name: "타로앱 · 신비의 타로",
+      file: "tarot.html",
+      badge: "라이브",
+      tone: "live",
+      version: "1.0",
+      done: [
+        "78장 정통 타로",
+        "3장 스토리 풀이"
+      ],
+      todo: [
+        "사주 기능 추가 예정"
+      ],
+      links: [
+        { label: "타로 열기", url: "https://lkj7670.github.io/Dealer-studio/tarot.html", primary: true }
+      ],
+      note: "국내 전용으로 만든 타로입니다."
+    },
+    {
+      id: "dutch",
+      icon: "🍻",
+      name: "더치페이앱 · 자동 더치페이",
+      file: "dutch-pay.html",
+      badge: "운영 중",
+      tone: "ops",
+      version: "1.0",
+      done: [
+        "자동 더치페이 라이브 운영 중"
+      ],
+      todo: [],
+      links: [
+        { label: "더치페이 열기", url: "https://lkj7670.github.io/Dealer-studio/dutch-pay.html", primary: true }
+      ],
+      note: "지금은 남은 일이 없습니다."
+    },
+    {
+      id: "sheet",
+      icon: "📊",
+      name: "쉬운표 앱 · 딜러리 쉬운표",
+      file: "easy-sheet.html",
+      badge: "개선 중",
+      tone: "warn",
+      version: "2026-11-29",
+      done: [
+        "이름 변경·파일 정리 완료(easy-sheet.html)"
+      ],
+      todo: [
+        "편의기능 4종 추가 중"
+      ],
+      links: [
+        { label: "쉬운표 열기", url: "https://lkj7670.github.io/Dealer-studio/easy-sheet.html", primary: true }
+      ],
+      note: "휴대폰에서 표를 쉽게 쓰는 앱입니다."
+    }
+  ],
+
+  /* ============================================================
+     해야 할 일 — 회사가 함께 보는 공식 등록·출시 절차
+     state: 진행 중 / 대기 / 완료 (tone 은 카드 색)
+     ============================================================ */
+  tasks: {
+    head: "YL솔루션 사업자 등록·출시 순서",
+    sub: "회사가 함께 확인하고 진행하는 공식 절차입니다.",
+    steps: [
+      {
+        no: 1,
+        title: "법인 등기부·주주명부·임원 정비",
+        desc: "등기부등본으로 임원(감사) 등재를, 주주명부로 주주 현황을 확인해 법인 서류를 실제와 맞춥니다.",
+        state: "진행 중",
+        tone: "soon"
+      },
+      {
+        no: 2,
+        title: "법인 사업자등록증 업종 추가",
+        desc: "정보통신업 등 앱·소프트웨어 매출이 가능한 업종을 추가합니다(홈택스/세무서).",
+        state: "대기",
+        tone: "hold"
+      },
+      {
+        no: 3,
+        title: "통신판매업 신고",
+        desc: "평택시청 신고 · 등록면허세 약 40,500원 · 법인인감·법인인감증명서·대표자 신분증이 필요합니다.",
+        state: "대기",
+        tone: "hold"
+      },
+      {
+        no: 4,
+        title: "구글 플레이 법인 계정 등록",
+        desc: "유료화와 정식 앱 출시의 기반이 되는 법인 개발자 계정입니다.",
+        state: "대기",
+        tone: "hold"
+      },
+      {
+        no: 5,
+        title: "앱 저작권 등록",
+        desc: "앱 소스·화면·자료의 권리를 회사 명의로 정리해 등록합니다.",
+        state: "대기",
+        tone: "hold"
+      }
+    ],
+    waits: [
+      {
+        title: "직원용 급여앱 무료 배포·영업",
+        state: "평일 진행",
+        tone: "soon",
+        lines: [
+          "영업 대상 50곳 정리 완료",
+          "소개 회신 1곳 대기",
+          "평일 하루 최대 20곳씩 소개"
+        ]
+      },
+      {
+        title: "사내앱 홈페이지 재공개",
+        state: "보안 정리 후",
+        tone: "hold",
+        lines: [
+          "기능·보안표식 완료",
+          "홈페이지 게시만 남음"
+        ]
+      }
+    ]
+  },
+
+  /* ============================================================
+     자료실 — 회사 문서
+     ============================================================ */
+  docs: {
+    main: {
+      title: "YL솔루션 기업 성장 사업계획서 (2026~2027)",
+      file: "docs/business-plan-2026-2027.html",
+      updated: "2026-11-29",
+      summary: "6대 앱 포트폴리오와 B2B·B2C 시너지, 3단계 성장 로드맵, 리스크·법적 안전장치, 법인 등록·출시 체크리스트를 담은 회사 공식 사업계획서입니다.",
+      tags: ["회사 공식", "2026~2027", "6대 앱"]
+    },
+    others: [
+      { title: "YL솔루션 급여앱 사업계획서", date: "2026-11-26", note: "15쪽 · 급여앱 중심 사업계획" },
+      { title: "YL솔루션 앱진행·광고영업 보고서", date: "2026-11-27", note: "8쪽 PDF · 외부 제출용" },
+      { title: "사업계획서 목차 초안", date: "2026-11-27", note: "목차·구성 정리" },
+      { title: "YL솔루션 실행 보고서", date: "2026-11-28", note: "앱 6종 실행 현황 정리" },
+      { title: "앱 사업 법적검토 요약", date: "2026-11-28", note: "사업·법적 검토 요약" }
+    ],
+    note: "위 자료는 회사 작업 폴더에 보관 중입니다. 자료실에 올릴 자료는 말씀해 주시면 이 화면에 추가합니다."
+  }
+};
