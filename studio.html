@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>🏢 YL솔루션 작업장</title>
-<meta name="description" content="주식회사 와이엘솔루션 앱 6종 진행 현황과 바로가기를 한 화면에서 봅니다.">
+<meta name="description" content="주식회사 와이엘솔루션 앱 7종 바로가기와 진행 현황을 한 화면에서 봅니다.">
 <meta name="theme-color" content="#0a1730">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -178,6 +178,50 @@
   .sec-h span{font-size:11px;color:var(--ink3)}
 
   .grid{display:grid;grid-template-columns:1fr;gap:12px}
+
+  /* ================= 첫 화면 버튼형 ================= */
+  .quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+  .qb{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    min-height:64px;border-radius:14px;border:1px solid var(--line);background:#fff;
+    box-shadow:0 10px 24px -22px rgba(10,23,48,.55);padding:8px 4px;text-align:center;
+    font-weight:900;color:var(--ink);text-decoration:none;
+  }
+  .qb:active{transform:translateY(1px)}
+  .qb-i{font-size:20px;line-height:1}
+  .qb-t{font-size:11.5px;line-height:1.25;letter-spacing:-.02em;color:var(--ink2)}
+  .agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .tile{
+    position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    min-height:84px;border-radius:14px;border:1px solid var(--line);background:#fff;text-decoration:none;
+    padding:8px 5px;box-shadow:0 10px 22px -22px rgba(10,23,48,.5);overflow:hidden;
+  }
+  .tile::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#cfe0fb}
+  .tile[data-tone=live]::after{background:linear-gradient(90deg,#3ddc97,#12a97a)}
+  .tile[data-tone=ops]::after{background:linear-gradient(90deg,#5a9bff,#1657d8)}
+  .tile[data-tone=soon]::after{background:linear-gradient(90deg,#ffc14d,#e08a00)}
+  .tile[data-tone=warn]::after{background:linear-gradient(90deg,#ff9d7a,#e2542a)}
+  .tile .ti{font-size:22px;line-height:1}
+  .tile .tn{font-size:11.5px;font-weight:900;letter-spacing:-.03em;color:var(--ink);text-align:center;word-break:keep-all;line-height:1.25}
+  .tile .tb{font-size:9px;font-weight:900;border-radius:999px;padding:2px 6px;background:#eef4ff;color:#1657d8;letter-spacing:-.01em}
+  .tile[data-tone=live] .tb{background:#e8f8ef;color:#0b7a45}
+  .tile[data-tone=soon] .tb{background:#fff4e2;color:#a05a00}
+  .tile[data-tone=warn] .tb{background:#fdecec;color:#b02a2a}
+  .tile[data-tone=hold] .tb{background:#f1f4f8;color:#607089}
+  .tile:active{transform:translateY(1px)}
+  .more{margin-top:12px;border:1px solid var(--line);background:#fff;border-radius:15px;overflow:hidden}
+  .more>summary{
+    list-style:none;cursor:pointer;padding:12px 14px;font-size:12.5px;font-weight:900;color:var(--ink2);
+    display:flex;align-items:center;gap:6px;
+  }
+  .more>summary::-webkit-details-marker{display:none}
+  .more>summary span{font-size:10.5px;color:var(--ink3);font-weight:700;margin-left:auto}
+  .more[open]>summary{border-bottom:1px solid var(--line)}
+  .more .stat{padding:0 12px;margin:12px 0 8px}
+  .more .home{margin:0 12px 12px}
+  .more .grid{padding:0 12px 12px}
+  @media(min-width:560px){.agrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
   @media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
 
   .card{
@@ -394,7 +438,7 @@
         <span class="brand-mark" aria-hidden="true">🏢</span>
         <span class="brand-txt">
           <b>🏢 YL솔루션 작업장</b>
-          <small>주식회사 와이엘솔루션 · 앱 6종</small>
+          <small>주식회사 와이엘솔루션 · 앱 7종</small>
         </span>
       </div>
       <div class="hd-act">
@@ -411,8 +455,25 @@
   </header>
 
   <main class="main">
-    <!-- ===== 탭 1. 앱 현황 ===== -->
+    <!-- ===== 탭 1. 앱 현황 (한 화면 버튼형) ===== -->
     <div class="view" id="view-apps">
+      <section class="quick" aria-label="핵심 메뉴">
+        <a class="qb" id="qHome" href="https://lkj7670.github.io/yl-solution/" target="_blank" rel="noopener">
+          <span class="qb-i" aria-hidden="true">🌐</span><span class="qb-t">공식<br>홈페이지</span>
+        </a>
+        <button class="qb" type="button" data-go-tab="tasks">
+          <span class="qb-i" aria-hidden="true">✅</span><span class="qb-t">해야 할 일</span>
+        </button>
+        <button class="qb" type="button" data-go-tab="docs">
+          <span class="qb-i" aria-hidden="true">🗂</span><span class="qb-t">자료실</span>
+        </button>
+      </section>
+
+      <div class="sec-h"><h2>📱 앱 바로가기</h2><span>누르면 바로 열려요</span></div>
+      <section class="agrid" id="appGrid" aria-label="앱 바로가기"></section>
+
+      <details class="more" id="moreBox">
+        <summary>진행 현황 자세히 <span>완료된 일 · 남은 할 일</span></summary>
       <!-- 공식 웹사이트 바로가기 -->
       <section class="home" id="homeCard" aria-label="YL솔루션 공식 웹사이트 바로가기">
         <div class="home-top">
@@ -428,12 +489,8 @@
       </section>
 
       <div class="stat" id="statLine" aria-label="진행 요약"></div>
-
-      <div class="sec-h">
-        <h2>📱 앱 6종 진행 현황</h2>
-        <span>카드마다 완료된 일과 남은 일을 봅니다</span>
-      </div>
-      <section class="grid" id="appGrid" aria-label="앱 6종 진행 현황"></section>
+        <section class="grid" id="appCards" aria-label="앱 7종 진행 현황"></section>
+      </details>
     </div>
 
     <!-- ===== 탭 2. 해야 할 일 ===== -->
@@ -467,6 +524,23 @@
           <button class="btn btn-main" id="docReadBtn" type="button">📖 바로 읽기</button>
           <a class="btn btn-ghost" id="docNewWin" href="#" target="_blank" rel="noopener">새 창으로</a>
           <a class="btn btn-ghost" id="docDownload" href="#" download>내려받기</a>
+        </div>
+      </section>
+
+      <section class="doc-main" aria-label="앱 사용 설명서 모음" style="margin-top:12px">
+        <div class="doc-top">
+          <span class="doc-ico" aria-hidden="true">📖</span>
+          <span style="min-width:0;flex:1">
+            <span class="doc-tt">앱 7종 쉬운 사용 설명서</span>
+            <span class="doc-sub">회사 앱 7종 · ①누르기 → ②입력 → ③확인</span>
+          </span>
+        </div>
+        <p class="doc-sum">사내앱·일급계산기·입금대장·쉬운비서 하루·신비의 타로·자동 더치페이·딜러리 쉬운표를 처음 쓰는 사람도 그대로 따라 할 수 있게 정리했습니다. 인쇄·PDF 저장도 됩니다.</p>
+        <div class="chips" style="margin-top:10px"><span class="chip">7종</span><span class="chip">2026-11-29</span><span class="chip">인쇄·PDF</span></div>
+        <div class="doc-acts">
+          <button class="btn btn-main" type="button" data-doc="docs/user-guides.html" data-title="앱 7종 쉬운 사용 설명서">📖 바로 읽기</button>
+          <a class="btn btn-ghost" href="docs/user-guides.html" target="_blank" rel="noopener">새 창으로</a>
+          <a class="btn btn-ghost" href="docs/user-guides.html" download>내려받기</a>
         </div>
       </section>
 
@@ -776,7 +850,16 @@
           (a.note ? '<p class="note">' + esc(a.note) + '</p>' : '') +
         '</article>';
     });
-    $('appGrid').innerHTML = html;
+    var sc = '';
+    (d.shortcuts || []).forEach(function(a){
+      sc += '<a class="tile" data-tone="' + esc(a.tone || 'hold') + '" href="' + esc(a.url || '#') + '" target="_blank" rel="noopener">' +
+        '<span class="ti" aria-hidden="true">' + esc(a.icon || '📱') + '</span>' +
+        '<span class="tn">' + esc(a.name) + '</span>' +
+        '<span class="tb">' + esc(a.badge || '') + '</span></a>';
+    });
+    $('appGrid').innerHTML = sc;
+    if(home.url) $('qHome').href = home.url;
+    $('appCards').innerHTML = html;
 
     /* 바닥글 */
     if(d.version) $('footVer').textContent = 'v' + d.version;
@@ -861,12 +944,16 @@
     $('docNote').textContent = dc.note || '';
   }
 
-  function openDoc(){
-    if(!DOC || !DOC.file) return;
-    $('docTitle').textContent = DOC.title || '문서';
-    $('docFrame').src = DOC.file + '?v=' + Date.now();
+  function openDocFile(file, title){
+    if(!file) return;
+    $('docTitle').textContent = title || '문서';
+    $('docFrame').src = file + '?v=' + Date.now();
     $('docModal').hidden = false;
     document.body.style.overflow = 'hidden';
+  }
+  function openDoc(){
+    if(!DOC || !DOC.file) return;
+    openDocFile(DOC.file, DOC.title);
   }
   function closeDoc(){
     $('docModal').hidden = true;
@@ -980,6 +1067,12 @@
   /* 탭 · 문서 */
   Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){
     t.addEventListener('click', function(){ showTab(t.getAttribute('data-tab')); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-go-tab]'), function(b){
+    b.addEventListener('click', function(){ showTab(b.getAttribute('data-go-tab')); window.scrollTo(0,0); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-doc]'), function(b){
+    b.addEventListener('click', function(){ openDocFile(b.getAttribute('data-doc'), b.getAttribute('data-title')); });
   });
   $('docReadBtn').addEventListener('click', openDoc);
   $('docClose').addEventListener('click', closeDoc);

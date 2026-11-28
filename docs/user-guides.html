@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YL솔루션 앱 7종 쉬운 사용 설명서</title>
+<meta name="description" content="YL솔루션 앱 7종을 처음 쓰는 사람도 따라 할 수 있게 ①누르기 → ②입력 → ③확인 순서로 정리한 사용 설명서입니다.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{--ink:#0f172a;--ink2:#3d4b60;--line:#e3e9f2;--blue:#1d4ed8;--bg:#f5f8fd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;font-size:15px;line-height:1.65;letter-spacing:-.01em}
+a{color:var(--blue)}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 60px}
+.top{background:linear-gradient(140deg,#0f2a6b,#1d4ed8 70%,#2563eb);color:#fff;padding:22px 16px 20px;margin-bottom:16px}
+.top-in{max-width:820px;margin:0 auto}
+.top h1{font-size:22px;font-weight:900;letter-spacing:-.03em;margin:0 0 6px}
+.top p{margin:0;font-size:13px;color:#cfe0ff}
+.top .meta{margin-top:10px;font-size:11.5px;color:#9dbdf5}
+.topacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.printbtn{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 15px;border-radius:11px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font-size:13.5px;font-weight:900;cursor:pointer;font-family:inherit}
+.sharemsg{margin:10px 0 0;font-size:12px;color:#cfe0ff}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 18px}
+@media(min-width:600px){.toc{grid-template-columns:repeat(4,1fr)}}
+.toc a{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 10px;font-size:12.5px;font-weight:800;color:var(--ink2);text-decoration:none}
+.toc a span{font-size:16px}
+.guide{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:0 0 14px;box-shadow:0 10px 26px -24px rgba(10,23,48,.6)}
+.guide h2{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:900;letter-spacing:-.03em;margin:0 0 4px}
+.guide h2 .em{font-size:22px}
+.guide .sub{font-size:11.5px;font-weight:800;color:var(--blue);background:#eff4ff;border:1px solid #d7e3fb;border-radius:999px;padding:3px 8px}
+.guide .lede{font-size:13.5px;color:#475569;margin:0 0 6px}
+.guide.big ol.steps li{font-size:15px}
+.guide.big .lede{font-size:14.5px}
+.guide .url{font-size:11.5px;color:#64748b;word-break:break-all;margin:0 0 6px}
+.s{border-top:1px solid #eef2f7;padding:13px 0 3px;margin-top:10px}
+.s h3{display:flex;gap:8px;align-items:flex-start;font-size:15.5px;font-weight:900;margin:0 0 8px;line-height:1.4}
+.n{flex:0 0 auto;width:22px;height:22px;border-radius:7px;background:var(--blue);color:#fff;font-size:11.5px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ol.steps li{display:flex;gap:7px;align-items:flex-start;background:#f7f9fc;border:1px solid #e8eef6;border-radius:10px;padding:8px 10px;font-size:13.8px}
+ol.steps .sn{flex:0 0 auto;width:17px;text-align:center;color:#1d4ed8;font-weight:900;letter-spacing:0}
+ol.steps li b{color:#0b3d91}
+.ex{margin:8px 0 0;font-size:12.5px;color:#3f4b5f;background:#fffbe9;border:1px dashed #ecd9a4;border-radius:9px;padding:7px 9px}
+.tip{margin:7px 0 0;font-size:12.5px;color:#0f5132;background:#eefaf2;border:1px solid #cfeedd;border-radius:9px;padding:7px 9px}
+.mtips{margin:13px 0 0;border:1px solid #dbe6f7;background:#f3f7ff;border-radius:12px;padding:10px 12px}
+.mtips h4{font-size:13px;font-weight:900;margin:0 0 5px;color:#0b3d91}
+.mtips ul{margin:0;padding-left:16px;font-size:12.5px;color:#334155;display:grid;gap:4px}
+.foot{font-size:11.5px;color:#64748b;text-align:center;padding:16px 0 0;line-height:1.7}
+@media print{
+  body{background:#fff;font-size:12pt}
+  .top{background:#fff;color:#000;border-bottom:2px solid #1d4ed8;padding:0 0 12px;margin-bottom:14px}
+  .top p{color:#333}.top .meta{color:#555}.printbtn,.toc{display:none}
+  .guide{box-shadow:none;border:0;border-top:2px solid #1d4ed8;border-radius:0;padding:0 0 12px;margin:0 0 12px;break-inside:avoid-page}
+  .guide{page-break-inside:avoid}
+  .s{break-inside:avoid}
+  .wrap{padding:0}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+<h1>📖 YL솔루션 앱 7종 쉬운 사용 설명서</h1>
+<p>처음 쓰는 사람도 그대로 따라 하면 되는 순서로 정리했습니다. ① 누르기 → ② 입력·고르기 → ③ 확인·저장.</p>
+<div class="meta">주식회사 와이엘솔루션 · 2026-11-29 정리 · 인쇄·PDF 저장 가능</div>
+<div class="topacts"><button class="printbtn" type="button" onclick="window.print()">🖨 인쇄 · PDF로 저장</button><button class="printbtn" type="button" id="shareBtn">🔗 주소 공유</button></div>
+<p class="sharemsg" id="shareMsg" hidden>주소를 복사했어요. 카톡·문자에 붙여넣으세요.</p>
+</div></header>
+<div class="wrap">
+<nav class="toc" aria-label="앱 목록"><a href="#g-company"><span>🏢</span>사내앱</a><a href="#g-daily-pay"><span>🧮</span>일급계산기</a><a href="#g-daily-pay-admin"><span>🧾</span>입금대장</a><a href="#g-haru"><span>👵</span>쉬운비서 하루</a><a href="#g-tarot"><span>🔮</span>신비의 타로</a><a href="#g-dutch-pay"><span>🍻</span>자동 더치페이</a><a href="#g-easy-sheet"><span>📊</span>딜러리 쉬운표</a></nav>
+<article class="guide" id="g-company">
+<h2><span class="em">🏢</span>사내앱 <span class="sub">사장·직원 한 화면</span></h2>
+<p class="lede">사장님과 직원이 한 화면에서 공지·업무일지·근태·급여를 보고, 가게 모드에서는 재고·발주까지 챙깁니다.</p>
+<p class="url">앱 주소 · https://lkj7670.github.io/Dealer-studio/company.html</p>
+<section class="s"><h3><span class="n">1</span><span>처음 한 번만 — 업종·직급·PIN</span></h3><ol class="steps"><li><b class="sn">①</b><span>첫 화면에서 우리 일에 맞는 <b>업종</b>을 누릅니다. (예: 물류·창고)</span></li><li><b class="sn">②</b><span>내 <b>직급</b>을 누릅니다. (사장님·팀장·사원 등)</span></li><li><b class="sn">③</b><span>내 <b>이름</b>을 누르고 <b>4자리 PIN</b>을 넣습니다. 처음 여는 기기면 사장님이 PIN을 두 번 정합니다.</span></li></ol>
+<p class="ex">예) 업종 ‘물류·창고’ → ‘사장님’ → ‘이광준’ → PIN 4자리</p>
+<p class="tip">💡 직원 PIN은 사장이 <b>[👥 직원]</b> 화면에서 발급합니다. 3번 틀리면 잠시 잠기고, PIN을 잊으면 사장이 다시 발급합니다.</p>
+</section>
+<section class="s"><h3><span class="n">2</span><span>오늘 근무 확인하고 업무일지 쓰기</span></h3><ol class="steps"><li><b class="sn">①</b><span>아래 <b>[📊 홈]</b>에서 오늘 출근 인원과 안 읽은 공지를 봅니다.</span></li><li><b class="sn">②</b><span><b>[📝 업무일지]</b>에서 ①오늘 한 일 ②어디까지 됐나 ③막힌 것·다음 할 일, 세 줄을 적습니다.</span></li><li><b class="sn">③</b><span><b>[일지 올리기]</b>를 누르면 사장 화면에 바로 올라갑니다.</span></li></ol>
+<p class="ex">예) ①냉동 A방 입고 3PLT 정리 ②2PLT까지 완료 ③파렛트 2장 부족</p>
+<p class="tip">💡 사진은 2장까지 붙일 수 있어요. 진행 상태는 <b>진행중·완료·막힘</b> 중에서 고릅니다.</p>
+</section>
+<section class="s"><h3><span class="n">3</span><span>공지 확인하고 쓰기</span></h3><ol class="steps"><li><b class="sn">①</b><span><b>[📢 공지]</b>에서 내용을 읽고 <b>[읽음 확인]</b>을 누릅니다.</span></li><li><b class="sn">②</b><span>사장·팀장은 제목·내용·공개 범위를 적고 <b>[공지 올리기]</b>를 누릅니다.</span></li><li><b class="sn">③</b><span><b>‘읽음 3/5’</b> 숫자로 누가 아직 안 읽었는지 확인합니다.</span></li></ol>
+<p class="ex">예) 제목 ‘12월 근무표 확정’ · 범위 ‘전체’</p>
+<p class="tip">💡 공개 범위를 팀으로 고르면 그 팀 사람에게만 보입니다.</p>
+</section>
+<section class="s"><h3><span class="n">4</span><span>급여·세무·가게 모드</span></h3><ol class="steps"><li><b class="sn">①</b><span><b>[💰 급여]</b>에서 이번 달 예상 금액을 봅니다. (권한이 있는 사람만 보입니다)</span></li><li><b class="sn">②</b><span><b>[🧾 세무회계]</b>에서 궁금한 말을 검색합니다. (예: 부가세 신고)</span></li><li><b class="sn">③</b><span>사장은 위 <b>[가게]</b>를 눌러 재고·발주를 보고, <b>[📋 카톡 복사]</b>로 주문 문구를 복사합니다.</span></li></ol>
+<p class="ex">예) 세무회계에서 ‘일용직 3.3%’ 검색 → 한 줄 답과 근거 확인</p>
+<p class="tip">💡 위 <b>[가게]/[회사]</b>로 화면을 바꾸고, 오른쪽 위 <b>🔄</b>는 새로고침, <b>👤</b>는 내 정보입니다.</p>
+</section>
+<div class="mtips"><h4>자주 묻는 팁</h4><ul><li>체험판이라 입력한 내용은 이 기기(브라우저)에만 저장됩니다.</li><li>화면 오른쪽 위 <b>📖</b>를 언제든 누르면 이 설명서가 다시 열립니다.</li><li>입력창이 안 보이면 <b>🔄</b>를 한 번 눌러 최신 화면으로 맞춰 주세요.</li></ul></div>
+</article>
+<article class="guide" id="g-daily-pay">
+<h2><span class="em">🧮</span>일급계산기 <span class="sub">직원용</span></h2>
+<p class="lede">카톡에 올린 출퇴근 글을 붙여넣으면 근무 기록이 되고, 이번 달 실수령액을 바로 계산합니다.</p>
+<p class="url">앱 주소 · https://lkj7670.github.io/Dealer-studio/daily-pay.html</p>
+<section class="s"><h3><span class="n">1</span><span>오늘 근무 넣기</span></h3><ol class="steps"><li><b class="sn">①</b><span><b>[💰 계산]</b> 화면에서 <b>[✏️ 오늘 기록 넣기]</b>를 누릅니다.</span></li><li><b class="sn">②</b><span><b>날짜·출근·퇴근·휴게시간</b>을 넣습니다. 시간 예시 버튼을 누르면 한 번에 들어가요.</span></li><li><b class="sn">③</b><span>아래 <b>[예상 실수령]</b>을 확인하고 <b>[시트에 넣기]</b>를 누릅니다.</span></li></ol>
+<p class="ex">예) 08:30 출근 · 19:30 퇴근 · 휴게 60분 → 10시간 근무</p>
+<p class="tip">💡 같은 날짜가 이미 있으면 새로 넣지 말고 <b>[📋 시트]</b>에서 그 줄을 눌러 고쳐 주세요.</p>
+</section>
+<section class="s"><h3><span class="n">2</span><span>카톡 글로 한 번에 넣기</span></h3><ol class="steps"><li><b class="sn">①</b><span>카톡 단톡방에서 내 근무 보고를 길게 눌러 <b>[복사]</b>합니다.</span></li><li><b class="sn">②</b><span><b>[💬 카톡]</b> 탭의 큰 칸을 길게 눌러 <b>[붙여넣기]</b>합니다.</span></li><li><b class="sn">③</b><span><b>[🔎 분석해서 넣기]</b> → 날짜·시간 확인 → <b>[시트에 넣기]</b>.</span></li></ol>
+<p class="ex">예) “홍길동 08시30분 출근 19시30분 퇴근”</p>
+<p class="tip">💡 여러 개를 한 번에 붙여도 되고, <b>[📄 .txt 파일 고르기]</b>로 지난달까지 한 번에 넣을 수도 있어요.</p>
+</section>
+<section class="s"><h3><span class="n">3</span><span>확인·수정·입금 체크</span></h3><ol class="steps"><li><b class="sn">①</b><span><b>[📋 시트]</b>에서 줄을 누르면 그날 기록을 고치거나 지울 수 있습니다.</span></li><li><b class="sn">②</b><span>돈을 받은 날은 <b>[입금]</b> 칸을 눌러 체크합니다.</span></li><li><b class="sn">③</b><span>위쪽 <b>‹ 2026년 11월 ›</b>로 달을 넘기면 근무일수·세전·실수령 합계가 나옵니다.</span></li></ol>
+<p class="ex">예) 11/25 입금 169,938원 체크 → ‘입금 확인한 날 1일’</p>
+<p class="tip">💡 달력에서도 날짜를 톡 누르면 그날 기록이 펼쳐져요.</p>
+</section>
+<section class="s"><h3><span class="n">4</span><span>내보내기·백업</span></h3><ol class="steps"><li><b class="sn">①</b><span><b>[CSV 이번 달]</b>을 누르면 엑셀에서 열리는 파일이 저장됩니다.</span></li><li><b class="sn">②</b><span>폰을 바꿀 때는 <b>[백업(JSON)]</b> → 새 폰에서 <b>[복원]</b>.</span></li><li><b class="sn">③</b><span><b>[⚙️ 설정]</b>에서 <b>내 이름</b>과 회사 기준 금액을 맞춰 두면 계산이 정확해집니다.</span></li></ol>
+<p class="ex">예) 설정 → 기본 일급 140,000원 · 기준 시간 8시간 → [저장]</p>
+<p class="tip">💡 기록은 이 폰에만 저장돼요. 직원끼리 서로의 급여는 보이지 않습니다.</p>
+</section>
+<div class="mtips"><h4>자주 묻는 팁</h4><ul><li>오른쪽 위 <b>🔒</b>를 누르면 바로 잠깁니다. <b>[⚙️ 설정]</b>에서 4자리 잠금을 켤 수 있어요.</li><li>계산 결과는 참고용이며 법정 임금명세서가 아닙니다.</li><li>아래 <b>[📖 설명서]</b> 탭에는 그림과 함께 더 자세한 순서가 있습니다.</li></ul></div>
+</article>
+<article class="guide" id="g-daily-pay-admin">
+<h2><span class="em">🧾</span>입금대장 <span class="sub">관리자용</span></h2>
+<p class="lede">직원별 근무를 모아 줄 돈과 뗄 돈을 계산하고, 입금 확인과 명세서까지 한 곳에서 합니다.</p>
+<p class="url">앱 주소 · https://lkj7670.github.io/Dealer-studio/daily-pay-admin.html</p>
+<section class="s"><h3><span class="n">1</span><span>처음 한 번 — 회사·기준·직원</span></h3><ol class="steps"><li><b class="sn">①</b><span><b>[⚙️ 설정]</b> → <b>[🏢 회사]</b>에서 회사 이름을 적습니다. (예: 진천냉동)</span></li><li><b class="sn">②</b><span><b>[💰 급여 기준]</b>에서 A·B·C·D 중 우리 회사 방식을 고릅니다.</span></li><li><b class="sn">③</b><span><b>[👤 직원 명단]</b>에 이름을 넣고, 사람마다 공제 방식을 고릅니다.</span></li></ol>
+<p class="ex">예) 회사 ‘진천냉동’ · 기준 A(실수령 8시간 140,000원)</p>
+<p class="tip">💡 주민번호·계좌번호는 넣지 마세요. 이름과 알아보기용 메모만으로 충분합니다.</p>
+</section>
+<section class="s"><h3><span class="n">2</span><span>근무 기록 모으기</span></h3><ol class="steps"><li><b class="sn">①</b><span><b>[💬 카톡]</b> 탭에서 말풍선을 붙여넣거나 <b>[📄 .txt 파일 고르기]</b>·<b>[📊 엑셀(CSV) 올리기]</b>를 씁니다.</span></li><li><b class="sn">②</b><span><b>[🔎 분석해서 미리보기]</b>로 날짜·이름·시간을 확인합니다.</span></li><li><b class="sn">③</b><span><b>[이 내용을 대장에 넣기]</b>를 누릅니다.</span></li></ol>
+<p class="ex">예) “홍길동 08시30분 출근 19시30분 퇴근” → 10시간 인식</p>
+<p class="tip">💡 이름이 직원 명단과 같아야 자동으로 찾습니다. 없으면 미리보기에서 <b>[직원으로 추가]</b>를 누르세요.</p>
+</section>
+<section class="s"><h3><span class="n">3</span><span>계산하고 입금 확인하기</span></h3><ol class="steps"><li><b class="sn">①</b><span><b>[🧾 대장]</b>에서 <b>[＋ 기록 직접 추가]</b>로 손으로 넣거나, 카톡에서 넘어온 기록을 봅니다.</span></li><li><b class="sn">②</b><span><b>[💰 입금 확인하기]</b>에서 실제로 보낸 돈을 적고 <b>[✅ 한 번에 입금 처리]</b>.</span></li><li><b class="sn">③</b><span><b>[🧾 월별 명세 한 장]</b>에서 <b>[📄 임금명세서 열기(인쇄)]</b> 또는 <b>[💬 카톡용 글로 복사]</b>.</span></li></ol>
+<p class="ex">예) 11/25 · 홍길동 · 169,938원 입금 처리</p>
+<p class="tip">💡 지급완료·미지급·차액이 대장 위에 따로 모입니다. 차액이 0원인지 한 번 보세요.</p>
+</section>
+<section class="s"><h3><span class="n">4</span><span>엑셀·백업·잠금</span></h3><ol class="steps"><li><b class="sn">①</b><span><b>[⚙️ 설정]</b> → <b>[💾 백업·엑셀]</b>에서 <b>[이번 달 엑셀(CSV)]</b>을 누릅니다.</span></li><li><b class="sn">②</b><span>폰을 바꿀 땐 <b>[JSON 백업 파일 만들기]</b> → 새 폰에서 <b>[JSON 복원]</b>.</span></li><li><b class="sn">③</b><span><b>[🔒 잠금]</b>에서 첫 비밀번호를 내 번호로 바꿉니다.</span></li></ol>
+<p class="ex">예) 딜러리의-입금대장_진천냉동_2026-11.csv</p>
+<p class="tip">💡 관리자용 앱은 급여·입금 기록 전체가 보입니다. <b>직원에게는 주소를 보내지 마세요.</b></p>
+</section>
+<div class="mtips"><h4>자주 묻는 팁</h4><ul><li>기본 비밀번호는 설명서에 적지 않습니다. 산 사람에게 따로 알려 주세요.</li><li>기록은 이 기기 안에만 저장되고 판매자에게 전송되지 않습니다.</li><li>아래 <b>[📖 설명서]</b> 탭에는 화면 그림과 함께 16단계 자세한 설명이 있습니다.</li></ul></div>
+</article>
+<article class="guide big" id="g-haru">
+<h2><span class="em">👵</span>쉬운비서 하루 <span class="sub">어르신 생활비서</span></h2>
+<p class="lede">오늘 일정과 약, 기억수첩, 생활 계산기, 쉬운 뉴스까지 큰 글씨로 한 번에 챙기는 어르신용 앱입니다.</p>
+<p class="url">앱 주소 · https://lkj7670.github.io/Dealer-studio/haru/</p>
+<section class="s"><h3><span class="n">1</span><span>오늘 일정·약 넣기</span></h3><ol class="steps"><li><b class="sn">①</b><span>아래 <b>[💊 약·할일]</b> 탭에서 <b>[＋ 일정 쉽게 넣기]</b>를 누릅니다.</span></li><li><b class="sn">②</b><span><b>병원·약·모임</b> 중 하나를 고르고 날짜와 시간을 누릅니다.</span></li><li><b class="sn">③</b><span><b>[저장]</b>을 누르면 오늘 화면에 나옵니다.</span></li></ol>
+<p class="ex">예) 약 → 아침 → ‘혈압약’ → 저장</p>
+<p class="tip">💡 큰 버튼 두 번이면 끝나요. 다 한 일은 일정 옆 네모를 눌러 체크합니다.</p>
+</section>
+<section class="s"><h3><span class="n">2</span><span>기억수첩에 적기</span></h3><ol class="steps"><li><b class="sn">①</b><span>홈에서 <b>[✏️ 기억수첩에 적기]</b>를 누릅니다.</span></li><li><b class="sn">②</b><span>무엇에 관한 글인지 고르고 <b>한 줄</b> 적습니다. (말로 남겨도 돼요)</span></li><li><b class="sn">③</b><span><b>[저장]</b>을 누르면 앱을 껐다 켜도 남아 있습니다.</span></li></ol>
+<p class="ex">예) ‘냉장고에 김치 넣어 둠’ · ‘혈압약 거실 서랍’</p>
+<p class="tip">💡 위의 <b>기억수첩에서 찾기</b> 칸에 낱말을 넣으면 지난 기록을 찾아 줍니다.</p>
+</section>
+<section class="s"><h3><span class="n">3</span><span>계산기·장보기</span></h3><ol class="steps"><li><b class="sn">①</b><span>홈에서 <b>[🧮 계산기]</b>를 누릅니다.</span></li><li><b class="sn">②</b><span>숫자를 누르면 답과 함께 <b>어떻게 나왔는지</b>도 보여 줍니다.</span></li><li><b class="sn">③</b><span><b>[📔 이 결과 기억수첩에 적기]</b>로 남겨 둡니다.</span></li></ol>
+<p class="ex">예) 할인 계산 → 30%면 얼마?</p>
+<p class="tip">💡 장보기에서는 담은 물건 합계와 <b>남은 돈</b>을 보여 줘요. 예산을 먼저 정해 보세요.</p>
+</section>
+<section class="s"><h3><span class="n">4</span><span>오늘 뉴스·궁금한 말</span></h3><ol class="steps"><li><b class="sn">①</b><span><b>[🗣️ 글로 나누기]</b>에 “오늘 약 뭐 있어?”처럼 적습니다.</span></li><li><b class="sn">②</b><span><b>[찾기]</b>를 누릅니다.</span></li><li><b class="sn">③</b><span>답을 읽고, 모르는 말은 <b>[이 말 무슨 뜻이에요?]</b>를 눌러 확인합니다.</span></li></ol>
+<p class="ex">예) “혈압약 언제 먹어?” → 오늘 약 시간을 알려 줌</p>
+<p class="tip">💡 아침 뉴스는 매일 세 건을 쉬운 말로 줄여 보여 줍니다.</p>
+</section>
+<div class="mtips"><h4>자주 묻는 팁</h4><ul><li>글씨가 작으면 위 <b>[가+]</b>를 누르세요. <b>[🔊]</b>는 화면을 소리로 읽어 줍니다.</li><li>급할 때는 <b>[🚨 119·129]</b> 탭에서 바로 전화할 수 있습니다.</li><li>적은 내용은 이 폰에만 저장되고 다른 사람에게 보이지 않습니다.</li></ul></div>
+</article>
+<article class="guide" id="g-tarot">
+<h2><span class="em">🔮</span>신비의 타로 <span class="sub">78장 무료 풀이</span></h2>
+<p class="lede">78장 타로로 오늘의 흐름을 봅니다. 고민을 고르고 카드를 고르면 풀이가 열립니다.</p>
+<p class="url">앱 주소 · https://lkj7670.github.io/Dealer-studio/tarot.html</p>
+<section class="s"><h3><span class="n">1</span><span>시작하기</span></h3><ol class="steps"><li><b class="sn">①</b><span><b>[신비의 문 열기]</b>를 누릅니다.</span></li><li><b class="sn">②</b><span>궁금한 것 <b>하나</b>를 고릅니다. (오늘의 1장·연애·금전·직장·종합)</span></li><li><b class="sn">③</b><span><b>[← 다른 고민 고르기]</b>로 언제든 돌아옵니다.</span></li></ol>
+<p class="ex">예) ‘직장·사업’ 고르기</p>
+<p class="tip">💡 고민마다 카드 자리와 해석이 달라집니다. 지금 가장 마음에 걸리는 것 하나만 고르세요.</p>
+</section>
+<section class="s"><h3><span class="n">2</span><span>카드 뽑기</span></h3><ol class="steps"><li><b class="sn">①</b><span>마음을 가라앉히고 <b>끌리는 카드</b>를 누릅니다. (1장 또는 3장)</span></li><li><b class="sn">②</b><span>원하면 <b>한 줄 질문</b>을 적습니다. 비워 두어도 됩니다.</span></li><li><b class="sn">③</b><span>마지막 장을 고르면 <b>풀이가 저절로</b> 열립니다.</span></li></ol>
+<p class="ex">예) 3장이면 첫 장이 ‘나의 마음’, 둘째가 ‘상대의 속마음’, 셋째가 ‘관계의 흐름’</p>
+<p class="tip">💡 카드를 누르면 뒤집힙니다. 남은 장수를 위에 숫자로 알려 줘요.</p>
+</section>
+<section class="s"><h3><span class="n">3</span><span>풀이 읽기</span></h3><ol class="steps"><li><b class="sn">①</b><span>위 탭에서 <b>핵심 요약 → 그림 상징 → 연애·재회 → 금전 → 직장 → 오늘의 조언</b> 순서로 봅니다.</span></li><li><b class="sn">②</b><span>카드 그림을 누르면 정방향·역방향 뜻을 다시 볼 수 있습니다.</span></li><li><b class="sn">③</b><span><b>[📷 요약 카드 저장]</b>으로 한 장 그림을 저장해 둡니다.</span></li></ol>
+<p class="ex">예) 요약 카드 저장 → 갤러리에 tarot-summary.png</p>
+<p class="tip">💡 마음에 걸리는 문장만 골라 읽어도 충분합니다.</p>
+</section>
+<section class="s"><h3><span class="n">4</span><span>다시 보기</span></h3><ol class="steps"><li><b class="sn">①</b><span><b>[다시 뽑기]</b>는 같은 고민으로 새로 뽑습니다.</span></li><li><b class="sn">②</b><span>홈의 <b>[최근 뽑기]</b>에서 지난 결과를 다시 봅니다. (10개까지)</span></li><li><b class="sn">③</b><span><b>[처음으로]</b>를 누르면 첫 화면으로 갑니다.</span></li></ol>
+<p class="ex">예) 어제 뽑은 ‘금전’ 결과 다시 보기</p>
+<p class="tip">💡 무료이고 설치도 필요 없어요. 소리는 오른쪽 위 <b>[🔊]</b>로 끄고 켭니다.</p>
+</section>
+<div class="mtips"><h4>자주 묻는 팁</h4><ul><li>타로는 정답이 아니라 지금 마음을 비추는 거울이에요. 큰 결정은 하루 묵혀 두고 다시 보세요.</li><li>사주 풀이는 아직 준비 중입니다.</li><li>화면 오른쪽 위 <b>📖</b>를 누르면 이 설명서가 다시 열립니다.</li></ul></div>
+</article>
+<article class="guide" id="g-dutch-pay">
+<h2><span class="em">🍻</span>자동 더치페이 <span class="sub">영수증·메뉴판·해외</span></h2>
+<p class="lede">영수증·메뉴판 사진이나 글을 넣으면 1원 차이 없이 나눠 계산하고, 카톡으로 정산 문구를 복사합니다.</p>
+<p class="url">앱 주소 · https://lkj7670.github.io/Dealer-studio/dutch-pay.html</p>
+<section class="s"><h3><span class="n">1</span><span>영수증 정산</span></h3><ol class="steps"><li><b class="sn">①</b><span><b>[🧾 영수증 정산]</b>에서 <b>[📷 사진 찍기·고르기]</b> 또는 <b>[📋 텍스트 붙여넣기]</b>로 메뉴와 금액을 넣습니다.</span></li><li><b class="sn">②</b><span><b>[＋ 사람 추가]</b>로 참여자를 넣고, 술을 마신 사람은 <b>🍺</b>를 켭니다.</span></li><li><b class="sn">③</b><span>메뉴마다 <b>전원 N빵 / 술 마신 사람만 / 먹은 사람만</b>을 고르고 <b>[📋 카톡 정산 복사]</b>를 누릅니다.</span></li></ol>
+<p class="ex">예) 김치찌개 9,000원 → 전원 N빵 · 소주 15,000원 → 술 마신 사람만</p>
+<p class="tip">💡 사진에서 글자를 못 읽으면 <b>[✨ 샘플 채우기]</b>로 연습한 뒤 텍스트로 넣어 보세요.</p>
+</section>
+<section class="s"><h3><span class="n">2</span><span>메뉴판 취합</span></h3><ol class="steps"><li><b class="sn">①</b><span><b>[📋 메뉴판 취합]</b>에서 메뉴 이름·가격을 넣습니다.</span></li><li><b class="sn">②</b><span>참여자마다 <b>[＋]/[−]</b>로 주문 수량을 셉니다.</span></li><li><b class="sn">③</b><span><b>[🍽 식당에 부를 주문 내역 복사]</b>로 주문을, <b>[📋 카톡 정산 복사]</b>로 정산을 복사합니다.</span></li></ol>
+<p class="ex">예) 김밥 3 · 라면 2 → 메뉴별 총 수량과 개인별 금액</p>
+<p class="tip">💡 여럿이 나눠 먹는 메뉴는 수량만 맞추면 알아서 나눠 계산합니다.</p>
+</section>
+<section class="s"><h3><span class="n">3</span><span>해외여행</span></h3><ol class="steps"><li><b class="sn">①</b><span><b>[✈️ 해외여행]</b>에서 나라의 통화와 환율을 넣고 <b>[🔄 오늘 환율 불러오기]</b>를 누릅니다.</span></li><li><b class="sn">②</b><span>현지 메뉴·금액을 넣고 참여자를 더합니다.</span></li><li><b class="sn">③</b><span>현지 돈과 원화로 함께 나온 결과를 <b>[📋 카톡 정산 복사]</b>로 보냅니다.</span></li></ol>
+<p class="ex">예) 100 JPY = 920원 → 12,800엔 정산을 원화로도 표시</p>
+<p class="tip">💡 환율은 직접 고칠 수 있어요. 카드 결제 기준으로 맞추면 더 정확합니다.</p>
+</section>
+<div class="mtips"><h4>자주 묻는 팁</h4><ul><li>사진 글자 읽기는 무료이고 사진은 기기 안에서만 처리됩니다.</li><li>⚙️에 Gemini 키를 넣으면 외국어 메뉴 번역과 정밀 인식이 됩니다. (선택)</li><li>입금받을 계좌는 이 폰에만 저장됩니다.</li></ul></div>
+</article>
+<article class="guide" id="g-easy-sheet">
+<h2><span class="em">📊</span>딜러리 쉬운표 <span class="sub">말하고 찍으면 표</span></h2>
+<p class="lede">함수 없이 말하거나 사진을 찍어 표를 만들고, 합계·부가세를 계산해 엑셀(.xlsx)로 저장합니다.</p>
+<p class="url">앱 주소 · https://lkj7670.github.io/Dealer-studio/easy-sheet.html</p>
+<section class="s"><h3><span class="n">1</span><span>말로 표 만들기</span></h3><ol class="steps"><li><b class="sn">①</b><span>첫 화면 위 칸에 <b>“김철수 15만원 추가”</b>처럼 말하거나 적습니다.</span></li><li><b class="sn">②</b><span><b>[실행]</b>을 누릅니다. <b>[🎤]</b>를 누르면 말로 입력합니다.</span></li><li><b class="sn">③</b><span>만든 표에서 칸을 눌러 고치고, 위 <b>[저장됨]</b> 표시를 확인합니다.</span></li></ol>
+<p class="ex">예) “매출장 만들기” → 표가 바로 생김</p>
+<p class="tip">💡 아래 <b>[무엇을 말할 수 있나요?]</b>를 누르면 예시 명령이 나옵니다.</p>
+</section>
+<section class="s"><h3><span class="n">2</span><span>서식으로 시작하기</span></h3><ol class="steps"><li><b class="sn">①</b><span><b>[바로 쓰는 서식]</b>에서 매출·지출장, 재고표, 명단, 견적, 정산 중 하나를 누릅니다.</span></li><li><b class="sn">②</b><span>칸에 숫자와 이름을 적습니다. <b>합계·부가세</b> 칸은 저절로 계산됩니다.</span></li><li><b class="sn">③</b><span><b>[＋ 행 추가]</b>로 줄을 늘립니다.</span></li></ol>
+<p class="ex">예) 재고·물품표 → 수량 10 · 단가 1,500 → 합계 15,000 자동</p>
+<p class="tip">💡 카톡이나 메모 글을 통째로 붙여넣어도 줄·칸을 알아서 나눕니다.</p>
+</section>
+<section class="s"><h3><span class="n">3</span><span>계산하기</span></h3><ol class="steps"><li><b class="sn">①</b><span>아래 <b>[🧮 계산]</b>을 누릅니다.</span></li><li><b class="sn">②</b><span><b>[부가세 10%]</b>·<b>[3.3% 공제]</b>·<b>[🍽 N분의1]</b> 중 필요한 것을 누릅니다.</span></li><li><b class="sn">③</b><span>나온 값을 <b>[복사]</b>하거나 <b>[새 표로 저장]</b>합니다.</span></li></ol>
+<p class="ex">예) 공급가 1,000,000 → 부가세 100,000 → 합계 1,100,000</p>
+<p class="tip">💡 숫자 칸을 고르면 합계·평균·최대·최소가 바로 바뀝니다.</p>
+</section>
+<section class="s"><h3><span class="n">4</span><span>엑셀 저장·공유</span></h3><ol class="steps"><li><b class="sn">①</b><span><b>[⬇️ 엑셀 저장]</b>을 누르면 .xlsx 파일이 저장됩니다.</span></li><li><b class="sn">②</b><span><b>[⋯ 더보기]</b>에서 CSV 저장·공유를 고릅니다.</span></li><li><b class="sn">③</b><span>폰의 <b>[📂 내 파일에서 엑셀 열기]</b>로 받은 파일을 다시 엽니다.</span></li></ol>
+<p class="ex">예) 매출·지출장_20261129.xlsx → 컴퓨터 엑셀에서 바로 열림</p>
+<p class="tip">💡 표와 사진은 이 폰에만 저장되고 서버로 보내지 않습니다.</p>
+</section>
+<div class="mtips"><h4>자주 묻는 팁</h4><ul><li>사진 인식은 직접 넣은 Gemini 키로 구글에 전달됩니다. 키가 없으면 말·붙여넣기로 쓰면 됩니다.</li><li>계산 결과는 참고용이고 세무 신고서가 아닙니다.</li><li>화면 오른쪽 위 <b>📖</b>를 누르면 이 설명서가 다시 열립니다.</li></ul></div>
+</article>
+<p class="foot">© 2026 주식회사 와이엘솔루션 · YL솔루션 작업장 자료실<br>이 설명서는 회사 앱 7종만 담았습니다. 현장용 앱 설명서는 해당 앱 안에서만 봅니다.</p>
+</div>
+<script>
+(function(){
+  var b=document.getElementById('shareBtn'); if(!b) return;
+  var m=document.getElementById('shareMsg');
+  function done(){ if(!m) return; m.hidden=false; setTimeout(function(){ m.hidden=true; }, 2400); }
+  function copy(u){ try{ var t=document.createElement('textarea'); t.value=u; t.style.position='fixed'; t.style.opacity='0'; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); done(); }catch(e){} }
+  b.addEventListener('click', function(){
+    var u=location.href.split('?')[0];
+    if(navigator.share){ try{ navigator.share({title:'YL솔루션 앱 7종 쉬운 사용 설명서', url:u}).then(done, function(){ copy(u); }); return; }catch(e){} }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(u).then(done, function(){ copy(u); }); return; }
+    copy(u);
+  });
+})();
+</script>
+</body>
+</html>

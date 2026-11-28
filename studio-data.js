@@ -17,8 +17,8 @@
      note    카드 아래 한 줄 안내
    ============================================================ */
 window.STUDIO_DATA = {
-  updatedAt: "2026-11-29T07:20:00+09:00",
-  version: "1.1",
+  updatedAt: "2026-11-29T08:10:00+09:00",
+  version: "1.2",
 
   home: {
     title: "YL솔루션 공식 홈페이지",
@@ -26,6 +26,16 @@ window.STUDIO_DATA = {
     desc: "현장을 아는 인력 도급·아웃소싱 파트너. 인력을 맡기면 자체 개발한 사내앱·급여앱을 무료로 지원합니다.",
     chips: ["주식회사 와이엘솔루션", "등록번호 743-86-03239", "사내앱·급여앱 무료 지원"]
   },
+
+  shortcuts: [
+    { id: "company",   icon: "🏢", name: "사내앱",            badge: "재공개 준비", tone: "soon", url: "https://lkj7670.github.io/Dealer-studio/company.html" },
+    { id: "daily-pay", icon: "🧮", name: "일급계산기", badge: "출시 준비", tone: "soon", url: "https://lkj7670.github.io/Dealer-studio/daily-pay.html" },
+    { id: "admin",     icon: "📒", name: "입금대장", badge: "출시 준비", tone: "soon", url: "https://lkj7670.github.io/Dealer-studio/daily-pay-admin.html" },
+    { id: "haru",      icon: "👵", name: "쉬운비서 하루", badge: "라이브", tone: "live", url: "https://lkj7670.github.io/Dealer-studio/haru/" },
+    { id: "tarot",     icon: "🔮", name: "신비의 타로", badge: "라이브", tone: "live", url: "https://lkj7670.github.io/Dealer-studio/tarot.html" },
+    { id: "dutch",     icon: "🍻", name: "자동 더치페이", badge: "운영 중", tone: "ops", url: "https://lkj7670.github.io/Dealer-studio/dutch-pay.html" },
+    { id: "sheet",     icon: "📊", name: "딜러리 쉬운표", badge: "개선 중", tone: "warn", url: "https://lkj7670.github.io/Dealer-studio/easy-sheet.html" }
+  ],
 
   apps: [
     {
@@ -225,6 +235,12 @@ window.STUDIO_DATA = {
       updated: "2026-11-29",
       summary: "6대 앱 포트폴리오와 B2B·B2C 시너지, 3단계 성장 로드맵, 리스크·법적 안전장치, 법인 등록·출시 체크리스트를 담은 회사 공식 사업계획서입니다.",
       tags: ["회사 공식", "2026~2027", "6대 앱"]
+    },
+    guides: {
+      title: "앱 7종 쉬운 사용 설명서",
+      file: "docs/user-guides.html",
+      updated: "2026-11-29",
+      summary: "사내앱·일급계산기·입금대장·쉬운비서 하루·신비의 타로·자동 더치페이·딜러리 쉬운표를 처음 쓰는 사람도 그대로 따라 할 수 있게 ①누르기 → ②입력 → ③확인 순서로 정리했습니다. 인쇄·PDF 저장도 됩니다."
     },
     others: [
       { title: "YL솔루션 급여앱 사업계획서", date: "2026-11-26", note: "15쪽 · 급여앱 중심 사업계획" },
