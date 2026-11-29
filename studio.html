@@ -354,6 +354,43 @@
   .wait li{position:relative;padding-left:12px;font-size:11.5px;color:var(--ink2);margin-top:3px}
   .wait li::before{content:"·";position:absolute;left:2px;color:var(--blue);font-weight:900}
 
+  /* 총정리 보고서 카드 · 단계 머리 */
+  .rep{
+    margin-bottom:12px;color:#fff;border-radius:var(--r);padding:15px 14px;
+    background:linear-gradient(135deg,#17315e 0%,#0f2244 58%,#0a1730 100%);
+    box-shadow:var(--shadow);
+  }
+  .rep-top{display:flex;gap:11px;align-items:flex-start}
+  .rep-ico{
+    width:42px;height:42px;border-radius:12px;flex:0 0 auto;display:grid;place-items:center;font-size:21px;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);
+  }
+  .rep-tt{display:block;font-size:15px;font-weight:900;letter-spacing:-.02em;line-height:1.35}
+  .rep-sub{display:block;font-size:11.5px;color:#b9cbe6;margin-top:3px;line-height:1.55}
+  .rep .chips{margin-top:9px}
+  .rep .chip{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.16);color:#cfe0f7}
+  .rep .doc-acts{margin-top:11px}
+  .rep .btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#e8f0ff}
+  .stage-h{display:flex;align-items:center;gap:8px;margin:6px 2px 0}
+  .stage-note{display:block;margin:1px 2px 0 34px;font-size:10.5px;color:var(--ink3);font-weight:700;line-height:1.45}
+  .stage-h:first-child{margin-top:2px}
+  .stage-no{
+    width:24px;height:24px;border-radius:8px;flex:0 0 auto;display:grid;place-items:center;
+    background:var(--navy);color:#fff;font-size:12px;font-weight:900;
+  }
+  .stage-h b{font-size:14px;font-weight:900;letter-spacing:-.02em}
+  .stage-h .cnt{
+    margin-left:auto;font-size:10.5px;font-weight:800;color:var(--ink3);
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap;
+  }
+  .task-own{
+    display:inline-block;font-size:9.5px;font-weight:900;border-radius:999px;
+    padding:1px 6px;margin-right:5px;vertical-align:1px;white-space:nowrap;
+  }
+  .o-co{background:#e8f1ff;color:#1657d8}
+  .o-pk{background:#e6f8ee;color:#0b7a45}
+  .o-both{background:#fff4e2;color:#a05a00}
+
   /* ================= 자료실 ================= */
   .doc-main{
     background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 15px;
@@ -498,6 +535,21 @@
 
     <!-- ===== 탭 2. 해야 할 일 ===== -->
     <div class="view" id="view-tasks" hidden>
+      <section class="rep" id="taskReport" aria-label="전체 할 일 총정리 보고서">
+        <div class="rep-top">
+          <span class="rep-ico" aria-hidden="true">📋</span>
+          <span style="min-width:0;flex:1">
+            <span class="rep-tt" id="repTitle">할 일 총정리 보고서</span>
+            <span class="rep-sub" id="repSub"></span>
+          </span>
+        </div>
+        <div class="chips" id="repTags"></div>
+        <div class="doc-acts">
+          <button class="btn btn-main" type="button" id="repRead">📋 보고서 열기</button>
+          <a class="btn btn-ghost" id="repNew" href="docs/yl-master-checklist.html" target="_blank" rel="noopener">새 창으로</a>
+          <a class="btn btn-ghost" id="repDl" href="docs/yl-master-checklist.html" download>내려받기</a>
+        </div>
+      </section>
       <section class="tk-head">
         <h2 id="taskHead">YL솔루션 사업자 등록·출시 순서</h2>
         <p id="taskSub">회사가 함께 확인하고 진행하는 공식 절차입니다.</p>
@@ -513,6 +565,23 @@
 
     <!-- ===== 탭 3. 자료실 ===== -->
     <div class="view" id="view-docs" hidden>
+      <section class="doc-main" aria-label="할 일 총정리 보고서" style="margin-bottom:12px;border-color:#cfe0ff">
+        <div class="doc-top">
+          <span class="doc-ico" aria-hidden="true">📋</span>
+          <span style="min-width:0;flex:1">
+            <span class="doc-tt">YL솔루션 할 일 총정리 보고서</span>
+            <span class="doc-sub">5단계 · 담당(법인/피클) · 비용 · 선행 조건</span>
+          </span>
+        </div>
+        <p class="doc-sum">법인 등기·행정부터 도메인·스토어·결제·세무·지식재산권까지 57개 항목을 한 문서에 정리했습니다. 항목마다 담당·예상 비용·선행 조건·현재 상태가 표로 들어 있고, 마스터 체크리스트로 바로 확인할 수 있습니다.</p>
+        <div class="chips" style="margin-top:10px"><span class="chip">5단계</span><span class="chip">57개 항목</span><span class="chip">2026-11-29</span><span class="chip">인쇄·PDF</span></div>
+        <div class="doc-acts">
+          <button class="btn btn-main" type="button" data-doc="docs/yl-master-checklist.html" data-title="YL솔루션 할 일 총정리 보고서">📋 바로 읽기</button>
+          <a class="btn btn-ghost" href="docs/yl-master-checklist.html" target="_blank" rel="noopener">새 창으로</a>
+          <a class="btn btn-ghost" href="docs/yl-master-checklist.html" download>내려받기</a>
+        </div>
+      </section>
+
       <section class="doc-main" aria-label="회사 사업계획서">
         <div class="doc-top">
           <span class="doc-ico" aria-hidden="true">📘</span>
@@ -1009,24 +1078,71 @@
   }
 
   /* ── 해야 할 일 ────────────────────────────────────────── */
+  var OWN_LABEL = { co:'법인', pk:'피클', both:'함께' };
+  function ownTag(o){
+    if(!o) return '';
+    return '<span class="task-own o-' + esc(o) + '">' + esc(OWN_LABEL[o] || '') + '</span> ';
+  }
+
   function renderTasks(tk){
     tk = tk || {};
     $('taskHead').textContent = tk.head || '사업자 등록·출시 순서';
     $('taskSub').textContent = tk.sub || '';
 
+    /* 총정리 보고서 카드 */
+    var rp = tk.report || null;
+    var repBox = $('taskReport');
+    if(rp && rp.file){
+      repBox.hidden = false;
+      $('repTitle').textContent = rp.title || '할 일 총정리 보고서';
+      $('repSub').textContent = rp.summary || '';
+      var rt = '';
+      (rp.tags || []).forEach(function(c){ rt += '<span class="chip">' + esc(c) + '</span>'; });
+      $('repTags').innerHTML = rt;
+      $('repNew').href = rp.file;
+      $('repDl').href = rp.file;
+      $('repRead').onclick = function(){ openDocFile(rp.file, rp.title || '할 일 총정리 보고서'); };
+    }else{
+      repBox.hidden = true;
+    }
+
     var html = '';
-    (tk.steps || []).forEach(function(s){
-      var on = (s.tone === 'soon');
-      html +=
-        '<article class="task' + (on ? ' on' : '') + '">' +
-          '<span class="task-no">' + esc(s.no || '') + '</span>' +
-          '<div class="task-body">' +
-            '<div class="task-t">' + esc(s.title) + '</div>' +
-            '<p class="task-d">' + esc(s.desc) + '</p>' +
+    if(tk.stages && tk.stages.length){
+      tk.stages.forEach(function(st){
+        var items = st.items || [];
+        html +=
+          '<div class="stage-h">' +
+            '<span class="stage-no">' + esc(st.no || '') + '</span>' +
+            '<b>' + esc(st.title || '') + '</b>' +
+            '<span class="cnt">' + items.length + '개</span>' +
           '</div>' +
-          '<span class="task-s b-' + esc(s.tone || 'hold') + '">' + esc(s.state || '대기') + '</span>' +
-        '</article>';
-    });
+          (st.note ? '<p class="stage-note">' + esc(st.note) + '</p>' : '');
+        items.forEach(function(s){
+          var on = (s.tone === 'soon');
+          html +=
+            '<article class="task' + (on ? ' on' : '') + '">' +
+              '<div class="task-body">' +
+                '<div class="task-t">' + ownTag(s.own) + esc(s.t) + '</div>' +
+                (s.d ? '<p class="task-d">' + esc(s.d) + '</p>' : '') +
+              '</div>' +
+              '<span class="task-s b-' + esc(s.tone || 'hold') + '">' + esc(s.state || '대기') + '</span>' +
+            '</article>';
+        });
+      });
+    }else{
+      (tk.steps || []).forEach(function(s){
+        var on = (s.tone === 'soon');
+        html +=
+          '<article class="task' + (on ? ' on' : '') + '">' +
+            '<span class="task-no">' + esc(s.no || '') + '</span>' +
+            '<div class="task-body">' +
+              '<div class="task-t">' + esc(s.title) + '</div>' +
+              '<p class="task-d">' + esc(s.desc) + '</p>' +
+            '</div>' +
+            '<span class="task-s b-' + esc(s.tone || 'hold') + '">' + esc(s.state || '대기') + '</span>' +
+          '</article>';
+      });
+    }
     $('taskList').innerHTML = html || '<p class="note">등록된 절차가 없습니다.</p>';
 
     var w = '';
