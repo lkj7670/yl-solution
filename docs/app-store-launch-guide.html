@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>앱스토어 출시 준비 가이드 · 주식회사 와이엘솔루션</title>
+<meta name="description" content="웹앱(PWA)을 구글 플레이 스토어·애플 앱스토어에 법인 이름으로 올리기까지 준비물과 순서를 5단계로 정리한 회사 공용 참고자료입니다.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{--ink:#0f172a;--ink2:#3d4b60;--ink3:#6b7a90;--line:#e3e9f2;--blue:#1d4ed8;--bg:#f5f8fd;--navy:#0a1730}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;font-size:15px;line-height:1.65;letter-spacing:-.01em}
+a{color:var(--blue)}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 60px}
+.top{background:linear-gradient(140deg,#0f2a6b,#1d4ed8 70%,#2563eb);color:#fff;padding:22px 16px 20px;margin-bottom:16px}
+.top-in{max-width:860px;margin:0 auto}
+.top h1{font-size:22px;font-weight:900;letter-spacing:-.03em;margin:0 0 6px}
+.top p{margin:0;font-size:13px;color:#cfe0ff}
+.top .meta{margin-top:10px;font-size:11.5px;color:#9dbdf5;line-height:1.6}
+.topacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.printbtn{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 15px;border-radius:11px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font-size:13.5px;font-weight:900;cursor:pointer;font-family:inherit}
+.sharemsg{margin:10px 0 0;font-size:12px;color:#cfe0ff}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}
+@media(min-width:600px){.toc{grid-template-columns:repeat(3,1fr)}}
+.toc a{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 10px;font-size:12.5px;font-weight:800;color:var(--ink2);text-decoration:none;line-height:1.35}
+.toc a span.n{flex:0 0 auto;width:20px;height:20px;border-radius:6px;background:var(--blue);color:#fff;font-size:11px;font-weight:900;display:grid;place-items:center}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:0 0 14px;box-shadow:0 10px 26px -24px rgba(10,23,48,.6)}
+h2{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:900;letter-spacing:-.03em;margin:0 0 6px;line-height:1.35}
+h2 .em{font-size:21px}
+h2 .sub{font-size:11px;font-weight:800;color:var(--blue);background:#eff4ff;border:1px solid #d7e3fb;border-radius:999px;padding:3px 8px;margin-left:auto;white-space:nowrap}
+.lede{font-size:13.5px;color:#475569;margin:0 0 4px}
+.s{border-top:1px solid #eef2f7;padding:13px 0 3px;margin-top:10px}
+.s h3{display:flex;gap:8px;align-items:flex-start;font-size:15.5px;font-weight:900;margin:0 0 8px;line-height:1.4;letter-spacing:-.02em}
+.n{flex:0 0 auto;width:22px;height:22px;border-radius:7px;background:var(--blue);color:#fff;font-size:11.5px;font-weight:900;display:grid;place-items:center;margin-top:1px}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ol.steps li{display:flex;gap:7px;align-items:flex-start;background:#f7f9fc;border:1px solid #e8eef6;border-radius:10px;padding:8px 10px;font-size:13.6px}
+ol.steps .sn{flex:0 0 auto;width:17px;text-align:center;color:#1d4ed8;font-weight:900}
+ol.steps b{color:#0b3d91}
+.ex{margin:8px 0 0;font-size:12.5px;color:#3f4b5f;background:#fffbe9;border:1px dashed #ecd9a4;border-radius:9px;padding:7px 9px}
+.tip{margin:7px 0 0;font-size:12.5px;color:#0f5132;background:#eefaf2;border:1px solid #cfeedd;border-radius:9px;padding:7px 9px}
+.warn{margin:8px 0 0;font-size:12.5px;color:#8a3b0e;background:#fff4ec;border:1px solid #f7d6bd;border-radius:9px;padding:8px 10px}
+.warn b{color:#7a2d05}
+.cmp{margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:12px}
+.cmp-h,.cmp-r{display:grid;grid-template-columns:1.05fr 1fr 1fr}
+.cmp2 .cmp-h,.cmp2 .cmp-r{grid-template-columns:1.4fr 1fr}
+.cmp-h{background:#eef4ff}
+.cmp-h>span{font-size:11px;font-weight:900;color:#1657d8;padding:8px 8px}
+.cmp-r>span{padding:8px 8px;border-top:1px solid #eef2f7;color:#334155;line-height:1.5;word-break:keep-all}
+.cmp-r>span.k{font-weight:900;color:var(--navy);background:#fbfcfe}
+.cmp-r>span b{color:#0b3d91}
+.tl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:9px 0;border-top:1px dashed #e2e9f3;font-size:13px}
+.tl li:first-child{border-top:0}
+.tl .t{font-size:11px;font-weight:900;color:#1657d8;background:#eef4ff;border-radius:7px;padding:3px 0;text-align:center;height:22px}
+.tl b{color:var(--navy)}
+.ck{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:5px}
+.ck li{display:flex;gap:8px;align-items:flex-start;font-size:13.4px;background:#f7f9fc;border:1px solid #e8eef6;border-radius:9px;padding:7px 10px;color:#334155}
+.ck .box{flex:0 0 auto;width:15px;height:15px;border:1.6px solid #9db4d6;border-radius:4px;margin-top:2px;background:#fff}
+.ck b{color:#0b3d91}
+.num{margin:0;padding-left:18px;font-size:13.4px;color:#334155;display:grid;gap:4px}
+.num b{color:#0b3d91}
+.src{font-size:11.5px;color:#5b6b80;line-height:1.9}
+.src a{color:#1657d8;text-decoration:none;border-bottom:1px solid #cfe0ff}
+.foot{font-size:11.5px;color:#64748b;text-align:center;padding:16px 0 0;line-height:1.7}
+.pill{display:inline-block;font-size:10.5px;font-weight:900;border-radius:999px;padding:1px 7px;margin-right:4px}
+.p-ok{background:#e6f8ee;color:#0b7a45}
+.p-no{background:#fdecec;color:#b02a2a}
+.p-ing{background:#fff2dd;color:#9a5a00}
+@media print{
+  body{background:#fff;font-size:11.5pt}
+  .top{background:#fff;color:#000;border-bottom:2px solid #1d4ed8;padding:0 0 12px;margin-bottom:14px}
+  .top p{color:#333}.top .meta{color:#555}.printbtn,.toc,.sharemsg{display:none}
+  .card{box-shadow:none;border:0;border-top:2px solid #1d4ed8;border-radius:0;padding:0 0 12px;margin:0 0 12px;break-inside:avoid-page}
+  .s,.cmp,.tl li,.ck li{break-inside:avoid}
+  .wrap{padding:0}
+  a{color:#000;text-decoration:none}
+  @page{margin:14mm 12mm}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+<h1>📱 앱스토어 출시 준비 가이드</h1>
+<p>웹앱(PWA)을 구글 플레이 스토어 · 애플 앱스토어에 <b>법인(조직) 이름</b>으로 올리는 전체 순서입니다.</p>
+<div class="meta">주식회사 와이엘솔루션 · 2026-11-29 정리 · Google Play 고객센터·Apple Developer 공식 안내 기준 · 인쇄·PDF 저장 가능</div>
+<div class="topacts"><button class="printbtn" type="button" onclick="window.print()">🖨 인쇄 · PDF로 저장</button><button class="printbtn" type="button" id="shareBtn">🔗 주소 공유</button></div>
+<p class="sharemsg" id="shareMsg" hidden>주소를 복사했어요. 카톡·문자에 붙여넣으세요.</p>
+</div></header>
+
+<div class="wrap">
+
+<nav class="toc" aria-label="단계 바로가기">
+  <a href="#s0"><span class="n">0</span>한눈에 보기</a>
+  <a href="#s1"><span class="n">1</span>국내 행정·인프라</a>
+  <a href="#s2"><span class="n">2</span>D-U-N-S 번호</a>
+  <a href="#s3"><span class="n">3</span>개발자 계정·비용</a>
+  <a href="#s4"><span class="n">4</span>패키징·제출물</a>
+  <a href="#s5"><span class="n">5</span>심사·거절 사유</a>
+  <a href="#s6"><span class="n">✓</span>실행 순서</a>
+  <a href="#s7"><span class="n">🏢</span>회사 준비 상태</a>
+</nav>
+
+<!-- ================= 0 ================= -->
+<article class="card" id="s0">
+<h2><span class="em">🧭</span>한눈에 보기 <span class="sub">전체 로드맵</span></h2>
+<p class="lede">앱을 만든 뒤 스토어에 올리기까지는 <b>행정 준비 → 기업 인증(D-U-N-S) → 개발자 계정 → 앱 포장·등록물 → 심사</b> 순서로 진행합니다. 사람이 직접 움직여야 하는 일이 앞쪽에 몰려 있어서, <b>가장 오래 걸리는 D-U-N-S를 첫날 신청</b>하는 것이 전체 일정을 줄이는 핵심입니다.</p>
+<ol class="tl">
+  <li><span class="t">0일</span><span><b>D-U-N-S 번호 신청</b> + 법인 업종 추가·통신판매업 신고 준비(세무대리인과)</span></li>
+  <li><span class="t">1~5일</span><span><b>영문 사업자등록증명</b> 발급, 회사 도메인·대표 메일 정리, 개인정보처리방침·이용약관 페이지 게시</span></li>
+  <li><span class="t">5~10일</span><span><b>구글·애플 개발자 계정</b> 등록(조직 계정) — D-U-N-S 번호 필요</span></li>
+  <li><span class="t">1~3주</span><span><b>앱 포장</b>(안드로이드 .aab / 아이폰 .ipa) + 아이콘·스크린샷·소개문·테스트 계정 준비</span></li>
+  <li><span class="t">출시</span><span><b>심사 제출</b> → 구글 보통 3~7일, 애플 보통 1~3일(공식 보장 아님)</span></li>
+</ol>
+<div class="tip">💡 <b>첫해 고정비</b>는 달러 결제 <b>124달러</b>(구글 25 + 애플 99)와 통신판매업 등록면허세입니다. 원화 환산액은 결제일 환율과 부가세에 따라 달라집니다.</div>
+</article>
+
+<!-- ================= 1 ================= -->
+<article class="card" id="s1">
+<h2><span class="em">🇰🇷</span>1단계 · 국내 행정과 기본 인프라 <span class="sub">수익화 시 필수</span></h2>
+<p class="lede">앱 안에서 유료 기능·구독·광고 수익을 내려면 회사가 <b>그 매출을 낼 수 있는 상태</b>여야 합니다. 스토어 심사와 별개로 먼저 정리해 두는 부분입니다.</p>
+
+<section class="s"><h3><span class="n">1</span><span>법인 사업자등록증에 업종 추가</span></h3>
+<ol class="steps">
+  <li><span class="sn">①</span><span>세무대리인(또는 홈택스·관할 세무서)에게 <b>사업자등록 정정신고</b>로 업종을 더해 달라고 요청합니다.</span></li>
+  <li><span class="sn">②</span><span>넣을 업종은 <b>정보통신업</b> 계열입니다. 예: 응용 소프트웨어 개발 및 공급업(업종코드 722000), 컴퓨터 프로그래밍 서비스업(722005), 포털 및 기타 인터넷 정보 매개 서비스업(642004).</span></li>
+  <li><span class="sn">③</span><span>실제로 돈을 받는 방식(앱 이용료·구독·광고·정보 제공)을 그대로 설명해 <b>가장 가까운 업종</b>으로 확정합니다.</span></li>
+</ol>
+<p class="tip">💡 업종은 '실제로 하는 사업'에 맞춰야 합니다. 나중에 하는 일이 바뀌면 정정신고로 다시 맞춥니다.</p>
+</section>
+
+<section class="s"><h3><span class="n">2</span><span>통신판매업 신고</span></h3>
+<ol class="steps">
+  <li><span class="sn">①</span><span>정부24 또는 사업장 관할 시청·구청에 <b>통신판매업 신고</b>를 냅니다(신고 수수료 무료).</span></li>
+  <li><span class="sn">②</span><span>신고증을 받기 전에 <b>등록면허세</b>를 냅니다. 통신판매업은 지방세법상 <b>제3종 면허</b>입니다.</span></li>
+  <li><span class="sn">③</span><span>사업자등록증·법인인감증명서·대표자 신분증을 준비합니다.</span></li>
+</ol>
+<div class="cmp cmp2">
+  <div class="cmp-h"><span>사업장 소재지</span><span>등록면허세(제3종)</span></div>
+  <div class="cmp-r"><span class="k">특별시·광역시·인구 50만 이상 시</span><span>40,500원</span></div>
+  <div class="cmp-r"><span class="k">그 밖의 시</span><span>22,500원</span></div>
+  <div class="cmp-r"><span class="k">군 지역 (도농복합시의 읍·면 포함)</span><span>12,000원</span></div>
+</div>
+<p class="ex">예) 사업장이 평택시 고덕면(읍·면 지역)이면 <b>군 세율 12,000원</b>이 적용됩니다. 정확한 금액은 지자체 고지서로 확인합니다.</p>
+<p class="warn">⚠️ 이 세금은 한 번으로 끝나지 않습니다. 면허가 유지되면 <b>매년 1월 1일 기준으로 다시 부과</b>됩니다. 판매를 그만두면 통신판매업 폐업도 함께 정리해야 다음 해 고지가 나오지 않습니다.</p>
+<p class="tip">💡 앱 안에서 재화·용역을 유료로 파는 구조라면(구독 포함) 신고 대상입니다. '직전 연도 거래 50회 미만' 같은 면제 기준은 법인의 유료 앱에는 기대기 어렵습니다.</p>
+</section>
+
+<section class="s"><h3><span class="n">3</span><span>영문 사업자등록증명 무료 발급</span></h3>
+<ol class="steps">
+  <li><span class="sn">①</span><span>홈택스에 <b>법인 공동인증서</b>로 로그인합니다.</span></li>
+  <li><span class="sn">②</span><span>전체메뉴 → <b>증명·등록·신청·사업장현황</b> → 민원증명 → <b>즉시발급 증명</b> → 사업자등록증명.</span></li>
+  <li><span class="sn">③</span><span>발급유형에서 <b>영문</b>을 고르고 상호·주소 영문 표기를 넣은 뒤 출력·PDF 저장합니다.</span></li>
+</ol>
+<p class="ex">예) 상호 <b>YL SOLUTION CO., LTD.</b> / 주소 영문 표기 — D-U-N-S 신청서, 구글·애플 계정 입력값과 <b>한 글자도 다르지 않게</b> 맞춥니다.</p>
+<p class="tip">💡 수수료는 없고 즉시 나옵니다. 이 증명서가 기업 인증의 <b>기준 문서</b>이므로, 상호·주소 표기를 여기서 먼저 확정해 두면 뒤 단계가 반려되지 않습니다.</p>
+</section>
+
+<section class="s"><h3><span class="n">4</span><span>회사 홈페이지·도메인 메일</span></h3>
+<ol class="steps">
+  <li><span class="sn">①</span><span>누구나 접속되는 <b>정상 작동하는 회사 홈페이지</b>를 준비합니다. 공사 중 화면이나 SNS 링크만 있는 페이지는 인정되지 않습니다.</span></li>
+  <li><span class="sn">②</span><span>애플은 <b>홈페이지 도메인이 회사 소유</b>이고, <b>회사 도메인 메일 주소</b>를 함께 요구합니다. 예: help@<i>회사도메인</i>.</span></li>
+  <li><span class="sn">③</span><span>구글 조직 계정도 <b>조직 웹사이트·대표 전화·연락 이메일</b>을 입력해야 합니다.</span></li>
+</ol>
+<p class="warn">⚠️ 현재 회사 홈페이지는 개인 GitHub 주소(lkj7670.github.io/yl-solution)로 열립니다. 애플 공식 기준은 "웹사이트 도메인이 조직과 연결되어 있어야 하고, 최소한의 내용만 있는 사이트·SNS 링크·도메인 판매 안내 화면은 불가"입니다. <b>회사 도메인(예: ylsolution.co.kr)과 그 도메인 메일</b>을 먼저 준비하는 편이 안전합니다.</p>
+</section>
+
+<section class="s"><h3><span class="n">5</span><span>개인정보처리방침 · 이용약관 웹 페이지</span></h3>
+<ol class="steps">
+  <li><span class="sn">①</span><span>두 문서를 <b>일반 웹페이지</b>로 회사 사이트에 올립니다. 구글은 <b>개인정보를 하나도 수집하지 않는 앱도</b> 개인정보처리방침 URL을 요구합니다.</span></li>
+  <li><span class="sn">②</span><span>주소는 <b>https</b>이고, 로그인·지역 제한 없이 누구나 열려야 하며, <b>PDF 파일은 안 됩니다</b>.</span></li>
+  <li><span class="sn">③</span><span>수집 항목·수집 목적·보관 기간·제3자 제공·처리 위탁·문의처를 앱 기능과 맞춰 적고, 앱 안에도 링크를 답니다.</span></li>
+</ol>
+<p class="tip">💡 사내에 초안(개인정보처리방침·이용약관)이 마련돼 있으니, 실제 앱이 저장하는 항목과 맞는지 검토한 뒤 게시합니다.</p>
+</section>
+</article>
+
+<!-- ================= 2 ================= -->
+<article class="card" id="s2">
+<h2><span class="em">🏷️</span>2단계 · D-U-N-S® 번호 <span class="sub">법인 계정 필수·무료</span></h2>
+<p class="lede">D-U-N-S 번호는 Dun &amp; Bradstreet(D&amp;B)가 발급하는 <b>9자리 기업 식별 번호</b>입니다. 구글과 애플 모두, 회사(조직) 이름으로 계정을 만들 때 이 번호로 회사의 실체를 확인합니다.</p>
+<section class="s"><h3><span class="n">1</span><span>무료로 받습니다</span></h3>
+<ol class="steps">
+  <li><span class="sn">①</span><span>먼저 <b>이미 발급된 번호가 있는지</b> D&amp;B 조회 화면에서 회사명·주소로 찾아봅니다.</span></li>
+  <li><span class="sn">②</span><span>없으면 D&amp;B 공식 경로로 <b>무료 신청</b>합니다. 구글도 "DUNS 신청은 완전히 무료이며, 높은 수수료를 받는 제3자 대행 서비스에 주의"라고 안내합니다.</span></li>
+  <li><span class="sn">③</span><span>심사 중 D&amp;B 담당자가 <b>업종·직원 수·사업자 서류</b>를 확인하러 연락할 수 있습니다.</span></li>
+</ol>
+<p class="ex">준비물 예) 영문 상호·본사 주소·우편 주소·담당자 연락처, 영문 사업자등록증명</p>
+</section>
+<section class="s"><h3><span class="n">2</span><span>기간 — 가장 먼저 신청하는 이유</span></h3>
+<div class="cmp">
+  <div class="cmp-h"><span>경로</span><span>공식 안내 기간</span></div>
+  <div class="cmp-r"><span class="k">애플 경로</span><span>신청 후 <b>최대 5영업일</b> + 애플이 D&amp;B 정보를 받기까지 <b>최대 2영업일</b></span></div>
+  <div class="cmp-r"><span class="k">구글 경로</span><span>발급까지 <b>최대 30일</b></span></div>
+</div>
+<p class="tip">💡 한 번 받은 번호는 <b>구글·애플에 함께</b> 씁니다. 기다리는 시간이 길어서, 다른 준비물을 모으는 동안 번호가 나오도록 <b>0일차에 신청</b>합니다.</p>
+</section>
+<section class="s"><h3><span class="n">3</span><span>반려되지 않으려면</span></h3>
+<ul class="ck">
+  <li><span class="box"></span><span>법인 상호를 <b>영문 사업자등록증명과 똑같이</b> 적습니다(Co., Ltd. 포함).</span></li>
+  <li><span class="box"></span><span>주소·전화번호를 사업자등록증 기준으로 적습니다.</span></li>
+  <li><span class="box"></span><span>지점·가상 상호(DBA)·상표명은 법인으로 인정되지 않습니다.</span></li>
+  <li><span class="box"></span><span>번호를 받은 뒤에도 <b>구글·애플 계정 승인은 별개</b>입니다. 서류 추가 요청에 대비합니다.</span></li>
+</ul>
+</section>
+</article>
+
+<!-- ================= 3 ================= -->
+<article class="card" id="s3">
+<h2><span class="em">🔑</span>3단계 · 개발자 계정과 비용 <span class="sub">구글 vs 애플</span></h2>
+<p class="lede">두 스토어 모두 <b>조직(법인) 계정</b>으로 만들어야 회사 이름이 판매자로 표시되고, 개인 계정에 붙는 제약을 피할 수 있습니다.</p>
+<div class="cmp">
+  <div class="cmp-h"><span>구분</span><span>구글 플레이</span><span>애플 앱스토어</span></div>
+  <div class="cmp-r"><span class="k">계정 종류</span><span>조직 계정</span><span>조직 계정</span></div>
+  <div class="cmp-r"><span class="k">스토어 표시 이름</span><span>개발자 이름(회사명)</span><span>법인 상호 그대로</span></div>
+  <div class="cmp-r"><span class="k">D-U-N-S</span><span><b>필요</b></span><span><b>필요</b></span></div>
+  <div class="cmp-r"><span class="k">비용</span><span><b>25달러 1회</b>(평생) · 카드 결제</span><span><b>99달러 / 년</b> · 매년 갱신</span></div>
+  <div class="cmp-r"><span class="k">사전 테스트</span><span>테스터 12명·14일 비공개 테스트는 <b>개인 계정에만</b> 적용(2023-11-13 이후 생성 계정)</span><span>의무 없음(TestFlight로 자체 테스트 가능)</span></div>
+  <div class="cmp-r"><span class="k">인증</span><span>조직 정보·웹사이트·연락처 확인</span><span>2단계 인증 Apple 계정 + 법적 계약 권한 확인(전화 확인 가능)</span></div>
+  <div class="cmp-r"><span class="k">첫 심사</span><span>보통 3~7일</span><span>보통 1~3일</span></div>
+</div>
+<p class="tip">💡 애플은 비영리 단체·인가 교육기관·정부기관이면 연회비 감면을 신청할 수 있습니다. 해당되지 않으면 99달러/년이 그대로 듭니다.</p>
+<section class="s"><h3><span class="n">1</span><span>구글 플레이 콘솔 등록 순서</span></h3>
+<ol class="steps">
+  <li><span class="sn">①</span><span>Play Console 가입 → <b>개발자 배포 계약</b> 동의.</span></li>
+  <li><span class="sn">②</span><span><b>등록 수수료 25달러</b> 결제(선불카드 불가, 신용·체크카드).</span></li>
+  <li><span class="sn">③</span><span>계정 유형 <b>조직</b> 선택 → 회사명·주소·전화·홈페이지·연락처·<b>DUNS 번호</b> 입력 → 조직 확인.</span></li>
+</ol>
+</section>
+<section class="s"><h3><span class="n">2</span><span>애플 개발자 프로그램 등록 순서</span></h3>
+<ol class="steps">
+  <li><span class="sn">①</span><span><b>2단계 인증</b>을 켠 Apple 계정을 준비합니다. 이름·성이 실명이어야 합니다.</span></li>
+  <li><span class="sn">②</span><span>법인을 <b>법적 구속력 있게 대표할 수 있는 사람</b>(대표·임원 등)이 신청합니다.</span></li>
+  <li><span class="sn">③</span><span>법인 상호·<b>D-U-N-S 번호</b>·<b>회사 도메인 메일</b>·<b>회사 도메인 홈페이지</b>를 입력합니다.</span></li>
+  <li><span class="sn">④</span><span>심사 후 <b>99달러/년</b> 결제로 멤버십이 시작됩니다.</span></li>
+</ol>
+<p class="warn">⚠️ 애플은 입력한 홈페이지가 회사 도메인이 아니거나 내용이 빈약하면 승인을 미룹니다. 1단계에서 도메인을 먼저 정리해 두면 이 단계에서 막히지 않습니다.</p>
+</section>
+</article>
+
+<!-- ================= 4 ================= -->
+<article class="card" id="s4">
+<h2><span class="em">📦</span>4단계 · 앱 포장과 제출물 <span class="sub">웹앱 → 설치 파일</span></h2>
+<p class="lede">지금 앱은 웹(PWA)이라 스토어에 그대로 올릴 수 없습니다. 앱 껍데기로 감싸 <b>안드로이드 설치 파일(.aab)</b>과 <b>아이폰 설치 파일(.ipa)</b>을 만듭니다.</p>
+<section class="s"><h3><span class="n">1</span><span>포장 방식</span></h3>
+<ol class="steps">
+  <li><span class="sn">①</span><span>안드로이드: <b>TWA(Trusted Web Activity)</b> 방식(Bubblewrap 도구) 또는 <b>Capacitor</b>로 감싸 .aab를 만듭니다.</span></li>
+  <li><span class="sn">②</span><span>아이폰: <b>Capacitor</b> 등으로 감싼 뒤 <b>맥(Xcode)</b>에서 빌드해 .ipa를 만듭니다. 맥이 없으면 클라우드 빌드 서비스를 이용합니다.</span></li>
+  <li><span class="sn">③</span><span>구글은 <b>앱 서명 키</b>를 안전하게 보관합니다(Play 앱 서명 사용 권장).</span></li>
+</ol>
+<p class="tip">💡 웹 화면을 그대로 띄우기만 하면 두 스토어 모두 '웹사이트와 다를 바 없다'는 사유로 거절될 수 있습니다. 5단계의 보강 기능을 함께 넣습니다.</p>
+</section>
+<section class="s"><h3><span class="n">2</span><span>등록물 체크리스트</span></h3>
+<ul class="ck">
+  <li><span class="box"></span><span><b>앱 아이콘</b> — 구글 512×512 PNG / 애플 1024×1024</span></li>
+  <li><span class="box"></span><span><b>스크린샷</b> — 기기별 2~8장(아이폰은 최신 대형 화면 기준 필수)</span></li>
+  <li><span class="box"></span><span><b>앱 소개문</b> — 짧은 설명·자세한 설명·검색 키워드</span></li>
+  <li><span class="box"></span><span><b>개인정보처리방침 URL</b> — https 일반 웹페이지</span></li>
+  <li><span class="box"></span><span><b>고객센터</b> — 이메일·전화번호·지원 웹 주소</span></li>
+  <li><span class="box"></span><span><b>심사용 테스트 계정</b> — 로그인이 필요한 앱은 필수(일회용 비밀번호·MFA는 별도 안내)</span></li>
+  <li><span class="box"></span><span><b>광고·유료·결제 여부 신고</b> — 구글 '앱 콘텐츠'의 광고 선언 등</span></li>
+  <li><span class="box"></span><span><b>데이터 안전(구글) / 앱 개인정보(애플)</b> — 수집 항목·공유 여부 작성</span></li>
+  <li><span class="box"></span><span><b>콘텐츠 등급 설문</b> — 구글은 미응답 시 '등급 없음'으로 노출·삭제될 수 있음</span></li>
+  <li><span class="box"></span><span><b>계정 삭제 경로</b> — 앱 안에 회원 기능이 있으면 삭제 요청 방법을 함께 제공</span></li>
+</ul>
+</section>
+</article>
+
+<!-- ================= 5 ================= -->
+<article class="card" id="s5">
+<h2><span class="em">🔍</span>5단계 · 심사 기준과 거절 사유 <span class="sub">여기서 갈립니다</span></h2>
+<p class="lede">구글은 정책 위반 여부를 기계적으로 보는 편이고, 애플은 "이 앱이 스토어에 있을 만한가"를 사람이 봅니다. 웹앱을 감싼 앱이 가장 많이 걸리는 곳이 애플 가이드라인 <b>4.2(최소 기능성)</b>입니다.</p>
+<section class="s"><h3><span class="n">1</span><span>애플 4.2 — 원문 요지</span></h3>
+<p class="ex">"앱은 <b>단순히 다시 포장한 웹사이트를 넘어서는</b> 기능·콘텐츠·화면을 담아야 한다. 앱이 특별히 유용하거나 독특하거나 '앱다운' 수준이 아니면 App Store에 속하지 않는다." (4.2.2: 앱은 주로 홍보물·광고·웹 스크랩·링크 모음이어서는 안 됨)</p>
+<ol class="steps">
+  <li><span class="sn">①</span><span><b>오프라인 저장</b> — 인터넷이 없어도 최근 기록·표·일정이 열립니다.</span></li>
+  <li><span class="sn">②</span><span><b>푸시 알림</b> — 공지·급여·마감 알림을 기기 알림으로 보냅니다.</span></li>
+  <li><span class="sn">③</span><span><b>모바일 전용 화면</b> — 뒤로가기, 공유하기, 카메라 촬영, 홈 화면 위젯 등 웹에 없는 동작을 넣습니다.</span></li>
+</ol>
+<p class="tip">💡 최소 3가지 이상을 실제로 갖추고, 심사 메모에 "웹사이트와 다른 점"을 한 줄씩 적어 주면 통과율이 올라갑니다.</p>
+</section>
+<section class="s"><h3><span class="n">2</span><span>자주 걸리는 사유</span></h3>
+<div class="cmp">
+  <div class="cmp-h"><span>사유</span><span>구글</span><span>애플</span></div>
+  <div class="cmp-r"><span class="k">웹뷰만 있는 앱</span><span>스팸·최소 기능 정책</span><span>4.2 최소 기능성</span></div>
+  <div class="cmp-r"><span class="k">개인정보처리방침 누락·불일치</span><span>O</span><span>O (5.1 개인정보)</span></div>
+  <div class="cmp-r"><span class="k">권한 과다 요청</span><span>O (민감 권한 선언 필요)</span><span>O (용도 문구 필요)</span></div>
+  <div class="cmp-r"><span class="k">디지털 상품을 외부 결제로 판매</span><span>결제 정책 위반</span><span>3.1.1 인앱결제 위반</span></div>
+  <div class="cmp-r"><span class="k">심사용 계정 미제공·오류</span><span>O</span><span>O (2.1 완성도)</span></div>
+</div>
+<p class="warn">⚠️ 앱 안에서 구독·기능 해제 같은 <b>디지털 상품</b>을 팔면 원칙적으로 스토어 인앱결제를 써야 합니다. 국내외 예외 제도가 있으므로 결제 구조를 정할 때 각 스토어의 최신 약관을 확인합니다.</p>
+</section>
+<section class="s"><h3><span class="n">3</span><span>거절되면</span></h3>
+<ol class="steps">
+  <li><span class="sn">①</span><span>거절 사유의 <b>가이드라인 번호</b>를 확인하고 그 항목만 고칩니다.</span></li>
+  <li><span class="sn">②</span><span>애플은 App Store Connect의 <b>Resolution Center</b>에서 근거와 함께 답변하고 재제출합니다.</span></li>
+  <li><span class="sn">③</span><span>같은 사유로 반복 거절되면 기능을 실제로 보강하는 것이 가장 빠릅니다.</span></li>
+</ol>
+</section>
+</article>
+
+<!-- ================= 6 ================= -->
+<article class="card" id="s6">
+<h2><span class="em">✅</span>실행 순서 체크리스트 <span class="sub">위에서부터</span></h2>
+<p class="lede">담당을 정해 하나씩 지우면 됩니다. 비용은 2026-11-29 공식 안내 기준입니다.</p>
+<ul class="ck">
+  <li><span class="box"></span><span><b>1.</b> D-U-N-S 번호 신청 (0일차 · 무료)</span></li>
+  <li><span class="box"></span><span><b>2.</b> 법인 사업자등록증 업종 추가 (세무대리인)</span></li>
+  <li><span class="box"></span><span><b>3.</b> 통신판매업 신고 + 등록면허세 납부</span></li>
+  <li><span class="box"></span><span><b>4.</b> 영문 사업자등록증명 발급 (홈택스 · 무료)</span></li>
+  <li><span class="box"></span><span><b>5.</b> 회사 도메인 · 대표 메일 · 홈페이지 정리</span></li>
+  <li><span class="box"></span><span><b>6.</b> 개인정보처리방침 · 이용약관 페이지 게시</span></li>
+  <li><span class="box"></span><span><b>7.</b> 구글 플레이 조직 계정 등록 (25달러)</span></li>
+  <li><span class="box"></span><span><b>8.</b> 애플 개발자 프로그램 조직 등록 (99달러/년)</span></li>
+  <li><span class="box"></span><span><b>9.</b> 앱 포장 — 안드로이드 .aab / 아이폰 .ipa, 서명 키 보관</span></li>
+  <li><span class="box"></span><span><b>10.</b> 아이콘 · 스크린샷 · 소개문 준비</span></li>
+  <li><span class="box"></span><span><b>11.</b> 내부 테스트(구글 내부 테스트 트랙 · 애플 TestFlight)</span></li>
+  <li><span class="box"></span><span><b>12.</b> 데이터 안전 · 앱 개인정보 · 콘텐츠 등급 작성</span></li>
+  <li><span class="box"></span><span><b>13.</b> 심사 제출 (구글 3~7일 · 애플 1~3일 예상)</span></li>
+  <li><span class="box"></span><span><b>14.</b> 출시 후 리뷰·오류 대응, 업데이트 주기 정하기</span></li>
+</ul>
+</article>
+
+<!-- ================= 7 ================= -->
+<article class="card" id="s7">
+<h2><span class="em">🏢</span>회사 준비 상태 <span class="sub">2026-11-29 기준</span></h2>
+<div class="cmp cmp2">
+  <div class="cmp-h"><span>항목</span><span>상태</span></div>
+  <div class="cmp-r"><span class="k">법인 사업자등록증</span><span><span class="pill p-ok">보유</span>업종 추가 필요</span></div>
+  <div class="cmp-r"><span class="k">회사 홈페이지</span><span><span class="pill p-ing">운영 중</span>회사 도메인 아님</span></div>
+  <div class="cmp-r"><span class="k">앱 (웹앱 7종)</span><span><span class="pill p-ok">라이브</span>스토어 포장 전</span></div>
+  <div class="cmp-r"><span class="k">개인정보처리방침·이용약관</span><span><span class="pill p-ing">초안</span>검토 후 게시</span></div>
+  <div class="cmp-r"><span class="k">통신판매업 신고</span><span><span class="pill p-no">미신고</span></span></div>
+  <div class="cmp-r"><span class="k">D-U-N-S 번호</span><span><span class="pill p-no">미신청</span></span></div>
+  <div class="cmp-r"><span class="k">구글·애플 개발자 계정</span><span><span class="pill p-no">미등록</span></span></div>
+  <div class="cmp-r"><span class="k">회사 도메인 메일</span><span><span class="pill p-no">없음</span></span></div>
+</div>
+<p class="tip">💡 순서상 지금 바로 할 수 있는 일은 <b>D-U-N-S 신청</b>과 <b>회사 도메인 확보</b>입니다. 이 둘은 다른 준비가 진행되는 동안 시간이 걸리므로 먼저 걸어 두는 것이 좋습니다.</p>
+</article>
+
+<!-- ================= 8 ================= -->
+<article class="card">
+<h2><span class="em">🔗</span>근거 자료 <span class="sub">공식 안내</span></h2>
+<p class="src">
+· 구글 플레이 개발자 계정 등록·수수료 — <a href="https://support.google.com/googleplay/android-developer/answer/6112435" target="_blank" rel="noopener">Play Console 고객센터</a><br>
+· 조직 계정 요건(DUNS·사업자 정보) — <a href="https://support.google.com/googleplay/android-developer/answer/13628312" target="_blank" rel="noopener">계정 생성에 필요한 정보</a> / <a href="https://support.google.com/googleplay/android-developer/answer/13634885" target="_blank" rel="noopener">계정 유형 선택</a><br>
+· 개인 계정 테스트 요건(테스터 12명·14일) — <a href="https://support.google.com/googleplay/android-developer/answer/14151465" target="_blank" rel="noopener">테스트 요구사항</a><br>
+· 개인정보처리방침 URL 요건 — <a href="https://support.google.com/googleplay/android-developer/answer/9859455" target="_blank" rel="noopener">검토를 위한 앱 준비</a><br>
+· 애플 개발자 프로그램 등록 요건·연회비 — <a href="https://developer.apple.com/programs/enroll/" target="_blank" rel="noopener">Become a member</a><br>
+· D-U-N-S 발급 기간·요건 — <a href="https://developer.apple.com/support/D-U-N-S/" target="_blank" rel="noopener">Apple Developer D-U-N-S</a><br>
+· 애플 심사 기준 4.2·3.1.1 — <a href="https://developer.apple.com/app-store/review/guidelines/" target="_blank" rel="noopener">App Review Guidelines</a><br>
+· 영문 사업자등록증명 — <a href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12100000016" target="_blank" rel="noopener">정부24 민원안내</a><br>
+· 통신판매업 등록면허세 — 지방세법 제34조(제3종 면허 세율), 제35조(매년 1월 정기분)
+</p>
+<p class="warn">⚠️ 수수료·정책·요건은 바뀔 수 있습니다. 신청하는 날 각 스토어 안내와 지자체 고지서로 다시 확인합니다. 이 문서는 회사 내부 참고자료이며 법률·세무 자문이 아닙니다.</p>
+</article>
+
+<p class="foot">© 2026 주식회사 와이엘솔루션 · YL솔루션 작업장 자료실<br>앱 출시 준비 가이드 · 2026-11-29 정리</p>
+</div>
+
+<script>
+(function(){
+  var b=document.getElementById('shareBtn'); if(!b) return;
+  var m=document.getElementById('shareMsg');
+  function done(){ if(!m) return; m.hidden=false; setTimeout(function(){ m.hidden=true; }, 2400); }
+  function copy(u){ try{ var t=document.createElement('textarea'); t.value=u; t.style.position='fixed'; t.style.opacity='0'; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); done(); }catch(e){} }
+  b.addEventListener('click', function(){
+    var u=location.href.split('?')[0];
+    if(navigator.share){ try{ navigator.share({title:'앱스토어 출시 준비 가이드', url:u}).then(done, function(){ copy(u); }); return; }catch(e){} }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(u).then(done, function(){ copy(u); }); return; }
+    copy(u);
+  });
+})();
+</script>
+</body>
+</html>
