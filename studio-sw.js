@@ -1,6 +1,6 @@
 /* YL솔루션 작업장(studio.html) — 홈 화면 설치 요건용 가벼운 서비스워커
    화면(navigate)은 네트워크 우선: 재배포하면 바로 새 화면이 뜬다. */
-var CACHE = 'yl-studio-v3';
+var CACHE = 'yl-studio-v4';
 var FILES = [
   './studio.html',
   './studio-data.js',
