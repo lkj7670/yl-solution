@@ -256,6 +256,16 @@
   .list.todo .mk{color:#e08400}
   .list .empty{color:var(--ink3);font-size:12px}
 
+  /* 아이디어 폴더(카테고리) — 같은 사업 자료를 한 칸에 묶어 보여 줍니다 */
+  #ideaCards>.folder{grid-column:1 / -1}
+  .folder{background:#eef4fd;border:1px solid #d7e3f4;border-radius:16px;padding:11px 11px 12px}
+  .folder-h{display:flex;align-items:center;gap:7px;padding:2px 3px 8px;min-width:0}
+  .folder-ico{font-size:15px;line-height:1}
+  .folder-name{font-size:13px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+  .folder-cnt{margin-left:auto;flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--ink3);background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+  .folder-note{font-size:11px;color:var(--ink3);line-height:1.55;margin:0;padding:0 3px 10px}
+  .folder-grid{gap:10px}
+
   .acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:5px;
@@ -1107,27 +1117,49 @@
     renderIdeas(d.ideas);
   }
 
+  function ideaCardHtml(it){
+    return '<article class="card">' +
+      '<div class="card-top">' +
+        '<span class="card-ico" aria-hidden="true">' + esc(it.icon || '💡') + '</span>' +
+        '<span class="card-titles">' +
+          '<span class="card-name">' + esc(it.name) + '</span>' +
+          '<span class="card-file">' + esc(it.date || '') + '</span>' +
+        '</span>' +
+        '<span class="badge b-' + esc(it.tone || 'hold') + '">' + esc(it.badge || '아이디어') + '</span>' +
+      '</div>' +
+      (it.summary ? '<p class="note">' + esc(it.summary) + '</p>' : '') +
+      '<div class="lists">' +
+        listHtml('핵심 기능', it.points, 'done', '✓') +
+        listHtml('주의할 점', it.risks, 'todo', '!') +
+      '</div>' +
+    '</article>';
+  }
+
+  /* 아이디어 폴더 — ideas[].group 이 폴더 id 와 같으면 그 폴더 안에 묶습니다.
+     폴더 정보는 studio-data.js 의 ideaFolders 에서 읽습니다. */
   function renderIdeas(list){
     list = list || [];
+    var folders = (window.STUDIO_DATA && window.STUDIO_DATA.ideaFolders) || [];
+    var taken = {};
     var html = '';
-    list.forEach(function(it){
+    folders.forEach(function(f){
+      var items = [];
+      list.forEach(function(it, i){
+        if(it.group && f.id && it.group === f.id){ items.push(it); taken[i] = 1; }
+      });
+      if(!items.length) return;
       html +=
-        '<article class="card">' +
-          '<div class="card-top">' +
-            '<span class="card-ico" aria-hidden="true">' + esc(it.icon || '💡') + '</span>' +
-            '<span class="card-titles">' +
-              '<span class="card-name">' + esc(it.name) + '</span>' +
-              '<span class="card-file">' + esc(it.date || '') + '</span>' +
-            '</span>' +
-            '<span class="badge b-' + esc(it.tone || 'hold') + '">' + esc(it.badge || '아이디어') + '</span>' +
+        '<section class="folder" aria-label="' + esc(f.name || '') + ' 폴더">' +
+          '<div class="folder-h">' +
+            '<span class="folder-ico" aria-hidden="true">' + esc(f.icon || '📁') + '</span>' +
+            '<span class="folder-name">' + esc(f.name || '') + '</span>' +
+            '<span class="folder-cnt">' + items.length + '개</span>' +
           '</div>' +
-          (it.summary ? '<p class="note">' + esc(it.summary) + '</p>' : '') +
-          '<div class="lists">' +
-            listHtml('핵심 기능', it.points, 'done', '✓') +
-            listHtml('주의할 점', it.risks, 'todo', '!') +
-          '</div>' +
-        '</article>';
+          (f.note ? '<p class="folder-note">' + esc(f.note) + '</p>' : '') +
+          '<div class="grid folder-grid">' + items.map(ideaCardHtml).join('') + '</div>' +
+        '</section>';
     });
+    list.forEach(function(it, i){ if(!taken[i]) html += ideaCardHtml(it); });
     $('ideaCards').innerHTML = html || '<p class="note">아직 정리한 아이디어가 없습니다.</p>';
   }
 
