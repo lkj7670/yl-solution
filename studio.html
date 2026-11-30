@@ -484,6 +484,7 @@
         <button class="tab is-on" type="button" role="tab" aria-selected="true" data-tab="apps"><span class="ico" aria-hidden="true">📱</span>앱 현황</button>
         <button class="tab" type="button" role="tab" aria-selected="false" data-tab="tasks"><span class="ico" aria-hidden="true">✅</span>해야 할 일</button>
         <button class="tab" type="button" role="tab" aria-selected="false" data-tab="docs"><span class="ico" aria-hidden="true">🗂</span>자료실</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="ideas"><span class="ico" aria-hidden="true">💡</span>아이디어</button>
       </nav>
     </div>
   </header>
@@ -649,6 +650,12 @@
         <div id="docRows"></div>
         <p class="note" id="docNote" style="padding:11px 14px"></p>
       </section>
+    </div>
+
+    <!-- ===== 탭 4. 아이디어 ===== -->
+    <div class="view" id="view-ideas" hidden>
+      <div class="sec-h"><h2>💡 앱 아이디어</h2><span>만들기 전에 정리해 둔 생각</span></div>
+      <section class="grid" id="ideaCards" aria-label="앱 아이디어 목록"></section>
     </div>
 
     <footer class="foot">
@@ -909,7 +916,7 @@
     render();
     markSync(new Date(), false);
     var tb0 = 'apps'; try{ tb0 = sessionStorage.getItem('ylstudio.tab') || 'apps'; }catch(e){}
-    if(tb0 !== 'tasks' && tb0 !== 'docs') tb0 = 'apps';
+    if(tb0 !== 'tasks' && tb0 !== 'docs' && tb0 !== 'ideas') tb0 = 'apps';
     showTab(tb0);
     window.scrollTo(0, 0);
   }
@@ -1055,6 +1062,31 @@
 
     renderTasks(d.tasks);
     renderDocs(d.docs);
+    renderIdeas(d.ideas);
+  }
+
+  function renderIdeas(list){
+    list = list || [];
+    var html = '';
+    list.forEach(function(it){
+      html +=
+        '<article class="card">' +
+          '<div class="card-top">' +
+            '<span class="card-ico" aria-hidden="true">' + esc(it.icon || '💡') + '</span>' +
+            '<span class="card-titles">' +
+              '<span class="card-name">' + esc(it.name) + '</span>' +
+              '<span class="card-file">' + esc(it.date || '') + '</span>' +
+            '</span>' +
+            '<span class="badge b-' + esc(it.tone || 'hold') + '">' + esc(it.badge || '아이디어') + '</span>' +
+          '</div>' +
+          (it.summary ? '<p class="note">' + esc(it.summary) + '</p>' : '') +
+          '<div class="lists">' +
+            listHtml('핵심 기능', it.points, 'done', '✓') +
+            listHtml('주의할 점', it.risks, 'todo', '!') +
+          '</div>' +
+        '</article>';
+    });
+    $('ideaCards').innerHTML = html || '<p class="note">아직 정리한 아이디어가 없습니다.</p>';
   }
 
   /* ── 해야 할 일 ────────────────────────────────────────── */
@@ -1201,7 +1233,7 @@
       tabs[i].classList.toggle('is-on', on);
       tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
     }
-    ['apps','tasks','docs'].forEach(function(v){
+    ['apps','tasks','docs','ideas'].forEach(function(v){
       $('view-' + v).hidden = (v !== name);
     });
     try{ sessionStorage.setItem('ylstudio.tab', name); }catch(e){}
@@ -1319,7 +1351,7 @@
       render();
       restoreSync();
       var tb = 'apps'; try{ tb = sessionStorage.getItem('ylstudio.tab') || 'apps'; }catch(e){}
-      if(tb !== 'tasks' && tb !== 'docs') tb = 'apps';
+      if(tb !== 'tasks' && tb !== 'docs' && tb !== 'ideas') tb = 'apps';
       showTab(tb);
     }else{
       board.hidden = true;
