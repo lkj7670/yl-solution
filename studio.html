@@ -352,6 +352,39 @@
   .wait li{position:relative;padding-left:12px;font-size:11.5px;color:var(--ink2);margin-top:3px}
   .wait li::before{content:"·";position:absolute;left:2px;color:var(--blue);font-weight:900}
 
+  /* 해야 할 일 · 1순위(최우선) 카드 */
+  .prio{
+    margin-bottom:12px;border-radius:var(--r);padding:15px 14px;
+    background:linear-gradient(140deg,#fff8dd 0%,#ffeaae 54%,#ffdf8c 100%);
+    border:1px solid #f0c64a;box-shadow:0 14px 34px -24px rgba(160,110,0,.8);
+  }
+  .prio-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .prio-badge{
+    flex:0 0 auto;font-size:10.5px;font-weight:900;color:#fff;background:#b8860b;
+    border-radius:999px;padding:3px 9px;white-space:nowrap;letter-spacing:-.01em;
+  }
+  .prio-title{font-size:15.5px;font-weight:900;letter-spacing:-.03em;line-height:1.4;color:#2a1d00;word-break:keep-all}
+  .prio-sub{font-size:11.5px;color:#6a5216;margin-top:7px;line-height:1.6;word-break:keep-all}
+  .prio-steps{display:grid;gap:8px;margin-top:11px}
+  .prio-step{
+    display:flex;gap:9px;align-items:flex-start;padding:10px 11px;border-radius:12px;
+    background:rgba(255,255,255,.74);border:1px solid rgba(180,134,11,.26);
+  }
+  .prio-no{
+    width:22px;height:22px;border-radius:7px;flex:0 0 auto;display:grid;place-items:center;
+    background:#b8860b;color:#fff;font-size:11.5px;font-weight:900;
+  }
+  .prio-main{min-width:0;flex:1;display:block}
+  .prio-row{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
+  .prio-st{display:block;flex:1;min-width:0;font-size:12.5px;font-weight:900;letter-spacing:-.02em;line-height:1.45;color:#2a1d00;word-break:keep-all}
+  .prio-when{
+    display:inline-block;flex:0 0 auto;font-size:9.5px;font-weight:900;color:#8a6400;background:#fff3cf;
+    border:1px solid rgba(180,134,11,.38);border-radius:999px;padding:1px 7px;margin-top:1px;
+    vertical-align:1px;white-space:nowrap;
+  }
+  .prio-d{display:block;font-size:11.5px;color:#5b4a1d;margin-top:4px;line-height:1.6;word-break:keep-all}
+  .prio-note{font-size:10.5px;font-weight:800;color:#8a6400;margin-top:9px;line-height:1.5}
+
   /* 총정리 보고서 카드 · 단계 머리 */
   .rep{
     margin-bottom:12px;color:#fff;border-radius:var(--r);padding:15px 14px;
@@ -530,6 +563,15 @@
 
     <!-- ===== 탭 2. 해야 할 일 ===== -->
     <div class="view" id="view-tasks" hidden>
+      <section class="prio" id="prioCard" aria-label="1순위 할 일" hidden>
+        <div class="prio-head">
+          <span class="prio-badge" id="prioBadge">1순위</span>
+          <span class="prio-title" id="prioTitle"></span>
+        </div>
+        <p class="prio-sub" id="prioSub"></p>
+        <div class="prio-steps" id="prioSteps"></div>
+        <p class="prio-note" id="prioNote" hidden></p>
+      </section>
       <section class="rep" id="taskReport" aria-label="전체 할 일 총정리 보고서">
         <div class="rep-top">
           <span class="rep-ico" aria-hidden="true">📋</span>
@@ -1100,6 +1142,36 @@
     tk = tk || {};
     $('taskHead').textContent = tk.head || '사업자 등록·출시 순서';
     $('taskSub').textContent = tk.sub || '';
+
+    /* 1순위 카드 — 할 일 목록 맨 첫 번째 */
+    var tp = tk.top || null;
+    var prioBox = $('prioCard');
+    if(tp){
+      prioBox.hidden = false;
+      $('prioBadge').textContent = tp.badge || '1순위';
+      $('prioTitle').textContent = tp.title || '';
+      $('prioSub').textContent = tp.sub || '';
+      $('prioSub').hidden = !tp.sub;
+      var ps = '';
+      (tp.steps || []).forEach(function(s){
+        ps +=
+          '<div class="prio-step">' +
+            '<span class="prio-no">' + esc(s.no || '') + '</span>' +
+            '<span class="prio-main">' +
+              '<span class="prio-row">' +
+                '<span class="prio-st">' + esc(s.t || '') + '</span>' +
+                (s.when ? '<span class="prio-when">' + esc(s.when) + '</span>' : '') +
+              '</span>' +
+              (s.d ? '<span class="prio-d">' + esc(s.d) + '</span>' : '') +
+            '</span>' +
+          '</div>';
+      });
+      $('prioSteps').innerHTML = ps;
+      $('prioNote').hidden = !tp.note;
+      $('prioNote').textContent = tp.note || '';
+    }else{
+      prioBox.hidden = true;
+    }
 
     /* 총정리 보고서 카드 */
     var rp = tk.report || null;
