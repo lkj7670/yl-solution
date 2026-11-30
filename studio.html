@@ -86,8 +86,6 @@
   }
   .lock-go:disabled{opacity:.55}
   .lock-err{min-height:17px;margin-top:9px;font-size:12px;color:#ff9c9c;text-align:center;font-weight:600}
-  .keep{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;font-size:12.5px;color:#a9bdd9}
-  .keep input{width:17px;height:17px;accent-color:var(--blue)}
   .lock-foot{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);text-align:center;font-size:10.5px;color:#6f86a8;line-height:1.7}
   .shake{animation:shake .42s ease}
   @keyframes shake{
@@ -459,10 +457,6 @@
       </div>
       <button class="lock-go" id="pwGo" type="submit">열기</button>
       <div class="lock-err" id="pwErr" role="status" aria-live="polite"></div>
-      <label class="keep" for="keepBox">
-        <input type="checkbox" id="keepBox" checked>
-        <span>이 기기에서 기억하기 (30일)</span>
-      </label>
     </form>
     <div class="lock-foot">🔒 잠금 화면 · 비밀번호는 화면 소스에 남기지 않습니다</div>
 <button type="button" data-pwa-install aria-label="홈 화면에 추가" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 14px;margin-top:12px;border-radius:11px;border:1px solid rgba(255,255,255,.30);background:rgba(255,255,255,.10);color:#e8f0ff;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer">📲 홈 화면에 추가</button>
@@ -689,18 +683,11 @@
 
   <div class="sheet-sec">
     <h4>🔑 입장 비밀번호 바꾸기</h4>
-    <p>새 비밀번호를 두 번 넣어 주세요. 바꾸면 이 기기의 기억도 지워지고 바로 잠깁니다.</p>
+    <p>새 비밀번호를 두 번 넣어 주세요. 바꾸면 바로 잠기고, 새 비밀번호로 다시 열면 됩니다.</p>
     <input class="fld" id="pwNew" type="password" autocomplete="new-password" placeholder="새 비밀번호 (4자 이상)">
     <input class="fld" id="pwNew2" type="password" autocomplete="new-password" placeholder="새 비밀번호 한 번 더">
     <div class="sheet-msg" id="pwMsg" role="status" aria-live="polite"></div>
     <button class="btn btn-main" id="btnChangePw" type="button" style="width:100%;margin-top:8px">비밀번호 바꾸기</button>
-  </div>
-
-  <div class="sheet-sec">
-    <h4>📌 이 기기 기억</h4>
-    <p>‘이 기기에서 기억하기’로 열어 둔 기록을 지웁니다. 다음에 열 때 비밀번호를 다시 묻습니다.</p>
-    <button class="btn btn-ghost" id="btnForget" type="button" style="width:100%;margin-top:8px">기억 지우기</button>
-    <div class="sheet-msg" id="forgetMsg" role="status" aria-live="polite"></div>
   </div>
 
   <div class="sheet-sec">
@@ -824,16 +811,14 @@
      - 비밀번호를 바꾸면 해시가 이 기기(localStorage)에 저장됩니다.
      ============================================================ */
   var SALT        = 'ylstudio.v1:';
-  var DEFAULT_HASH = 'e0321d4bf8ea39deb2ce142ea63a4bd4ffb9b5590bc5c5bc0b7d72c116de682f';
-  var HASH_KEY = 'ylstudio.pw.v1';     /* 바꾼 비밀번호 해시 */
-  var KEEP_KEY = 'ylstudio.keep.v1';   /* 이 기기 기억 {h, exp} */
+  var DEFAULT_HASH = 'e465de17c456d07a5f8dd68b31faf75bc008ddf6d32ef8c2b74d5d72c66742b8';
+  var HASH_KEY = 'ylstudio.pw.v1';     /* 이 기기에서 바꾼 비밀번호 해시 */
   var SESS_KEY = 'ylstudio.sess.v1';   /* 창을 닫으면 사라지는 잠금 해제 */
   var SYNC_KEY = 'ylstudio.sync.v1';   /* 마지막 동기화 시각 */
-  var KEEP_DAYS = 30;
 
   var $ = function(id){ return document.getElementById(id); };
   var board = $('board'), lockScreen = $('lockScreen'), lockCard = $('lockCard');
-  var inp = $('pw'), err = $('pwErr'), goBtn = $('pwGo'), keepBox = $('keepBox');
+  var inp = $('pw'), err = $('pwErr'), goBtn = $('pwGo');
   var failCount = 0, blockedUntil = 0;
 
   function ls(key, val){
@@ -915,12 +900,9 @@
   function showErr(msg){ err.textContent = msg || ''; }
   function shakeBox(){ lockCard.classList.remove('shake'); void lockCard.offsetWidth; lockCard.classList.add('shake'); }
 
-  function openBoard(remember){
+  function openBoard(){
     var h = currentHash();
     try{ sessionStorage.setItem(SESS_KEY, h); }catch(e){}
-    if(remember){
-      ls(KEEP_KEY, JSON.stringify({ h:h, exp: Date.now() + KEEP_DAYS*86400000 }));
-    }
     lockScreen.hidden = true;
     board.hidden = false;
     document.body.style.overflow = '';
@@ -934,11 +916,9 @@
 
   function lockNow(silent){
     try{ sessionStorage.removeItem(SESS_KEY); }catch(e){}
-    ls(KEEP_KEY, null);
     board.hidden = true;
     lockScreen.hidden = false;
     inp.value = ''; showErr('');
-    keepBox.checked = true;
     document.body.style.overflow = 'hidden';
     setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 60);
   }
@@ -954,16 +934,16 @@
     goBtn.disabled = true;
     sha256Hex(SALT + v).then(function(h){
       goBtn.disabled = false;
-      if(h === currentHash()){
+      if(h === DEFAULT_HASH || h === currentHash()){
         showErr('');
-        openBoard(keepBox.checked);
+        openBoard();
       }else{
         failCount++;
         inp.value = '';
         showErr(failCount >= 3 ? '비밀번호가 맞지 않습니다 (' + failCount + '번)' : '비밀번호가 맞지 않습니다');
         shakeBox();
         if(failCount >= 5){
-          blockedUntil = Date.now() + 10000;
+          blockedUntil = Date.now() + 30000;
           failCount = 0;
           goBtn.disabled = true; inp.disabled = true;
           var iv = setInterval(function(){
@@ -1273,7 +1253,7 @@
   function openSheet(){
     $('ovl').hidden = false;
     $('sheet').hidden = false;
-    $('pwMsg').textContent = ''; $('forgetMsg').textContent = '';
+    $('pwMsg').textContent = '';
     $('pwNew').value = ''; $('pwNew2').value = '';
   }
   function closeSheet(){ $('ovl').hidden = true; $('sheet').hidden = true; }
@@ -1291,7 +1271,6 @@
     sha256Hex(SALT + a).then(function(h){
       $('btnChangePw').disabled = false;
       ls(HASH_KEY, h);
-      ls(KEEP_KEY, null);
       try{ sessionStorage.removeItem(SESS_KEY); }catch(e){}
       setMsg(box, '바뀌었습니다. 새 비밀번호로 다시 열어 주세요.', true);
       setTimeout(closeSheet, 500);
@@ -1305,11 +1284,6 @@
   $('sheetClose').addEventListener('click', closeSheet);
   $('ovl').addEventListener('click', closeSheet);
   $('btnChangePw').addEventListener('click', changePw);
-  $('btnForget').addEventListener('click', function(){
-    ls(KEEP_KEY, null);
-    try{ sessionStorage.removeItem(SESS_KEY); }catch(e){}
-    setMsg($('forgetMsg'), '이 기기 기억을 지웠습니다.', true);
-  });
   document.addEventListener('keydown', function(e){
     if(e.key !== 'Escape') return;
     if(!$('docModal').hidden){ closeDoc(); return; }
@@ -1339,12 +1313,6 @@
   (function start(){
     var h = currentHash(), ok = false;
     try{ ok = sessionStorage.getItem(SESS_KEY) === h; }catch(e){}
-    if(!ok){
-      try{
-        var keep = JSON.parse(ls(KEEP_KEY) || 'null');
-        if(keep && keep.h === h && keep.exp > Date.now()) ok = true;
-      }catch(e){}
-    }
     if(ok){
       lockScreen.hidden = true;
       board.hidden = false;
