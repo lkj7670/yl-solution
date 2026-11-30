@@ -269,6 +269,13 @@
   .folder-cnt{margin-left:auto;flex:0 0 auto;font-size:12px;font-weight:900;color:#1657d8;background:#fff;border:1px solid #b9d0f2;border-radius:999px;padding:3px 10px;white-space:nowrap}
   .folder-note{font-size:12px;color:var(--ink2);line-height:1.6;margin:0;padding:6px 3px 11px}
   .folder-grid{gap:11px}
+  .card-due{border-color:#f0b64a;background:#fffdf4;box-shadow:0 14px 30px -24px rgba(160,88,0,.5)}
+  .due{
+    align-self:flex-start;font-size:13px;font-weight:900;color:#8a3b00;background:#ffe6c2;
+    border:1px solid #f2c17a;border-radius:10px;padding:6px 11px;line-height:1.35;letter-spacing:-.01em;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-size:11.5px;font-weight:800;color:#1657d8;background:#eef4ff;border:1px solid #dbe7fb;border-radius:999px;padding:3px 9px;letter-spacing:-.01em}
   @media(max-width:759px){.folder{padding:11px 10px 12px}.folder-name{font-size:15px}}
 
   .acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
@@ -1123,7 +1130,10 @@
   }
 
   function ideaCardHtml(it){
-    return '<article class="card">' +
+    var tags = (it.tags && it.tags.length)
+      ? '<div class="chips">' + it.tags.map(function(t){ return '<span class="chip">' + esc(t) + '</span>'; }).join('') + '</div>'
+      : '';
+    return '<article class="card' + (it.due ? ' card-due' : '') + '">' +
       '<div class="card-top">' +
         '<span class="card-ico" aria-hidden="true">' + esc(it.icon || '💡') + '</span>' +
         '<span class="card-titles">' +
@@ -1132,7 +1142,9 @@
         '</span>' +
         '<span class="badge b-' + esc(it.tone || 'hold') + '">' + esc(it.badge || '아이디어') + '</span>' +
       '</div>' +
+      (it.due ? '<div class="due">⏰ ' + esc(it.due) + '</div>' : '') +
       (it.summary ? '<p class="note">' + esc(it.summary) + '</p>' : '') +
+      tags +
       '<div class="lists">' +
         listHtml('핵심 기능', it.points, 'done', '✓') +
         listHtml('주의할 점', it.risks, 'todo', '!') +
