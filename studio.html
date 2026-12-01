@@ -816,6 +816,24 @@
     padding:9px 14px 12px;font-size:10.5px;color:var(--ink3);line-height:1.55;
     border-top:1px solid var(--line);background:#fbfcfe;
   }
+  .log-sub{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+  .log-sub-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:900;color:var(--ink);margin-bottom:6px;letter-spacing:-.02em}
+  .log-sub-h em{
+    font-style:normal;font-size:9.5px;font-weight:900;color:#1657d8;background:#eef4ff;
+    border:1px solid #d7e6ff;border-radius:999px;padding:1px 7px;
+  }
+  .log-dir{padding:9px 10px;border-radius:10px;background:#f4f8ff;border:1px solid #dbe8fb}
+  .log-dir li{position:relative;padding-left:14px;font-size:11.5px;color:#20395f;line-height:1.6;margin-top:6px;word-break:keep-all}
+  .log-dir li:first-child{margin-top:0}
+  .log-dir li::before{content:"→";position:absolute;left:0;top:0;color:#1657d8;font-weight:900}
+  .log-dir b{font-weight:900;color:#0e2450}
+  .log-next li{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px dashed #e6edf7;font-size:11.5px;color:var(--ink2);line-height:1.6;word-break:keep-all}
+  .log-next li:first-child{border-top:0;padding-top:0}
+  .log-next .n{
+    flex:0 0 auto;width:18px;height:18px;border-radius:999px;display:grid;place-items:center;
+    background:var(--navy);color:#fff;font-size:10px;font-weight:900;margin-top:1px;
+  }
+  .log-next b{font-weight:900;color:var(--ink)}
   @media(max-width:360px){
     .bizpop-hd h2{font-size:17px}
     .bizband-txt b{font-size:11.5px}
@@ -933,7 +951,7 @@
 
       <!-- 📝 오늘 업무 일지 — YL솔루션 회사 일만 적습니다(개인 일은 넣지 않음) -->
       <details class="log" id="logBox">
-        <summary>📝 오늘 업무 일지<span class="log-date">2026-12-01</span><span class="cnt">YL솔루션 6건</span></summary>
+        <summary>📝 오늘 업무 일지<span class="log-date">2026-12-01</span><span class="cnt">한 일 6건 · 방향·할 일</span></summary>
         <div class="log-body">
           <div class="log-day">2026-12-01 (화) · 주식회사 와이엘솔루션</div>
           <ul class="log-list">
@@ -980,6 +998,24 @@
               </span>
             </li>
           </ul>
+
+          <div class="log-sub">
+            <div class="log-sub-h">🧭 방향성<em>외주 개발 제외 · 자체 제품 집중</em></div>
+            <ul class="log-dir">
+              <li><b>자체 앱 현장 검증</b> — 사내앱·급여앱을 소상공인 현장에서 먼저 써 보게 하고, 1호 사장님 2주 실사용을 확보합니다.</li>
+              <li><b>2027 국가지원사업 확보</b> — 보조금·판로를 함께 넓혀 자금과 고객을 동시에 가져옵니다. 외주 개발은 하지 않고 자체 제품에 집중합니다.</li>
+            </ul>
+          </div>
+
+          <div class="log-sub">
+            <div class="log-sub-h">👉 앞으로 할 일<em>12월~1월 순서</em></div>
+            <ul class="log-next">
+              <li><span class="n">1</span><span><b>12월 1~2주</b> — 법인등기부등본(말소 포함) · 주주명부 · 임숙경 대표님 국세/지방세 완납증명서 확보</span></li>
+              <li><span class="n">2</span><span><b>12월 2~3주</b> — 등기부 사업목적에 ‘정보통신업·소프트웨어 개발업’ 추가 → 사업자등록정정</span></li>
+              <li><span class="n">3</span><span><b>12월 중</b> — K-Startup 가입(임숙경 대표님 명의) + 창업기업확인서 사전 발급</span></li>
+              <li><span class="n">4</span><span><b>사내앱 고도화</b> — 사장진 공용서버(구글 시트 기반 0원 1단계) 결정, 가게 모드 ‘시재 마감’ 추가</span></li>
+            </ul>
+          </div>
         </div>
         <p class="log-note">YL솔루션 회사 일만 적습니다. 개인적인 일은 이 일지에 넣지 않습니다.</p>
       </details>
