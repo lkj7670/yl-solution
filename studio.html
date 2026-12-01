@@ -492,6 +492,93 @@
     .hd-btn{padding:0 9px;font-size:12px}
     .card-name{font-size:14.5px}
   }
+  /* ================= 💰 지원사업 (팝업 · 해야 할 일 카드) ================= */
+  .gpop{
+    position:fixed;inset:0;z-index:92;display:flex;align-items:center;justify-content:center;
+    padding:12px 10px;background:rgba(6,15,34,.66);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);overflow-y:auto;
+  }
+  .gpop-card{
+    width:100%;max-width:520px;max-height:calc(100dvh - 24px);
+    display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;
+    box-shadow:0 34px 90px -30px rgba(0,0,0,.78);animation:gpIn .18s ease-out;
+  }
+  @keyframes gpIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+  .gpop-hd{position:relative;padding:15px 15px 13px;background:linear-gradient(140deg,#17315e,#0a1730);color:#fff}
+  .gpop-hd h2{font-size:19px;font-weight:900;letter-spacing:-.03em;line-height:1.3;padding-right:40px}
+  .gpop-hd p{font-size:12.5px;color:#c3d5ef;margin-top:5px;line-height:1.55;padding-right:4px}
+  .gpop-x{
+    position:absolute;top:9px;right:9px;width:40px;height:40px;border-radius:12px;
+    border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.12);color:#fff;
+    font-size:16px;font-weight:900;display:grid;place-items:center;line-height:1;
+  }
+  .gpop-body{padding:11px 11px 2px;overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto;min-height:0}
+  .gp-item{border:1px solid var(--line);border-radius:15px;padding:11px 12px 12px;margin-bottom:9px;background:#fff}
+  .gp-item.g-urgent{border:2px solid #e2542a;background:#fff7f4;box-shadow:0 12px 26px -22px rgba(226,84,42,.95)}
+  .gp-item.g-open{border-color:#cfe0ff;background:#fbfdff}
+  .gp-item.g-always{border-color:#d8e6fa;background:#fbfdff}
+  .gp-item.g-closed{opacity:.62;background:#f6f7f9;border-style:dashed}
+  .gp-row1{display:flex;align-items:center;gap:8px}
+  .gp-amt{font-size:22px;font-weight:900;letter-spacing:-.045em;color:#0b3ea8;line-height:1.2}
+  .g-urgent .gp-amt{color:#c2361a}
+  .g-closed .gp-amt{color:#5d6b80}
+  .gp-d{margin-left:auto;flex:0 0 auto;font-size:12.5px;font-weight:900;color:#fff;background:#c2361a;border-radius:999px;padding:4px 10px;white-space:nowrap;letter-spacing:-.01em}
+  .g-open .gp-d{background:#1657d8}
+  .g-always .gp-d{background:#0b7a45}
+  .g-closed .gp-d{background:#7b8794}
+  .gp-amtnote{font-size:11px;color:var(--ink3);font-weight:800;margin-top:1px}
+  .gp-name{font-size:15.5px;font-weight:900;letter-spacing:-.03em;line-height:1.35;margin-top:7px;word-break:keep-all}
+  .gp-due{font-size:15px;font-weight:900;color:#b3461a;margin-top:4px;letter-spacing:-.02em;word-break:keep-all}
+  .g-open .gp-due{color:#1657d8}
+  .g-always .gp-due{color:#0b7a45;font-size:13px}
+  .g-closed .gp-due{color:#6b7787;font-size:12.5px;font-weight:800}
+  .gp-gate{font-size:11.5px;color:var(--ink2);line-height:1.55;margin-top:6px;background:#f2f6fc;border-radius:9px;padding:7px 9px;word-break:keep-all}
+  .g-urgent .gp-gate{background:#fff1ea}
+  .gp-link{
+    display:flex;align-items:center;justify-content:center;margin-top:9px;min-height:42px;padding:0 13px;
+    border-radius:11px;background:linear-gradient(135deg,#2f7bff,#1657d8);color:#fff;
+    font-size:13.5px;font-weight:900;text-decoration:none;letter-spacing:-.01em;
+  }
+  .gp-link:active{transform:translateY(1px)}
+  .gp-plan{margin:1px 0;border:1px dashed #b9d0f2;border-radius:14px;padding:10px 11px 8px;background:#f5faff}
+  .gp-plan-h{font-size:11.5px;font-weight:900;color:#1657d8;margin-bottom:4px;line-height:1.45}
+  .gp-plan-row{display:flex;flex-wrap:wrap;gap:2px 7px;align-items:baseline;font-size:12px;padding:5px 0;border-top:1px solid #e2ecfa}
+  .gp-plan-row:first-of-type{border-top:0}
+  .gp-plan-amt{flex:0 0 auto;font-weight:900;color:#0b3ea8;letter-spacing:-.02em}
+  .gp-plan-t{flex:1 1 auto;min-width:0;font-weight:800;color:var(--ink);word-break:keep-all}
+  .gp-plan-w{flex:0 0 auto;font-size:10.5px;color:var(--ink3);font-weight:800;white-space:nowrap}
+  .gp-plan-note{margin-top:7px;font-size:11px;color:var(--ink3);line-height:1.55;border-top:1px solid #e2ecfa;padding-top:7px}
+  .gpop-act{padding:9px 11px calc(11px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff;display:grid;gap:7px;flex:0 0 auto}
+  .gpop-all{height:38px;border:0;background:none;color:#1657d8;font-size:12.5px;font-weight:900;letter-spacing:-.01em}
+  .gpop-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .gpop-close{height:54px;border:0;border-radius:13px;background:linear-gradient(135deg,#2f7bff,#1657d8);color:#fff;font-size:16.5px;font-weight:900;letter-spacing:-.02em;box-shadow:0 12px 26px -14px rgba(47,123,255,.95)}
+  .gpop-today{height:54px;border:1px solid #d3ddec;border-radius:13px;background:#fff;color:var(--ink2);font-size:14px;font-weight:800;letter-spacing:-.02em}
+
+  /* 해야 할 일 탭 · 지원사업 카드 */
+  .grant-sec{margin-bottom:14px}
+  .grant-hd h2{font-size:16px;font-weight:900;letter-spacing:-.03em}
+  .grant-hd p{font-size:12px;color:var(--ink3);margin-top:4px;line-height:1.55}
+  .gcards{display:grid;gap:10px;margin-top:10px}
+  @media(min-width:760px){.gcards{grid-template-columns:1fr 1fr}}
+  .gcard{background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px 13px 13px;min-width:0;display:flex;flex-direction:column}
+  .gcard.is-urgent{border:2px solid #e2542a;background:#fff8f5}
+  .gcard.is-closed{opacity:.66;background:#f6f7f9;border-style:dashed}
+  .gcard-top{display:flex;align-items:center;gap:8px}
+  .gcard-amt{font-size:20px;font-weight:900;letter-spacing:-.045em;color:#0b3ea8;line-height:1.2}
+  .gcard.is-urgent .gcard-amt{color:#c2361a}
+  .gcard.is-closed .gcard-amt{color:#5d6b80}
+  .gcard-top .badge{margin-left:auto}
+  .gcard-note{font-size:10.5px;color:var(--ink3);font-weight:800;margin-top:1px}
+  .gcard-name{font-size:14px;font-weight:900;letter-spacing:-.025em;line-height:1.4;margin-top:6px;word-break:keep-all}
+  .gcard-due{font-size:13px;font-weight:900;color:#b3461a;margin-top:4px;letter-spacing:-.02em}
+  .gcard.is-open .gcard-due{color:#1657d8}
+  .gcard.is-always .gcard-due{color:#0b7a45}
+  .gcard.is-closed .gcard-due{color:#6b7787}
+  .gcard-desc{font-size:11.5px;color:var(--ink2);line-height:1.6;margin-top:5px;word-break:keep-all}
+  .gcard-gate{font-size:11px;color:var(--ink2);line-height:1.55;margin-top:7px;background:#f4f7fc;border-radius:9px;padding:6px 8px;word-break:keep-all}
+  .gcard.is-urgent .gcard-gate{background:#fff1ea}
+  .gcard .btn{margin-top:9px;width:100%}
+
   @media(prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
   }
@@ -594,6 +681,16 @@
         <div class="prio-steps" id="prioSteps"></div>
         <p class="prio-note" id="prioNote" hidden></p>
       </section>
+
+      <!-- 💰 지원사업 신청 일정 — studio-data.js 의 grants 와 같은 자료 -->
+      <section class="grant-sec" id="grantSec" aria-label="지원사업 신청 일정">
+        <div class="grant-hd">
+          <h2>💰 지원사업 신청 일정</h2>
+          <p id="grantSub">마감이 빠른 순서입니다. 날짜가 지나면 자동으로 '마감'으로 바뀝니다.</p>
+        </div>
+        <div class="gcards" id="grantCards"></div>
+      </section>
+
       <section class="rep" id="taskReport" aria-label="전체 할 일 총정리 보고서">
         <div class="rep-top">
           <span class="rep-ico" aria-hidden="true">📋</span>
@@ -742,6 +839,25 @@
     <button class="dbtn" id="docClose" type="button" aria-label="문서 닫기">✕</button>
   </div>
   <iframe id="docFrame" title="문서 내용" src="about:blank"></iframe>
+</div>
+
+<!-- ================= 5. 💰 지원사업 마감 팝업 ================= -->
+<div class="gpop" id="grantPop" hidden role="dialog" aria-modal="true" aria-labelledby="gpTitle">
+  <div class="gpop-card">
+    <div class="gpop-hd">
+      <h2 id="gpTitle">💰 지원사업 신청, 놓치지 말자</h2>
+      <p id="gpLead">지금 접수 중인 무상 지원입니다. 마감일이 지나면 그 돈은 그냥 사라집니다.</p>
+      <button class="gpop-x" id="gpX" type="button" aria-label="팝업 닫기">✕</button>
+    </div>
+    <div class="gpop-body" id="gpBody"></div>
+    <div class="gpop-act">
+      <button class="gpop-all" id="gpAll" type="button">해야 할 일 탭에서 자세히 보기 →</button>
+      <div class="gpop-row2">
+        <button class="gpop-close" id="gpClose" type="button">확인 (닫기)</button>
+        <button class="gpop-today" id="gpToday" type="button">오늘 그만 보기</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- ================= 3. 설정 시트 ================= -->
@@ -1127,6 +1243,9 @@
     renderTasks(d.tasks);
     renderDocs(d.docs);
     renderIdeas(d.ideas);
+
+    /* 다른 기능(지원사업 팝업·카드 등)이 같은 자료로 다시 그릴 수 있게 알립니다 */
+    try{ window.dispatchEvent(new CustomEvent('ylstudio:rendered')); }catch(e){}
   }
 
   function ideaCardHtml(it){
@@ -1484,6 +1603,267 @@
       setTimeout(presentFocus, 250);
     }
   })();
+})();
+</script>
+
+<script>
+/* ============================================================
+   💰 지원사업 신청 마감 — 팝업 + '해야 할 일' 카드
+   ------------------------------------------------------------
+   자료는 studio-data.js 의 grants 한 곳만 고치면
+   팝업과 카드가 같이 바뀝니다.
+   남은 날(D-day)·마감 임박 색·마감 처리는 오늘 날짜와
+   due 를 비교해 이 화면이 알아서 정합니다.
+   ============================================================ */
+(function(){
+  'use strict';
+
+  var HIDE_KEY = 'ylstudio.gpop.hide';   /* '오늘 그만 보기' 를 누른 날짜 */
+  var SESS_KEY = 'ylstudio.gpop.sess';   /* 이번 방문에서 닫은 자료(서명) */
+  var WEEK = ['일','월','화','수','목','금','토'];
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+  function two(n){ return n < 10 ? '0'+n : ''+n; }
+  function ymd(d){ return d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate()); }
+  function ls(k, v){
+    try{
+      if(v === undefined) return localStorage.getItem(k);
+      if(v === null) localStorage.removeItem(k); else localStorage.setItem(k, v);
+    }catch(e){ return null; }
+  }
+  function ss(k, v){
+    try{
+      if(v === undefined) return sessionStorage.getItem(k);
+      if(v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v);
+    }catch(e){ return null; }
+  }
+
+  function grants(){
+    return (window.STUDIO_DATA && window.STUDIO_DATA.grants) || null;
+  }
+  function sig(g){
+    g = g || grants();
+    if(!g) return '0';
+    return String(g.updated || '') + '|' + ((g.items || []).length);
+  }
+  function parseYmd(s){
+    if(!s) return null;
+    var p = String(s).split('-');
+    if(p.length !== 3) return null;
+    var d = new Date(+p[0], (+p[1]) - 1, +p[2]);
+    return isNaN(d.getTime()) ? null : d;
+  }
+
+  /* 오늘 날짜와 마감일을 비교해 상태를 알아서 정합니다 */
+  function stateOf(it, now){
+    if(!it) return { key:'plan', label:'예정', dday:'', closed:false };
+    if(it.kind === 'always') return { key:'always', label:'연중', dday:'연중', closed:false };
+    var due = parseYmd(it.due);
+    if(it.kind === 'plan' || !due) return { key:'plan', label:'예정', dday:'예정', closed:false };
+    var end = new Date(due.getFullYear(), due.getMonth(), due.getDate(), 23, 59, 59);
+    if(it.time){
+      var t = String(it.time).split(':');
+      end = new Date(due.getFullYear(), due.getMonth(), due.getDate(), (+t[0] || 23), (+t[1] || 59), 0);
+    }
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var dueDay = new Date(due.getFullYear(), due.getMonth(), due.getDate());
+    var left = Math.round((dueDay - today) / 86400000);
+    if(now > end) return { key:'closed', label:'마감', dday:'마감', closed:true, left:left };
+    if(left <= 0) return { key:'urgent', label:'오늘 마감', dday:'오늘', closed:false, left:0 };
+    if(left <= 7) return { key:'urgent', label:'마감 임박', dday:'D-'+left, closed:false, left:left };
+    return { key:'open', label:'접수 중', dday:'D-'+left, closed:false, left:left };
+  }
+
+  var ORDER = { urgent:0, open:1, always:2, closed:3, plan:4 };
+  function sorted(now){
+    var g = grants();
+    var rows = ((g && g.items) || []).map(function(it, i){
+      return { it: it, i: i, st: stateOf(it, now) };
+    });
+    rows.sort(function(a, b){
+      var d = ORDER[a.st.key] - ORDER[b.st.key];
+      if(d) return d;
+      if(a.st.key === 'plan') return String(a.it.sort || '').localeCompare(String(b.it.sort || ''));
+      if(a.st.key === 'closed') return String(b.it.due || '').localeCompare(String(a.it.due || ''));
+      if(a.st.left != null && b.st.left != null && a.st.left !== b.st.left) return a.st.left - b.st.left;
+      return a.i - b.i;
+    });
+    return rows;
+  }
+
+  function fmtDue(it){
+    var d = parseYmd(it.due);
+    if(!d) return it.expect || '';
+    var s = (d.getMonth() + 1) + '월 ' + d.getDate() + '일(' + WEEK[d.getDay()] + ')';
+    return it.time ? s + ' ' + it.time : s;
+  }
+
+  /* ── 팝업 한 줄 ─────────────────────────────────────────── */
+  function popRow(it, st){
+    var due = st.key === 'closed' ? '신청 기간이 끝났습니다 (' + fmtDue(it) + ')'
+            : st.key === 'always' ? '연중 — 직원을 넣은 달부터'
+            : fmtDue(it) + ' 마감';
+    var link = (it.link && !st.closed)
+      ? '<a class="gp-link" href="' + esc(it.link) + '" target="_blank" rel="noopener">' + esc(it.linkLabel || '신청하러 가기') + ' →</a>'
+      : '';
+    return '<div class="gp-item g-' + esc(st.key) + '">' +
+      '<div class="gp-row1"><span class="gp-amt">' + esc(it.amount || '') + '</span>' +
+        '<span class="gp-d">' + esc(st.dday || st.label) + '</span></div>' +
+      (it.amountNote ? '<div class="gp-amtnote">' + esc(it.amountNote) + '</div>' : '') +
+      '<div class="gp-name">' + esc(it.name || '') + '</div>' +
+      '<div class="gp-due">' + esc(due) + '</div>' +
+      (it.gate ? '<div class="gp-gate">🔑 ' + esc(it.gate) + '</div>' : '') +
+      link +
+    '</div>';
+  }
+
+  /* ── 해야 할 일 탭 카드 ─────────────────────────────────── */
+  function taskCard(it, st){
+    var tone = it.tone || 'soon';
+    var badge = (st.key === 'urgent' || st.key === 'open') ? st.dday : st.label;
+    var due = st.key === 'plan' ? '📅 ' + (it.expect || '시기 미정')
+            : st.key === 'always' ? '🔄 연중 — 직원을 넣으면 그 달부터'
+            : st.key === 'closed' ? '⏰ 신청 기간이 끝났습니다 (' + fmtDue(it) + ')'
+            : '⏰ ' + fmtDue(it) + ' 마감';
+    var link = (it.link && !st.closed)
+      ? '<a class="btn btn-main" href="' + esc(it.link) + '" target="_blank" rel="noopener">' + esc(it.linkLabel || '신청하러 가기') + ' →</a>'
+      : '';
+    return '<article class="gcard is-' + esc(st.key) + '">' +
+      '<div class="gcard-top"><span class="gcard-amt">' + esc(it.amount || '') + '</span>' +
+        '<span class="badge b-' + esc(st.key === 'closed' ? 'hold' : tone) + '">' + esc(badge) + '</span></div>' +
+      (it.amountNote ? '<div class="gcard-note">' + esc(it.amountNote) + '</div>' : '') +
+      '<div class="gcard-name">' + esc(it.name || '') + '</div>' +
+      '<div class="gcard-due">' + esc(due) + '</div>' +
+      (it.desc ? '<p class="gcard-desc">' + esc(it.desc) + '</p>' : '') +
+      (it.gate ? '<div class="gcard-gate">🔑 ' + esc(it.gate) + '</div>' : '') +
+      link +
+    '</article>';
+  }
+
+  function counts(rows){
+    var n = { live: 0, urgent: 0 };
+    rows.forEach(function(r){
+      if(r.st.key === 'urgent' || r.st.key === 'open') n.live++;
+      if(r.st.key === 'urgent') n.urgent++;
+    });
+    return n;
+  }
+
+  /* ── '해야 할 일' 안의 지원사업 카드 ─────────────────────── */
+  function renderGrants(){
+    var g = grants(), wrap = $('grantCards');
+    if(!g || !wrap) return;
+    var rows = sorted(new Date());
+    wrap.innerHTML = rows.map(function(r){ return taskCard(r.it, r.st); }).join('') ||
+      '<p class="note">등록된 지원사업이 없습니다.</p>';
+    var n = counts(rows), sub = $('grantSub');
+    if(sub){
+      var t = '지금 신청 가능 ' + n.live + '건';
+      if(n.urgent) t += ' · 7일 안에 마감 ' + n.urgent + '건';
+      t += ' · 마감이 빠른 순서입니다' + (g.updated ? ' (' + g.updated + ' 기준)' : '');
+      sub.textContent = t;
+    }
+  }
+
+  /* ── 팝업 ──────────────────────────────────────────────── */
+  var showing = false;
+
+  function buildPopup(rows){
+    var g = grants() || {};
+    var cur = rows.filter(function(r){ return r.st.key !== 'plan'; });
+    var plan = rows.filter(function(r){ return r.st.key === 'plan'; });
+    var html = cur.map(function(r){ return popRow(r.it, r.st); }).join('');
+    if(plan.length){
+      var pr = plan.map(function(r){
+        return '<div class="gp-plan-row"><span class="gp-plan-amt">' + esc(r.it.amount || '') + '</span>' +
+          '<span class="gp-plan-t">' + esc(r.it.name || '') + '</span>' +
+          '<span class="gp-plan-w">' + esc(r.it.expect || '') + '</span></div>';
+      }).join('');
+      html += '<div class="gp-plan"><div class="gp-plan-h">📅 ' +
+        esc((g.popup && g.popup.planHead) || '내년에 열리는 큰 것') + '</div>' + pr +
+        (g.popup && g.popup.note ? '<p class="gp-plan-note">' + esc(g.popup.note) + '</p>' : '') +
+        '</div>';
+    }
+    return html;
+  }
+
+  function showPopup(){
+    var g = grants(), box = $('grantPop'), board = $('board');
+    if(showing || !g || !box || !board || board.hidden) return;
+    if(g.popup && g.popup.on === false) return;
+    var now = new Date();
+    var rows = sorted(now);
+    if(!counts(rows).live) return;                 /* 지금 신청할 게 없으면 띄우지 않음 */
+    if(ls(HIDE_KEY) === ymd(now)) return;          /* 오늘 그만 보기 */
+    if(ss(SESS_KEY) === sig(g)) return;            /* 이번 방문에서 이미 닫음 */
+
+    $('gpTitle').textContent = '💰 ' + ((g.popup && g.popup.title) || '지원사업 신청, 놓치지 말자');
+    $('gpLead').textContent = (g.popup && g.popup.lead) ||
+      '지금 접수 중인 무상 지원입니다. 마감일이 지나면 그 돈은 그냥 사라집니다.';
+    $('gpBody').innerHTML = buildPopup(rows);
+    box.hidden = false;
+    showing = true;
+    document.body.style.overflow = 'hidden';
+    $('gpBody').scrollTop = 0;
+    setTimeout(function(){ try{ $('gpClose').focus(); }catch(e){} }, 40);
+  }
+
+  function closePopup(mode){
+    var box = $('grantPop');
+    if(!box || box.hidden) return;
+    box.hidden = true;
+    showing = false;
+    document.body.style.overflow = '';
+    if(mode === 'session') ss(SESS_KEY, sig());
+    if(mode === 'today'){
+      ls(HIDE_KEY, ymd(new Date()));
+      ss(SESS_KEY, sig());
+    }
+  }
+
+  function bind(){
+    var box = $('grantPop');
+    if(!box) return;
+    if($('gpX')) $('gpX').addEventListener('click', function(){ closePopup('session'); });
+    if($('gpClose')) $('gpClose').addEventListener('click', function(){ closePopup('session'); });
+    if($('gpToday')) $('gpToday').addEventListener('click', function(){ closePopup('today'); });
+    if($('gpAll')) $('gpAll').addEventListener('click', function(){
+      closePopup('session');
+      var t = document.querySelector('.tab[data-tab="tasks"]');
+      if(t) t.click();
+      window.scrollTo(0, 0);
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && !box.hidden){ closePopup('session'); }
+    }, true);
+  }
+
+  /* ── 시작 ──────────────────────────────────────────────── */
+  function boot(){
+    var board = $('board');
+    bind();
+    renderGrants();
+    window.addEventListener('ylstudio:rendered', function(){ renderGrants(); });
+    if(board){
+      if(window.MutationObserver){
+        new MutationObserver(function(){
+          if(!board.hidden) setTimeout(showPopup, 200);
+        }).observe(board, { attributes: true, attributeFilter: ['hidden'] });
+      }
+      if(!board.hidden) setTimeout(showPopup, 320);
+    }
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', boot);
+  }else{
+    boot();
+  }
 })();
 </script>
 </body>
