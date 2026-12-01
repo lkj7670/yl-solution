@@ -643,6 +643,156 @@
   .gcard.is-urgent .gcard-gate{background:#fff1ea}
   .gcard .btn{margin-top:9px;width:100%}
 
+  /* ================= 🏛️ 2027 국가지원사업 공지 (입장 팝업 · 다시 열기 배너) ================= */
+  .bizpop{
+    position:fixed;inset:0;z-index:97;display:flex;align-items:center;justify-content:center;
+    padding:10px;background:rgba(4,10,24,.76);
+    -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);overflow-y:auto;
+  }
+  .bizpop-card{
+    width:100%;max-width:520px;max-height:calc(100dvh - 20px);display:flex;flex-direction:column;
+    background:#fff;border-radius:22px;overflow:hidden;
+    box-shadow:0 40px 100px -28px rgba(0,0,0,.82);animation:bizIn .26s cubic-bezier(.2,.85,.3,1.05);
+  }
+  @keyframes bizIn{from{opacity:0;transform:translateY(22px) scale(.962)}to{opacity:1;transform:none}}
+  .bizpop-hd{
+    position:relative;flex:0 0 auto;padding:16px 15px 15px;color:#fff;overflow:hidden;
+    background:radial-gradient(125% 135% at 6% -22%,#2e538f 0%,#132a52 44%,#081325 100%);
+  }
+  .bizpop-hd::before{
+    content:"";position:absolute;right:-46px;top:-70px;width:180px;height:180px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,203,92,.32),transparent 68%);pointer-events:none;
+  }
+  .bizpop-hd::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+    background:linear-gradient(90deg,#ffe08a,#e9a51c 42%,rgba(233,165,28,0) 96%);
+  }
+  .bizpop-hd h2{
+    position:relative;font-size:18.5px;font-weight:900;letter-spacing:-.035em;line-height:1.32;
+    padding-right:42px;word-break:keep-all;
+  }
+  .bizpop-hd p{position:relative;font-size:11.5px;color:#c3d6ef;margin-top:8px;line-height:1.62;word-break:keep-all}
+  .bizpop-meta{
+    position:relative;display:inline-flex;align-items:center;gap:5px;margin-top:9px;
+    font-size:9.5px;font-weight:900;color:#ffe4a1;background:rgba(255,203,92,.13);
+    border:1px solid rgba(255,203,92,.32);border-radius:999px;padding:2px 8px;white-space:nowrap;
+  }
+  .bizpop-x{
+    position:absolute;top:9px;right:9px;z-index:2;width:38px;height:38px;border-radius:12px;
+    border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.12);color:#fff;
+    font-size:15px;font-weight:900;display:grid;place-items:center;line-height:1;
+  }
+  .bizpop-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:11px 11px 2px}
+  .bz-sec{border-radius:14px;padding:11px 11px 9px;margin-bottom:9px;border:1px solid #dbe7f8;background:#f8fbff}
+  .bz-sec.bz-warn{border-color:#f3d9a8;background:#fffaf1}
+  .bz-sec.bz-todo{border-color:#cbe8d6;background:#f5fdf8}
+  .bz-h{
+    display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px;font-weight:900;
+    letter-spacing:-.02em;color:#0e2450;line-height:1.4;word-break:keep-all;
+  }
+  .bz-h .bz-n{
+    flex:0 0 auto;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;
+    background:#1657d8;color:#fff;font-size:11px;font-weight:900;
+  }
+  .bz-warn .bz-h .bz-n{background:#c2760a}
+  .bz-todo .bz-h .bz-n{background:#0b7a45}
+  .bz-h em{
+    font-style:normal;font-size:9.5px;font-weight:900;color:#1657d8;background:#e8f1ff;
+    border:1px solid #cfe0ff;border-radius:999px;padding:1px 7px;letter-spacing:-.01em;
+  }
+  .bz-warn .bz-h em{color:#a05a00;background:#fff2dc;border-color:#f0d5a4}
+  .bz-todo .bz-h em{color:#0b7a45;background:#e7f7ee;border-color:#c8e9d6}
+  .bz-list{margin-top:6px}
+  .bz-list li{border-top:1px dashed #dfe8f6;padding:6px 0}
+  .bz-list li:first-child{border-top:0;padding-top:3px}
+  .bz-li-top{display:flex;align-items:baseline;gap:4px 8px;justify-content:space-between;flex-wrap:wrap}
+  .bz-li-top b{
+    flex:1 1 148px;min-width:0;font-size:12.5px;font-weight:900;letter-spacing:-.02em;
+    color:#12294f;line-height:1.45;word-break:keep-all;
+  }
+  .bz-li-top i{
+    font-style:normal;flex:0 0 auto;font-size:12.5px;font-weight:900;color:#0b3ea8;
+    letter-spacing:-.03em;white-space:nowrap;
+  }
+  .bz-li-when{display:block;font-size:10.5px;color:#6a7c98;font-weight:800;margin-top:1px;letter-spacing:-.01em}
+  .bz-note{
+    margin-top:7px;font-size:10.5px;color:#6a7c98;line-height:1.55;
+    border-top:1px solid #e6eefa;padding-top:6px;word-break:keep-all;
+  }
+  .bz-warn .bz-note{border-color:#f2e2c6}
+  .bz-todo .bz-note{border-color:#d9ece2}
+  .bz-note b{color:#3d5a86;font-weight:900}
+  .bz-pts{margin-top:6px}
+  .bz-pts li{
+    position:relative;padding-left:15px;font-size:11.5px;color:#5b4517;line-height:1.62;
+    margin-top:5px;word-break:keep-all;
+  }
+  .bz-pts li::before{content:"⚠";position:absolute;left:0;top:0;font-size:10px;color:#c2760a;font-weight:900}
+  .bz-pts li b{font-weight:900;color:#3d2c00}
+  .bz-steps{margin-top:6px}
+  .bz-steps li{
+    display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px dashed #d9ece2;
+    font-size:11.5px;color:#1d4630;line-height:1.62;word-break:keep-all;
+  }
+  .bz-steps li:first-child{border-top:0;padding-top:2px}
+  .bz-steps .bz-s{
+    flex:0 0 auto;width:18px;height:18px;border-radius:999px;background:#0b7a45;color:#fff;
+    font-size:10.5px;font-weight:900;display:grid;place-items:center;margin-top:1px;
+  }
+  .bz-steps b{font-weight:900;color:#0d3a23}
+  .bizpop-act{
+    flex:0 0 auto;display:grid;gap:6px;padding:9px 11px calc(10px + env(safe-area-inset-bottom));
+    border-top:1px solid var(--line);background:#fff;
+  }
+  .bizpop-ok{
+    height:52px;border:0;border-radius:13px;background:linear-gradient(135deg,#2f7bff,#1657d8);
+    color:#fff;font-size:16px;font-weight:900;letter-spacing:-.02em;
+    box-shadow:0 12px 26px -14px rgba(47,123,255,.95);
+  }
+  .bizpop-later{
+    height:42px;border:1px solid #dfe6f1;border-radius:12px;background:#fff;
+    color:#5d6b80;font-size:12.5px;font-weight:800;letter-spacing:-.01em;
+  }
+  .bizpop-ok:active,.bizpop-later:active{transform:translateY(1px)}
+
+  /* '앱 현황' 맨 위 — 닫아도 남는 공지 배너 */
+  .bizband{
+    position:relative;display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+    margin:0 0 12px;padding:11px 11px 11px 14px;border-radius:16px;overflow:hidden;
+    border:1px solid rgba(240,198,74,.62);color:#fff;
+    background:linear-gradient(135deg,#1a3a70 0%,#122a52 55%,#0b1a34 100%);
+    box-shadow:0 16px 34px -24px rgba(180,134,11,.95);
+  }
+  .bizband::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+    background:linear-gradient(#ffe08a,#e9a51c);
+  }
+  .bizband-ico{
+    flex:0 0 auto;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+    font-size:18px;line-height:1;background:rgba(255,224,138,.16);border:1px solid rgba(255,224,138,.35);
+  }
+  .bizband-txt{flex:1;min-width:0;display:block}
+  .bizband-txt b{
+    display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:900;letter-spacing:-.02em;
+    line-height:1.35;word-break:keep-all;
+  }
+  .bizband-txt b .bb-chip{
+    flex:0 0 auto;font-size:9px;font-weight:900;color:#241700;letter-spacing:0;
+    background:linear-gradient(135deg,#ffe08a,#f2b83a);border-radius:999px;padding:1px 6px;
+  }
+  .bizband-txt small{display:block;font-size:10px;color:#a8c1e4;margin-top:2px;line-height:1.5;word-break:keep-all}
+  .bizband-go{
+    flex:0 0 auto;display:inline-flex;align-items:center;height:32px;padding:0 10px;border-radius:10px;
+    background:linear-gradient(135deg,#ffd977,#e9a51c);color:#2a1d00;font-size:11px;font-weight:900;
+    white-space:nowrap;box-shadow:0 8px 18px -10px rgba(233,165,28,.9);
+  }
+  .bizband:active{transform:translateY(1px)}
+  @media(max-width:360px){
+    .bizpop-hd h2{font-size:17px}
+    .bizband-txt b{font-size:11.5px}
+    .bizband-go{padding:0 8px;font-size:10px}
+  }
+
   @media(prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
   }
@@ -706,6 +856,16 @@
         </button>
         <a class="mb-form" id="mbForm" href="#" target="_blank" rel="noopener">설문 답하기</a>
       </div>
+
+      <!-- 🏛️ 2027 국가지원사업 공지 배너 — 팝업을 닫아도 여기서 언제든 다시 엽니다 -->
+      <button class="bizband" type="button" data-biz-open aria-label="2027 국가지원사업 총력 준비 공지 다시 보기">
+        <span class="bizband-ico" aria-hidden="true">🏛️</span>
+        <span class="bizband-txt">
+          <b>2027 국가지원사업 총력 준비<span class="bb-chip">긴급</span></b>
+          <small>12월 안에 서류 3종 · 업종 변경 · K-Startup — 공고는 1월부터</small>
+        </span>
+        <span class="bizband-go">다시 보기</span>
+      </button>
 
       <section class="quick" aria-label="핵심 메뉴">
         <a class="qb" id="qHome" href="https://lkj7670.github.io/yl-solution/" target="_blank" rel="noopener">
@@ -945,6 +1105,82 @@
         <button class="gpop-close" id="gpClose" type="button">확인 (닫기)</button>
         <button class="gpop-today" id="gpToday" type="button">오늘 그만 보기</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 6. 🏛️ 2027 국가지원사업 총력 준비 공지 ================= -->
+<div class="bizpop" id="bizPop" hidden role="dialog" aria-modal="true" aria-labelledby="bizTitle">
+  <div class="bizpop-card">
+    <div class="bizpop-hd">
+      <h2 id="bizTitle">🏛️ [긴급·중요] YL솔루션 2027 국가지원사업 총력 준비!</h2>
+      <p>덕환 대표님, 2027년 1~4월에 지원사업 접수가 몰려 있습니다. 공고가 나온 뒤에 서류를 잡으면 늦습니다 — 12월에 끝낼 3가지를 먼저 봐 주세요.</p>
+      <span class="bizpop-meta">📅 기준 2026-12-01 · 일정은 추정</span>
+      <button class="bizpop-x" id="bizX" type="button" aria-label="공지 닫기">✕</button>
+    </div>
+
+    <div class="bizpop-body" id="bizBody">
+      <!-- 1. 핵심 지원사업 -->
+      <section class="bz-sec">
+        <div class="bz-h"><span class="bz-n">1</span>도전 가능한 핵심 지원사업<em>보조금 · 판로</em></div>
+        <ul class="bz-list">
+          <li>
+            <div class="bz-li-top"><b>초기창업패키지 일반형 · 사회연대경제형</b><i>최대 1억 원</i></div>
+            <span class="bz-li-when">추정 1월 말~2월 중순 · 자부담 현금 10%</span>
+          </li>
+          <li>
+            <div class="bz-li-top"><b>경기 예비·초기 기술창업지원</b><i>3,000만 원</i></div>
+            <span class="bz-li-when">추정 2월 말~3월 · 자부담 10%(300만 원), 먼저 쓰고 청구</span>
+          </li>
+          <li>
+            <div class="bz-li-top"><b>모두의 창업 3차</b><i>500만→2,500만→최대 1억</i></div>
+            <span class="bz-li-when">추정 1분기 · 현금부담 0원</span>
+          </li>
+          <li>
+            <div class="bz-li-top"><b>평택 스타트업 성장지원</b><i>800만~1,000만 원</i></div>
+            <span class="bz-li-when">추정 3~4월 · 자부담 거의 0원</span>
+          </li>
+          <li>
+            <div class="bz-li-top"><b>소상공인 스마트상점 기술공급기업</b><i>상점당 연 30만 원×2년</i></div>
+            <span class="bz-li-when">추정 1월 중순 · 우리 앱을 파는 판로(국비 100%)</span>
+          </li>
+          <li>
+            <div class="bz-li-top"><b>디딤돌 R&amp;D (창업성장기술개발)</b><i>2억 원</i></div>
+            <span class="bz-li-when">추정 3~4월 · 기관부담 25% 중 현금 10%</span>
+          </li>
+          <li>
+            <div class="bz-li-top"><b>혁신바우처 협업형 (제조소기업-스타트업)</b><i>4,750만 원</i></div>
+            <span class="bz-li-when">시기 미확인 · 제조 소기업 파트너가 있어야 합니다</span>
+          </li>
+        </ul>
+        <p class="bz-note">시기·금액은 2026년 공고 기준으로 본 <b>추정</b>입니다. 12월 중순 ‘2027 창업지원사업 통합공고’에서 확정되니, 그때 다시 확인해 주세요.</p>
+      </section>
+
+      <!-- 2. 주의사항 -->
+      <section class="bz-sec bz-warn">
+        <div class="bz-h"><span class="bz-n">2</span>꼭 챙길 주의사항<em>여기서 걸리면 신청 자체가 막힘</em></div>
+        <ul class="bz-pts">
+          <li><b>업종:</b> 법인 등기부 사업목적에 ‘정보통신업’이 있어야 사업자등록증에 그 업종을 추가할 수 있습니다. 없으면 정관 변경 → 법인 변경등기 → 사업자등록정정 순서입니다.</li>
+          <li><b>여성기업 특별전형:</b> ‘대표권 있는 여성 임원이 최대출자자이면서 실제로 경영’할 때만 됩니다. 주주명부로 확인하기 전에 신청하면 위장 여성기업이 되어 확인 취소·1년 재신청 제한을 받습니다.</li>
+          <li><b>체납:</b> 대표자 개인의 국세·지방세 체납도 전 사업 탈락 사유입니다. 임숙경 대표님 완납증명서를 먼저 떼어 확인해 주세요.</li>
+        </ul>
+      </section>
+
+      <!-- 3. 12월 준비 -->
+      <section class="bz-sec bz-todo">
+        <div class="bz-h"><span class="bz-n">3</span>12월 안에 꼭 준비할 3가지<em>1~2월 공고 전 완료</em></div>
+        <ol class="bz-steps">
+          <li><span class="bz-s">1</span><span><b>서류 3종 확보 (12월 1~2주)</b><br>법인등기부등본(말소 포함) · 주주명부 · 임숙경 대표님 국세·지방세 완납증명서</span></li>
+          <li><span class="bz-s">2</span><span><b>업종 변경 (12월 2~3주)</b><br>등기부 사업목적에 정보통신업·소프트웨어 개발업을 넣고 → 사업자등록정정으로 업종 추가</span></li>
+          <li><span class="bz-s">3</span><span><b>K-Startup 사전 준비 (12월 중)</b><br>임숙경 대표님 명의로 가입 → 기업인증 → 창업기업확인서 미리 발급(최대 20일 걸립니다)</span></li>
+        </ol>
+        <p class="bz-note">닫아도 ‘앱 현황’ 맨 위 배너에서 언제든 다시 열 수 있습니다.</p>
+      </section>
+    </div>
+
+    <div class="bizpop-act">
+      <button class="bizpop-ok" id="bizOk" type="button">확인 · 닫기</button>
+      <button class="bizpop-later" id="bizLater" type="button">오늘 다시 보지 않기</button>
     </div>
   </div>
 </div>
@@ -1959,6 +2195,7 @@
   function showPopup(){
     var g = grants(), box = $('grantPop'), board = $('board');
     if(showing || !g || !box || !board || board.hidden) return;
+    if(window.__ylBizHold) return;                 /* 🏛️ 2027 공지 팝업이 먼저 — 겹치지 않게 미룸 */
     if(g.popup && g.popup.on === false) return;
     var now = new Date();
     var rows = sorted(now);
@@ -2020,6 +2257,106 @@
         }).observe(board, { attributes: true, attributeFilter: ['hidden'] });
       }
       if(!board.hidden) setTimeout(showPopup, 320);
+    }
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', boot);
+  }else{
+    boot();
+  }
+})();
+</script>
+
+<script>
+/* ============================================================
+   🏛️ 2027 국가지원사업 총력 준비 — 입장 직후 공지 팝업 + 다시 열기 배너
+   ------------------------------------------------------------
+   · 비밀번호를 풀고 들어올 때 한 번 크게 뜹니다.
+   · [오늘 다시 보지 않기]를 누르면 그날은 뜨지 않고 다음 날 다시 뜹니다.
+   · 닫아도 '앱 현황' 맨 위 배너에서 언제든 다시 열 수 있습니다.
+   · 이 팝업이 뜰 차례일 때는 '지원사업 마감' 팝업을 잠시 미뤄
+     팝업 두 개가 겹치지 않게 합니다(window.__ylBizHold).
+   ============================================================ */
+(function(){
+  'use strict';
+
+  var HIDE_KEY = 'ylstudio.biz2027.hide';   /* '오늘 다시 보지 않기' 를 누른 날짜 */
+  var SESS_KEY = 'ylstudio.biz2027.sess';   /* 이번 접속에서 이미 보여 줌 */
+
+  function $(id){ return document.getElementById(id); }
+  function two(n){ return n < 10 ? '0' + n : '' + n; }
+  function ymd(d){ return d.getFullYear() + '-' + two(d.getMonth()+1) + '-' + two(d.getDate()); }
+  function ls(k, v){
+    try{
+      if(v === undefined) return localStorage.getItem(k);
+      if(v === null) localStorage.removeItem(k); else localStorage.setItem(k, v);
+    }catch(e){ return null; }
+  }
+  function ss(k, v){
+    try{
+      if(v === undefined) return sessionStorage.getItem(k);
+      if(v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v);
+    }catch(e){ return null; }
+  }
+
+  var pop = $('bizPop'), body = $('bizBody'), board = $('board');
+  var open = false, decided = false;
+
+  /* 잠금 화면 상태로 시작하면 '지원사업 마감' 팝업을 잠시 잡아 둡니다 */
+  window.__ylBizHold = !!(board && board.hidden);
+
+  function show(){
+    if(open || !pop || !board || board.hidden) return;
+    if(decided) return;
+    if(ls(HIDE_KEY) === ymd(new Date())){ window.__ylBizHold = false; return; }
+    if(ss(SESS_KEY) === '1'){ window.__ylBizHold = false; return; }
+    decided = true; open = true;
+    pop.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if(body) body.scrollTop = 0;
+    try{ ss(SESS_KEY, '1'); }catch(e){}
+    setTimeout(function(){ try{ $('bizOk').focus(); }catch(e){} }, 60);
+  }
+
+  function close(mode){
+    if(!pop || pop.hidden) return;
+    pop.hidden = true; open = false;
+    document.body.style.overflow = '';
+    if(mode === 'today') ls(HIDE_KEY, ymd(new Date()));
+    window.__ylBizHold = false;   /* 이제 다음 방문에는 '지원사업 마감' 팝업이 뜰 수 있음 */
+  }
+
+  function bind(){
+    var x = $('bizX'), ok = $('bizOk'), later = $('bizLater');
+    if(x) x.addEventListener('click', function(){ close('session'); });
+    if(ok) ok.addEventListener('click', function(){ close('session'); });
+    if(later) later.addEventListener('click', function(){ close('today'); });
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-biz-open]'), function(b){
+      b.addEventListener('click', function(){
+        if(!pop) return;
+        decided = true;
+        open = true;
+        pop.hidden = false;
+        document.body.style.overflow = 'hidden';
+        if(body) body.scrollTop = 0;
+        setTimeout(function(){ try{ $('bizOk').focus(); }catch(e){} }, 60);
+      });
+    });
+
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && pop && !pop.hidden){ close('session'); }
+    }, true);
+  }
+
+  function boot(){
+    bind();
+    if(board && window.MutationObserver){
+      new MutationObserver(function(){
+        /* 잠금이 풀려 본문이 나타나는 순간 한 번 띄웁니다 */
+        if(!board.hidden) setTimeout(show, 140);
+      }).observe(board, { attributes: true, attributeFilter: ['hidden'] });
     }
   }
 
