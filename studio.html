@@ -1746,10 +1746,11 @@
   }
 
   function counts(rows){
-    var n = { live: 0, urgent: 0 };
+    var n = { live: 0, urgent: 0, always: 0 };
     rows.forEach(function(r){
       if(r.st.key === 'urgent' || r.st.key === 'open') n.live++;
       if(r.st.key === 'urgent') n.urgent++;
+      if(r.st.key === 'always') n.always++;
     });
     return n;
   }
@@ -1763,7 +1764,7 @@
       '<p class="note">등록된 지원사업이 없습니다.</p>';
     var n = counts(rows), sub = $('grantSub');
     if(sub){
-      var t = '지금 신청 가능 ' + n.live + '건';
+      var t = '지금 신청 가능 ' + (n.live + n.always) + '건';
       if(n.urgent) t += ' · 7일 안에 마감 ' + n.urgent + '건';
       t += ' · 마감이 빠른 순서입니다' + (g.updated ? ' (' + g.updated + ' 기준)' : '');
       sub.textContent = t;
