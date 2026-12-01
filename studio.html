@@ -374,6 +374,70 @@
   .wait li{position:relative;padding-left:12px;font-size:11.5px;color:var(--ink2);margin-top:3px}
   .wait li::before{content:"·";position:absolute;left:2px;color:var(--blue);font-weight:900}
 
+  /* ================= 오늘의 회의 안건 ================= */
+  .meet-band{
+    display:flex;align-items:center;gap:9px;margin:0 0 10px;padding:10px 11px;
+    border-radius:16px;border:1px solid #24477f;color:#fff;
+    background:linear-gradient(135deg,#1b3f7a 0%,#122a52 58%,#0c1e3c 100%);
+    box-shadow:0 14px 30px -22px rgba(10,23,48,.9);
+  }
+  .mb-main{
+    flex:1;min-width:0;display:flex;align-items:center;gap:9px;
+    background:none;border:0;padding:0;text-align:left;color:#fff;
+  }
+  .mb-ico{
+    width:36px;height:36px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;
+    font-size:18px;line-height:1;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);
+  }
+  .mb-txt{min-width:0;display:block}
+  .mb-txt b{display:block;font-size:12.5px;font-weight:900;letter-spacing:-.02em;line-height:1.35;word-break:keep-all}
+  .mb-txt small{display:block;font-size:10px;color:#a8c1e4;margin-top:2px;word-break:keep-all}
+  .mb-form{
+    flex:0 0 auto;display:inline-flex;align-items:center;height:34px;padding:0 11px;border-radius:10px;
+    background:linear-gradient(135deg,#2f7bff,#1657d8);color:#fff;font-size:11.5px;font-weight:900;
+    white-space:nowrap;box-shadow:0 8px 18px -10px rgba(47,123,255,.95);
+  }
+  .mb-form:active{transform:translateY(1px)}
+
+  .meet{
+    margin-bottom:12px;border-radius:var(--r);padding:15px 14px;scroll-margin-top:110px;
+    background:linear-gradient(160deg,#eef5ff 0%,#e3edff 58%,#dbe8ff 100%);
+    border:1px solid #bcd4f7;box-shadow:0 16px 36px -26px rgba(22,87,216,.7);
+  }
+  .meet-hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .meet-badge{
+    flex:0 0 auto;font-size:10.5px;font-weight:900;color:#fff;background:#1657d8;
+    border-radius:999px;padding:3px 10px;white-space:nowrap;letter-spacing:-.01em;
+  }
+  .meet-title{font-size:15px;font-weight:900;letter-spacing:-.03em;line-height:1.4;color:#0e2450;word-break:keep-all}
+  .meet-lead{font-size:12px;color:#2b4674;margin-top:8px;line-height:1.65;word-break:keep-all}
+  .meet-items{display:grid;gap:9px;margin-top:11px}
+  .mi{background:#fff;border:1px solid #d3e2f9;border-radius:13px;padding:11px 12px;box-shadow:0 8px 20px -22px rgba(10,23,48,.7)}
+  .mi-top{display:flex;align-items:flex-start;gap:8px}
+  .mi-no{
+    flex:0 0 auto;min-width:22px;height:22px;border-radius:7px;display:grid;place-items:center;
+    background:#1657d8;color:#fff;font-size:11.5px;font-weight:900;padding:0 4px;
+  }
+  .mi-tt{flex:1;min-width:0;font-size:13px;font-weight:900;letter-spacing:-.02em;line-height:1.45;color:#0e2450;word-break:keep-all}
+  .mi-badge{
+    flex:0 0 auto;font-size:9.5px;font-weight:900;border-radius:999px;padding:2px 8px;
+    white-space:nowrap;background:#fff4e2;color:#a05a00;border:1px solid #ffdca8;margin-top:1px;
+  }
+  .mi-sum{font-size:11.5px;color:#33496e;margin-top:7px;line-height:1.6;word-break:keep-all}
+  .mi ul{margin-top:7px}
+  .mi li{position:relative;padding-left:13px;font-size:11.5px;color:#2b4674;margin-top:4px;line-height:1.55;word-break:keep-all}
+  .mi li::before{content:"·";position:absolute;left:3px;color:#1657d8;font-weight:900}
+  .mi-ask{
+    display:block;margin-top:9px;padding:7px 9px;border-radius:9px;
+    background:#f2f7ff;border:1px dashed #b9d2f4;
+    font-size:11.5px;font-weight:800;color:#13408f;line-height:1.55;word-break:keep-all;
+  }
+  .meet-form{margin-top:12px;padding:12px;border-radius:13px;background:#0e2450;color:#fff}
+  .meet-form b{display:block;font-size:12.5px;font-weight:900;letter-spacing:-.02em}
+  .meet-form p{font-size:11px;color:#a8c1e4;margin-top:5px;line-height:1.6;word-break:keep-all}
+  .meet-form .btn{width:100%;margin-top:10px}
+  .meet-note{font-size:10.5px;color:#4a638c;margin-top:9px;line-height:1.55}
+
   /* 해야 할 일 · 1순위(최우선) 카드 */
   .prio{
     margin-bottom:12px;border-radius:var(--r);padding:15px 14px;
@@ -634,6 +698,15 @@
   <main class="main">
     <!-- ===== 탭 1. 앱 현황 (한 화면 버튼형) ===== -->
     <div class="view" id="view-apps">
+      <!-- 📋 오늘의 회의 안건 띠 — studio-data.js 의 meeting -->
+      <div class="meet-band" id="meetBand" hidden>
+        <button class="mb-main" type="button" id="mbMain">
+          <span class="mb-ico" aria-hidden="true">📋</span>
+          <span class="mb-txt"><b id="mbTitle"></b><small id="mbSub"></small></span>
+        </button>
+        <a class="mb-form" id="mbForm" href="#" target="_blank" rel="noopener">설문 답하기</a>
+      </div>
+
       <section class="quick" aria-label="핵심 메뉴">
         <a class="qb" id="qHome" href="https://lkj7670.github.io/yl-solution/" target="_blank" rel="noopener">
           <span class="qb-i" aria-hidden="true">🌐</span><span class="qb-t">공식<br>홈페이지</span>
@@ -672,6 +745,22 @@
 
     <!-- ===== 탭 2. 해야 할 일 ===== -->
     <div class="view" id="view-tasks" hidden>
+      <!-- 📋 오늘의 회의 안건 — studio-data.js 의 meeting -->
+      <section class="meet" id="meetingSec" aria-label="오늘의 회의 안건" hidden>
+        <div class="meet-hd">
+          <span class="meet-badge" id="meetBadge"></span>
+          <h2 class="meet-title" id="meetTitle"></h2>
+        </div>
+        <p class="meet-lead" id="meetLead"></p>
+        <div class="meet-items" id="meetItems"></div>
+        <div class="meet-form" id="meetForm" hidden>
+          <b id="meetFormTitle"></b>
+          <p id="meetFormDesc"></p>
+          <a class="btn btn-main" id="meetFormBtn" href="#" target="_blank" rel="noopener"></a>
+        </div>
+        <p class="meet-note" id="meetNote"></p>
+      </section>
+
       <section class="prio" id="prioCard" aria-label="1순위 할 일" hidden>
         <div class="prio-head">
           <span class="prio-badge" id="prioBadge">1순위</span>
@@ -1240,6 +1329,7 @@
       if(!isNaN(dt)) $('footData').textContent = '자료 기준 ' + stamp(dt);
     }
 
+    renderMeeting(d.meeting);
     renderTasks(d.tasks);
     renderDocs(d.docs);
     renderIdeas(d.ideas);
@@ -1305,6 +1395,67 @@
   function ownTag(o){
     if(!o) return '';
     return '<span class="task-own o-' + esc(o) + '">' + esc(OWN_LABEL[o] || '') + '</span> ';
+  }
+
+  /* ── 오늘의 회의 안건 ────────────────────────────────────
+     studio-data.js 의 meeting 하나로 '앱 현황' 띠와 '해야 할 일' 맨 위 카드를 함께 그립니다. */
+  function renderMeeting(mt){
+    var band = $('meetBand'), sec = $('meetingSec');
+    if(!band || !sec) return;
+    if(!mt || mt.on === false){
+      band.hidden = true; sec.hidden = true;
+      return;
+    }
+    band.hidden = false; sec.hidden = false;
+
+    /* 띠 */
+    $('mbTitle').textContent = mt.bandText || mt.title || '오늘의 회의 안건';
+    $('mbSub').textContent = mt.bandSub || '';
+    var sv = mt.survey || {};
+    if(sv.url){
+      $('mbForm').href = sv.url;
+      $('mbForm').hidden = false;
+      $('mbForm').textContent = '설문 답하기';
+    }else{
+      $('mbForm').hidden = true;
+    }
+
+    /* 카드 */
+    $('meetBadge').textContent = mt.badge || '오늘의 회의 안건';
+    $('meetTitle').textContent = mt.title || '';
+    $('meetLead').textContent = mt.lead || '';
+
+    var html = '';
+    (mt.items || []).forEach(function(it){
+      var li = '';
+      (it.points || []).forEach(function(p){ li += '<li>' + esc(p) + '</li>'; });
+      html +=
+        '<article class="mi">' +
+          '<div class="mi-top">' +
+            '<span class="mi-no" aria-hidden="true">' + esc(it.no || '·') + '</span>' +
+            '<span class="mi-tt">' + esc((it.icon ? it.icon + ' ' : '') + (it.title || '')) + '</span>' +
+            (it.badge ? '<span class="mi-badge">' + esc(it.badge) + '</span>' : '') +
+          '</div>' +
+          (it.summary ? '<p class="mi-sum">' + esc(it.summary) + '</p>' : '') +
+          (li ? '<ul>' + li + '</ul>' : '') +
+          (it.ask ? '<span class="mi-ask">' + esc(it.ask) + '</span>' : '') +
+        '</article>';
+    });
+    $('meetItems').innerHTML = html;
+
+    var fb = $('meetForm');
+    if(sv.url){
+      fb.hidden = false;
+      $('meetFormTitle').textContent = sv.title || '설문으로 바로 답하기';
+      $('meetFormDesc').textContent = sv.desc || '';
+      $('meetFormDesc').hidden = !sv.desc;
+      $('meetFormBtn').href = sv.url;
+      $('meetFormBtn').textContent = sv.btn || '📝 설문으로 답하기 →';
+    }else{
+      fb.hidden = true;
+    }
+    $('meetNote').textContent = mt.note || '';
+    $('meetNote').hidden = !mt.note;
   }
 
   function renderTasks(tk){
@@ -1550,6 +1701,18 @@
       setTimeout(function(){ lockNow(); }, 900);
     });
   }
+
+  /* 회의 안건 띠를 누르면 '해야 할 일' 탭의 안건 카드로 이동 */
+  (function(){
+    var mb = $('mbMain');
+    if(!mb) return;
+    mb.addEventListener('click', function(){
+      showTab('tasks');
+      var t = $('meetingSec');
+      if(t && t.scrollIntoView){ t.scrollIntoView({behavior:'smooth', block:'start'}); }
+      else { window.scrollTo(0, 0); }
+    });
+  })();
 
   $('btnRefresh').addEventListener('click', refresh);
   $('btnLock').addEventListener('click', function(){ lockNow(); });
