@@ -1561,6 +1561,169 @@
 </script>
 
 <script>
+/* ============================================================
+   🔙 안드로이드 뒤로가기(<) 대응 — 화면 전환을 브라우저 히스토리에 남깁니다
+   ------------------------------------------------------------
+   · 창(문서 보기·설정·팝업·펼친 상세)을 열면 히스토리에 한 칸 쌓고,
+     뒤로가기를 누르면 그 창만 닫히고 보던 탭·화면에 그대로 남습니다.
+   · 탭을 바꾸면 히스토리에 한 칸 쌓고, 뒤로가기는 직전 탭으로 갑니다.
+   · ×·닫기 버튼으로 닫을 때는 history.back() 으로 같은 칸을 되돌려
+     히스토리가 어긋나지 않게 합니다(닫은 화면이 뒤로가기로 되살아나지 않음).
+   · popstate 로 화면을 되돌리는 중에는 다시 pushState 하지 않습니다.
+   ============================================================ */
+(function(){
+  'use strict';
+
+  var S = window.__ylNav = {};
+  var stack = [];          /* 열려 있는 창: [{n:'doc', a:{file,title}}, ...] */
+  var tab = 'apps';
+  var applying = false;    /* popstate 로 화면을 되돌리는 중 — 중복 push 금지 */
+  var pending = 0;         /* UI 닫기로 history.back() 을 부른 횟수 */
+  var queue = [];          /* back 응답을 기다렸다가 실행할 동작 */
+  var openers = {}, closers = {}, setTab = null, ready = false;
+
+  function snap(){
+    return {
+      yls: 1,
+      tab: tab,
+      ov: stack.map(function(o){ return { n: o.n, a: o.a || null }; })
+    };
+  }
+  function find(name){
+    for(var i = 0; i < stack.length; i++) if(stack[i].n === name) return i;
+    return -1;
+  }
+  function hasOv(st, name){
+    var ov = (st && st.ov) || [];
+    for(var i = 0; i < ov.length; i++) if(ov[i] && ov[i].n === name) return true;
+    return false;
+  }
+  function push(){
+    try{ history.pushState(snap(), ''); }catch(e2){}
+  }
+  function later(fn){                    /* back 응답 전에는 순서를 지켜 미룹니다 */
+    if(pending > 0){ queue.push(fn); return true; }
+    return false;
+  }
+  function flush(){
+    if(pending > 0) return;
+    var q = queue; queue = [];
+    for(var i = 0; i < q.length; i++){ try{ q[i](); }catch(e3){} }
+  }
+  function armTimeout(){                 /* popstate 가 오지 않아도 멈추지 않게 */
+    setTimeout(function(){ if(pending > 0){ pending = 0; flush(); } }, 800);
+  }
+
+  function apply(st){
+    applying = true;
+    var i, name;
+
+    /* 1) 지금 열려 있는데 목표에 없는 창 — 위에서부터 닫기 */
+    for(i = stack.length - 1; i >= 0; i--){
+      name = stack[i].n;
+      if(!hasOv(st, name)){
+        stack.splice(i, 1);
+        if(closers[name]){ try{ closers[name](); }catch(e4){} }
+      }
+    }
+    /* 2) 목표에는 있는데 닫혀 있는 창 — 열기 */
+    var ov = st.ov || [];
+    for(i = 0; i < ov.length; i++){
+      var o = ov[i];
+      if(!o || !o.n) continue;
+      if(find(o.n) === -1){
+        stack.push({ n: o.n, a: o.a || null });
+        if(openers[o.n]){ try{ openers[o.n](o.a || null); }catch(e5){} }
+      }
+    }
+    /* 3) 탭 */
+    var t = st.tab || 'apps';
+    if(t !== tab){ tab = t; if(setTab){ try{ setTab(t, true); }catch(e6){} } }
+
+    applying = false;
+  }
+
+  function onPop(e){
+    if(pending > 0) pending--;
+    var st = (e.state && e.state.yls === 1) ? e.state : { yls: 1, tab: 'apps', ov: [] };
+    var b = document.getElementById('board');
+    /* 잠금 화면에서는 화면을 건드리지 않습니다(뒤로가기 = 앱 나가기) */
+    if(b && !b.hidden) apply(st);
+    if(pending === 0) flush();
+  }
+
+  S.init = function(applyTab){
+    if(ready) return;
+    ready = true;
+    setTab = applyTab || null;
+    window.addEventListener('popstate', onPop);
+  };
+
+  /* 잠금을 풀어 본문이 처음 보이는 순간 — 지금 화면을 기준점으로 삼습니다 */
+  S.base = function(name){
+    tab = (name === 'tasks' || name === 'docs' || name === 'ideas') ? name : 'apps';
+    stack = []; pending = 0; queue = []; applying = false;
+    try{ history.replaceState(snap(), ''); }catch(e7){}
+  };
+
+  /* 탭 이동(사용자가 눌렀을 때) */
+  S.tab = function(name){
+    name = (name === 'tasks' || name === 'docs' || name === 'ideas') ? name : 'apps';
+    if(applying) return;
+    if(later(function(){ S.tab(name); })) return;
+    if(name === tab) return;
+    tab = name;
+    if(setTab){ try{ setTab(name, false); }catch(e8){} }
+    push();
+  };
+
+  /* 창 열기 — 화면은 이미 그려져 있고 여기서 히스토리만 쌓습니다 */
+  S.open = function(name, args){
+    if(applying) return;
+    if(find(name) !== -1) return;                  /* 이미 열려 있음 */
+    if(later(function(){ S.open(name, args); })) return;
+    stack.push({ n: name, a: args || null });
+    push();
+  };
+
+  /* 창 닫기(×·닫기·배경 누르기) — 화면은 이미 닫혔고 히스토리 칸을 되돌립니다 */
+  S.close = function(name){
+    if(applying) return;
+    var i = find(name);
+    if(i < 0) return;
+    stack.splice(i, 1);
+    var st = history.state;
+    if(st && st.yls === 1 && hasOv(st, name)){
+      pending++;
+      armTimeout();
+      try{ history.back(); }catch(e9){ pending--; }
+    }
+  };
+
+  /* 잠금 — 열린 창을 모두 닫고 기준점으로 되돌립니다 */
+  S.reset = function(){
+    applying = true;
+    for(var i = stack.length - 1; i >= 0; i--){
+      var n = stack[i].n;
+      if(closers[n]){ try{ closers[n](); }catch(e10){} }
+    }
+    stack = []; pending = 0; queue = []; applying = false;
+    try{ history.replaceState(snap(), ''); }catch(e11){}
+  };
+
+  /* 창 하나를 등록: openFn 은 화면 그리기, closeFn 은 화면 감추기(히스토리 손대지 않음) */
+  S.on = function(name, openFn, closeFn){
+    openers[name] = openFn;
+    closers[name] = closeFn;
+  };
+
+  /* 뒤로가기 처리 중인지 / 이 창이 열려 있는지 (toggle 이벤트의 되돌림 방지용) */
+  S.isOpen = function(name){ return find(name) !== -1; };
+  S.isApplying = function(){ return applying; };
+})();
+</script>
+
+<script>
 (function(){
   'use strict';
 
@@ -1579,6 +1742,13 @@
   var board = $('board'), lockScreen = $('lockScreen'), lockCard = $('lockCard');
   var inp = $('pw'), err = $('pwErr'), goBtn = $('pwGo');
   var failCount = 0, blockedUntil = 0;
+
+  /* 🔙 뒤로가기 히스토리 관리(위쪽 스크립트). 없으면 화면만 동작합니다. */
+  var NAV = window.__ylNav || {
+    init: function(){}, base: function(){}, tab: function(){}, open: function(){},
+    close: function(){}, reset: function(){}, on: function(){}, isOpen: function(){ return false; },
+    isApplying: function(){ return false; }
+  };
 
   function ls(key, val){
     try{
@@ -1670,11 +1840,13 @@
     var tb0 = 'apps'; try{ tb0 = sessionStorage.getItem('ylstudio.tab') || 'apps'; }catch(e){}
     if(tb0 !== 'tasks' && tb0 !== 'docs' && tb0 !== 'ideas') tb0 = 'apps';
     showTab(tb0);
+    NAV.base(tb0);
     window.scrollTo(0, 0);
   }
 
   function lockNow(silent){
     try{ sessionStorage.removeItem(SESS_KEY); }catch(e){}
+    NAV.reset();
     board.hidden = true;
     lockScreen.hidden = false;
     inp.value = ''; showErr('');
@@ -2083,21 +2255,48 @@
     $('docNote').textContent = dc.note || '';
   }
 
-  function openDocFile(file, title){
+  /* 문서 창의 iframe — 닫을 때 없애고 다시 만들면, 다녀온 문서가
+     브라우저 뒤로가기 기록에 남지 않아 뒤로가기가 한 번에 먹습니다. */
+  function docFrame(create){
+    var f = $('docFrame');
+    if(f || !create) return f;
+    f = document.createElement('iframe');
+    f.id = 'docFrame';
+    f.title = '문서 내용';
+    f.src = 'about:blank';
+    var bar = document.querySelector('#docModal .docbar');
+    if(bar && bar.parentNode) bar.parentNode.insertBefore(f, bar.nextSibling);
+    else $('docModal').appendChild(f);
+    return f;
+  }
+
+  function paintDoc(file, title){
     if(!file) return;
     $('docTitle').textContent = title || '문서';
-    $('docFrame').src = file + '?v=' + Date.now();
+    var f = docFrame(true);
+    if(f) f.src = file + '?v=' + Date.now();
     $('docModal').hidden = false;
     document.body.style.overflow = 'hidden';
+  }
+  function hideDoc(){
+    $('docModal').hidden = true;
+    var f = docFrame(false);
+    if(f && f.parentNode) f.parentNode.removeChild(f);   /* 프레임 기록까지 지움 */
+    document.body.style.overflow = '';
+  }
+  function openDocFile(file, title){
+    if(!file) return;
+    paintDoc(file, title);
+    NAV.open('doc', { file: file, title: title });   /* 이미 열려 있으면 push 안 함 */
   }
   function openDoc(){
     if(!DOC || !DOC.file) return;
     openDocFile(DOC.file, DOC.title);
   }
   function closeDoc(){
-    $('docModal').hidden = true;
-    $('docFrame').src = 'about:blank';
-    document.body.style.overflow = '';
+    if($('docModal').hidden) return;
+    hideDoc();
+    NAV.close('doc');
   }
 
   /* ── 탭 ───────────────────────────────────────────────── */
@@ -2157,13 +2356,22 @@
   }
 
   /* ── 설정 시트 ───────────────────────────────────────────── */
-  function openSheet(){
+  function paintSheet(){
     $('ovl').hidden = false;
     $('sheet').hidden = false;
     $('pwMsg').textContent = '';
     $('pwNew').value = ''; $('pwNew2').value = '';
   }
-  function closeSheet(){ $('ovl').hidden = true; $('sheet').hidden = true; }
+  function hideSheet(){ $('ovl').hidden = true; $('sheet').hidden = true; }
+  function openSheet(){
+    paintSheet();
+    NAV.open('sheet');
+  }
+  function closeSheet(){
+    if($('sheet').hidden) return;
+    hideSheet();
+    NAV.close('sheet');
+  }
 
   function setMsg(el, msg, ok){
     el.textContent = msg;
@@ -2190,10 +2398,32 @@
     var mb = $('mbMain');
     if(!mb) return;
     mb.addEventListener('click', function(){
-      showTab('tasks');
+      NAV.tab('tasks');
       var t = $('meetingSec');
       if(t && t.scrollIntoView){ t.scrollIntoView({behavior:'smooth', block:'start'}); }
       else { window.scrollTo(0, 0); }
+    });
+  })();
+
+  /* 🔙 뒤로가기 — 창을 닫거나 열 때 히스토리와 화면을 같이 맞춥니다 */
+  NAV.on('doc', function(a){ if(a && a.file) paintDoc(a.file, a.title); }, hideDoc);
+  NAV.on('sheet', paintSheet, hideSheet);
+  NAV.init(showTab);
+
+  /* 🔙 펼친 상세(진행 현황·업무 일지)도 뒤로가기로 접힙니다.
+     toggle 은 나중에 도착하므로, 히스토리가 이미 그 상태면 건더뛰지 않습니다. */
+  (function(){
+    [['det:more', $('moreBox')], ['det:log', $('logBox')]].forEach(function(pair){
+      var name = pair[0], el = pair[1];
+      if(!el) return;
+      NAV.on(name,
+        function(){ if(!el.open) el.open = true; },
+        function(){ if(el.open) el.open = false; }
+      );
+      el.addEventListener('toggle', function(){
+        if(el.open){ if(!NAV.isOpen(name)) NAV.open(name); }
+        else { if(NAV.isOpen(name)) NAV.close(name); }
+      });
     });
   })();
 
@@ -2211,10 +2441,10 @@
 
   /* 탭 · 문서 */
   Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){
-    t.addEventListener('click', function(){ showTab(t.getAttribute('data-tab')); });
+    t.addEventListener('click', function(){ NAV.tab(t.getAttribute('data-tab')); });
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-go-tab]'), function(b){
-    b.addEventListener('click', function(){ showTab(b.getAttribute('data-go-tab')); window.scrollTo(0,0); });
+    b.addEventListener('click', function(){ NAV.tab(b.getAttribute('data-go-tab')); window.scrollTo(0,0); });
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-doc]'), function(b){
     b.addEventListener('click', function(){ openDocFile(b.getAttribute('data-doc'), b.getAttribute('data-title')); });
@@ -2223,7 +2453,9 @@
   $('docClose').addEventListener('click', closeDoc);
   $('docPrint').addEventListener('click', function(){
     try{
-      var w = $('docFrame').contentWindow;
+      var fr = docFrame(false);
+      if(!fr) return;
+      var w = fr.contentWindow;
       w.focus(); w.print();
     }catch(e){}
   });
@@ -2240,6 +2472,7 @@
       var tb = 'apps'; try{ tb = sessionStorage.getItem('ylstudio.tab') || 'apps'; }catch(e){}
       if(tb !== 'tasks' && tb !== 'docs' && tb !== 'ideas') tb = 'apps';
       showTab(tb);
+      NAV.base(tb);
     }else{
       board.hidden = true;
       lockScreen.hidden = false;
@@ -2420,6 +2653,13 @@
   /* ── 팝업 ──────────────────────────────────────────────── */
   var showing = false;
 
+  /* 🔙 뒤로가기 히스토리 관리(위쪽 스크립트). 없으면 화면만 동작합니다. */
+  var NAV = window.__ylNav || {
+    init: function(){}, base: function(){}, tab: function(){}, open: function(){},
+    close: function(){}, reset: function(){}, on: function(){}, isOpen: function(){ return false; },
+    isApplying: function(){ return false; }
+  };
+
   function buildPopup(rows){
     var g = grants() || {};
     var cur = rows.filter(function(r){ return r.st.key !== 'plan'; });
@@ -2439,17 +2679,10 @@
     return html;
   }
 
-  function showPopup(){
-    var g = grants(), box = $('grantPop'), board = $('board');
-    if(showing || !g || !box || !board || board.hidden) return;
-    if(window.__ylBizHold) return;                 /* 🏛️ 2027 공지 팝업이 먼저 — 겹치지 않게 미룸 */
-    if(g.popup && g.popup.on === false) return;
-    var now = new Date();
-    var rows = sorted(now);
-    if(!counts(rows).live) return;                 /* 지금 신청할 게 없으면 띄우지 않음 */
-    if(ls(HIDE_KEY) === ymd(now)) return;          /* 오늘 그만 보기 */
-    if(ss(SESS_KEY) === sig(g)) return;            /* 이번 방문에서 이미 닫음 */
-
+  function paintGrant(){
+    var g = grants(), box = $('grantPop');
+    if(!g || !box) return;
+    var rows = sorted(new Date());
     $('gpTitle').textContent = '💰 ' + ((g.popup && g.popup.title) || '지원사업 신청, 놓치지 말자');
     $('gpLead').textContent = (g.popup && g.popup.lead) ||
       '지금 접수 중인 무상 지원입니다. 마감일이 지나면 그 돈은 그냥 사라집니다.';
@@ -2461,17 +2694,39 @@
     setTimeout(function(){ try{ $('gpClose').focus(); }catch(e){} }, 40);
   }
 
-  function closePopup(mode){
+  function hideGrant(){
     var box = $('grantPop');
     if(!box || box.hidden) return;
     box.hidden = true;
     showing = false;
     document.body.style.overflow = '';
+  }
+
+  function showPopup(){
+    var g = grants(), box = $('grantPop'), board = $('board');
+    if(showing || !g || !box || !board || board.hidden) return;
+    if(window.__ylBizHold) return;                 /* 🏛️ 2027 공지 팝업이 먼저 — 겹치지 않게 미룸 */
+    if(g.popup && g.popup.on === false) return;
+    var now = new Date();
+    var rows = sorted(now);
+    if(!counts(rows).live) return;                 /* 지금 신청할 게 없으면 띄우지 않음 */
+    if(ls(HIDE_KEY) === ymd(now)) return;          /* 오늘 그만 보기 */
+    if(ss(SESS_KEY) === sig(g)) return;            /* 이번 방문에서 이미 닫음 */
+
+    paintGrant();
+    NAV.open('grant');
+  }
+
+  function closePopup(mode){
+    var box = $('grantPop');
+    if(!box || box.hidden) return;
     if(mode === 'session') ss(SESS_KEY, sig());
     if(mode === 'today'){
       ls(HIDE_KEY, ymd(new Date()));
       ss(SESS_KEY, sig());
     }
+    hideGrant();
+    NAV.close('grant');
   }
 
   function bind(){
@@ -2494,6 +2749,7 @@
   /* ── 시작 ──────────────────────────────────────────────── */
   function boot(){
     var board = $('board');
+    NAV.on('grant', paintGrant, hideGrant);
     bind();
     renderGrants();
     window.addEventListener('ylstudio:rendered', function(){ renderGrants(); });
@@ -2550,28 +2806,48 @@
   var pop = $('bizPop'), body = $('bizBody'), board = $('board');
   var open = false, decided = false;
 
+  /* 🔙 뒤로가기 히스토리 관리(위쪽 스크립트). 없으면 화면만 동작합니다. */
+  var NAV = window.__ylNav || {
+    init: function(){}, base: function(){}, tab: function(){}, open: function(){},
+    close: function(){}, reset: function(){}, on: function(){}, isOpen: function(){ return false; },
+    isApplying: function(){ return false; }
+  };
+
   /* 잠금 화면 상태로 시작하면 '지원사업 마감' 팝업을 잠시 잡아 둡니다 */
   window.__ylBizHold = !!(board && board.hidden);
+
+  function paintBiz(){
+    if(!pop) return;
+    open = true;
+    pop.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if(body) body.scrollTop = 0;
+    setTimeout(function(){ try{ $('bizOk').focus(); }catch(e){} }, 60);
+  }
+
+  function hideBiz(){
+    if(!pop || pop.hidden) return;
+    pop.hidden = true; open = false;
+    document.body.style.overflow = '';
+    window.__ylBizHold = false;   /* 이제 다음 방문에는 '지원사업 마감' 팝업이 뜰 수 있음 */
+  }
 
   function show(){
     if(open || !pop || !board || board.hidden) return;
     if(decided) return;
     if(ls(HIDE_KEY) === ymd(new Date())){ window.__ylBizHold = false; return; }
     if(ss(SESS_KEY) === '1'){ window.__ylBizHold = false; return; }
-    decided = true; open = true;
-    pop.hidden = false;
-    document.body.style.overflow = 'hidden';
-    if(body) body.scrollTop = 0;
+    decided = true;
     try{ ss(SESS_KEY, '1'); }catch(e){}
-    setTimeout(function(){ try{ $('bizOk').focus(); }catch(e){} }, 60);
+    paintBiz();
+    NAV.open('biz');
   }
 
   function close(mode){
     if(!pop || pop.hidden) return;
-    pop.hidden = true; open = false;
-    document.body.style.overflow = '';
     if(mode === 'today') ls(HIDE_KEY, ymd(new Date()));
-    window.__ylBizHold = false;   /* 이제 다음 방문에는 '지원사업 마감' 팝업이 뜰 수 있음 */
+    hideBiz();
+    NAV.close('biz');
   }
 
   function bind(){
@@ -2584,11 +2860,8 @@
       b.addEventListener('click', function(){
         if(!pop) return;
         decided = true;
-        open = true;
-        pop.hidden = false;
-        document.body.style.overflow = 'hidden';
-        if(body) body.scrollTop = 0;
-        setTimeout(function(){ try{ $('bizOk').focus(); }catch(e){} }, 60);
+        paintBiz();
+        NAV.open('biz');
       });
     });
 
@@ -2598,6 +2871,7 @@
   }
 
   function boot(){
+    NAV.on('biz', paintBiz, hideBiz);
     bind();
     if(board && window.MutationObserver){
       new MutationObserver(function(){
