@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>디지털 한국어·문화·이동 포털 기획안 · 주식회사 와이엘솔루션</title>
+<meta name="description" content="여행자(방한 외국인)와 정착자(외국인 근로자·유학생)를 한 포털에서 잇는 '한국 입문 포털'의 법적 경계·숨은 함정·포털 구조·새 법인 설계·MVP 범위를 한 장에 정리한 사내 기획안입니다.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{--ink:#0f172a;--ink2:#3d4b60;--ink3:#6b7a90;--line:#e3e9f2;--blue:#1d4ed8;--bg:#f5f8fd;--navy:#0a1730;--green:#0b7a45;--amber:#9a5a00;--red:#b02a2a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;font-size:15px;line-height:1.65;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--blue)}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 60px}
+.top{background:linear-gradient(140deg,#0f2a6b,#1d4ed8 70%,#2563eb);color:#fff;padding:22px 16px 20px;margin-bottom:16px}
+.top-in{max-width:880px;margin:0 auto}
+.top h1{font-size:22px;font-weight:900;letter-spacing:-.03em;margin:0 0 6px}
+.top p{margin:0;font-size:13px;color:#cfe0ff}
+.top .meta{margin-top:10px;font-size:11.5px;color:#9dbdf5;line-height:1.6}
+.topacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.printbtn{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 15px;border-radius:11px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font-size:13.5px;font-weight:900;cursor:pointer;font-family:inherit}
+.sharemsg{margin:10px 0 0;font-size:12px;color:#cfe0ff}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}
+@media(min-width:600px){.toc{grid-template-columns:repeat(4,1fr)}}
+.toc a{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 10px;font-size:12.5px;font-weight:800;color:var(--ink2);text-decoration:none;line-height:1.35}
+.toc a span.n{flex:0 0 auto;width:20px;height:20px;border-radius:6px;background:var(--blue);color:#fff;font-size:11px;font-weight:900;display:grid;place-items:center}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:0 0 14px;box-shadow:0 10px 26px -24px rgba(10,23,48,.6)}
+h2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;font-size:19px;font-weight:900;letter-spacing:-.03em;margin:0 0 6px;line-height:1.35}
+h2 .em{font-size:21px}
+h2 .sub{font-size:11px;font-weight:800;color:var(--blue);background:#eff4ff;border:1px solid #d7e3fb;border-radius:999px;padding:3px 8px;margin-left:auto;white-space:nowrap}
+.lede{font-size:13.5px;color:#475569;margin:0 0 4px}
+.s{border-top:1px solid #eef2f7;padding:13px 0 3px;margin-top:14px}
+.s h3{display:flex;gap:8px;align-items:flex-start;font-size:15px;font-weight:900;margin:0 0 8px;line-height:1.4;letter-spacing:-.02em}
+.n{flex:0 0 auto;width:22px;height:22px;border-radius:7px;background:var(--blue);color:#fff;font-size:11.5px;font-weight:900;display:grid;place-items:center;margin-top:1px}
+ul.dot,ol.dot{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:5px}
+ul.dot li,ol.dot li{position:relative;padding-left:13px;font-size:13.3px;color:#334155}
+ul.dot li::before{content:"·";position:absolute;left:3px;top:-1px;color:#1d4ed8;font-weight:900}
+ol.dot{counter-reset:o}
+ol.dot li{counter-increment:o;padding-left:20px}
+ol.dot li::before{content:counter(o);position:absolute;left:0;top:1px;width:15px;height:15px;border-radius:5px;background:#eef4ff;color:#1d4ed8;font-size:9.5px;font-weight:900;display:grid;place-items:center}
+.ex{margin:8px 0 0;font-size:12.5px;color:#3f4b5f;background:#fffbe9;border:1px dashed #ecd9a4;border-radius:9px;padding:7px 9px;overflow-wrap:anywhere}
+.tip{margin:7px 0 0;font-size:12.5px;color:#0f5132;background:#eefaf2;border:1px solid #cfeedd;border-radius:9px;padding:7px 9px}
+.warn{margin:8px 0 0;font-size:12.5px;color:#8a3b0e;background:#fff4ec;border:1px solid #f7d6bd;border-radius:9px;padding:8px 10px}
+.warn b{color:#7a2d05}
+
+/* ---- 표식 ---- */
+.pill{display:inline-block;font-size:10.5px;font-weight:900;border-radius:999px;padding:1px 7px;margin-right:4px;white-space:nowrap}
+.p-ok{background:#e6f8ee;color:#0b7a45}
+.p-no{background:#fdecec;color:#b02a2a}
+.p-ing{background:#fff2dd;color:#9a5a00}
+.p-q{background:#eef1f6;color:#5d6b80}
+
+/* ---- 표 ---- */
+.tbl{margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:12px}
+.tbl .th,.tbl .tr{display:grid;grid-template-columns:1.7fr 1fr 1.25fr 1.15fr .8fr}
+.tbl .th{background:#eef4ff}
+.tbl .th>span{font-size:10.5px;font-weight:900;color:#1657d8;padding:8px 8px}
+.tbl .tr>span{padding:8px 8px;border-top:1px solid #eef2f7;color:#334155;line-height:1.5}
+.tbl .tr>span.k{font-weight:900;color:var(--navy);background:#fbfcfe}
+.tbl .tr>span b{color:#0b3d91}
+.tbl-4 .th,.tbl-4 .tr{grid-template-columns:1.15fr 1.75fr 1.1fr 1fr}
+.tbl-3 .th,.tbl-3 .tr{grid-template-columns:1.15fr 1.5fr 1.15fr}
+.tbl-5c .th,.tbl-5c .tr{grid-template-columns:1.35fr 1.15fr 1fr .95fr .85fr}
+.tbl-7 .th,.tbl-7 .tr{grid-template-columns:1.6fr .8fr .8fr .8fr .8fr .8fr .8fr}
+@media(max-width:640px){
+  .tbl .th{display:none}
+  .tbl .tr{display:block;padding:10px 12px;border-top:1px solid #eef2f7}
+  .tbl .tr:first-child{border-top:0}
+  .tbl .tr>span{display:block;border-top:0;padding:1px 0}
+  .tbl .tr>span.k{background:none;font-size:13.5px;padding:0 0 4px;line-height:1.45}
+  .tbl .tr>span[data-l]:not(.k)::before{content:attr(data-l) " ";color:#7c8ba1;font-size:10.5px;font-weight:800}
+}
+.tl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:70px 1fr;gap:10px;padding:9px 0;border-top:1px dashed #e2e9f3;font-size:13px}
+.tl li:first-child{border-top:0}
+.tl .t{font-size:10.5px;font-weight:900;color:#1657d8;background:#eef4ff;border-radius:7px;text-align:center;height:22px;line-height:22px;white-space:nowrap;overflow:hidden}
+.tl b{color:var(--navy)}
+.ck{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:5px}
+.ck li{display:flex;gap:8px;align-items:flex-start;font-size:13.2px;background:#f7f9fc;border:1px solid #e8eef6;border-radius:9px;padding:7px 10px;color:#334155}
+.ck .box{flex:0 0 auto;width:15px;height:15px;border:1.6px solid #9db4d6;border-radius:4px;margin-top:2px;background:#fff}
+.ck b{color:#0b3d91}
+.lg{display:grid;grid-template-columns:1fr;gap:7px;margin-top:10px}
+@media(min-width:560px){.lg{grid-template-columns:repeat(3,1fr)}}
+.lg div{background:#f7f9fc;border:1px solid #e8eef6;border-radius:10px;padding:9px 10px;font-size:12px;color:#334155}
+.lg b{display:block;font-size:12.5px;margin-bottom:2px}
+.journey{margin:12px 0 0;background:#0f2244;color:#cfe0ff;border-radius:12px;padding:12px 13px;font-size:11.5px;line-height:1.9;overflow-x:auto;font-family:"SFMono-Regular",Consolas,monospace;white-space:pre}
+.journey b{color:#fff}
+.src{font-size:11.5px;color:#5b6b80;line-height:1.9;overflow-wrap:anywhere}
+.src a{color:#1657d8;text-decoration:none;border-bottom:1px solid #cfe0ff}
+.foot{font-size:11.5px;color:#64748b;text-align:center;padding:16px 0 0;line-height:1.7}
+@media print{
+  body{background:#fff;font-size:10.5pt}
+  .top{background:#fff;color:#000;border-bottom:2px solid #1d4ed8;padding:0 0 12px;margin-bottom:14px}
+  .top p{color:#333}.top .meta{color:#555}.printbtn,.toc,.sharemsg{display:none}
+  .card{box-shadow:none;border:0;border-top:2px solid #1d4ed8;border-radius:0;padding:0 0 12px;margin:0 0 12px}
+  h2{break-after:avoid}
+  .s,.tbl,.tl li,.ck li,.ex,.tip,.warn,.journey{break-inside:avoid}
+  .wrap{padding:0}
+  a{color:#000;text-decoration:none}
+  .tbl{font-size:9pt}
+  .journey{background:#f2f6fc;color:#0f2244}
+  @page{margin:13mm 10mm}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+<h1>🧭 디지털 한국어·문화·이동 포털 기획안</h1>
+<p><b>여행자(방한 외국인) + 정착자(외국인 근로자·유학생)</b>를 한 포털에서 잇는 '한국 입문 포털' 사업의 법적 경계·숨은 함정·구조·법인 설계·MVP 범위를 한 장에 정리했습니다.</p>
+<div class="meta">주식회사 와이엘솔루션 · 새 법인 사업(덕환 님과 함께) · 2026-12-02 정리 · 회사 내부 회의 자료 · 법령 원문·정부 안내·공식 약관 기준 · 인쇄·PDF 저장 가능</div>
+<div class="topacts"><button class="printbtn" type="button" onclick="window.print()">🖨 인쇄 · PDF로 저장</button><button class="printbtn" type="button" id="shareBtn">🔗 주소 공유</button></div>
+<p class="sharemsg" id="shareMsg" hidden>주소를 복사했어요. 카톡·문자에 붙여넣으세요.</p>
+</div></header>
+
+<div class="wrap">
+
+<nav class="toc" aria-label="목차">
+  <a href="#s0"><span class="n">0</span>한눈에 보기</a>
+  <a href="#s1"><span class="n">1</span>법적 경계 3가지</a>
+  <a href="#s2"><span class="n">2</span>숨은 함정</a>
+  <a href="#s3"><span class="n">3</span>포털 구조</a>
+  <a href="#s4"><span class="n">4</span>법인·MVP</a>
+  <a href="#s5"><span class="n">5</span>회의 질문 3개</a>
+  <a href="#ck"><span class="n">✓</span>하면 안 되는 것</a>
+  <a href="#src"><span class="n">📚</span>출처</a>
+</nav>
+
+<!-- ================= 0 ================= -->
+<article class="card" id="s0">
+<h2><span class="em">🧭</span>한눈에 보기 <span class="sub">기획·법적 검토 단계</span></h2>
+<p class="lede">기존 무료 서비스(온라인 세종학당·EPS-EDU·KIIP)는 <b>'과정'</b>을 줍니다. 이 사업은 <b>"한국에 도착한 사람이 오늘 무엇을 해야 하는지"</b>를 주는 포털입니다. 정면으로 경쟁하지 않고, 공공이 못 채우는 틈(도착 72시간·이동 절차·기업 현장·정착자 언어)을 노립니다.</p>
+
+<div class="lg">
+  <div><b><span class="pill p-ing">지금 상태</span></b>기획안·법적 사전 검토만 끝났습니다. 포털·강의 콘텐츠·결제·배포는 <b>하나도 만들지 않았습니다.</b></div>
+  <div><b><span class="pill p-q">소속</span></b>덕환 님과 함께 설립할 <b>새 법인(회사 사업)</b>. 개인 채널·개인 작업실과 섞지 않습니다.</div>
+  <div><b><span class="pill p-ok">한 줄 결론</span></b>성인 외국인 대상 한국어·문화·이동 안내는 <b>'학원' 등록 없이</b> 만들 수 있습니다.</div>
+</div>
+
+<div class="s">
+<h3><span class="n">1</span>한 줄 결론을 세 줄로</h3>
+<ol class="dot">
+  <li><b>학원법은 성인 한국어에 적용되지 않습니다.</b> 학원법상 원격교습은 시행령에서 <b>초·중·고 학교교과</b>를 가르치는 학원으로 한정돼 있습니다. 그래도 <b>'학원'이라는 이름</b>은 빼야 합니다(미등록 학원 운영의 증거가 될 수 있음).</li>
+  <li><b>진짜 규제는 평생교육법입니다.</b> 학습비 + <b>10명 이상 불특정</b> + <b>30시간 이상</b> 원격강의를 팔면 <b>원격평생교육시설 신고</b> 대상이고, 미신고는 <b>500만 원 이하 과태료</b>입니다.</li>
+  <li><b>기업(특정 다수) 계약은 신고 제외</b>입니다. 그 회사 직원만 대상이면 30시간을 넘어도 신고 없이 운영할 수 있어, <b>B2B가 가장 안전하고 빠른 길</b>입니다.</li>
+</ol>
+<p class="tip">💡 만들 수 있는 범위는 넓습니다. 정적 웹 + 음성 + 퀴즈 + 공식 링크 + 다국어 + 기업 모드까지 <b>0원~월 3만 원대</b>로 됩니다. 실시간 1:1 화상·무제한 AI 음성 튜터·대규모 영상 자체 호스팅은 지금은 무리입니다(2장).</p>
+</div>
+
+<div class="s">
+<h3><span class="n">2</span>누구를 위한 포털인가</h3>
+<div class="tbl tbl-4">
+  <div class="th"><span>대상</span><span>규모(2025~2026 확인)</span><span>니즈</span><span>포털에서의 역할</span></div>
+  <div class="tr"><span class="k" data-l="대상">여행자(중국·일본·대만·미국)</span><span data-l="규모">2026년 1~9월 방한 <b>1,711만 명</b></span><span data-l="니즈">7일 생존·이동·문화</span><span data-l="역할">1순위 진입점(무료)</span></div>
+  <div class="tr"><span class="k" data-l="대상">정착 근로자(베트남·중국·네팔 등)</span><span data-l="규모">2025년 등록 외국인 <b>약 160만 명</b></span><span data-l="니즈">90일 정착·직장·급여</span><span data-l="역할">1순위 수익원(B2B)</span></div>
+  <div class="tr"><span class="k" data-l="대상">유학생·결혼이민자</span><span data-l="규모">수십만 명</span><span data-l="니즈">장기 한국어·학교·병원</span><span data-l="역할">2순위 확장</span></div>
+  <div class="tr"><span class="k" data-l="대상">해외 K-컬처 팬</span><span data-l="규모">전 세계</span><span data-l="니즈">문화·언어 맛보기</span><span data-l="역할">무료 유입</span></div>
+  <div class="tr"><span class="k" data-l="대상">외국인 고용 기업(물류·제조·건설)</span><span data-l="규모">거래처·네트워크</span><span data-l="니즈">현장 한국어·안전 교육</span><span data-l="역할"><b>첫 매출</b></span></div>
+</div>
+<p class="tip">🎯 <b>3단 깔때기:</b> ① 여행자로 무료 유입 → ② 정착자로 자연 전환 → ③ 그들이 다니는 회사에 B2B로 판매. 여행자와 정착자는 다른 손님이 아니라 <b>같은 여정의 앞뒤</b>입니다.</p>
+</div>
+
+<div class="s">
+<h3><span class="n">3</span>공공 서비스와 무엇이 다른가</h3>
+<div class="tbl tbl-3">
+  <div class="th"><span>서비스</span><span>강점</span><span>비어 있는 틈</span></div>
+  <div class="tr"><span class="k" data-l="서비스">온라인 세종학당(무료)</span><span data-l="강점">표준 1~6급, 89개국 273개소, 2025년 학습자 23.9만 명</span><span data-l="틈">학기·정원 제한, 수료증 비자용 불가</span></div>
+  <div class="tr"><span class="k" data-l="서비스">EPS-EDU(무료)</span><span data-l="강점">E-9 근로자 17개국 7.2만 명, 산업안전 한국어</span><span data-l="틈">E-9만 가입, 여행·이동·문화 통합 아님</span></div>
+  <div class="tr"><span class="k" data-l="서비스">KIIP 사회통합프로그램(무료)</span><span data-l="강점">100시간, 체류자격·귀화 연계</span><span data-l="틈">오프라인·학기 중심, 대기 있음</span></div>
+  <div class="tr"><span class="k" data-l="서비스">TTMIK·Duolingo·italki</span><span data-l="강점">레슨 양·1:1 원어민</span><span data-l="틈">유료, 영어 중심, 현장 상황 아님</span></div>
+</div>
+<p class="tip">🧩 <b>틈새 4가지:</b> ① 도착 전·직후 72시간(공항·유심·교통카드·첫 식사) ② 이동·절차 시뮬레이터("무엇부터 하지?"를 버튼으로) ③ 기업 현장 맞춤(냉동창고·지게차·급여명세서·안전) ④ 베트남어·네팔어 등 정착자 언어.</p>
+</div>
+</article>
+
+<!-- ================= 1 ================= -->
+<article class="card" id="s1">
+<h2><span class="em">⚖️</span>핵심 법적 경계 3가지 <span class="sub">가장 중요한 장</span></h2>
+<p class="lede">"온라인 한국어 학원은 불법"이라는 말과 "아무 규제 없다"는 말이 모두 틀립니다. 경계는 <b>① 학원법 ② 평생교육법 ③ B2B 예외</b> 세 곳에 있습니다.</p>
+
+<div class="s">
+<h3><span class="n">1</span>학원법 — 성인 한국어는 등록 대상이 아니다</h3>
+<p style="font-size:13.3px;color:#334155;margin:0">학원법 제2조 제1호는 '30일 이상 교습과정'을 학원으로 정의하면서 <b>원격 교습도 포함</b>한다고 씁니다. 이 문장만 보면 온라인 한국어도 학원처럼 읽힙니다. 그러나 <b>학원법 시행령 제2조의2</b>가 범위를 잘라 놓았습니다.</p>
+<p class="ex">"정보통신기술 등을 활용하여 원격으로 교습하는 경우"는 <b>학교교과교습학원(초·중·고 교과)에서 교습하는 경우로 한정한다.</b></p>
+<ul class="dot">
+  <li>성인 외국인에게 한국어를 가르치는 것은 <b>학교교과교습이 아니므로</b> 학원법상 '원격학원' 등록 대상이 아닙니다.</li>
+  <li>법제처·교육부 해석도 온라인 입시학원(학교교육과정)을 학원법이 아니라 <b>평생교육법상 원격평생교육시설</b>로 봅니다. 학교교과가 아닌 성인 한국어는 더욱 학원법 밖입니다.</li>
+  <li><b>단, 오프라인 시설을 열면 달라집니다.</b> 사무실·교실에서 성인에게 30일 이상 <b>대면</b> 교습하면 평생직업교육학원 등록 대상이 될 수 있습니다. 온라인 포털과 오프라인 학원은 <b>따로</b> 검토합니다.</li>
+</ul>
+
+<h3 style="margin-top:14px"><span class="n">!</span>그래도 '학원'이라는 이름은 뺀다</h3>
+<p style="font-size:13.3px;color:#334155;margin:0">학원법에 "무등록자는 '학원' 명칭을 쓸 수 없다"는 <b>독립 조항은 없습니다.</b> 그래도 쓰면 위험한 이유는 세 가지입니다.</p>
+<div class="tbl tbl-3">
+  <div class="th"><span>위험</span><span>내용</span><span>근거</span></div>
+  <div class="tr"><span class="k" data-l="위험">① 미등록 운영의 증거</span><span data-l="내용">유료로 30일 이상 교습하면서 '학원'을 쓰면 교육청이 <b>미등록 학원 운영</b>으로 보고 형사고발·폐쇄할 수 있습니다. 명칭이 정황증거가 됩니다.</span><span data-l="근거">학원법 제22조①1(1년 이하/1천만 원), 제19조(폐쇄·간판 제거)</span></div>
+  <div class="tr"><span class="k" data-l="위험">② 소비자 오인</span><span data-l="내용">"학원"은 등록·관리되는 시설이라는 인상을 줍니다. 실제로 등록하지 않았다면 <b>오인 표시</b> 소지가 있습니다.</span><span data-l="근거">표시광고법 제3조</span></div>
+  <div class="tr"><span class="k" data-l="위험">③ 나중에 등록할 때 충돌</span><span data-l="내용">훗날 실제 학원 등록을 하면 명칭을 "OO학원"으로 바꿔야 하고, 그 전에 쓴 이름은 행정처분·브랜드 혼선을 만듭니다.</span><span data-l="근거">학원법 제15조의2, 시행규칙 제2조</span></div>
+</div>
+<div class="tbl tbl-3" style="margin-top:8px">
+  <div class="th"><span>이름</span><span>예시</span><span>판정</span></div>
+  <div class="tr"><span class="k" data-l="이름">피할 이름</span><span data-l="예시">OO한국어학원, OO어학원, OO학원</span><span data-l="판정"><span class="pill p-no">쓰지 않음</span>미등록 운영의 증거·오인</span></div>
+  <div class="tr"><span class="k" data-l="이름">주의할 이름</span><span data-l="예시">OO학교·OO국제학교·OO대학 / 세종학당·누리세종학당 / TOPIK 공식·한국어능력시험 인증</span><span data-l="판정"><span class="pill p-no">쓰지 않음</span>명칭 규제·지정 브랜드·공식 기관 오인</span></div>
+  <div class="tr"><span class="k" data-l="이름">안전한 이름</span><span data-l="예시">OO스쿨, OO아카데미, OO클래스, OO스튜디오, OO허브, OO클럽, OO패스 / OO한국어, OO코리아, OO입문, OO가이드</span><span data-l="판정"><span class="pill p-ok">가능</span>학원법 명칭 규제 밖 — 상표 검색 후 확정</span></div>
+</div>
+<p class="tip">💡 부제로 <b>"한국어·한국문화·한국생활 안내"</b>를 붙이면 서비스가 무엇인지 오해 없이 전달됩니다. 실제 이름은 <b>키프리스 상표 검색</b> 후에 정합니다.</p>
+</div>
+
+<div class="s">
+<h3><span class="n">2</span>평생교육법 — 유료 30시간 이상이면 신고 대상</h3>
+<p style="font-size:13.3px;color:#334155;margin:0">평생교육법 제33조 제2항·시행령 제48조는 <b>네 요건을 모두</b> 충족할 때 교육감 신고를 요구합니다. 하나라도 빠지면 신고 대상이 아닙니다.</p>
+<div class="tbl tbl-3">
+  <div class="th"><span>요건</span><span>내용</span><span>이 사업에 적용하면</span></div>
+  <div class="tr"><span class="k" data-l="요건">① 불특정 다수</span><span data-l="내용">기업 연수원처럼 <b>특정 다수</b>(그 회사 직원)만 대상이면 제외</span><span data-l="적용"><b>B2B는 제외</b></span></div>
+  <div class="tr"><span class="k" data-l="요건">② 학습비</span><span data-l="내용">사용료·수수료·통신료는 학습비가 아님</span><span data-l="적용"><b>완전 무료는 제외</b></span></div>
+  <div class="tr"><span class="k" data-l="요건">③ 10명 이상</span><span data-l="내용">과정을 10명 이상이 듣는 경우</span><span data-l="적용">유료 공개 코스는 곧 충족</span></div>
+  <div class="tr"><span class="k" data-l="요건">④ 30시간 이상</span><span data-l="내용">교습과정 총 시간. 30시간 이하라도 반복·묶음이면 포함</span><span data-l="적용">레벨 코스(40시간)는 충족</span></div>
+</div>
+<ul class="dot" style="margin-top:9px">
+  <li><b>미신고 제재:</b> 500만 원 이하 과태료(평생교육법 제46조①4). 시행령 기준 1개월 이상 미신고 100만·3개월 200만·6개월 400만 원. 과태료와 함께 <b>폐쇄·운영정지</b> 대상이 될 수 있습니다.</li>
+  <li><b>신고하면 생기는 의무:</b> 평생교육사 1명 이상 배치, 정관에 "평생교육시설 운영" 목적 명시, 운영규칙, 시설·설비(동영상 강의 서버 등)·배치도, <b>학습비 반환규정</b>(시행령 별표3), 변경신고, 연 1회 정보공시, 신고 후 6개월 안에 개업.</li>
+  <li><b>반환규정(1개월 이내 과정):</b> 수업 전 전액 → 1/3 경과 전 2/3 → 1/2 경과 전 1/2 → 1/2 경과 후 없음. 1개월 초과 과정은 달 단위로 계산하고, VOD는 실제 학습한 회차분을 빼고 반환합니다.</li>
+  <li><b>비용·기간:</b> 수수료 0원, 처리 10일. 관할은 <b>원격교육용 메인 서버를 둔 사무소 소재지</b>의 교육지원청입니다.</li>
+</ul>
+<p class="warn">⚠️ <b>실질 기준입니다.</b> 5분짜리 100개를 묶어 "40시간 코스"로 팔면 30시간 이상이고, "이용료"로 이름만 바꿔도 학습비로 보일 수 있습니다. 전자책 1권·5분 영상 1편을 <b>단품</b>으로 팔면 과정이 아니지만, 같은 과정을 묶는 순간 대상이 됩니다. <b>'단품 판매'인지 '과정 판매'인지</b>가 기준입니다.</p>
+</div>
+
+<div class="s">
+<h3><span class="n">3</span>B2B 기업 계약 — 신고 없이 30시간을 넘는 유일한 길</h3>
+<ul class="dot">
+  <li>대상이 <b>그 회사 직원으로 한정</b>되면 '불특정 다수'가 아니어서 30시간이 넘어도 <b>신고 제외</b>입니다.</li>
+  <li>계약서에 ① 대상은 해당 회사 직원으로 한정 ② 외부 공개·일반 판매 금지 ③ 회사 코드는 임직원에게만 발급을 <b>명시</b>합니다.</li>
+  <li>판단이 갈릴 수 있으므로 <b>신고 전 관할 교육지원청에 서면 확인</b>을 받아 두는 것이 안전합니다.</li>
+  <li>회사 코드를 외부에 공개하거나 누구나 가입할 수 있게 하면 순간 <b>'불특정 다수'</b>가 되어 신고 대상이 됩니다.</li>
+</ul>
+<p class="tip">🏢 그래서 순서가 이렇게 됩니다. <b>무료 공개(신고 없음) → B2B 특정 다수(신고 제외) → 필요할 때 원격평생교육시설 신고 → 불특정 유료.</b></p>
+</div>
+
+<div class="s">
+<h3><span class="n">4</span>등록 없이 가능한 범위 — 5단계 사다리</h3>
+<div class="tbl tbl-4">
+  <div class="th"><span>단계</span><span>내용</span><span>평생교육법 신고</span><span>판정</span></div>
+  <div class="tr"><span class="k" data-l="단계">0단계</span><span data-l="내용">완전 무료 공개 콘텐츠(회원가입 없음)</span><span data-l="신고">불필요(학습비 없음)</span><span data-l="판정"><span class="pill p-ok">가장 안전</span></span></div>
+  <div class="tr"><span class="k" data-l="단계">1단계</span><span data-l="내용">무료 + 제휴·광고 수익(클룩·애드센스)</span><span data-l="신고">불필요(학습비 아님)</span><span data-l="판정"><span class="pill p-ok">안전</span></span></div>
+  <div class="tr"><span class="k" data-l="단계">2단계</span><span data-l="내용">30시간 <b>미만</b> 단편 유료 코스(5·10분 단위), PDF 워크북</span><span data-l="신고">원칙적으로 불필요</span><span data-l="판정"><span class="pill p-ing">단편이 실제로 분리돼야</span></span></div>
+  <div class="tr"><span class="k" data-l="단계">3단계</span><span data-l="내용">기업(특정 다수) 직원 대상 30시간+ 코스, 회사가 비용 부담</span><span data-l="신고"><b>불필요(특정 다수)</b></span><span data-l="판정"><span class="pill p-ok">B2B 최적</span></span></div>
+  <div class="tr"><span class="k" data-l="단계">4단계</span><span data-l="내용">불특정 다수 대상 30시간+ 유료 레벨 코스</span><span data-l="신고"><b>필요</b>(원격평생교육시설)</span><span data-l="판정"><span class="pill p-ing">신고 후 운영</span></span></div>
+  <div class="tr"><span class="k" data-l="단계">5단계</span><span data-l="내용">초·중·고 학생 대상 학교교과 원격교습</span><span data-l="신고">평생교육법 제외</span><span data-l="판정"><span class="pill p-no">학원 등록 필요 · 이 사업과 무관</span></span></div>
+</div>
+</div>
+</article>
+
+<!-- ================= 2 ================= -->
+<article class="card" id="s2">
+<h2><span class="em">🕳️</span>숨은 함정 &amp; 기술 제약 <span class="sub">돈보다 먼저 걸리는 것</span></h2>
+<p class="lede">법만 피하면 되는 게 아닙니다. 호스팅 약관·결제 가입·교재 라이선스·AI 고지에서 각각 발목이 잡힙니다. <b>전부 "미리 알면 피할 수 있는" 것</b>입니다.</p>
+<div class="tbl tbl-3">
+  <div class="th"><span>함정</span><span>내용</span><span>대응</span></div>
+  <div class="tr"><span class="k" data-l="함정">GitHub Pages 상업 이용 금지</span><span data-l="내용">약관이 "온라인 사업·이커머스·상업적 SaaS용 무료 호스팅"으로 쓰는 것을 금지합니다. <b>결제·유료 강의·광고를 붙이는 순간</b> 위반입니다.</span><span data-l="대응">수익화 전 <b>Cloudflare Pages</b>(정적 무제한·상업 금지 문구 없음)로 이전. Netlify 대안, Vercel은 조건 확인. 기존 GitHub Pages는 백업·개발용.</span></div>
+  <div class="tr"><span class="k" data-l="함정">Stripe는 한국 사업자 불가</span><span data-l="내용">지원국 51곳에 한국이 없습니다. 미국 법인을 만들어 우회하는 것은 권하지 않습니다(유지비 &gt; 수수료 절감).</span><span data-l="대응">국내 고객은 <b>토스페이먼츠 등 국내 PG</b>, 해외 고객은 <b>Paddle·Polar·Lemon Squeezy</b>(판매자 대행, 5%+50¢), 보조로 <b>PayPal</b>(4.40%+$0.30).</span></div>
+  <div class="tr"><span class="k" data-l="함정">결제 계정은 사이트가 있어야 열림</span><span data-l="내용">Paddle·Polar·Lemon Squeezy 심사는 ① 운영 중인 HTTPS 사이트 ② 이용약관·환불정책·개인정보처리방침 ③ 상품·가격 페이지를 요구합니다.</span><span data-l="대응">순서는 <b>사이트(무료) → 결제 계정 신청</b>. 결제부터 알아보면 막힙니다.</span></div>
+  <div class="tr"><span class="k" data-l="함정">세종학당 교재는 상업 이용 금지</span><span data-l="내용">공공누리 <b>제4유형</b>(출처표시+비상업+변경금지). 재단도 "교재로 수강료를 받거나 유튜브에 강의 영상을 올리는 것은 불가"라고 명시합니다.</span><span data-l="대응">유료·홍보 목적에 쓰지 않습니다. 자체 집필·자체 녹음으로 갑니다.</span></div>
+  <div class="tr"><span class="k" data-l="함정">국립국어원은 국내만 자유</span><span data-l="내용">교재 PDF·PPT는 <b>제1유형</b>이라 상업 이용·변경이 가능하지만, "국외에서의 활용은 유형과 상관없이 저작권자 허락이 필요"하다고 명시합니다.</span><span data-l="대응">국내 거주 외국인용은 출처 표시 후 활용. <b>해외 거주자용은 이용허락 신청 또는 자체 제작.</b></span></div>
+  <div class="tr"><span class="k" data-l="함정">전자책 유료 판매</span><span data-l="내용">PDF 워크북을 <b>업으로</b> 팔면 출판사 신고(시·군·구, 3일) 대상이고, 발행일 30일 내 <b>국립중앙도서관 납본</b> 의무가 있습니다. 미납본은 정가의 10배 이하 과태료.</span><span data-l="대응">2단계에서 ① 출판사 신고 ② 유통 시 ISBN ③ 납본을 <b>세트</b>로 처리. 무료 PDF는 대상이 아닐 수 있으나 유료화 순간 확인.</span></div>
+  <div class="tr"><span class="k" data-l="함정">AI 튜터는 고지·표시 의무</span><span data-l="내용">AI 기본법 제31조(2026-01-22 시행): 생성형 AI 서비스 제공 시 <b>사전 고지</b>와 결과물 <b>AI 생성 표시</b>. 위반 3천만 원 이하 과태료(최소 1년 계도기간).</span><span data-l="대응">1단계는 AI 없이 <b>사전 녹음 음성 + 정해진 분기(버튼)</b>. AI 튜터는 고지·표시를 갖춘 뒤 3단계 이후.</span></div>
+  <div class="tr"><span class="k" data-l="함정">통신판매업 신고</span><span data-l="내용">온라인 판매는 신고 대상. 직전년도 거래 50회 미만 또는 간이과세자는 신고 면제지만, <b>표시·청약철회·환불·개인정보 의무는 그대로</b>입니다. 미신고 3천만 원 이하 벌금.</span><span data-l="대응">유료화 전 등록면허세 약 12,000원으로 신고. 상호·대표·주소·전화·이메일·신고번호를 사이트에 표시.</span></div>
+  <div class="tr"><span class="k" data-l="함정">저작권 — 링크는 되고 복사는 안 됨</span><span data-l="내용">대법원 2017도19025 전원합의체: 링크 자체는 공중송신권 침해가 아님. 다만 침해를 알면서 영리·계속적으로 링크하면 방조. 임베드·프레이밍은 별도 위험.</span><span data-l="대응">공식 페이지 링크, 임베드는 <b>공식 YouTube 채널 플레이어만</b>. 가사·자막·포스터 이미지는 복사·번역하지 않습니다.</span></div>
+  <div class="tr"><span class="k" data-l="함정">여행업·직업안정법·행정사법</span><span data-l="내용">여행 상품 판매·알선은 관광진흥법(3년 이하/3천만 원), 남의 구인 공고 게시·구직자 이력서 전달은 직업안정법, 비자·서류 대행은 행정사법 위반입니다.</span><span data-l="대응">예약·신청은 <b>공식 링크로만</b>. 클룩 제휴는 광고·추천(알선 아님). 이력서는 받지 않습니다. 병원·보험은 "찾는 방법"만.</span></div>
+  <div class="tr"><span class="k" data-l="함정">표시광고·제휴 고지</span><span data-l="내용">경제적 대가를 받고 추천하면 <b>매 게시물마다</b> 제목 또는 첫 부분에 표시. "소정의 수수료를 받을 수 있음"은 불명확한 표현입니다.</span><span data-l="대응">"판매 금액의 ○%를 수수료로 받습니다"처럼 구체적으로. "공식·정부 인증·1위·합격 보장·100%·자격증" 금지.</span></div>
+  <div class="tr"><span class="k" data-l="함정">국가 간 원격교육 FTA 비고</span><span data-l="내용">교육지원청 평생교육시설 안내에 "국가 간 원격교육은 FTA 체결국만 허용"이라는 비고가 반복해 나옵니다. 조문에는 직접 보이지 않는 <b>행정 기준</b>입니다.</span><span data-l="대응">국내 거주자 대상은 무관. 해외 거주자 유료 30시간+를 열기 전 <b>교육지원청에 서면 질의</b>. 그 전까지는 무료 공개 + 국내 B2B + 단편.</span></div>
+</div>
+<p class="warn">⚠️ <b>가장 먼저 확인할 미확인 사항</b>은 위 FTA 비고의 실제 적용 기준입니다. 그 밖에 ① 평생교육사 채용 비용·근무 형태 ② Paddle·Polar의 한국 판매자 최종 승인 조건 ③ 클룩 제휴의 한국 법인 가입 조건 ④ 세종학당·국립국어원 자료의 해외 이용 허락 절차 ⑤ 부가세 영세율(다운로드 vs 접속형) ⑥ 원어민 감수 비용은 아직 확인되지 않았습니다.</p>
+</article>
+
+<!-- ================= 3 ================= -->
+<article class="card" id="s3">
+<h2><span class="em">🗺️</span>포털 구조 — 하나의 여정 <span class="sub">여행자 7 + 정착자 10</span></h2>
+<p class="lede">여행자와 정착자를 <b>따로 만들면 콘텐츠를 두 번 만듭니다.</b> 같은 카드에 두 깊이를 두고, 한 사람이 여행자에서 정착자로 넘어가게 설계합니다.</p>
+
+<div class="s">
+<h3><span class="n">1</span>첫 화면 — 질문 하나, 로그인 없음</h3>
+<div class="ex">한국에 왜 오셨어요?<br>　[ ✈️ 여행하러 왔어요 ] → 7일 생존 트랙<br>　[ 🏠 일하러·살러 왔어요 ] → 90일 정착 트랙<br>　[ 🎬 한국이 궁금해요 ] → K-컬처·언어 맛보기<br>* 상단 언어 선택 · 하단 "이미 한국에 있어요" → 긴급 카드(병원·경찰·분실·1345)</div>
+<p class="tip">🧭 화면 원칙은 회사 앱들과 같습니다. <b>한 화면에 다 보이는 큰 버튼</b>, 스크롤 최소화, 글씨보다 버튼·아이콘·음성. 로그인 없이 바로 시작.</p>
+</div>
+
+<div class="s">
+<h3><span class="n">2</span>하나의 여정 지도</h3>
+<div class="journey">D-30      D-7       D0        D+7       D+30      D+90      D+365
+ │         │         │         │         │         │         │
+비행기 예약 짐 싸기  입국·공항  첫 7일    정착 시작  생활 안정  일·공부
+ │         │         │         │         │         │         │
+ └─ <b>여행자 트랙</b> ──────┴─ <b>공통 척추</b> ─┴─ <b>정착 트랙</b> ──────────────┘
+                    (30문장 · 한글 60분 · 지도·교통)</div>
+<ul class="dot" style="margin-top:9px">
+  <li><b>공통 척추:</b> "한국어 생존 30문장", "한글 60분", "한국 지도·교통 기초" — 두 트랙이 같은 뼈대를 씁니다.</li>
+  <li><b>연결 버튼:</b> 여행자 카드마다 <b>"여기서 살면?"</b> → 정착 트랙의 같은 상황 심화 카드. 정착자 카드마다 <b>"주말엔 어디 가지?"</b> → 여행자 트랙의 관광 카드.</li>
+  <li>같은 상황을 <b>두 깊이</b>로: 여행자 3문장 ↔ 정착자 7문장 + 절차. (지하철·병원·집·직장·음식 5개 연결 지점)</li>
+</ul>
+</div>
+
+<div class="s">
+<h3><span class="n">3</span>여행자 트랙 7개 카테고리</h3>
+<div class="tbl tbl-3">
+  <div class="th"><span>카테고리</span><span>카드 예</span><span>공식 연결</span></div>
+  <div class="tr"><span class="k" data-l="카테고리">① 공항·입국</span><span data-l="카드">입국심사, 수하물, 공항철도, 택시</span><span data-l="연결">공항철도 공식, KakaoMap</span></div>
+  <div class="tr"><span class="k" data-l="카테고리">② 교통카드·지하철</span><span data-l="카드">T-money 구매·충전, 환승, 방향 읽기</span><span data-l="연결">T-money 공식, 서울교통공사</span></div>
+  <div class="tr"><span class="k" data-l="카테고리">③ KTX·시외버스</span><span data-l="카드">예매, 좌석, 역 구조</span><span data-l="연결">KORAIL·SRT 공식</span></div>
+  <div class="tr"><span class="k" data-l="카테고리">④ 숙소·체크인</span><span data-l="카드">체크인 문장, 와이파이, 조식</span><span data-l="연결">숙소 제휴(클룩·아고다)</span></div>
+  <div class="tr"><span class="k" data-l="카테고리">⑤ 음식·주문</span><span data-l="카드">메뉴 읽기, 맵기 조절, 포장, 결제</span><span data-l="연결">식당 카드, 시장 가이드</span></div>
+  <div class="tr"><span class="k" data-l="카테고리">⑥ 관광·문화</span><span data-l="카드">궁궐, 박물관, K-pop, 드라마 촬영지</span><span data-l="연결">VisitKorea·공식 YouTube</span></div>
+  <div class="tr"><span class="k" data-l="카테고리">⑦ 응급·병원·분실</span><span data-l="카드">119, 112, 1330, 약국, 분실 신고</span><span data-l="연결">1330 관광통역안내, 1345</span></div>
+</div>
+</div>
+
+<div class="s">
+<h3><span class="n">4</span>정착·근로자 트랙 10개 카테고리</h3>
+<div class="tbl tbl-3">
+  <div class="th"><span>카테고리</span><span>카드 예</span><span>공식 연결</span></div>
+  <div class="tr"><span class="k" data-l="카테고리">① 외국인등록·비자</span><span data-l="카드">90일 내 외국인등록, 체류지 변경, 재입국</span><span data-l="연결">하이코리아, 1345</span></div>
+  <div class="tr"><span class="k" data-l="카테고리">② 휴대폰·인터넷</span><span data-l="카드">선불 유심, 알뜰폰, 와이파이</span><span data-l="연결">통신사 공식</span></div>
+  <div class="tr"><span class="k" data-l="카테고리">③ 은행·송금</span><span data-l="카드">계좌 개설, 해외송금, ATM</span><span data-l="연결">은행 공식, 외환</span></div>
+  <div class="tr"><span class="k" data-l="카테고리">④ 집·월세·공과금</span><span data-l="카드">부동산 앱, 전입신고, 관리비</span><span data-l="연결">정부24, 부동산 앱</span></div>
+  <div class="tr"><span class="k" data-l="카테고리">⑤ 병원·약국·건강보험</span><span data-l="카드">진료 접수, 건강보험, 응급</span><span data-l="연결">국민건강보험, 119</span></div>
+  <div class="tr"><span class="k" data-l="카테고리">⑥ 직장 한국어</span><span data-l="카드">물류·제조·건설·요식 상황별</span><span data-l="연결">자체 카드, 기업 모드</span></div>
+  <div class="tr"><span class="k" data-l="카테고리">⑦ 급여명세서·노동권</span><span data-l="카드">급여명세서 읽기, 최저임금, 1350</span><span data-l="연결">고용노동부, 1350</span></div>
+  <div class="tr"><span class="k" data-l="카테고리">⑧ 세금·연말정산</span><span data-l="카드">홈택스, 소득세, 환급</span><span data-l="연결">홈택스</span></div>
+  <div class="tr"><span class="k" data-l="카테고리">⑨ 학교·아이</span><span data-l="카드">학교 입학, 방과후, 학부모 소통</span><span data-l="연결">교육청, 학교</span></div>
+  <div class="tr"><span class="k" data-l="카테고리">⑩ 이웃·커뮤니티</span><span data-l="카드">인사 예절, 이웃 소음, 모임</span><span data-l="연결">자체 문화 카드</span></div>
+</div>
+</div>
+
+<div class="s">
+<h3><span class="n">5</span>기업 모드 — B2B의 핵심이자 법적 방어선</h3>
+<div class="tbl tbl-3">
+  <div class="th"><span>기능</span><span>내용</span><span>법적 효과</span></div>
+  <div class="tr"><span class="k" data-l="기능">회사 코드 6자리</span><span data-l="내용">직원이 코드를 넣으면 우리 회사 맞춤 카드가 열림</span><span data-l="효과"><b>특정 다수</b> → 평생교육법 신고 제외</span></div>
+  <div class="tr"><span class="k" data-l="기능">직무 카드</span><span data-l="내용">냉동창고·지게차·안전·급여명세서 등 현장 맞춤(사장은 관리자 화면에서 선택)</span><span data-l="효과">현장 밀착 = 공공이 못 들어오는 틈</span></div>
+  <div class="tr"><span class="k" data-l="기능">진도 리포트</span><span data-l="내용">관리자에게 <b>익명 통계</b>만</span><span data-l="효과">개인정보 최소 수집</span></div>
+  <div class="tr"><span class="k" data-l="기능">오프라인(PWA)</span><span data-l="내용">창고 안에서도 열림</span><span data-l="효과">데이터 없이 동작</span></div>
+</div>
+</div>
+
+<div class="s">
+<h3><span class="n">6</span>강의 방식 5+1 비교</h3>
+<div class="tbl tbl-5c">
+  <div class="th"><span>방식</span><span>여행자·정착자</span><span>초기 / 월 유지</span><span>법적 리스크</span><span>판정</span></div>
+  <div class="tr"><span class="k" data-l="방식">1. 상황별 생존 카드<br><small style="color:#7c8ba1">12상황×6장=72장, 듣기·따라하기·퀴즈</small></span><span data-l="적합도">여행자 ◎ / 정착자 ○</span><span data-l="비용">0~20만 / 0원</span><span data-l="리스크">낮음</span><span data-l="판정"><span class="pill p-ok">1단계 핵심</span></span></div>
+  <div class="tr"><span class="k" data-l="방식">2. 숏폼 마이크로 레슨<br><small style="color:#7c8ba1">60~90초 영상 1편 = 표현 1개</small></span><span data-l="적합도">여행자 ○ / 정착자 △</span><span data-l="비용">0~10만 / 0원</span><span data-l="리스크">음악·초상·AI 표시</span><span data-l="판정"><span class="pill p-ing">2단계(유입)</span></span></div>
+  <div class="tr"><span class="k" data-l="방식">3. K-컬처 큐레이션<br><small style="color:#7c8ba1">10테마 × 공식 링크 2~3 + 우리 설명 200자 + 3문장</small></span><span data-l="적합도">여행자 ◎ / 정착자 △</span><span data-l="비용">0원 / 0원</span><span data-l="리스크">링크·임베드</span><span data-l="판정"><span class="pill p-ok">1단계</span></span></div>
+  <div class="tr"><span class="k" data-l="방식">4. 이동·생활 시뮬레이터<br><small style="color:#7c8ba1">분기형 버튼: 공항→유심→교통카드→지하철</small></span><span data-l="적합도">여행자 ◎ / 정착자 ○</span><span data-l="비용">0원 / 0원</span><span data-l="리스크">제휴·지도 약관</span><span data-l="판정"><span class="pill p-ok">1단계 핵심</span></span></div>
+  <div class="tr"><span class="k" data-l="방식">5. 레벨 코스+배지/워크북<br><small style="color:#7c8ba1">레벨 0~3, 레벨 10레슨×60분=10시간</small></span><span data-l="적합도">여행자 △ / 정착자 ◎</span><span data-l="비용">100~300만 / 5~20만</span><span data-l="리스크"><b>평생교육법·통신판매·출판</b></span><span data-l="판정"><span class="pill p-ing">B2B부터</span></span></div>
+  <div class="tr"><span class="k" data-l="방식">6. AI 말하기 코치<br><small style="color:#7c8ba1">역할극, 1일 5분 무료</small></span><span data-l="적합도">여행자 ○ / 정착자 ○</span><span data-l="비용">50~200만 / 30~300만</span><span data-l="리스크">AI법·개인정보·비용</span><span data-l="판정"><span class="pill p-no">3단계 이후</span></span></div>
+</div>
+<p class="tip">💡 6가지 모두 <b>성인 한국어</b>라 학원법 등록 대상이 아닙니다. 실제 리스크는 ① 평생교육법(유료 30시간+ 불특정) ② 저작권(외부 콘텐츠) ③ 표시광고(제휴·과장) ④ AI 기본법(AI 튜터)에서 나옵니다.</p>
+<div class="tbl tbl-3" style="margin-top:10px">
+  <div class="th"><span>단계</span><span>추천 조합</span><span>이유</span></div>
+  <div class="tr"><span class="k" data-l="단계">1단계 (0~3개월)</span><span data-l="조합">방식 1 + 4 + 3</span><span data-l="이유">0원, 법적 리스크 낮음, 여행자·정착자 모두 커버, 제휴 연결</span></div>
+  <div class="tr"><span class="k" data-l="단계">2단계 (3~6개월)</span><span data-l="조합">+ 방식 2</span><span data-l="이유">유입·브랜드. 영상 1편당 표현 1개</span></div>
+  <div class="tr"><span class="k" data-l="단계">3단계 (6~12개월)</span><span data-l="조합">+ 방식 5 (B2B 한정)</span><span data-l="이유">기업 계약으로 수익. 특정 다수 → 신고 제외</span></div>
+  <div class="tr"><span class="k" data-l="단계">4단계 (12개월+)</span><span data-l="조합">+ 방식 5(불특정 유료) + 방식 6</span><span data-l="이유">원격평생교육시설 신고·평생교육사 확보 후 확장</span></div>
+</div>
+</div>
+</article>
+
+<!-- ================= 4 ================= -->
+<article class="card" id="s4">
+<h2><span class="em">🏛️</span>새 법인 설계 &amp; 다국어·MVP <span class="sub">만들기 전에 정할 것</span></h2>
+<p class="lede">정관 목적은 <b>나중 신고의 요건</b>입니다. 처음부터 넓게 넣어 두면 나중에 정관 변경·변경등기를 반복하지 않습니다.</p>
+
+<div class="s">
+<h3><span class="n">1</span>정관 사업목적 — 넣을 것 / 넣지 말 것</h3>
+<div class="tbl tbl-3">
+  <div class="th"><span>사업목적(권장 문구)</span><span>필요한 신고</span><span>비고</span></div>
+  <div class="tr"><span class="k" data-l="사업목적">평생교육시설의 설치·운영 및 평생교육 사업</span><span data-l="신고">원격평생교육시설 신고(교육감)</span><span data-l="비고"><b>반드시 넣을 것</b></span></div>
+  <div class="tr"><span class="k" data-l="사업목적">온라인 교육 콘텐츠·학습 프로그램의 기획·개발·제작·공급</span><span data-l="신고">—</span><span data-l="비고">핵심 사업</span></div>
+  <div class="tr"><span class="k" data-l="사업목적">외국어 교육 및 한국어 교육</span><span data-l="신고">—</span><span data-l="비고">학원 등록 불필요</span></div>
+  <div class="tr"><span class="k" data-l="사업목적">전자출판물·교재·학습자료의 출판 및 판매</span><span data-l="신고">출판사 신고(시·군·구)</span><span data-l="비고">2단계</span></div>
+  <div class="tr"><span class="k" data-l="사업목적">소프트웨어 개발·공급, 웹·앱 개발·운영</span><span data-l="신고">—</span><span data-l="비고">포털·앱</span></div>
+  <div class="tr"><span class="k" data-l="사업목적">데이터베이스·온라인 정보 제공, 인터넷 포털</span><span data-l="신고">—</span><span data-l="비고">정보 서비스</span></div>
+  <div class="tr"><span class="k" data-l="사업목적">전자상거래 및 통신판매업</span><span data-l="신고">통신판매업 신고</span><span data-l="비고">유료화 시</span></div>
+  <div class="tr"><span class="k" data-l="사업목적">광고·마케팅 대행 및 제휴 마케팅</span><span data-l="신고">—</span><span data-l="비고">제휴 수익</span></div>
+  <div class="tr"><span class="k" data-l="사업목적">번역·통역 및 다국어 콘텐츠 제작</span><span data-l="신고">—</span><span data-l="비고">다국어</span></div>
+  <div class="tr"><span class="k" data-l="사업목적">관광정보 제공 및 여행 편의 정보 서비스</span><span data-l="신고">—</span><span data-l="비고"><b>여행업 등록은 별도</b></span></div>
+  <div class="tr"><span class="k" data-l="사업목적">교육·경영 컨설팅</span><span data-l="신고">—</span><span data-l="비고">B2B</span></div>
+</div>
+<p class="warn">🚫 <b>넣지 말 것:</b> 여행업, 직업소개업, 학원, 의료·금융 중개. 전부 별도 허가·등록이 필요합니다. "관광정보 제공"과 "여행업"은 다르니 <b>정보 제공으로 한정</b>하세요.</p>
+</div>
+
+<div class="s">
+<h3><span class="n">2</span>신고·등록 순서</h3>
+<div class="tbl tbl-4">
+  <div class="th"><span>순서</span><span>할 일</span><span>기관·비용</span><span>시점</span></div>
+  <div class="tr"><span class="k" data-l="순서">1</span><span data-l="할 일">법인 설립(발기인·정관·자본금·등기)</span><span data-l="기관">법원·법무사 · 50~100만 원, 1~2주</span><span data-l="시점">지금</span></div>
+  <div class="tr"><span class="k" data-l="순서">2</span><span data-l="할 일">사업자등록(교육·정보통신·전자상거래·출판 업종)</span><span data-l="기관">세무서 · 무료, 3일</span><span data-l="시점">설립 직후</span></div>
+  <div class="tr"><span class="k" data-l="순서">3</span><span data-l="할 일">법인 통장·카드</span><span data-l="기관">은행</span><span data-l="시점">설립 직후</span></div>
+  <div class="tr"><span class="k" data-l="순서">4</span><span data-l="할 일">통신판매업 신고</span><span data-l="기관">시·군·구 · 12,000원</span><span data-l="시점">유료화 전</span></div>
+  <div class="tr"><span class="k" data-l="순서">5</span><span data-l="할 일">출판사 신고(전자책·워크북 판매 시)</span><span data-l="기관">시·군·구 · 3일</span><span data-l="시점">2단계</span></div>
+  <div class="tr"><span class="k" data-l="순서">6</span><span data-l="할 일">평생교육사 1명 채용·배치</span><span data-l="기관">— · 인건비</span><span data-l="시점">6번 전</span></div>
+  <div class="tr"><span class="k" data-l="순서">7</span><span data-l="할 일">원격평생교육시설 신고</span><span data-l="기관">교육지원청 · 0원, 10일</span><span data-l="시점">4단계</span></div>
+  <div class="tr"><span class="k" data-l="순서">8</span><span data-l="할 일">상표 출원(브랜드명)</span><span data-l="기관">특허청 · 3류 약 74만 원</span><span data-l="시점">이름 확정 후</span></div>
+</div>
+<p class="warn">⚠️ 7번 신고 전에 <b>평생교육사(국가자격) 1명</b>을 확보해야 합니다. 이 인건비가 4단계의 <b>가장 큰 진입 장벽</b>입니다.</p>
+<p style="font-size:12.5px;color:#475569;margin:8px 0 0">참고 비용: 등록면허세·공과 10~30만 원 · 도메인 .com 연 1.5만 원 · 호스팅(Cloudflare Pages) 0원 · TTS 10시간 약 2만 원 · 세무 기장 월 10~20만 원 · 평생교육사 월 100~250만 원(추정).</p>
+</div>
+
+<div class="s">
+<h3><span class="n">3</span>1차 다국어 — 데이터로 고른 4개</h3>
+<div class="tbl tbl-3">
+  <div class="th"><span>순위</span><span>근거</span><span>쓰임</span></div>
+  <div class="tr"><span class="k" data-l="순위">1. 영어</span><span data-l="근거">여행자·정착자 공통, 국제 공용어</span><span data-l="쓰임">콘텐츠 원본</span></div>
+  <div class="tr"><span class="k" data-l="순위">2. 중국어 간체</span><span data-l="근거">방한 1위 <b>32.0%</b>(547만), 정착자 2·3위</span><span data-l="쓰임">여행자·정착자</span></div>
+  <div class="tr"><span class="k" data-l="순위">3. 일본어</span><span data-l="근거">방한 2위 <b>18.2%</b>(312만)</span><span data-l="쓰임">여행자</span></div>
+  <div class="tr"><span class="k" data-l="순위">4. 베트남어</span><span data-l="근거">정착자 1위 <b>18.3%</b>(29.4만)</span><span data-l="쓰임">근로자·B2B</span></div>
+</div>
+<p style="font-size:12.5px;color:#475569;margin:8px 0 0">다음 후보: 중국어 번체(대만 10.9%·홍콩 3.2%), 네팔어·우즈베크어·태국어·크메르어·버마어(정착자·B2B 수요). B2B 계약이 들어올 때 추가합니다.</p>
+<p class="tip">🌏 전략: <b>여행자는 영어·중국어·일본어로 유입 → 정착자는 베트남어·중국어로 B2B.</b></p>
+</div>
+
+<div class="s">
+<h3><span class="n">4</span>MVP 7화면 — 0원~월 3만 원 범위</h3>
+<ol class="dot">
+  <li>언어 선택</li>
+  <li>첫 질문(여행 / 정착 / 호기심)</li>
+  <li>여행자 7일 카드 목록</li>
+  <li>카드 상세(듣기 / 따라하기 / 퀴즈)</li>
+  <li>이동 시뮬레이터</li>
+  <li>정착 10카드 목록</li>
+  <li>긴급 카드</li>
+</ol>
+<p style="font-size:13px;color:#334155;margin:8px 0 0">이 7개면 <b>4주</b> 안에 만들 수 있습니다. 기술은 정적 사이트 + JSON 번역 + MP3 + localStorage(진도 저장) + PWA(오프라인). 회원가입 없음.</p>
+<div class="tbl tbl-3" style="margin-top:10px">
+  <div class="th"><span>지금 가능</span><span>방법</span><span>비용</span></div>
+  <div class="tr"><span class="k" data-l="가능">한 화면 버튼식 포털 · 4개 언어 전환</span><span data-l="방법">정적 HTML/CSS/JS + JSON</span><span data-l="비용">0원</span></div>
+  <div class="tr"><span class="k" data-l="가능">음성 듣기·따라하기</span><span data-l="방법">사전 녹음 MP3 또는 Web Speech</span><span data-l="비용">0~2만 원</span></div>
+  <div class="tr"><span class="k" data-l="가능">퀴즈·카드 뒤집기·진도 저장</span><span data-l="방법">JavaScript + localStorage</span><span data-l="비용">0원</span></div>
+  <div class="tr"><span class="k" data-l="가능">오프라인(PWA)·공식 임베드·링크</span><span data-l="방법">Service Worker, iframe, a 태그</span><span data-l="비용">0원</span></div>
+  <div class="tr"><span class="k" data-l="가능">PDF 워크북·기업별 맞춤 카드</span><span data-l="방법">HTML→PDF, 회사 코드 + JSON</span><span data-l="비용">0원</span></div>
+  <div class="tr"><span class="k" data-l="가능">도메인·고품질 음성·번역·이메일</span><span data-l="방법">.com/.kr, Google TTS Chirp3 HD, AI 번역+원어민 감수, Resend</span><span data-l="비용">월 3만 원 이내</span></div>
+</div>
+
+<h3 style="margin-top:14px"><span class="n">!</span>지금은 못 하는 것 (비용·운영 인력)</h3>
+<div class="tbl tbl-3">
+  <div class="th"><span>기능</span><span>왜 어려운가</span><span>대안</span></div>
+  <div class="tr"><span class="k" data-l="기능">실시간 1:1 원어민 화상</span><span data-l="이유">강사 공급·일정·노쇼·정산·계약. 원어민 시급 약 $25</span><span data-l="대안">Preply·italki 제휴. 직접 하려면 강사 10명 확보 후</span></div>
+  <div class="tr"><span class="k" data-l="기능">대규모 동영상 자체 호스팅</span><span data-l="이유">저장·전송 비용</span><span data-l="대안">YouTube unlisted(무료) + 웹 복습. 유료화 시 Stream</span></div>
+  <div class="tr"><span class="k" data-l="기능">무제한 AI 실시간 음성 튜터</span><span data-l="이유">분당 $0.02~0.07. 1,000명×5분/일이면 월 $3,000~10,500</span><span data-l="대안">텍스트 챗봇 또는 1일 5분 제한</span></div>
+  <div class="tr"><span class="k" data-l="기능">24시간 라이브 수업</span><span data-l="이유">강사 인건비</span><span data-l="대안">녹화 + 주 1회 라이브</span></div>
+  <div class="tr"><span class="k" data-l="기능">공식 수료증·비자 인정</span><span data-l="이유">정부 지정·학점 인정 필요. 온라인 세종학당 수료증도 비자용 불가</span><span data-l="대안">"학습 기록·배지"로 표기. 자격증 표현 금지</span></div>
+  <div class="tr"><span class="k" data-l="기능">앱스토어 앱</span><span data-l="이유">구글 $25, 애플 $99/년, 심사·개인정보</span><span data-l="대안">PWA로 시작, 필요 시 래핑</span></div>
+  <div class="tr"><span class="k" data-l="기능">자체 LMS(영상 보호·DRM)</span><span data-l="이유">서버·인증·결제·저작권 보호</span><span data-l="대안">정적 페이지 + 결제 링크</span></div>
+</div>
+</div>
+</article>
+
+<!-- ================= 5 ================= -->
+<article class="card" id="s5">
+<h2><span class="em">❓</span>아직 정하지 않은 것 — 회의 질문 3개 <span class="sub">만들기 전에</span></h2>
+<p class="lede">이 셋이 정해지기 전에는 포털·콘텐츠를 <b>만들지 않는 것</b>이 맞습니다. 나중에 바꾸면 비용과 권리가 함께 흔들립니다.</p>
+
+<div class="s">
+<h3><span class="n">1</span>서비스 이름·새 법인 대표·지분·IP</h3>
+<ul class="dot">
+  <li><b>이름:</b> '학원'을 뺀 이름(스쿨·아카데미·클럽·허브 등) + 부제 "한국어·한국문화·한국생활 안내". 상표 검색(키프리스) 후 확정.</li>
+  <li><b>대표:</b> 누가 대표이사인가 — 대표가 법인 명의 계약·신고·계좌를 쥡니다.</li>
+  <li><b>지분:</b> 두 사람 비율과 제3자 지분.</li>
+  <li><b>IP 귀속:</b> 포털·앱·콘텐츠·상표·디자인이 법인 소유인지. 개인이 만들고 법인에 넘기지 않으면 나중에 분쟁이 됩니다.</li>
+  <li><b>함께 정할 것:</b> 수익 배분(배당 vs 성과급), YL솔루션 기존 앱과의 라이선스 관계, 의사결정 방식(교착 방지), 퇴사 시 지분 정리, 투자·증자 시 희석 방지, 법인 돈 개인 대여 금지.</li>
+</ul>
+</div>
+
+<div class="s">
+<h3><span class="n">2</span>첫 수익을 어디서 낼까</h3>
+<div class="tbl tbl-3">
+  <div class="th"><span>선택지</span><span>장점</span><span>부담</span></div>
+  <div class="tr"><span class="k" data-l="선택지">① B2B 기업 교육</span><span data-l="장점">가장 빠르고 법적 장벽 낮음(특정 다수 → 신고 제외). 덕환 님 인력·물류 네트워크 활용</span><span data-l="부담">고객 1~2곳 의존 위험</span></div>
+  <div class="tr"><span class="k" data-l="선택지">② 여행자 제휴</span><span data-l="장점">무료 트래픽으로 자동 수익(클룩 2~5%, eSIM 건당 1,000~3,000원)</span><span data-l="부담">규모가 작음</span></div>
+  <div class="tr"><span class="k" data-l="선택지">③ 개인 유료 코스</span><span data-l="장점">가격을 올릴 수 있음</span><span data-l="부담">신고·평생교육사·환불·출판 부담</span></div>
+</div>
+<p class="tip">✅ 추천 순서: <b>① → ② → ③</b>. B2B 파일럿(월 30~50만 원/사, 3~5개사면 월 150~250만 원)으로 시작하고, 제휴를 자동 수익으로 깔고, 개인 유료는 신고 준비 후에.</p>
+</div>
+
+<div class="s">
+<h3><span class="n">3</span>첫 언어·첫 트랙</h3>
+<ul class="dot">
+  <li><b>언어:</b> 영어·중국어·일본어·베트남어 중 <b>2개</b>부터.</li>
+  <li><b>트랙:</b> 여행자 7일(유입) 먼저 vs 정착 근로자 90일(수익) 먼저.</li>
+  <li><b>추천:</b> 여행자를 영어·중국어·일본어로 유입 → 정착자를 베트남어·중국어로 B2B.</li>
+</ul>
+<p class="tip">✂️ 곁들여 정할 것: <b>'학원'이라는 단어를 뺄까?</b> — 권고는 <b>뺀다</b>. 이름은 "OO스쿨/아카데미/클럽/허브", 법적 형태는 필요할 때 평생교육시설로.</p>
+</div>
+
+<div class="s">
+<h3><span class="n">✓</span>실행 순서(안) — 결정 후</h3>
+<ul class="tl">
+  <li><span class="t">0. 준비</span><span><b>2주</b> — 새 법인 정관·지분·IP 약정, 이름·상표 검색, 교육지원청 FTA 문의 (50~100만 원)</span></li>
+  <li><span class="t">1. MVP</span><span><b>4~6주</b> — 여행자 7일 카드 30장, 정착자 10카드, K-컬처 3테마, 4개 언어 (약 5만 원)</span></li>
+  <li><span class="t">2. 유입</span><span><b>4주</b> — 숏폼 12편, 클룩·eSIM 제휴, 검색 최적화 (0~10만 원)</span></li>
+  <li><span class="t">3. B2B</span><span><b>8주</b> — 1~3개사 무료/실비 파일럿, 회사 코드, 직무 카드 (0원)</span></li>
+  <li><span class="t">4. 유료화</span><span><b>8주</b> — 통신판매업, Paddle/PayPal, 레벨 1 코스, PDF (약 50만 원)</span></li>
+  <li><span class="t">5. 확장</span><span><b>6개월+</b> — 원격평생교육시설 신고·평생교육사, 레벨 2~3 (인건비)</span></li>
+</ul>
+</div>
+</article>
+
+<!-- ================= 체크리스트 ================= -->
+<article class="card" id="ck">
+<h2><span class="em">🚫</span>지금 하면 안 되는 것 <span class="sub">체크리스트</span></h2>
+<ul class="ck">
+  <li><span class="box"></span><span>서비스 이름에 <b>"학원"</b> 넣기</span></li>
+  <li><span class="box"></span><span><b>"세종학당" "TOPIK 공식" "정부 인증"</b> 표기</span></li>
+  <li><span class="box"></span><span><b>유료 30시간+ 코스</b>를 불특정 다수에게 신고 없이 판매</span></li>
+  <li><span class="box"></span><span><b>K-pop 가사·드라마 클립·공식 이미지</b> 복사·번역</span></li>
+  <li><span class="box"></span><span><b>외국인 취업 알선·비자 대행</b> (직업안정법·행정사법)</span></li>
+  <li><span class="box"></span><span><b>여행 상품 직접 판매·알선</b> (관광진흥법)</span></li>
+  <li><span class="box"></span><span><b>AI 튜터</b>를 고지·표시 없이 제공</span></li>
+  <li><span class="box"></span><span><b>GitHub Pages</b>에 결제·유료 강의 붙이기</span></li>
+  <li><span class="box"></span><span><b>회원가입</b>으로 개인정보를 필요 이상 모으기</span></li>
+  <li><span class="box"></span><span><b>"자격증"</b> 발급 표현 (민간자격 등록 없이)</span></li>
+  <li><span class="box"></span><span><b>"합격 보장" "1위" "100%"</b> 광고</span></li>
+  <li><span class="box"></span><span><b>제휴 수수료</b> 표시 없이 링크 걸기</span></li>
+</ul>
+<p class="warn">⚠️ 이 문서는 회사 내부 회의용 <b>사전 검토</b>이며 법률 자문이 아닙니다. 법령·정부 안내·가격은 바뀌고, 실제 신고·계약 전에는 <b>관할 교육지원청·세무사·변호사 확인</b>이 필요합니다. 확인 기준일은 2026-12-02입니다.</p>
+</article>
+
+<!-- ================= 출처 ================= -->
+<article class="card" id="src">
+<h2><span class="em">📚</span>출처 <span class="sub">법령·정부·공식 약관</span></h2>
+<p class="src">
+· 학원법(2026.10.1 시행, 법률 제21501호) 제2조·제22조: <a href="https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&amp;chrClsCd=010202&amp;efYd=20261001&amp;lsiSeq=285147" target="_blank" rel="noopener">국가법령정보센터</a><br>
+· 학원법 시행령 제2조의2(원격교습 범위): <a href="https://law.go.kr/LSW/lsRvsDocListP.do?chrClsCd=010102&amp;lsId=005397" target="_blank" rel="noopener">법령 원문</a> · <a href="https://goegy.kr/goegy/cm/cntnts/cntntsView.do?cntntsId=2400&amp;mi=20288" target="_blank" rel="noopener">고양교육지원청 원격학원 안내</a><br>
+· 평생교육법 제33조·시행령 제48조(원격평생교육시설): <a href="https://lawplayer.com/kr/article/003751/004800" target="_blank" rel="noopener">조문</a> · <a href="https://www.goept.kr/goept/cm/cntnts/cntntsView.do?cntntsId=2077&amp;mi=10329" target="_blank" rel="noopener">평택교육지원청</a> · <a href="https://dbedu.sen.go.kr/CMS/civilapp/civilapp02/civilapp0204/civilapp020404/index.html" target="_blank" rel="noopener">동부교육지원청</a><br>
+· 평생교육법 제46조(과태료): <a href="https://lawplayer.com/kr/act/000851/section/chapter-9" target="_blank" rel="noopener">조문</a><br>
+· 전자상거래법(2026.7.21 시행): <a href="https://www.law.go.kr/LSW/lsInfoR.do?efYd=20260721&amp;lsiSeq=282793" target="_blank" rel="noopener">법령</a> · 통신판매업 신고 면제 고시(공정위 제2022-4호): <a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000210384" target="_blank" rel="noopener">고시</a><br>
+· 개인정보보호법 제28조의8(국외이전): <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1033215319" target="_blank" rel="noopener">조문</a> · AI 기본법(2026.1.22 시행): <a href="https://www.law.go.kr/LSW/lsInfoR.do?efYd=20260122&amp;lsiSeq=268543" target="_blank" rel="noopener">법령</a><br>
+· 관광진흥법(2026.10.29 시행): <a href="https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1028708785" target="_blank" rel="noopener">법령</a> · 출판문화산업 진흥법: <a href="https://e.kpipa.or.kr/kpec/archives/kpec_lawList.do?board_id=87" target="_blank" rel="noopener">조문</a><br>
+· 저작권: 대법원 2021.9.9. 선고 2017도19025 전원합의체 <a href="https://www.law.go.kr/precInfoP.do?precSeq=234953" target="_blank" rel="noopener">판결</a> · 세종학당 교재 FAQ(공공누리 4유형) · 국립국어원 <a href="https://klp.korean.go.kr/kcenter/teaching/faq.do" target="_blank" rel="noopener">활용 안내(1유형)</a><br>
+· 결제·호스팅: <a href="https://docs.stripe.com/payments/countries/korea" target="_blank" rel="noopener">Stripe 지원국</a> · <a href="https://www.paddle.com/help/start/intro-to-paddle/which-payment-methods-do-you-support" target="_blank" rel="noopener">Paddle 결제수단</a> · <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits" target="_blank" rel="noopener">GitHub Pages 제한·상업 이용 금지</a> · <a href="https://developers.cloudflare.com/pages/platform/limits/" target="_blank" rel="noopener">Cloudflare Pages 제한</a><br>
+· 단가: <a href="https://cloud.google.com/text-to-speech/pricing" target="_blank" rel="noopener">Google Cloud TTS</a> · <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">OpenAI 가격</a><br>
+· 통계: <a href="https://know.tour.go.kr/customer/inOutTourStatRankList.do" target="_blank" rel="noopener">한국관광공사 관광통계</a>(2026년 1~9월 방한 외래객) · <a href="https://www.data.go.kr/data/15100012/fileData.do" target="_blank" rel="noopener">법무부 체류외국인 통계</a>(2025 등록 외국인)<br>
+· 광고·추천: <a href="https://www.ftc.go.kr/www/selectBbsNttView.do?bordCd=6&amp;key=19&amp;nttSn=47554" target="_blank" rel="noopener">공정위 추천·보증 심사지침(2026.6.1)</a> · 경쟁 서비스: EPS-EDU·온라인 세종학당 공식 안내
+</p>
+</article>
+
+<footer class="foot">
+© 주식회사 와이엘솔루션 · YL솔루션 작업장 자료실 · 2026-12-02<br>
+회사 내부 회의 자료입니다. 포털·강의 콘텐츠·결제는 아직 만들지 않았습니다.
+</footer>
+</div>
+
+<script>
+(function(){
+  var b=document.getElementById('shareBtn'),m=document.getElementById('shareMsg');
+  if(!b)return;
+  b.addEventListener('click',function(){
+    var url=location.href.split('?')[0],title='디지털 한국어·문화·이동 포털 기획안';
+    function done(){ if(m){m.hidden=false; setTimeout(function(){m.hidden=true;},4000);} }
+    if(navigator.share){ navigator.share({title:title,url:url}).catch(function(){}); return; }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){ fallback(); });
+      return;
+    }
+    fallback();
+    function fallback(){
+      var t=document.createElement('textarea'); t.value=url; document.body.appendChild(t); t.select();
+      try{document.execCommand('copy');}catch(e){}
+      document.body.removeChild(t); done();
+    }
+  });
+})();
+</script>
+</body>
+</html>
