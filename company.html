@@ -1630,7 +1630,7 @@ function vSet(){
       '<p class="sub" style="margin-bottom:10px">기록은 이 폰(브라우저)에만 있습니다. 폰 교체·캐시 삭제 전에 꼭 백업하세요.</p>'+
       '<div class="row"><button type="button" class="btn primary" style="flex:1" data-act="backup">백업 파일 만들기</button>'+
       '<label class="btn" style="flex:1;position:relative;overflow:hidden">불러오기<input type="file" accept="application/json,.json" id="restoreFile" style="position:absolute;inset:0;opacity:0"></label></div>'+
-      '<p class="sub" style="margin-top:8px">마지막 백업: '+(S.lastBackup?ymdKo(ymd(new Date(S.lastBackup))):'없음')+' · 기록 '+S.recs.length+'건</p></div>'+
+      '<p class="sub" style="margin-top:8px">백업 파일에는 잠금 비밀번호가 들어가지 않습니다.<br>마지막 백업: '+(S.lastBackup?ymdKo(ymd(new Date(S.lastBackup))):'없음')+' · 기록 '+S.recs.length+'건</p></div>'+
     '<div class="card"><div class="card-h"><span class="card-t">앱 정보</span></div>'+
       '<p class="sub">버전 '+APP_VERSION+' · 체험판<br>저장 위치: 이 기기 브라우저 저장소(서버 전송 없음)<br>웹앱은 스크린샷 차단이 불가능합니다. 민감한 화면은 주변을 확인하세요.</p>'+
       '<div class="row" style="margin-top:10px"><a class="btn small" href="./legal/terms.html" style="flex:1;text-decoration:none">이용약관</a><a class="btn small" href="./legal/privacy.html" style="flex:1;text-decoration:none">개인정보처리방침</a></div></div>'+
@@ -1848,7 +1848,9 @@ function startApp(stage,key){
 
 function doBackup(){
   S.lastBackup=Date.now();save();
-  var pack={_app:'장사의비서',_v:APP_VERSION,exportedAt:new Date().toISOString(),data:S};
+  var copy=JSON.parse(JSON.stringify(S));
+  if(copy.settings){copy.settings.pin='';copy.settings.auto=0}
+  var pack={_app:'장사의비서',_v:APP_VERSION,exportedAt:new Date().toISOString(),data:copy};
   try{
     var blob=new Blob([JSON.stringify(pack)],{type:'application/json'});
     var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='장사의비서_백업_'+ymd()+'.json';
