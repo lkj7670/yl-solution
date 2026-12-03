@@ -1097,7 +1097,7 @@ function ddayLabel(n){if(n===0)return '오늘';if(n>0)return 'D-'+n;return 'D+'+
 function fmt(n){n=Math.round(Number(n)||0);return n.toLocaleString('ko-KR')}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function money(n){if(S&&S.settings.mask)return '••••';return fmt(n)+'원'}
-function shortWon(n){if(S&&S.settings.mask)return '••••';var a=Math.abs(n=Math.round(Number(n)||0));if(a>=1e8)return (n/1e8).toFixed(1).replace(/\.0$/,'')+'억';if(a>=1e4){var v=Math.round(n/1e4);return fmt(v)+'만'}return fmt(n)}
+function shortWon(n){if(S&&S.settings.mask)return '••••';n=Math.round(Number(n)||0);var a=Math.abs(n);if(a<1e6)return fmt(n);if(a<1e8){var v=n/1e4;if(Math.abs(v)>=1000)return fmt(Math.round(v))+'만';var r=Math.round(v*10)/10;return (r%1===0?fmt(r):r.toFixed(1))+'만'}return (n/1e8).toFixed(1).replace(/\.0$/,'')+'억'}
 function nm(s){s=String(s||'');if(!s)return '';if(S&&S.settings.mask){return s.slice(0,1)+'○○'}return s}
 function telHref(p){return 'tel:'+String(p||'').replace(/[^0-9+]/g,'')}
 function ph(p){p=String(p||'');if(!p)return '';if(S&&S.settings.mask){var d=p.replace(/[^0-9]/g,'');if(d.length>=7)return d.slice(0,3)+'-****-'+d.slice(-4);return '****'}return p}
