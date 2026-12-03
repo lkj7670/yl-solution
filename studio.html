@@ -817,6 +817,35 @@
   }
   .docband:active{transform:translateY(1px)}
 
+  /* '앱 현황' — 한글 공부방 기획안(검토 중) 바로 열기 카드(보라) */
+  .planband{
+    position:relative;display:block;width:100%;text-align:left;margin:0 0 12px;padding:11px 12px 11px 15px;
+    border-radius:16px;overflow:hidden;border:1.5px solid #cbb9f5;
+    background:linear-gradient(160deg,#fff 0%,#f7f3ff 55%,#efe8ff 100%);
+    box-shadow:0 14px 30px -24px rgba(91,63,214,.55);
+  }
+  .planband::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#a78bfa,#5b3fd6)}
+  .pb-top{display:flex;align-items:flex-start;gap:9px}
+  .pb-ico{
+    flex:0 0 auto;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+    font-size:17px;line-height:1;background:#efe8ff;border:1px solid #d9caff;
+  }
+  .pb-titles{flex:1;min-width:0;display:block}
+  .pb-name{display:block;font-size:14.5px;font-weight:900;letter-spacing:-.03em;color:#241a52;line-height:1.35;word-break:keep-all}
+  .pb-badge{
+    display:inline-block;font-size:9.5px;font-weight:900;color:#7a4a00;background:#ffe6b0;border:1px solid #f3d189;
+    border-radius:999px;padding:2px 7px;margin-left:4px;line-height:1.35;letter-spacing:-.01em;white-space:nowrap;
+  }
+  .pb-sub{display:block;font-size:10.5px;color:#6b5f8f;margin-top:2px;line-height:1.45;word-break:keep-all}
+  .pb-go{
+    flex:0 0 auto;display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:9px;
+    background:#5b3fd6;color:#fff;font-size:10.5px;font-weight:900;white-space:nowrap;margin-top:2px;
+  }
+  .pb-chiprow{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+  .pb-chip{font-size:9.5px;font-weight:900;color:#4b2fa8;background:#fff;border:1px solid #d9caff;border-radius:999px;padding:2px 7px;letter-spacing:-.01em}
+  .planband:active{transform:translateY(1px)}
+  @media(max-width:360px){.pb-go{display:none}}
+
   /* ================= 🎧 오늘의 한 곡 (응원 · 잠깐의 휴식) ================= */
   .song{
     position:relative;overflow:hidden;margin-top:14px;border-radius:18px;color:#fff;
@@ -988,6 +1017,23 @@
           <small>12월 안에 서류 3종 · 업종 변경 · K-Startup — 공고는 1월부터</small>
         </span>
         <span class="bizband-go">다시 보기</span>
+      </button>
+
+      <!-- 📚 한글 공부방 기획안 — 아직 기획·검토 단계임을 배지로 밝히고, 누르면 와작 안에서 바로 엽니다 -->
+      <button class="planband" type="button" data-doc="docs/hangeul-study-plan.html" data-title="📚 한글 공부방 기획안 (검토 중)" aria-label="한글 공부방 기획안 열어 보기 — 기획안 검토 중">
+        <span class="pb-top">
+          <span class="pb-ico" aria-hidden="true">📚</span>
+          <span class="pb-titles">
+            <span class="pb-name">한글 공부방<span class="pb-badge">기획안 · 검토 중</span></span>
+            <span class="pb-sub">외국인에게 한글 한 자부터, 자기 언어로 · 6단계 80시간</span>
+          </span>
+          <span class="pb-go">열어보기</span>
+        </span>
+        <span class="pb-chiprow">
+          <span class="pb-chip">1차 언어 5개</span>
+          <span class="pb-chip">기업(B2B) 1순위</span>
+          <span class="pb-chip">정할 것 3가지</span>
+        </span>
       </button>
 
       <!-- 🎓 한국어·문화 포털 기획안 — 자료실 문서를 와작 안에서 바로 엽니다 -->
@@ -1200,6 +1246,23 @@
 
     <!-- ===== 탭 3. 자료실 ===== -->
     <div class="view" id="view-docs" hidden>
+      <section class="doc-main" aria-label="한글 공부방 기획안 (검토 중)" style="margin-bottom:12px;border-color:#d9caff;background:linear-gradient(180deg,#fff,#faf8ff)">
+        <div class="doc-top">
+          <span class="doc-ico" aria-hidden="true" style="background:linear-gradient(150deg,#f1ecff,#e6ddff);border-color:#d9caff">📚</span>
+          <span style="min-width:0;flex:1">
+            <span class="doc-tt">한글 공부방 기획안 <span class="badge b-soon" style="margin-left:4px">기획안 · 검토 중</span></span>
+            <span class="doc-sub">덕환 님과 함께 볼 회의 자료 · 앱·코드는 아직 만들지 않음</span>
+          </span>
+        </div>
+        <p class="doc-sum">한국에 온 외국인에게 <b>한글 한 자부터 생활 절차까지, 자기 언어로</b> 알려주는 곳입니다. 1차 손님은 동남아·남아시아 성인(근로자·유학생), 1차 언어는 영어·베트남어·인도네시아어·태국어·네팔어 5개, 6단계 80시간 과정입니다. 80시간을 한 상품으로 팔면 교육청 신고 대상이라 <b>단계별로 팔고, 첫 매출은 기업(B2B)</b>에서 내는 구조입니다. 함께 정할 결정 3가지를 카드로 정리했습니다.</p>
+        <div class="chips" style="margin-top:10px"><span class="chip">6단계 80시간</span><span class="chip">1차 언어 5개</span><span class="chip">B2B 1순위</span><span class="chip">결정 3가지</span><span class="chip">2026-12-04</span></div>
+        <div class="doc-acts">
+          <button class="btn btn-main" type="button" data-doc="docs/hangeul-study-plan.html" data-title="📚 한글 공부방 기획안 (검토 중)">📖 바로 읽기</button>
+          <a class="btn btn-ghost" href="docs/hangeul-study-plan.html" target="_blank" rel="noopener">새 창으로</a>
+          <a class="btn btn-ghost" href="docs/hangeul-study-plan.html" download>내려받기</a>
+        </div>
+      </section>
+
       <section class="doc-main" aria-label="디지털 한국어·문화·이동 포털 기획안" style="margin-bottom:12px">
         <div class="doc-top">
           <span class="doc-ico" aria-hidden="true">🎓</span>
