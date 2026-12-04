@@ -2175,7 +2175,7 @@ const STAGES = [
 
     /* 상세 시트 */
     $('#dlListen').addEventListener('click', () => sayJamo(dlChar, 1));
-    $('#dlSlow').addEventListener('click', () => sayJamo(dlChar, 0.65));
+    $('#dlSlow').addEventListener('click', () => sayJamo(dlChar, 0.7));
     $('#dlWordSpeak').addEventListener('click', () => {
       const j = CONSONANTS.concat(VOWELS).find(x => x.ch === dlChar);
       if (j) sayWord(j.word, 0.9);
