@@ -106,7 +106,7 @@ window.STUDIO_DATA = {
 
   shortcuts: [
     { id: "company",   icon: "💼", name: "장사의 비서",        badge: "라이브", tone: "live", url: "https://lkj7670.github.io/yl-solution/company.html" },
-    { id: "hangeul",   icon: "🔤", name: "한글 공부방",        badge: "1·2단계 무료", tone: "live", url: "https://lkj7670.github.io/yl-solution/hangeul/" },
+    { id: "hangeul",   icon: "🔤", name: "한글 공부방",        badge: "1~6단계 무료", tone: "live", url: "https://lkj7670.github.io/yl-solution/hangeul/" },
     { id: "daily-pay", icon: "🧮", name: "일급계산기", badge: "출시 준비", tone: "soon", url: "https://lkj7670.github.io/Dealer-studio/daily-pay.html" },
     { id: "admin",     icon: "📒", name: "입금대장", badge: "출시 준비", tone: "soon", url: "https://lkj7670.github.io/Dealer-studio/daily-pay-admin.html" },
     { id: "haru",      icon: "👵", name: "쉬운비서 하루", badge: "라이브", tone: "live", url: "https://lkj7670.github.io/Dealer-studio/haru/" },
@@ -141,27 +141,30 @@ window.STUDIO_DATA = {
     {
       id: "hangeul",
       icon: "🔤",
-      name: "한글 공부방 (1~2단계)",
+      name: "한글 공부방 (1~6단계)",
       file: "hangeul/index.html",
-      badge: "1·2단계 무료",
+      badge: "1~6단계 무료",
       tone: "live",
-      version: "2026-12-04a",
+      version: "2026-12-04b",
       done: [
-        "1·2단계 공개 — 기본 자음 14자·모음 10자 → 글자 조합",
+        "1~6단계 전체 무료 공개 — 결제·가격표 없는 학습 앱",
+        "1·2단계 — 자음 14자·모음 10자 → 글자 조합, 획순 따라쓰기",
+        "3단계 — 받침 7대표음 · 대표 글자 10개 · 생활 단어 70개 · 편의점·식당 주문 12문장",
+        "4단계 — 조사 4종 비교 · 문장 5형식 · 길 묻기·전화 회화 · 경음화·ㅎ축약 팁",
+        "5단계 — 병원·은행·집·직장·긴급 5상황 필수 문장과 2인 역할극(빈칸 연습)",
+        "6단계 — TOPIK I 문법·단어·면접·이력서 표현과 실전 문제",
         "6개 언어 화면(한국어·영어·베트남어·인도네시아어·태국어·네팔어)",
-        "글자 카드 · 획순 따라쓰기 · 발음 비교(천천히 듣기 0.7배속)",
-        "자음+모음 조합기 · 생활 단어 · 자기소개 · 회화 맛보기",
-        "문제 풀이와 오답노트, 고른 언어·학습 목적 저장"
+        "문제 50문항(단계별·전체) · 오답노트 · 발음 비교(0.7배속)"
       ],
       todo: [
-        "3~6단계 준비 — 받침과 생활 단어부터",
-        "실사용 외국인 피드백 반영"
+        "실사용 외국인 피드백 반영",
+        "6단계 모의고사 문항 확대(현재 10문항)"
       ],
       links: [
         { label: "한글 공부방 열기", url: "https://lkj7670.github.io/yl-solution/hangeul/", primary: true },
         { label: "기획안 보기", url: "docs/hangeul-study-plan.html" }
       ],
-      note: "외국인을 위한 한국어·문화·생활 학습 앱입니다. 1~2단계는 무료로 열려 있고 3~6단계는 준비 중입니다."
+      note: "외국인을 위한 한국어·문화·생활 학습 앱입니다. 1~6단계 전체가 무료로 열려 있고, 결제·가격표가 없습니다(교육청·통신판매업 신고 대상 아님)."
     },
     {
       id: "daily-pay",

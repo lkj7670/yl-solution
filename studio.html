@@ -807,7 +807,7 @@
   }
   .docband:active{transform:translateY(1px)}
 
-  /* '앱 현황' 맨 위 — 한글 공부방 1·2단계 앱 바로 열기 띠(초록) */
+  /* '앱 현황' 맨 위 — 한글 공부방 1~6단계 앱 바로 열기 띠(초록) */
   .appband{
     position:relative;display:flex;align-items:center;gap:9px;width:100%;text-align:left;
     margin:0 0 12px;padding:8px 10px 8px 13px;border-radius:14px;overflow:hidden;
@@ -836,7 +836,7 @@
   }
   .appband:active{transform:translateY(1px)}
 
-  /* '앱 현황' — 한글 공부방 기획안(검토 중) 바로 열기 카드(보라) */
+  /* '앱 현황' — 한글 공부방 기획안(1~6단계 공개 완료) 바로 열기 카드(보라) */
   .planband{
     position:relative;display:block;width:100%;text-align:left;margin:0 0 12px;padding:11px 12px 11px 15px;
     border-radius:16px;overflow:hidden;border:1.5px solid #cbb9f5;
@@ -1037,28 +1037,28 @@
         <span class="bizband-go">다시 보기</span>
       </button>
 
-      <!-- 🔤 한글 공부방 1·2단계 — 방금 공개한 앱을 바로 엽니다(초록) -->
-      <a class="appband" href="./hangeul/" target="_blank" rel="noopener" aria-label="한글 공부방 1·2단계 앱 열기 — 6개 언어 무료">
+      <!-- 🔤 한글 공부방 1~6단계 — 방금 공개한 앱을 바로 엽니다(초록) -->
+      <a class="appband" href="./hangeul/" target="_blank" rel="noopener" aria-label="한글 공부방 1~6단계 앱 열기 — 6개 언어 무료">
         <span class="appband-ico" aria-hidden="true">🔤</span>
         <span class="appband-txt">
-          <b>한글 공부방 1·2단계 공개</b>
-          <small>6개 언어 · 글자 카드·따라쓰기·조합기·퀴즈 — 무료로 열기</small>
+          <b>한글 공부방 1~6단계 전체 공개</b>
+          <small>6개 언어 · 받침·조사·생활 5상황·TOPIK I — 전부 무료로 열기</small>
         </span>
         <span class="appband-go">열기</span>
       </a>
 
-      <!-- 📚 한글 공부방 기획안 — 아직 기획·검토 단계임을 배지로 밝히고, 누르면 와작 안에서 바로 엽니다 -->
-      <button class="planband" type="button" data-doc="docs/hangeul-study-plan.html" data-title="📚 한글 공부방 기획안 (검토 중)" aria-label="한글 공부방 기획안 열어 보기 — 기획안 검토 중">
+      <!-- 📚 한글 공부방 기획안 — 1~6단계 공개 완료 사실을 배지로 밝히고, 누르면 와작 안에서 바로 엽니다 -->
+      <button class="planband" type="button" data-doc="docs/hangeul-study-plan.html" data-title="📚 한글 공부방 기획안 (앱 1~6단계 공개 완료)" aria-label="한글 공부방 기획안 열어 보기 — 앱 1~6단계 공개 완료">
         <span class="pb-top">
           <span class="pb-ico" aria-hidden="true">📚</span>
           <span class="pb-titles">
-            <span class="pb-name">한글 공부방<span class="pb-badge">앱 1·2단계 공개 · 기획안 검토 중</span></span>
-            <span class="pb-sub">외국인에게 한글 한 자부터, 자기 언어로 · 6단계 80시간</span>
+            <span class="pb-name">한글 공부방<span class="pb-badge">앱 1~6단계 전체 무료 공개</span></span>
+            <span class="pb-sub">외국인에게 한글 한 자부터 생활 절차까지, 자기 언어로 · 6단계 80시간</span>
           </span>
           <span class="pb-go">열어보기</span>
         </span>
         <span class="pb-chiprow">
-          <span class="pb-chip" style="color:#8a4a00;border-color:#f0cf92;background:#fff8ea">★ 1순위 · 소개 페이지 수요 테스트</span>
+          <span class="pb-chip" style="color:#0a6e55;border-color:#bfe6d9;background:#eafaf3">✔ 앱 1~6단계 전체 무료 공개</span>
           <span class="pb-chip">1차 언어 5개</span>
           <span class="pb-chip">기업(B2B) 1순위</span>
           <span class="pb-chip">정할 것 3가지</span>
@@ -1270,18 +1270,18 @@
 
     <!-- ===== 탭 3. 자료실 ===== -->
     <div class="view" id="view-docs" hidden>
-      <section class="doc-main" aria-label="한글 공부방 기획안 (검토 중)" style="margin-bottom:12px;border-color:#d9caff;background:linear-gradient(180deg,#fff,#faf8ff)">
+      <section class="doc-main" aria-label="한글 공부방 기획안 (앱 1~6단계 공개 완료)" style="margin-bottom:12px;border-color:#d9caff;background:linear-gradient(180deg,#fff,#faf8ff)">
         <div class="doc-top">
           <span class="doc-ico" aria-hidden="true" style="background:linear-gradient(150deg,#f1ecff,#e6ddff);border-color:#d9caff">📚</span>
           <span style="min-width:0;flex:1">
-            <span class="doc-tt">한글 공부방 기획안 <span class="badge b-soon" style="margin-left:4px">기획안 · 검토 중</span></span>
-            <span class="doc-sub">덕환 님과 함께 볼 회의 자료 · 앱·코드는 아직 만들지 않음</span>
+            <span class="doc-tt">한글 공부방 기획안 <span class="badge b-live" style="margin-left:4px">앱 1~6단계 공개 완료</span></span>
+            <span class="doc-sub">덕환 님과 함께 볼 회의 자료 · 2026-12-04 앱 1~6단계 전체 무료 공개</span>
           </span>
         </div>
-        <p class="doc-sum">한국에 온 외국인에게 <b>한글 한 자부터 생활 절차까지, 자기 언어로</b> 알려주는 곳입니다. 1차 손님은 동남아·남아시아 성인(근로자·유학생), 1차 언어는 영어·베트남어·인도네시아어·태국어·네팔어 5개, 6단계 80시간 과정입니다. <b>1순위는 개발 전에 1장 소개 페이지(랜딩페이지)로 수요부터 확인하는 것</b>이고, 80시간을 한 상품으로 팔면 교육청 신고 대상이라 <b>단계별로 팔고, 첫 매출은 기업(B2B)</b>에서 내는 구조입니다. 함께 정할 결정 3가지를 카드로 정리했습니다.</p>
-        <div class="chips" style="margin-top:10px"><span class="chip">★ 1순위: 소개 페이지 수요 테스트</span><span class="chip">6단계 80시간</span><span class="chip">1차 언어 5개</span><span class="chip">B2B 1순위</span><span class="chip">결정 3가지</span><span class="chip">2026-12-04</span></div>
+        <p class="doc-sum">한국에 온 외국인에게 <b>한글 한 자부터 생활 절차까지, 자기 언어로</b> 알려주는 곳입니다. 1차 손님은 동남아·남아시아 성인(근로자·유학생), 1차 언어는 영어·베트남어·인도네시아어·태국어·네팔어 5개, 6단계 80시간 과정입니다. <b>2026-12-04에 1~6단계 앱을 한 번에 만들어 전부 무료로 공개</b>했습니다. 80시간을 한 상품으로 유료 판매하면 교육청 신고 대상이라, 유료화는 <b>단계별 판매 + 첫 매출은 기업(B2B)</b>로 두는 계획입니다. 지금은 결제·가격표 없이 무료입니다.</p>
+        <div class="chips" style="margin-top:10px"><span class="chip">✔ 1~6단계 전체 무료 공개</span><span class="chip">6단계 80시간</span><span class="chip">1차 언어 5개</span><span class="chip">B2B 1순위</span><span class="chip">결정 3가지</span><span class="chip">2026-12-04</span></div>
         <div class="doc-acts">
-          <button class="btn btn-main" type="button" data-doc="docs/hangeul-study-plan.html" data-title="📚 한글 공부방 기획안 (검토 중)">📖 바로 읽기</button>
+          <button class="btn btn-main" type="button" data-doc="docs/hangeul-study-plan.html" data-title="📚 한글 공부방 기획안 (앱 1~6단계 공개 완료)">📖 바로 읽기</button>
           <a class="btn btn-ghost" href="docs/hangeul-study-plan.html" target="_blank" rel="noopener">새 창으로</a>
           <a class="btn btn-ghost" href="docs/hangeul-study-plan.html" download>내려받기</a>
         </div>
