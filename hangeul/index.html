@@ -1612,11 +1612,20 @@ const STAGES = [
   }
 
   /* ══════════════ 소리 (Web Speech API) ══════════════ */
-  const SAY = {
+  /* 글자 이름 — 화면에는 글자(ㄴ)를 그대로 보여 주고, 소리로는 이름('니은')을 읽어 줍니다.
+     낱자를 소리로 읽으면 '느'처럼 들려 글자를 배우는 사람이 헷갈리므로 이름을 씁니다. */
+  const JAMO_NAME = {
+    'ㄱ': '기역', 'ㄴ': '니은', 'ㄷ': '디귿', 'ㄹ': '리을', 'ㅁ': '미음', 'ㅂ': '비읍', 'ㅅ': '시옷', 'ㅇ': '이응',
+    'ㅈ': '지읒', 'ㅊ': '치읓', 'ㅋ': '키읔', 'ㅌ': '티읕', 'ㅍ': '피읖', 'ㅎ': '히읗',
+    'ㅏ': '아', 'ㅑ': '야', 'ㅓ': '어', 'ㅕ': '여', 'ㅗ': '오', 'ㅛ': '요', 'ㅜ': '우', 'ㅠ': '유', 'ㅡ': '으', 'ㅣ': '이'
+  };
+  /* 소리값 — 소리를 가르치는 자리(1단계 '듣고 알맞은 글자 고르기' 문제)에서만 씁니다. */
+  const JAMO_SOUND = {
     'ㄱ': '그', 'ㄴ': '느', 'ㄷ': '드', 'ㄹ': '르', 'ㅁ': '므', 'ㅂ': '브', 'ㅅ': '스', 'ㅇ': '응',
     'ㅈ': '즈', 'ㅊ': '츠', 'ㅋ': '크', 'ㅌ': '트', 'ㅍ': '프', 'ㅎ': '흐',
     'ㅏ': '아', 'ㅑ': '야', 'ㅓ': '어', 'ㅕ': '여', 'ㅗ': '오', 'ㅛ': '요', 'ㅜ': '우', 'ㅠ': '유', 'ㅡ': '으', 'ㅣ': '이'
   };
+  const isJamo = (s) => typeof s === 'string' && s.length === 1 && !!JAMO_NAME[s];
   let voices = [];
   function loadVoices() {
     try { voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : []; } catch (e) { voices = []; }
@@ -1646,8 +1655,14 @@ const STAGES = [
       if (onend) setTimeout(onend, 300);
     }
   }
-  const sayJamo = (ch, rate) => speak(SAY[ch] || ch, rate);
-  function sayWord(w, rate) { speak(w, rate || 0.9); }
+  /* 낱자 하나면 이름으로, 여러 글자(단어·문장)면 넘어온 문자열을 그대로 읽습니다. */
+  const sayJamo = (ch, rate, onend) => speak(JAMO_NAME[ch] || ch, rate, onend);
+  function sayWord(w, rate, onend) {
+    const t = isJamo(w) ? JAMO_NAME[w] : w;
+    speak(t, rate || 0.9, onend);
+  }
+  /* 소리를 들려주는 자리(듣고 고르기) — 낱자면 소리값, 단어면 단어 그대로 */
+  function saySound(w, rate) { speak(isJamo(w) ? JAMO_SOUND[w] : w, rate || 0.9); }
 
   /* ══════════════ 자모 그리기 ══════════════ */
   function ptsToD(pts) {
@@ -2092,10 +2107,10 @@ const STAGES = [
     return a;
   }
   function playAlternate() {
-    speak(SAY[spkChar] || spkChar, 1, () => {
+    sayWord(spkChar, 1, () => {
       if (!recUrl) return;
       const a = new Audio(recUrl);
-      a.onended = () => setTimeout(() => speak(SAY[spkChar] || spkChar, 1), 350);
+      a.onended = () => setTimeout(() => sayWord(spkChar, 1), 350);
       a.play().catch(() => {});
     });
   }
@@ -2184,8 +2199,8 @@ const STAGES = [
       }).join('');
       $('#qOpts').innerHTML = optsHtml + opts;
       if (q.type === 'listen') {
-        $('#qAudio').addEventListener('click', () => sayWord(q.audio, 0.95));
-        setTimeout(() => sayWord(q.audio, 0.95), 350);
+        $('#qAudio').addEventListener('click', () => saySound(q.audio, 0.95));
+        setTimeout(() => saySound(q.audio, 0.95), 350);
       }
       if (quiz.answered != null) restoreAnswered(q);
     }
@@ -2266,7 +2281,7 @@ const STAGES = [
           else if (q.type === 'listen') { ans = q.opts[q.ans]; prompt = T('qListen'); }
           else if (q.type === 'sound') { ans = q.opts[q.ans]; prompt = q.show + ' — ' + T('qSound'); }
           else { ans = q.opts[q.ans]; prompt = q.ko; }
-          const audioBtn = (q.type === 'listen') ? '<button class="mini" data-say="' + escHtml(q.audio) + '" aria-label="' + escHtml(T('listen')) + '">🔊</button>' : '';
+          const audioBtn = (q.type === 'listen') ? '<button class="mini" data-say-sound="' + escHtml(q.audio) + '" aria-label="' + escHtml(T('listen')) + '">🔊</button>' : '';
           return '<div class="phrase"><div class="pp"><b style="font-size:16px">' + escHtml(prompt) + '</b>' +
             '<div class="tr">' + tf('noteItemRight', { b: escHtml(ans) }) + '</div></div>' +
             audioBtn + '<span class="chip">' + escHtml(tf('stageChip', { n: q.stage })) + '</span></div>';
@@ -2586,6 +2601,9 @@ const STAGES = [
       const say = e.target.closest('[data-say]');
       if (say) { sayWord(say.dataset.say.trim(), 0.9); return; }
 
+      const saySnd = e.target.closest('[data-say-sound]');
+      if (saySnd) { saySound(saySnd.dataset.saySound.trim(), 0.95); return; }
+
       const slow = e.target.closest('[data-say-slow]');
       if (slow) { sayWord(slow.dataset.saySlow.trim(), 0.7); return; }
 
@@ -2727,7 +2745,7 @@ const STAGES = [
     $('#writeNext').addEventListener('click', () => stepWrite(1));
 
     /* 발음 비교 */
-    $('#spkOrig').addEventListener('click', () => speak(SAY[spkChar] || spkChar, 1));
+    $('#spkOrig').addEventListener('click', () => sayWord(spkChar, 1));
     $('#spkRec').addEventListener('click', toggleRecord);
     $('#spkMine').addEventListener('click', playRec);
     $('#spkAlt').addEventListener('click', playAlternate);
