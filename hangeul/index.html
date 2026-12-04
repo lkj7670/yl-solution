@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한글 공부방 · Hangeul Study Room</title>
+<meta name="description" content="외국인을 위한 한국어·한국문화·한국생활 안내. 6개 언어로 배우는 한글 1~2단계 — 글자 카드, 획순 따라쓰기, 발음 비교, 문제와 오답노트. 주식회사 와이엘솔루션.">
+<meta name="theme-color" content="#0E8E6E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="한글 공부방 · Hangeul Study Room">
+<meta property="og:description" content="한국에 온 외국인을 위한 한글 첫걸음. 6개 언어, 글자 카드·따라쓰기·발음 비교·오답노트 무료 공개.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E8E6E'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23ffffff' font-family='sans-serif'%3E%E3%84%B1%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#FFF7EF;
+    --card:#FFFFFF;
+    --ink:#1F2733;
+    --ink-2:#4A5568;
+    --ink-3:#7A8699;
+    --line:#F0E1D2;
+    --line-2:#E6D5C3;
+    --primary:#0E8E6E;
+    --primary-d:#0A6E55;
+    --primary-l:#E6F6F1;
+    --accent:#EF8234;
+    --accent-l:#FFF0E2;
+    --gold:#F7C948;
+    --violet:#6C5CE7;
+    --red:#D94A4A;
+    --green:#1F9D55;
+    --radius:20px;
+    --shadow:0 14px 34px -20px rgba(70,40,10,.42);
+    --font:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans Thai","Noto Sans Devanagari","Noto Sans",system-ui,sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--font);font-size:17px;line-height:1.6;letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(circle at 12% 0%,rgba(247,201,72,.18),transparent 42%),radial-gradient(circle at 92% 8%,rgba(14,142,110,.10),transparent 40%);
+    background-attachment:fixed;
+  }
+  body.play{font-size:19px}
+  img,svg{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+  h1,h2,h3,p,ul{margin:0}
+  ul{padding:0;list-style:none}
+  :focus-visible{outline:3px solid #9CD8C6;outline-offset:2px;border-radius:10px}
+  .app{max-width:760px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:transparent;position:relative}
+  @media(min-width:820px){
+    body{background-color:#F3EADF}
+    .app{background:var(--bg);box-shadow:0 0 0 1px rgba(120,90,50,.10),0 30px 80px -40px rgba(60,40,20,.45);min-height:100vh}
+  }
+  /* ── 상단 바 ── */
+  .appbar{
+    position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;
+    padding:10px 14px;background:rgba(255,247,239,.93);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;flex-direction:column;line-height:1.15;min-width:0;flex:1}
+  .brand-k{font-weight:800;font-size:19px;letter-spacing:-.02em}
+  .brand-s{font-size:11.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+  .langbtn{
+    display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:14px;background:#fff;
+    border:2px solid var(--line);font-weight:800;font-size:14px;box-shadow:0 2px 0 var(--line-2)
+  }
+  .langbtn:active{transform:translateY(1px);box-shadow:none}
+  .iconbtn{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#fff;border:2px solid var(--line);font-size:18px;font-weight:800}
+  /* ── 화면 ── */
+  main{flex:1;padding:16px 16px 96px}
+  .screen{display:none;animation:fade .22s ease}
+  .screen.on{display:block}
+  @keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .block{margin-top:22px}
+  .block>h2{font-size:17px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+  .hint{font-size:13.5px;color:var(--ink-3);line-height:1.5}
+  .chip{display:inline-block;padding:3px 9px;border-radius:99px;background:var(--primary-l);color:var(--primary-d);font-size:12px;font-weight:800}
+  .chip.soon{background:#F1EEE9;color:#8A8074}
+  .chip.free{background:var(--accent-l);color:#B75A16}
+  /* ── 히어로 ── */
+  .hero{text-align:center;padding:18px 4px 6px}
+  .hero-letters{
+    font-size:34px;font-weight:900;letter-spacing:.06em;color:var(--primary);
+    opacity:.9;margin-bottom:10px;line-height:1
+  }
+  .hero-letters span:nth-child(2n){color:var(--accent)}
+  .hero h1{font-size:26px;line-height:1.32;letter-spacing:-.03em;font-weight:900}
+  .hero p{margin-top:8px;color:var(--ink-2);font-size:15px}
+  .hero .badges{display:flex;gap:6px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+  /* ── 언어 선택 ── */
+  .langgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+  .langgrid button{
+    display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--card);border:2px solid var(--line);
+    border-radius:16px;font-weight:700;text-align:left;box-shadow:var(--shadow);transition:border-color .15s,transform .1s
+  }
+  .langgrid button b{display:block;font-size:15.5px;line-height:1.2}
+  .langgrid button small{display:block;color:var(--ink-3);font-size:12px;font-weight:600}
+  .langgrid button .lg{font-size:18px;font-weight:900;color:var(--primary);width:34px;text-align:center}
+  .langgrid button[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-l)}
+  .langgrid button[aria-pressed="true"] .lg{color:var(--primary-d)}
+  /* ── 목적 카드 ── */
+  .purposes{display:grid;gap:9px}
+  .purposes button{
+    display:flex;gap:12px;align-items:flex-start;padding:14px;background:var(--card);border:2px solid var(--line);
+    border-radius:16px;text-align:left;box-shadow:var(--shadow)
+  }
+  .purposes button .em{font-size:24px;line-height:1.1}
+  .purposes button b{display:block;font-size:15.5px}
+  .purposes button small{color:var(--ink-3);font-size:12.5px;font-weight:600;line-height:1.35;display:block;margin-top:2px}
+  .purposes button[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-l)}
+  /* ── 스위치 ── */
+  .row{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+  .row b{font-size:15px}
+  .switch{position:relative;display:inline-block;width:54px;height:32px;flex:0 0 auto}
+  .switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+  .switch span{position:absolute;inset:0;background:#DCD3C8;border-radius:99px;transition:background .18s}
+  .switch span::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;background:#fff;border-radius:50%;transition:transform .18s;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+  .switch input:checked+span{background:var(--primary)}
+  .switch input:checked+span::after{transform:translateX(22px)}
+  /* ── 버튼 ── */
+  .btn-primary,.btn-soft,.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:13px 18px;border-radius:16px;font-weight:800;font-size:16px;width:100%}
+  .btn-primary{background:var(--primary);color:#fff;box-shadow:0 5px 0 var(--primary-d);transition:.12s}
+  .btn-primary:active{transform:translateY(3px);box-shadow:0 2px 0 var(--primary-d)}
+  .btn-primary[disabled]{background:#C6D4CF;box-shadow:0 5px 0 #AEBDB7;color:#fff;opacity:.9}
+  .btn-soft{background:var(--accent-l);color:#B75A16;border:2px solid #F6D6BB}
+  .btn-ghost{background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line-2)}
+  .btn-ghost:active{transform:translateY(2px);box-shadow:0 2px 0 var(--line-2)}
+  .btn-sm{min-height:42px;padding:9px 13px;border-radius:12px;font-size:14px;width:auto}
+  .sticky-cta{position:sticky;bottom:14px;z-index:5;margin-top:18px;padding:8px;background:var(--bg);border-radius:20px;box-shadow:0 -10px 20px -12px rgba(255,247,239,.9)}
+  body.started .sticky-cta{bottom:80px}
+  h1[tabindex="-1"]:focus{outline:none}
+  /* ── 단계 지도 ── */
+  .maphead h1{font-size:23px;font-weight:900;letter-spacing:-.03em}
+  .maphead p{color:var(--ink-3);font-size:14px;margin-top:4px}
+  .stages{display:grid;gap:11px;margin-top:14px}
+  .stage{
+    position:relative;background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)
+  }
+  .stage.open{border-color:#BFE6D9}
+  .stage .st-top{display:flex;align-items:center;gap:10px}
+  .stage .num{width:38px;height:38px;flex:0 0 auto;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:16px;background:#F2ECE4;color:#93826F}
+  .stage.open .num{background:var(--primary);color:#fff}
+  .stage h3{font-size:16.5px;font-weight:800;line-height:1.25}
+  .stage .st-sub{font-size:12.5px;color:var(--ink-3);font-weight:600;line-height:1.4}
+  .stage .st-body{margin-top:9px;font-size:13.5px;color:var(--ink-2)}
+  .stage .st-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .stage .st-tags span{font-size:11.5px;background:#F7F3ED;border-radius:8px;padding:2px 7px;color:var(--ink-2);font-weight:600}
+  .stage .chip{white-space:nowrap;flex:0 0 auto;margin-left:auto}
+  .stage .bar{height:8px;background:#F2EDE6;border-radius:99px;overflow:hidden;margin-top:10px}
+  .stage .bar>i{display:block;height:100%;background:var(--primary);border-radius:99px;width:0;transition:width .4s}
+  .stage .bar-txt{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-3);margin-top:4px;font-weight:700}
+  .stage .st-act{display:flex;gap:8px;margin-top:11px}
+  .stage .st-act .btn-primary,.stage .st-act .btn-ghost{flex:1;min-height:46px;font-size:15px}
+  .stage .st-act .btn-primary{width:auto}
+  /* ── 단계 화면 ── */
+  .lesson-head h1{font-size:22px;font-weight:900;letter-spacing:-.03em;margin-top:6px}
+  .lesson-head p{font-size:13.5px;color:var(--ink-3);margin-top:3px}
+  .seg{display:flex;gap:6px;background:#F3ECE3;padding:5px;border-radius:15px;margin-top:14px}
+  .seg button{flex:1;padding:10px;border-radius:11px;font-weight:800;font-size:14.5px;color:var(--ink-2)}
+  .seg button.on{background:#fff;color:var(--primary-d);box-shadow:0 2px 8px -4px rgba(0,0,0,.25)}
+  .jamo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
+  @media(min-width:560px){.jamo-grid{grid-template-columns:repeat(5,1fr)}}
+  .jcard{
+    background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 4px 9px;text-align:center;
+    box-shadow:0 6px 16px -14px rgba(70,40,10,.5);display:flex;flex-direction:column;align-items:center;gap:2px
+  }
+  .jcard:active{transform:scale(.97)}
+  .jcard svg{width:100%;height:auto;max-width:62px;aspect-ratio:1}
+  .jcard .jk{font-size:12.5px;font-weight:800;color:var(--ink)}
+  .jcard .jr{font-size:11.5px;color:var(--ink-3);font-weight:700}
+  .jcard.done{border-color:var(--primary);background:var(--primary-l)}
+  .jcard.done .jk::after{content:" ✓";color:var(--primary)}
+  /* 따라쓰기 */
+  .trace-wrap{position:relative;width:100%;max-width:420px;margin:14px auto 0;aspect-ratio:1;background:#fff;border:2px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+  .trace-wrap svg,.trace-wrap canvas{position:absolute;inset:0;width:100%;height:100%}
+  #inkCanvas{touch-action:none;cursor:crosshair}
+  .trace-grid{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(180,150,120,.14) 1px,transparent 1px),linear-gradient(to bottom,rgba(180,150,120,.14) 1px,transparent 1px);background-size:25% 25%;pointer-events:none}
+  .trace-controls{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .trace-controls button{flex:1;min-width:96px;min-height:48px;border-radius:14px;background:#fff;border:2px solid var(--line);font-weight:800;font-size:14.5px;box-shadow:0 4px 0 var(--line-2)}
+  .trace-controls button.on{background:var(--primary-l);border-color:var(--primary);color:var(--primary-d)}
+  .trace-controls button:active{transform:translateY(2px);box-shadow:none}
+  .trace-msg{margin-top:12px;text-align:center;font-weight:800;font-size:15px;min-height:24px;color:var(--primary-d)}
+  .trace-msg.warn{color:#B75A16}
+  .nav-row{display:flex;gap:10px;margin-top:14px}
+  .nav-row button{flex:1;min-height:48px;border-radius:14px;background:#fff;border:2px solid var(--line);font-weight:800}
+  /* ── 조합기 ── */
+  .combo-stage{
+    background:var(--card);border:2px solid var(--line);border-radius:24px;padding:16px;text-align:center;box-shadow:var(--shadow);margin-top:14px
+  }
+  .combo-eq{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:900}
+  .combo-eq .part{min-width:64px;height:64px;border-radius:16px;background:#F7F3ED;display:grid;place-items:center;font-size:34px;padding:0 8px}
+  .combo-eq .op{font-size:22px;color:var(--ink-3)}
+  .combo-eq .res{background:var(--primary-l);color:var(--primary-d);border:2px solid #BFE6D9}
+  .combo-eq .res.pulse{animation:pop .35s ease}
+  @keyframes pop{0%{transform:scale(.86)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+  .combo-rom{margin-top:8px;font-size:15px;color:var(--ink-2);font-weight:700}
+  .combo-ex{margin-top:4px;font-size:13.5px;color:var(--ink-3);font-weight:600}
+  .picker{margin-top:14px}
+  .picker h3{font-size:13.5px;font-weight:800;color:var(--ink-2);margin-bottom:7px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips button{min-width:46px;min-height:44px;padding:6px 8px;border-radius:12px;background:#fff;border:2px solid var(--line);font-size:20px;font-weight:800;line-height:1}
+  .chips button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+  .chips.small button{font-size:14px;min-width:auto;padding:6px 10px;font-weight:700;min-height:38px}
+  /* ── 단어·표현 카드 ── */
+  .word-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}
+  .wcard{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;text-align:left;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:3px}
+  .wcard b{font-size:21px;font-weight:800;line-height:1.2}
+  .wcard .wm{font-size:13px;color:var(--ink-2);font-weight:600}
+  .wcard .wr{font-size:11.5px;color:var(--ink-3);font-weight:700;text-transform:none}
+  .wcard .spk{align-self:flex-start;margin-top:4px;font-size:12.5px;font-weight:800;color:var(--primary-d);background:var(--primary-l);border-radius:9px;padding:4px 9px;min-height:0}
+  .phrase-list{display:grid;gap:9px;margin-top:12px}
+  .phrase{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:13px;box-shadow:var(--shadow);display:flex;gap:10px;align-items:flex-start}
+  .phrase .pp{flex:1;min-width:0}
+  .phrase b{font-size:19px;font-weight:800;display:block;line-height:1.35}
+  .phrase .tr{font-size:13.5px;color:var(--ink-2);margin-top:2px}
+  .phrase .spk{flex:0 0 auto;width:44px;height:44px;border-radius:12px;background:var(--primary-l);color:var(--primary-d);font-size:18px;font-weight:800}
+  /* ── 퀴즈 ── */
+  .quiz-card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--shadow);margin-top:14px}
+  .qmeta{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800;color:var(--ink-3)}
+  .qtext{font-size:19px;font-weight:800;margin-top:10px;line-height:1.45}
+  .qmain{font-size:44px;font-weight:900;text-align:center;margin:12px 0 2px;letter-spacing:.02em}
+  .opts{display:grid;gap:8px;margin-top:14px}
+  .opts button{
+    padding:14px;border-radius:14px;background:#fff;border:2px solid var(--line);font-weight:800;font-size:17px;text-align:left;
+    display:flex;align-items:center;gap:10px;min-height:54px
+  }
+  .opts button .k{width:26px;height:26px;flex:0 0 auto;border-radius:8px;background:#F4EFE8;display:grid;place-items:center;font-size:12.5px;color:var(--ink-3)}
+  .opts button.ok{border-color:var(--green);background:#EAF8EF;color:#146C3B}
+  .opts button.no{border-color:var(--red);background:#FDEDED;color:#9B2C2C}
+  .opts button.audio{background:var(--primary);border-color:var(--primary);color:#fff;justify-content:center;font-size:16px;box-shadow:0 4px 0 var(--primary-d)}
+  .opts button.audio:active{transform:translateY(2px);box-shadow:none}
+  .qfeed{margin-top:12px;font-weight:800;font-size:15px;min-height:22px}
+  .qfeed.ok{color:#146C3B}
+  .qfeed.no{color:#9B2C2C}
+  /* ── 회화 ── */
+  .talk-set{margin-top:16px}
+  .talk-set>h3{font-size:15.5px;font-weight:800}
+  .bubble{background:#fff;border:2px solid var(--line);border-radius:16px;padding:11px 13px;box-shadow:var(--shadow);margin-top:8px;display:flex;gap:10px;align-items:flex-start}
+  .bubble .who{font-size:11.5px;font-weight:800;color:var(--primary-d);background:var(--primary-l);border-radius:8px;padding:2px 7px;flex:0 0 auto;margin-top:2px}
+  .bubble .who.b{color:#B75A16;background:var(--accent-l)}
+  .bubble .bt{flex:1;min-width:0}
+  .bubble b{font-size:17px;display:block;line-height:1.4}
+  .bubble span{font-size:13px;color:var(--ink-2);display:block;margin-top:1px}
+  .numbers{display:grid;gap:9px;margin-top:10px}
+  .num-card{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow)}
+  .num-card .tel{font-size:24px;font-weight:900;color:var(--primary-d);letter-spacing:.01em;flex:0 0 auto;min-width:78px}
+  .num-card .nd{flex:1;font-size:13px;color:var(--ink-2);font-weight:600;line-height:1.4}
+  .num-card a.call{font-size:13px;font-weight:800;color:var(--primary-d);background:var(--primary-l);padding:7px 10px;border-radius:10px;flex:0 0 auto}
+  .notice{margin-top:10px;font-size:12.5px;color:var(--ink-3);background:#FBF6EF;border:1px dashed var(--line-2);border-radius:12px;padding:10px}
+  /* ── 하단 탭 ── */
+  .tabbar{
+    position:fixed;bottom:0;left:0;right:0;z-index:50;display:none;
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:rgba(255,252,247,.97);
+    border-top:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)
+  }
+  .tabbar.on{display:flex}
+  .app .tabbar{left:50%;transform:translateX(-50%);max-width:760px;width:100%}
+  .tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;font-size:11px;font-weight:700;color:var(--ink-3);border-radius:12px}
+  .tabbar button .ic{font-size:18px;line-height:1}
+  .tabbar button.on{color:var(--primary-d);background:var(--primary-l)}
+  /* ── 시트(모달) ── */
+  .sheet{position:fixed;inset:0;z-index:80;display:none}
+  .sheet.on{display:block}
+  .sheet .veil{position:absolute;inset:0;background:rgba(30,22,12,.42)}
+  .sheet .panel{
+    position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:760px;max-height:92vh;overflow:auto;
+    background:var(--bg);border-radius:24px 24px 0 0;padding:14px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.2)
+  }
+  @media(min-width:820px){.sheet .panel{bottom:auto;top:50%;transform:translate(-50%,-50%);border-radius:26px;max-height:88vh}}
+  .sheet .grab{width:44px;height:5px;border-radius:99px;background:#DCD1C4;margin:0 auto 12px}
+  .sheet h2{font-size:20px;font-weight:900;letter-spacing:-.02em}
+  .sheet .close{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;background:#F1E9DF;font-weight:900;color:var(--ink-2)}
+  /* 글자 상세 */
+  .detail-letter{text-align:center;margin-top:6px}
+  .detail-letter svg{width:150px;height:150px;margin:0 auto;background:#fff;border:2px solid var(--line);border-radius:24px;padding:10px}
+  .detail-name{font-size:15px;font-weight:800;color:var(--ink-2);margin-top:8px}
+  .detail-big{font-size:15px;color:var(--ink-3);font-weight:600;margin-top:2px}
+  .btn-pair{display:flex;gap:8px;margin-top:14px}
+  .btn-pair button{flex:1;min-height:50px;border-radius:14px;font-weight:800;background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line-2);font-size:14.5px}
+  .btn-pair button.acc{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 4px 0 var(--primary-d)}
+  .btn-pair button:active{transform:translateY(2px);box-shadow:none}
+  .wordbox{margin-top:12px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+  .wordbox b{font-size:24px;font-weight:900;display:block}
+  .wordbox span{font-size:13.5px;color:var(--ink-2);font-weight:600}
+  /* 발음 비교 */
+  .rec-row{display:grid;gap:8px;margin-top:12px}
+  .rec-row button{min-height:50px;border-radius:14px;background:#fff;border:2px solid var(--line);font-weight:800;font-size:15px}
+  .rec-row button.rec{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .rec-row button.rec.on{background:var(--red)}
+  .rec-row button[disabled]{opacity:.55}
+  .micmsg{font-size:13px;color:#B75A16;background:#FFF6EC;border:1px dashed #F3D0AC;border-radius:12px;padding:10px;margin-top:10px;display:none}
+  /* 푸터 */
+  .site-footer{margin-top:30px;padding:18px 2px 10px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12px;line-height:1.7}
+  .site-footer b{color:var(--ink-2)}
+  .site-footer .fl{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .site-footer .fl a{text-decoration:underline;text-underline-offset:2px}
+  /* 놀이 모드 */
+  body.play .hint{font-size:15px}
+  body.play .jcard svg{max-width:84px}
+  body.play .jcard .jk{font-size:14px}
+  body.play .jcard .jr{font-size:12.5px}
+  body.play .jamo-grid{grid-template-columns:repeat(3,1fr);gap:11px}
+  body.play .qtext{font-size:21px}
+  body.play .hero h1{font-size:29px}
+  body.play .btn-primary{font-size:18px;min-height:58px}
+  body.play .brand-k{font-size:21px}
+  @media(prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="appbar">
+    <div class="brand">
+      <span class="brand-k">한글 공부방</span>
+      <span class="brand-s" id="brandSub">Hangeul Study Room</span>
+    </div>
+    <button class="langbtn" id="btnLang" aria-label="Language"><span id="langCode">KO</span><span aria-hidden="true">🌐</span></button>
+    <button class="iconbtn" id="btnSet" aria-label="Settings" aria-haspopup="dialog">⚙</button>
+  </header>
+
+  <main id="main">
+    <!-- ① 언어 선택 + ② 첫 질문 -->
+    <section class="screen on" id="scr-welcome" aria-labelledby="welcomeTitle">
+      <div class="hero">
+        <div class="hero-letters" aria-hidden="true"><span>가</span> <span>나</span> <span>다</span> <span>한</span> <span>글</span></div>
+        <h1 id="welcomeTitle" data-i18n="welcomeTitle"></h1>
+        <p data-i18n="welcomeSub"></p>
+        <div class="badges">
+          <span class="chip free" data-i18n="badgeFree"></span>
+          <span class="chip" data-i18n="badgeLang"></span>
+          <span class="chip" data-i18n="badgeNoAds"></span>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2 data-i18n="chooseLang"></h2>
+        <div class="langgrid" id="langGrid" role="group" aria-labelledby="chooseLang"></div>
+        <p class="hint" style="margin-top:8px" data-i18n="langHint"></p>
+      </div>
+
+      <div class="block">
+        <h2 data-i18n="purposeQ"></h2>
+        <div class="purposes" id="purposeList" role="group"></div>
+        <p class="hint" style="margin-top:8px" data-i18n="purposeHint"></p>
+      </div>
+
+      <div class="block">
+        <div class="row">
+          <div>
+            <b data-i18n="playMode"></b>
+            <p class="hint" data-i18n="playModeDesc"></p>
+          </div>
+          <label class="switch"><input type="checkbox" id="playToggle"><span></span></label>
+        </div>
+      </div>
+
+      <div class="sticky-cta">
+        <button class="btn-primary" id="btnStart" data-i18n="start" disabled></button>
+      </div>
+    </section>
+
+    <!-- ③ 단계 지도 -->
+    <section class="screen" id="scr-map">
+      <div class="maphead">
+        <h1 data-i18n="mapTitle"></h1>
+        <p data-i18n="mapSub"></p>
+      </div>
+      <div class="stages" id="stageList"></div>
+      <footer class="site-footer">
+        <b>주식회사 와이엘솔루션</b> · 사업자등록번호 743-86-03239<br>
+        한글 공부방(Hangeul Study Room) — <span data-i18n="footerLine"></span>
+        <div class="fl">
+          <a href="../legal/terms.html" data-i18n="terms"></a>
+          <a href="../legal/privacy.html" data-i18n="privacy"></a>
+          <a href="../legal/privacy.html#contact" data-i18n="contact"></a>
+        </div>
+        <div style="margin-top:8px">© 2026 주식회사 와이엘솔루션. All rights reserved.</div>
+      </footer>
+    </section>
+
+    <!-- ④ 1단계 글자 카드 -->
+    <section class="screen" id="scr-l1">
+      <div class="lesson-head">
+        <span class="chip" data-i18n="stage1Chip"></span>
+        <h1 data-i18n="s1name"></h1>
+        <p data-i18n="s1desc"></p>
+      </div>
+      <div class="seg" id="l1seg">
+        <button data-set="con" class="on" data-i18n="consonants"></button>
+        <button data-set="vow" data-i18n="vowels"></button>
+      </div>
+      <div class="jamo-grid" id="jamoGrid"></div>
+      <p class="hint" style="margin-top:10px" data-i18n="cardHint"></p>
+      <div class="block" style="display:flex;gap:8px">
+        <button class="btn-soft btn-sm" id="l1Quiz" style="flex:1" data-i18n="tryQuiz"></button>
+        <button class="btn-ghost btn-sm" id="l1Talk" style="flex:1" data-i18n="tryTalk"></button>
+      </div>
+    </section>
+
+    <!-- 2단계 글자 조합 -->
+    <section class="screen" id="scr-l2">
+      <div class="lesson-head">
+        <span class="chip" data-i18n="stage2Chip"></span>
+        <h1 data-i18n="s2name"></h1>
+        <p data-i18n="s2desc"></p>
+      </div>
+      <div class="seg" id="l2seg">
+        <button data-set="combo" class="on" data-i18n="comboTab"></button>
+        <button data-set="words" data-i18n="wordsTab"></button>
+        <button data-set="intro" data-i18n="introTab"></button>
+      </div>
+      <div id="l2combo">
+        <div class="combo-stage">
+          <div class="combo-eq" aria-live="polite">
+            <span class="part" id="comboCon">ㄱ</span><span class="op">+</span>
+            <span class="part" id="comboVow">ㅏ</span><span class="op">=</span>
+            <span class="part res" id="comboRes">가</span>
+          </div>
+          <div class="combo-rom" id="comboRom">ga</div>
+          <div class="combo-ex" id="comboEx"></div>
+          <div class="btn-pair">
+            <button class="acc" id="comboSpeak" data-i18n="listen"></button>
+            <button id="comboWrite" data-i18n="write"></button>
+          </div>
+        </div>
+        <div class="picker">
+          <h3 data-i18n="pickCon"></h3>
+          <div class="chips" id="pickCon"></div>
+        </div>
+        <div class="picker">
+          <h3 data-i18n="pickVow"></h3>
+          <div class="chips" id="pickVow"></div>
+        </div>
+        <p class="hint" style="margin-top:12px" data-i18n="comboHint"></p>
+      </div>
+      <div id="l2words" style="display:none">
+        <div class="word-grid" id="wordGrid"></div>
+        <p class="hint" style="margin-top:10px" data-i18n="wordHint"></p>
+      </div>
+      <div id="l2intro" style="display:none">
+        <div class="phrase-list" id="introList"></div>
+        <p class="hint" style="margin-top:10px" data-i18n="introHint"></p>
+      </div>
+      <div class="block" style="display:flex;gap:8px">
+        <button class="btn-soft btn-sm" id="l2Quiz" style="flex:1" data-i18n="tryQuiz"></button>
+        <button class="btn-ghost btn-sm" id="l2Talk" style="flex:1" data-i18n="tryTalk"></button>
+      </div>
+    </section>
+
+    <!-- ⑤ 따라쓰기 -->
+    <section class="screen" id="scr-write">
+      <div style="display:flex;align-items:center;gap:8px">
+        <button class="iconbtn" id="writeBack" aria-label="Back">←</button>
+        <div>
+          <h1 style="font-size:20px;font-weight:900" data-i18n="traceTitle"></h1>
+          <p class="hint" id="writeSub"></p>
+        </div>
+      </div>
+      <div class="trace-wrap" id="traceWrap">
+        <div class="trace-grid"></div>
+        <svg id="guideSvg" viewBox="0 0 100 100" aria-hidden="true"></svg>
+        <canvas id="inkCanvas"></canvas>
+      </div>
+      <p class="hint" style="text-align:center;margin-top:8px" data-i18n="traceHint"></p>
+      <div class="trace-controls">
+        <button id="btnStroke" data-i18n="strokeOrder"></button>
+        <button id="btnClear" data-i18n="clear"></button>
+      </div>
+      <div class="trace-controls" style="margin-top:8px">
+        <button id="btnCheck" class="on" data-i18n="checkDone" style="flex:2"></button>
+      </div>
+      <div class="trace-msg" id="traceMsg" aria-live="polite"></div>
+      <div class="nav-row">
+        <button id="writePrev">← <span data-i18n="prev"></span></button>
+        <button id="writeNext"><span data-i18n="next"></span> →</button>
+      </div>
+    </section>
+
+    <!-- ⑥ 문제·오답노트 -->
+    <section class="screen" id="scr-quiz">
+      <div class="lesson-head">
+        <span class="chip" data-i18n="stage12Chip"></span>
+        <h1 data-i18n="quizTitle"></h1>
+        <p data-i18n="quizSub"></p>
+      </div>
+      <div id="quizHome">
+        <div class="quiz-card">
+          <b data-i18n="quizHomeTitle" style="font-size:17px"></b>
+          <p class="hint" style="margin-top:4px" data-i18n="quizHomeDesc"></p>
+          <div class="opts" style="margin-top:14px">
+            <button id="quizNew" class="btn-primary" style="justify-content:center"><span data-i18n="quizNew"></span></button>
+            <button id="quizNotes" class="btn-ghost" style="justify-content:center"><span data-i18n="quizNotes"></span> <b id="noteCount" style="color:var(--accent)"></b></button>
+          </div>
+        </div>
+        <div class="quiz-card" id="quizBestCard" style="display:none">
+          <div class="qmeta"><span data-i18n="bestScore"></span><b id="bestScore">0</b></div>
+        </div>
+      </div>
+      <div id="quizPlay" style="display:none">
+        <div class="quiz-card">
+          <div class="qmeta"><span id="qProg"></span><span id="qTag"></span></div>
+          <div class="qtext" id="qText"></div>
+          <div class="qmain" id="qMain" style="display:none"></div>
+          <div class="opts" id="qOpts"></div>
+          <div class="qfeed" id="qFeed"></div>
+          <div class="btn-pair" style="margin-top:12px">
+            <button class="acc" id="qNext" style="display:none" data-i18n="nextQ"></button>
+          </div>
+        </div>
+      </div>
+      <div id="quizResult" style="display:none">
+        <div class="quiz-card" style="text-align:center">
+          <div style="font-size:44px;line-height:1" id="resEmoji">🎉</div>
+          <h2 style="font-size:22px;margin-top:6px" id="resTitle"></h2>
+          <p class="hint" id="resSub" style="margin-top:4px"></p>
+          <div style="font-size:38px;font-weight:900;color:var(--primary-d);margin-top:8px"><span id="resScore">0</span><span style="font-size:18px;color:var(--ink-3)"> / <span id="resTotal">0</span></span></div>
+          <div class="opts" style="margin-top:16px">
+            <button id="resAgain" class="btn-primary" style="justify-content:center" data-i18n="again"></button>
+            <button id="resNotes" class="btn-ghost" style="justify-content:center" data-i18n="quizNotes"></button>
+            <button id="resHome" class="btn-ghost" style="justify-content:center" data-i18n="toMap"></button>
+          </div>
+        </div>
+      </div>
+      <div id="quizNoteView" style="display:none">
+        <div class="quiz-card" id="noteCard"></div>
+        <div class="btn-pair" style="margin-top:12px">
+          <button class="acc" id="noteStart" data-i18n="noteStart"></button>
+          <button id="noteBack" data-i18n="backHome"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 회화·생활 -->
+    <section class="screen" id="scr-talk">
+      <div class="lesson-head">
+        <span class="chip" data-i18n="stage12Chip"></span>
+        <h1 data-i18n="talkTitle"></h1>
+        <p data-i18n="talkSub"></p>
+      </div>
+      <div class="talk-set">
+        <h3 data-i18n="talkGreet"></h3>
+        <div id="talkGreetList"></div>
+      </div>
+      <div class="talk-set">
+        <h3 data-i18n="talkSelf"></h3>
+        <div id="talkSelfList"></div>
+      </div>
+      <div class="talk-set">
+        <h3 data-i18n="talkNumbers"></h3>
+        <div class="numbers" id="numList"></div>
+        <p class="notice" data-i18n="numNotice"></p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" id="tabbar" aria-label="Menu">
+    <button data-go="map" class="on"><span class="ic">🗺️</span><span data-i18n="tabMap"></span></button>
+    <button data-go="l1"><span class="ic">ㄱ</span><span data-i18n="tabL1"></span></button>
+    <button data-go="l2"><span class="ic">가</span><span data-i18n="tabL2"></span></button>
+    <button data-go="quiz"><span class="ic">✏️</span><span data-i18n="tabQuiz"></span></button>
+    <button data-go="talk"><span class="ic">💬</span><span data-i18n="tabTalk"></span></button>
+  </nav>
+</div>
+
+<!-- 글자 상세 시트 -->
+<div class="sheet" id="sheetLetter" role="dialog" aria-modal="true">
+  <div class="veil" data-close></div>
+  <div class="panel">
+    <button class="close" data-close aria-label="Close">✕</button>
+    <div class="grab"></div>
+    <div class="detail-letter">
+      <div id="dlLetter"></div>
+      <div class="detail-name" id="dlName"></div>
+      <div class="detail-big" id="dlRom"></div>
+      <div class="detail-big" id="dlHint" style="margin-top:6px"></div>
+    </div>
+    <div class="btn-pair">
+      <button id="dlListen" data-i18n="listenNormal"></button>
+      <button id="dlSlow" data-i18n="listenSlow"></button>
+    </div>
+    <div class="wordbox">
+      <b id="dlWord"></b>
+      <span id="dlWordMean"></span>
+      <div class="btn-pair" style="margin-top:10px">
+        <button id="dlWordSpeak" data-i18n="listenWord"></button>
+      </div>
+    </div>
+    <div class="btn-pair">
+      <button id="dlWrite" class="acc" data-i18n="write"></button>
+      <button id="dlSpeak" data-i18n="pronCompare"></button>
+    </div>
+  </div>
+</div>
+
+<!-- 발음 비교 시트 -->
+<div class="sheet" id="sheetSpeak" role="dialog" aria-modal="true">
+  <div class="veil" data-close></div>
+  <div class="panel">
+    <button class="close" data-close aria-label="Close">✕</button>
+    <div class="grab"></div>
+    <h2 data-i18n="pronTitle"></h2>
+    <p class="hint" style="margin-top:4px" data-i18n="pronSub"></p>
+    <div style="text-align:center;font-size:52px;font-weight:900;margin:12px 0 2px" id="spkChar">ㄱ</div>
+    <div style="text-align:center;font-size:14px;color:var(--ink-3);font-weight:700" id="spkHint"></div>
+    <div class="rec-row">
+      <button id="spkOrig" data-i18n="playOriginal"></button>
+      <button id="spkRec" class="rec" data-i18n="recordMine"></button>
+      <button id="spkMine" data-i18n="playMine" disabled></button>
+      <button id="spkAlt" data-i18n="alternate" disabled></button>
+    </div>
+    <div class="micmsg" id="micMsg"></div>
+    <p class="notice" data-i18n="pronNotice"></p>
+  </div>
+</div>
+
+<!-- 언어 시트 -->
+<div class="sheet" id="sheetLang" role="dialog" aria-modal="true">
+  <div class="veil" data-close></div>
+  <div class="panel">
+    <button class="close" data-close aria-label="Close">✕</button>
+    <div class="grab"></div>
+    <h2 data-i18n="chooseLang"></h2>
+    <div class="langgrid" id="langGrid2" style="margin-top:12px"></div>
+  </div>
+</div>
+
+<!-- 설정 시트 -->
+<div class="sheet" id="sheetSet" role="dialog" aria-modal="true">
+  <div class="veil" data-close></div>
+  <div class="panel">
+    <button class="close" data-close aria-label="Close">✕</button>
+    <div class="grab"></div>
+    <h2 data-i18n="settings"></h2>
+
+    <div class="block">
+      <h2 data-i18n="purposeQ"></h2>
+      <div class="purposes" id="purposeList2"></div>
+    </div>
+
+    <div class="block row">
+      <div><b data-i18n="playMode"></b><p class="hint" data-i18n="playModeDesc"></p></div>
+      <label class="switch"><input type="checkbox" id="playToggle2"><span></span></label>
+    </div>
+
+    <div class="block">
+      <h2 data-i18n="progressTitle"></h2>
+      <div id="progressBox" class="hint"></div>
+    </div>
+
+    <div class="block">
+      <button class="btn-ghost" id="btnReset" data-i18n="resetAll"></button>
+    </div>
+    <p class="hint" style="margin-top:10px" data-i18n="dataNote"></p>
+  </div>
+</div>
+
+<div id="toast" style="position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#1F2733;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:90;max-width:90vw;text-align:center"></div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   한글 공부방 · 6개 언어 UI 사전
+   ko 원본 / en · vi · id · th · ne
+   ══════════════════════════════════════════════════════════════ */
+const LANGS = [
+  { code:'ko', label:'한국어', sub:'Korean',    tag:'KO', flag:'가' },
+  { code:'en', label:'English', sub:'영어',     tag:'EN', flag:'A'  },
+  { code:'vi', label:'Tiếng Việt', sub:'베트남어', tag:'VI', flag:'V' },
+  { code:'id', label:'Bahasa Indonesia', sub:'인도네시아어', tag:'ID', flag:'I' },
+  { code:'th', label:'ภาษาไทย', sub:'태국어',   tag:'TH', flag:'ก' },
+  { code:'ne', label:'नेपाली', sub:'네팔어',    tag:'NE', flag:'न' }
+];
+
+const I18N = {
+  /* ───────────── 한국어 ───────────── */
+  ko: {
+    tagline:'외국인을 위한 한국어 · 한국문화 · 한국생활',
+    welcomeTitle:'한글, 오늘 한 자부터',
+    welcomeSub:'한국에 온 외국인을 위한 한국어 · 한국문화 · 한국생활 안내. 1·2단계는 무료예요.',
+    badgeFree:'1·2단계 무료', badgeLang:'6개 언어', badgeNoAds:'학습 화면 광고 없음',
+    chooseLang:'언어를 고르세요', langHint:'고른 언어로 화면·뜻·안내가 바로 바뀝니다.',
+    purposeQ:'왜 한국어를 배우나요?',
+    purposeHint:'고른 목적은 이 기기에 저장되어 다음에 이어서 시작해요. 언제든 바꿀 수 있어요.',
+    purposeWorker:'일하는 사람', purposeWorkerD:'현장·가게에서 바로 쓰는 말',
+    purposeStudent:'공부하는 사람', purposeStudentD:'학교·시험 준비',
+    purposeCurious:'한국어가 궁금한 사람', purposeCuriousD:'재미로 한글 읽기',
+    playMode:'한글 놀이 모드', playModeDesc:'글자를 크게, 소리와 따라쓰기 위주로 보여 줘요. 아이와 처음 배우는 사람에게 좋아요.',
+    start:'시작하기',
+    mapTitle:'단계 지도', mapSub:'1·2단계는 무료로 열려 있어요. 3~6단계는 준비 중입니다.',
+    stageChip:'{n}단계', open:'열기', cont:'이어서 배우기', soon:'준비 중',
+    progressFmt:'따라쓰기 {a}/24 · 문제 {b}점', learnedFmt:'{p}% 배움',
+    s1name:'한글 첫걸음', s1desc:'기본 자음 14자 · 기본 모음 10자 · 획순 · 인사와 이름 말하기',
+    s2name:'글자 조합', s2desc:'자음+모음 조합기 · 생활 음절과 단어 · 자기소개와 직업',
+    s3name:'받침과 생활 단어', s3desc:'받침 7소리와 생활 단어 300개 · 편의점·식당 주문',
+    s4name:'문장과 조사', s4desc:'기본 문장 5형식 · 길 묻기 · 전화로 약속 잡기',
+    s5name:'한국 생활 상황', s5desc:'병원·은행·집주인·근무지·긴급 전화',
+    s6name:'TOPIK I 대비', s6desc:'1급·2급 대비 자체 모의고사',
+    consonants:'자음 14', vowels:'모음 10',
+    cardHint:'카드를 누르면 크게 보기 · 듣기 · 따라쓰기 · 발음 비교를 할 수 있어요.',
+    tryQuiz:'문제 풀기', tryTalk:'회화 맛보기',
+    stage1Chip:'1단계', stage2Chip:'2단계', stage12Chip:'1·2단계',
+    comboTab:'조합기', wordsTab:'생활 단어', introTab:'자기소개',
+    listen:'🔊 듣기', write:'✍️ 써 보기',
+    pickCon:'자음을 고르세요', pickVow:'모음을 고르세요',
+    comboHint:'자음과 모음을 눌러 글자가 만들어지는 모습을 보세요. 받침이 없는 글자부터 익혀요.',
+    wordHint:'뜻을 보고 소리를 들은 뒤, 직접 말해 보세요.',
+    introHint:'내 이름과 나라를 넣어 말해 보세요. 처음에는 천천히 해도 괜찮아요.',
+    traceTitle:'따라쓰기',
+    traceHint:'연한 글자 위에 손가락이나 마우스로 따라 써 보세요.',
+    strokeOrder:'획순 보기', clear:'지우기', checkDone:'다 썼어요',
+    prev:'이전', next:'다음', writeSub:'{ch} — {name}',
+    quizTitle:'문제', quizSub:'듣고 고르기 · 글자 보고 고르기 · 빈칸 채우기',
+    quizHomeTitle:'오늘은 몇 문제 풀어 볼까요?',
+    quizHomeDesc:'틀린 문제는 오답노트에 저장되고, 다시 맞히면 지워져요.',
+    quizNew:'새 문제 풀기', quizNotes:'오답노트', bestScore:'지난 점수',
+    nextQ:'다음 문제', again:'다시 풀기', toMap:'단계 지도로',
+    noteStart:'오답 다시 풀기', backHome:'돌아가기', noteTitle:'오답노트',
+    noteEmpty:'오답노트가 비어 있어요. 새 문제를 풀어 보세요.',
+    noteItemWrong:'내 답: {a}', noteItemRight:'정답: {b}',
+    qListen:'듣고 알맞은 글자를 고르세요.', qSound:'이 글자의 소리는 무엇인가요?',
+    qFill:'빈칸에 알맞은 말을 고르세요.', qWord:'이 단어의 뜻은 무엇인가요?',
+    correct:'정답이에요! 잘했어요.', wrong:'아쉬워요. 정답은 {ans}이에요.',
+    qListenBtn:'🔊 다시 듣기',
+    resultGood:'아주 잘했어요!', resultMid:'좋아요, 조금만 더!', resultLow:'괜찮아요. 다시 하면 늘어요.',
+    resSub:'{n}문제 중 {c}개를 맞혔어요. 틀린 문제는 오답노트에 담아 두었어요.',
+    talkTitle:'회화 맛보기', talkSub:'인사 · 이름 · 자기소개 · 직업, 그리고 한국 생활 전화번호',
+    talkGreet:'① 인사 · 이름 말하기', talkSelf:'② 자기소개 · 직업',
+    talkNumbers:'③ 한국 생활 전화번호 (공식 안내)',
+    numNotice:'공식 안내 번호만 적었습니다. 급하지 않은 일은 1345·1350에 먼저 물어보세요. 119는 생명이 위험할 때입니다.',
+    tabMap:'지도', tabL1:'1단계', tabL2:'2단계', tabQuiz:'문제', tabTalk:'회화',
+    listenNormal:'🔊 보통', listenSlow:'🐢 천천히', listenWord:'🔊 단어 듣기',
+    pronCompare:'🎤 발음 비교', pronTitle:'발음 비교',
+    pronSub:'원음을 듣고, 내 목소리를 녹음해 번갈아 들어 보세요. 점수는 매기지 않아요.',
+    playOriginal:'🔊 원음 듣기', recordMine:'🎤 내 발음 녹음', playMine:'▶ 내 녹음', alternate:'🔁 번갈아 듣기',
+    pronNotice:'녹음은 이 기기 안에만 있고 서버로 보내지 않습니다. 마이크를 허용하지 않아도 나머지 학습은 그대로 쓸 수 있어요.',
+    settings:'설정', progressTitle:'배운 기록', resetAll:'처음부터 다시 하기',
+    dataNote:'학습 기록은 이 브라우저에만 저장됩니다. 계정도, 개인정보 전송도 없습니다.',
+    resetConfirm:'학습 기록을 모두 지울까요? 되돌릴 수 없어요.', resetDone:'학습 기록을 지웠어요.',
+    speechNo:'이 브라우저에서는 소리를 들을 수 없어요. 소리 없이도 학습할 수 있어요.',
+    micDenied:'마이크를 쓸 수 없어요. 주소창의 마이크 권한을 허용하거나, 원음만 들어 보세요.',
+    micUnsupported:'이 브라우저는 녹음을 지원하지 않아요. 원음 듣기와 따라 말하기로 연습해 보세요.',
+    recording:'녹음 중… (최대 10초)', recorded:'녹음했어요. 내 녹음을 들어 보세요.',
+    traceGood:'잘했어요! 모양이 아주 좋아요.', traceOk:'좋아요! 한 번 더 쓰면 더 좋아져요.',
+    traceMore:'조금만 더 써 볼까요? 천천히 해도 괜찮아요.',
+    stageSoonTitle:'이 단계는 준비 중이에요', stageSoonBody:'1·2단계를 먼저 끝내면 새 단계가 열릴 때 알려 드릴게요.',
+    footerLine:'외국인을 위한 한국어 · 한국문화 · 한국생활 안내',
+    terms:'이용약관', privacy:'개인정보처리방침', contact:'문의처',
+    langChanged:'언어를 바꿨어요', purposeSaved:'학습 목적을 저장했어요',
+    letterName:'글자 이름', roman:'로마자', wordLabel:'대표 단어', close:'닫기',
+    comboReady:'{c} + {v} = {r}', comboSay:'{r} 소리 내어 읽어 보세요',
+    numberCall:'전화', number1345:'체류·비자·생활 상담 (20개 언어)',
+    number1350:'임금·근로계약 상담 (고용노동부)',
+    number119:'화재·구급·구조 (24시간)',
+    whoMe:'나', whoOther:'상대'
+  },
+
+  /* ───────────── English ───────────── */
+  en: {
+    tagline:'Korean language · culture · daily life for newcomers',
+    welcomeTitle:'Hangul, starting with one letter today',
+    welcomeSub:'Korean language, culture and daily life for people who came to Korea. Stages 1–2 are free.',
+    badgeFree:'Stages 1–2 free', badgeLang:'6 languages', badgeNoAds:'No ads in lessons',
+    chooseLang:'Choose your language', langHint:'The whole screen, meanings and guides switch right away.',
+    purposeQ:'Why are you learning Korean?',
+    purposeHint:'Your choice is saved on this device, so next time you continue where you left off. You can change it anytime.',
+    purposeWorker:'I work here', purposeWorkerD:'Words you need at work and in shops right away',
+    purposeStudent:'I study here', purposeStudentD:'School and test preparation',
+    purposeCurious:'Just curious', purposeCuriousD:'Learn to read Hangul for fun',
+    playMode:'Hangul play mode', playModeDesc:'Bigger letters, focused on sound and tracing. Good for children and first-time learners.',
+    start:'Start',
+    mapTitle:'Stage map', mapSub:'Stages 1 and 2 are open for free. Stages 3–6 are being prepared.',
+    stageChip:'Stage {n}', open:'Open', cont:'Continue', soon:'Coming soon',
+    progressFmt:'Tracing {a}/24 · quiz {b} pts', learnedFmt:'{p}% learned',
+    s1name:'First steps in Hangul', s1desc:'14 basic consonants · 10 basic vowels · stroke order · greetings and names',
+    s2name:'Building syllables', s2desc:'Consonant + vowel builder · everyday syllables and words · self-introduction and jobs',
+    s3name:'Final consonants and words', s3desc:'7 final sounds and 300 everyday words · ordering at shops and restaurants',
+    s4name:'Sentences and particles', s4desc:'5 basic sentence patterns · asking directions · making plans by phone',
+    s5name:'Life situations in Korea', s5desc:'Hospital, bank, landlord, workplace, emergency calls',
+    s6name:'TOPIK I preparation', s6desc:'Our own mock tests for levels 1 and 2',
+    consonants:'Consonants 14', vowels:'Vowels 10',
+    cardHint:'Tap a card to see it big, hear it, trace it and compare your pronunciation.',
+    tryQuiz:'Take a quiz', tryTalk:'Try conversation',
+    stage1Chip:'Stage 1', stage2Chip:'Stage 2', stage12Chip:'Stages 1–2',
+    comboTab:'Builder', wordsTab:'Everyday words', introTab:'About me',
+    listen:'🔊 Listen', write:'✍️ Write',
+    pickCon:'Pick a consonant', pickVow:'Pick a vowel',
+    comboHint:'Tap a consonant and a vowel to see how a syllable is built. Start with syllables without a final consonant.',
+    wordHint:'Look at the meaning, listen, then say it yourself.',
+    introHint:'Say it with your own name and country. Slow is perfectly fine at first.',
+    traceTitle:'Tracing',
+    traceHint:'Trace over the light letter with your finger or mouse.',
+    strokeOrder:'Show stroke order', clear:'Clear', checkDone:'I finished',
+    prev:'Previous', next:'Next', writeSub:'{ch} — {name}',
+    quizTitle:'Quiz', quizSub:'Listen and choose · read and choose · fill the blank',
+    quizHomeTitle:'How many questions today?',
+    quizHomeDesc:'Wrong answers go to your mistake notes and disappear once you get them right.',
+    quizNew:'Start a new quiz', quizNotes:'Mistake notes', bestScore:'Last score',
+    nextQ:'Next question', again:'Try again', toMap:'Back to stage map',
+    noteStart:'Practise mistakes', backHome:'Go back', noteTitle:'Mistake notes',
+    noteEmpty:'Your mistake notes are empty. Try a new quiz.',
+    noteItemWrong:'Your answer: {a}', noteItemRight:'Correct: {b}',
+    qListen:'Listen and choose the right letter.', qSound:'What sound does this letter make?',
+    qFill:'Choose the word that fits the blank.', qWord:'What does this word mean?',
+    correct:'Correct! Well done.', wrong:'Not quite. The answer is {ans}.',
+    qListenBtn:'🔊 Play again',
+    resultGood:'Excellent!', resultMid:'Good job — a little more!', resultLow:'That is okay. You improve every time.',
+    resSub:'You got {c} of {n} right. Wrong ones are saved in your mistake notes.',
+    talkTitle:'Conversation starter', talkSub:'Greetings · names · self-introduction · jobs, plus useful phone numbers',
+    talkGreet:'① Greetings and names', talkSelf:'② Introducing yourself and jobs',
+    talkNumbers:'③ Phone numbers for life in Korea (official)',
+    numNotice:'Only official helpline numbers are listed. For anything not urgent, ask 1345 or 1350 first. 119 is for danger to life.',
+    tabMap:'Map', tabL1:'Stage 1', tabL2:'Stage 2', tabQuiz:'Quiz', tabTalk:'Talk',
+    listenNormal:'🔊 Normal', listenSlow:'🐢 Slow', listenWord:'🔊 Hear the word',
+    pronCompare:'🎤 Compare sound', pronTitle:'Compare pronunciation',
+    pronSub:'Listen to the model, record your voice, then play them one after the other. No score is given.',
+    playOriginal:'🔊 Model sound', recordMine:'🎤 Record my voice', playMine:'▶ My recording', alternate:'🔁 Play both',
+    pronNotice:'Recordings stay on this device and are never sent to a server. If you do not allow the microphone, everything else still works.',
+    settings:'Settings', progressTitle:'Your progress', resetAll:'Start over',
+    dataNote:'Progress is stored only in this browser. No account, no personal data sent.',
+    resetConfirm:'Delete all learning records? This cannot be undone.', resetDone:'Learning records deleted.',
+    speechNo:'This browser cannot play sound. You can still learn without audio.',
+    micDenied:'The microphone is not available. Allow the microphone in the address bar, or just listen to the model sound.',
+    micUnsupported:'This browser cannot record. Practise with the model sound and repeat after it.',
+    recording:'Recording… (up to 10 seconds)', recorded:'Recorded. Play your recording.',
+    traceGood:'Great! That shape looks good.', traceOk:'Nice! One more time makes it better.',
+    traceMore:'A little more? Slow is fine.',
+    stageSoonTitle:'This stage is being prepared', stageSoonBody:'Finish stages 1 and 2 first — we will let you know when new stages open.',
+    footerLine:'Korean language · culture · daily life for newcomers',
+    terms:'Terms of use', privacy:'Privacy policy', contact:'Contact',
+    langChanged:'Language changed', purposeSaved:'Learning goal saved',
+    letterName:'Letter name', roman:'Romanisation', wordLabel:'Example word', close:'Close',
+    comboReady:'{c} + {v} = {r}', comboSay:'Read {r} out loud',
+    numberCall:'Call', number1345:'Stay, visa and life counselling (20 languages)',
+    number1350:'Wages and work contracts (Ministry of Employment)',
+    number119:'Fire, ambulance, rescue (24 hours)',
+    whoMe:'Me', whoOther:'Them'
+  },
+
+  /* ───────────── Tiếng Việt ───────────── */
+  vi: {
+    tagline:'Tiếng Hàn · văn hoá · đời sống cho người mới đến',
+    welcomeTitle:'Hangeul, bắt đầu từ một chữ hôm nay',
+    welcomeSub:'Tiếng Hàn, văn hoá và đời sống Hàn Quốc cho người nước ngoài. Giai đoạn 1–2 miễn phí.',
+    badgeFree:'Giai đoạn 1–2 miễn phí', badgeLang:'6 ngôn ngữ', badgeNoAds:'Không quảng cáo khi học',
+    chooseLang:'Chọn ngôn ngữ', langHint:'Toàn bộ màn hình, nghĩa và hướng dẫn đổi ngay theo ngôn ngữ bạn chọn.',
+    purposeQ:'Vì sao bạn học tiếng Hàn?',
+    purposeHint:'Lựa chọn được lưu trên máy này để lần sau bạn học tiếp. Có thể đổi bất cứ lúc nào.',
+    purposeWorker:'Tôi đi làm', purposeWorkerD:'Từ dùng ngay ở nơi làm việc, cửa hàng',
+    purposeStudent:'Tôi đi học', purposeStudentD:'Học ở trường, luyện thi',
+    purposeCurious:'Chỉ tò mò', purposeCuriousD:'Học đọc chữ Hàn cho vui',
+    playMode:'Chế độ chơi chữ', playModeDesc:'Chữ to hơn, tập trung vào nghe và tập viết. Phù hợp cho trẻ em và người mới học.',
+    start:'Bắt đầu',
+    mapTitle:'Bản đồ các giai đoạn', mapSub:'Giai đoạn 1 và 2 đang mở miễn phí. Giai đoạn 3–6 đang chuẩn bị.',
+    stageChip:'Giai đoạn {n}', open:'Mở', cont:'Học tiếp', soon:'Đang chuẩn bị',
+    progressFmt:'Tập viết {a}/24 · bài kiểm tra {b} điểm', learnedFmt:'Đã học {p}%',
+    s1name:'Bước đầu với Hangeul', s1desc:'14 phụ âm cơ bản · 10 nguyên âm cơ bản · thứ tự nét · chào hỏi và tên',
+    s2name:'Ghép chữ', s2desc:'Bộ ghép phụ âm + nguyên âm · âm tiết và từ thường ngày · tự giới thiệu và nghề nghiệp',
+    s3name:'Âm cuối và từ vựng', s3desc:'7 âm cuối và 300 từ thường ngày · gọi món ở cửa hàng, quán ăn',
+    s4name:'Câu và trợ từ', s4desc:'5 mẫu câu cơ bản · hỏi đường · hẹn qua điện thoại',
+    s5name:'Tình huống đời sống', s5desc:'Bệnh viện, ngân hàng, chủ nhà, nơi làm việc, gọi khẩn cấp',
+    s6name:'Luyện thi TOPIK I', s6desc:'Đề thi thử cấp 1 và cấp 2 do chúng tôi tự soạn',
+    consonants:'Phụ âm 14', vowels:'Nguyên âm 10',
+    cardHint:'Chạm vào thẻ để xem chữ to, nghe, tập viết và so sánh phát âm.',
+    tryQuiz:'Làm bài tập', tryTalk:'Thử hội thoại',
+    stage1Chip:'Giai đoạn 1', stage2Chip:'Giai đoạn 2', stage12Chip:'Giai đoạn 1–2',
+    comboTab:'Ghép chữ', wordsTab:'Từ thường ngày', introTab:'Giới thiệu',
+    listen:'🔊 Nghe', write:'✍️ Tập viết',
+    pickCon:'Chọn phụ âm', pickVow:'Chọn nguyên âm',
+    comboHint:'Chạm phụ âm và nguyên âm để xem chữ được ghép ra sao. Hãy bắt đầu với chữ không có âm cuối.',
+    wordHint:'Xem nghĩa, nghe rồi tự nói lại.',
+    introHint:'Hãy nói với tên và đất nước của bạn. Lúc đầu nói chậm cũng được.',
+    traceTitle:'Tập viết',
+    traceHint:'Tô theo chữ mờ bằng ngón tay hoặc chuột.',
+    strokeOrder:'Xem thứ tự nét', clear:'Xoá', checkDone:'Viết xong',
+    prev:'Trước', next:'Tiếp', writeSub:'{ch} — {name}',
+    quizTitle:'Bài tập', quizSub:'Nghe chọn chữ · nhìn chữ chọn âm · điền chỗ trống',
+    quizHomeTitle:'Hôm nay làm mấy câu?',
+    quizHomeDesc:'Câu sai được lưu vào sổ lỗi, làm đúng lại thì sẽ được xoá.',
+    quizNew:'Làm bài mới', quizNotes:'Sổ lỗi', bestScore:'Điểm lần trước',
+    nextQ:'Câu tiếp theo', again:'Làm lại', toMap:'Về bản đồ',
+    noteStart:'Làm lại câu sai', backHome:'Quay lại', noteTitle:'Sổ lỗi',
+    noteEmpty:'Sổ lỗi đang trống. Hãy làm bài mới.',
+    noteItemWrong:'Bạn chọn: {a}', noteItemRight:'Đáp án: {b}',
+    qListen:'Nghe và chọn chữ đúng.', qSound:'Chữ này phát âm là gì?',
+    qFill:'Chọn từ đúng để điền vào chỗ trống.', qWord:'Từ này có nghĩa là gì?',
+    correct:'Đúng rồi! Giỏi lắm.', wrong:'Chưa đúng. Đáp án là {ans}.',
+    qListenBtn:'🔊 Nghe lại',
+    resultGood:'Rất tốt!', resultMid:'Tốt lắm, thêm chút nữa!', resultLow:'Không sao. Làm lại sẽ tiến bộ.',
+    resSub:'Bạn đúng {c}/{n} câu. Câu sai đã được lưu vào sổ lỗi.',
+    talkTitle:'Thử hội thoại', talkSub:'Chào hỏi · tên · tự giới thiệu · nghề nghiệp và số điện thoại cần biết',
+    talkGreet:'① Chào hỏi và tên', talkSelf:'② Tự giới thiệu và nghề nghiệp',
+    talkNumbers:'③ Số điện thoại đời sống ở Hàn (chính thức)',
+    numNotice:'Chỉ ghi số tổng đài chính thức. Việc không gấp hãy hỏi 1345 hoặc 1350 trước. 119 dành cho nguy hiểm đến tính mạng.',
+    tabMap:'Bản đồ', tabL1:'GĐ 1', tabL2:'GĐ 2', tabQuiz:'Bài tập', tabTalk:'Hội thoại',
+    listenNormal:'🔊 Bình thường', listenSlow:'🐢 Chậm', listenWord:'🔊 Nghe từ',
+    pronCompare:'🎤 So sánh phát âm', pronTitle:'So sánh phát âm',
+    pronSub:'Nghe giọng mẫu, ghi âm giọng bạn rồi nghe lần lượt. Không chấm điểm.',
+    playOriginal:'🔊 Nghe giọng mẫu', recordMine:'🎤 Ghi âm giọng tôi', playMine:'▶ Bản ghi của tôi', alternate:'🔁 Nghe lần lượt',
+    pronNotice:'Bản ghi chỉ nằm trên máy này, không gửi lên máy chủ. Nếu không cho phép micro, các phần học khác vẫn dùng bình thường.',
+    settings:'Cài đặt', progressTitle:'Tiến độ học', resetAll:'Học lại từ đầu',
+    dataNote:'Tiến độ chỉ lưu trong trình duyệt này. Không tài khoản, không gửi dữ liệu cá nhân.',
+    resetConfirm:'Xoá toàn bộ dữ liệu học? Không thể hoàn tác.', resetDone:'Đã xoá dữ liệu học.',
+    speechNo:'Trình duyệt này không phát được âm thanh. Bạn vẫn học được mà không cần âm thanh.',
+    micDenied:'Không dùng được micro. Hãy cho phép micro trên thanh địa chỉ, hoặc chỉ nghe giọng mẫu.',
+    micUnsupported:'Trình duyệt này không ghi âm được. Hãy luyện bằng cách nghe giọng mẫu và nhắc lại.',
+    recording:'Đang ghi… (tối đa 10 giây)', recorded:'Đã ghi. Hãy nghe bản ghi của bạn.',
+    traceGood:'Giỏi lắm! Nét chữ rất đẹp.', traceOk:'Tốt! Viết thêm một lần sẽ đẹp hơn.',
+    traceMore:'Viết thêm chút nữa nhé? Chậm cũng không sao.',
+    stageSoonTitle:'Giai đoạn này đang chuẩn bị', stageSoonBody:'Hãy hoàn thành giai đoạn 1–2 trước, chúng tôi sẽ báo khi mở giai đoạn mới.',
+    footerLine:'Tiếng Hàn · văn hoá · đời sống cho người mới đến',
+    terms:'Điều khoản sử dụng', privacy:'Chính sách quyền riêng tư', contact:'Liên hệ',
+    langChanged:'Đã đổi ngôn ngữ', purposeSaved:'Đã lưu mục tiêu học',
+    letterName:'Tên chữ', roman:'Phiên âm', wordLabel:'Từ ví dụ', close:'Đóng',
+    comboReady:'{c} + {v} = {r}', comboSay:'Đọc to {r}',
+    numberCall:'Gọi', number1345:'Tư vấn cư trú, visa, đời sống (20 ngôn ngữ)',
+    number1350:'Tư vấn tiền lương, hợp đồng lao động (Bộ Lao động)',
+    number119:'Cháy, cấp cứu, cứu hộ (24 giờ)',
+    whoMe:'Tôi', whoOther:'Đối phương'
+  },
+
+  /* ───────────── Bahasa Indonesia ───────────── */
+  id: {
+    tagline:'Bahasa Korea · budaya · kehidupan sehari-hari untuk pendatang',
+    welcomeTitle:'Hangeul, mulai dari satu huruf hari ini',
+    welcomeSub:'Bahasa Korea, budaya, dan kehidupan di Korea untuk orang asing. Tahap 1–2 gratis.',
+    badgeFree:'Tahap 1–2 gratis', badgeLang:'6 bahasa', badgeNoAds:'Tanpa iklan saat belajar',
+    chooseLang:'Pilih bahasa', langHint:'Seluruh layar, arti, dan panduan langsung berubah sesuai bahasa pilihan.',
+    purposeQ:'Mengapa Anda belajar bahasa Korea?',
+    purposeHint:'Pilihan disimpan di perangkat ini agar lain kali bisa lanjut. Bisa diubah kapan saja.',
+    purposeWorker:'Saya bekerja', purposeWorkerD:'Kata yang langsung dipakai di kerja dan toko',
+    purposeStudent:'Saya belajar', purposeStudentD:'Sekolah dan persiapan ujian',
+    purposeCurious:'Hanya penasaran', purposeCuriousD:'Belajar membaca Hangeul untuk kesenangan',
+    playMode:'Mode bermain Hangeul', playModeDesc:'Huruf lebih besar, fokus pada suara dan menjiplak. Cocok untuk anak dan pemula.',
+    start:'Mulai',
+    mapTitle:'Peta tahap', mapSub:'Tahap 1 dan 2 terbuka gratis. Tahap 3–6 sedang disiapkan.',
+    stageChip:'Tahap {n}', open:'Buka', cont:'Lanjutkan', soon:'Sedang disiapkan',
+    progressFmt:'Menjiplak {a}/24 · kuis {b} poin', learnedFmt:'{p}% dipelajari',
+    s1name:'Langkah pertama Hangeul', s1desc:'14 konsonan dasar · 10 vokal dasar · urutan goresan · sapaan dan nama',
+    s2name:'Menyusun suku kata', s2desc:'Penyusun konsonan + vokal · suku kata dan kata sehari-hari · perkenalan dan pekerjaan',
+    s3name:'Batchim dan kosakata', s3desc:'7 bunyi akhir dan 300 kata sehari-hari · memesan di toko dan restoran',
+    s4name:'Kalimat dan partikel', s4desc:'5 pola kalimat dasar · bertanya arah · membuat janji lewat telepon',
+    s5name:'Situasi hidup di Korea', s5desc:'Rumah sakit, bank, pemilik rumah, tempat kerja, telepon darurat',
+    s6name:'Persiapan TOPIK I', s6desc:'Tes simulasi level 1 dan 2 buatan kami sendiri',
+    consonants:'Konsonan 14', vowels:'Vokal 10',
+    cardHint:'Ketuk kartu untuk melihat besar, mendengar, menjiplak, dan membandingkan pelafalan.',
+    tryQuiz:'Kerjakan kuis', tryTalk:'Coba percakapan',
+    stage1Chip:'Tahap 1', stage2Chip:'Tahap 2', stage12Chip:'Tahap 1–2',
+    comboTab:'Penyusun', wordsTab:'Kata sehari-hari', introTab:'Perkenalan',
+    listen:'🔊 Dengar', write:'✍️ Tulis',
+    pickCon:'Pilih konsonan', pickVow:'Pilih vokal',
+    comboHint:'Ketuk konsonan dan vokal untuk melihat bagaimana suku kata terbentuk. Mulai dari suku kata tanpa batchim.',
+    wordHint:'Lihat artinya, dengarkan, lalu ucapkan sendiri.',
+    introHint:'Ucapkan dengan nama dan negara Anda. Pelan-pelan tidak masalah di awal.',
+    traceTitle:'Menjiplak',
+    traceHint:'Tebalkan huruf samar dengan jari atau mouse.',
+    strokeOrder:'Lihat urutan goresan', clear:'Hapus', checkDone:'Selesai menulis',
+    prev:'Sebelumnya', next:'Berikutnya', writeSub:'{ch} — {name}',
+    quizTitle:'Kuis', quizSub:'Dengar lalu pilih · lihat lalu pilih · isi rumpang',
+    quizHomeTitle:'Berapa soal hari ini?',
+    quizHomeDesc:'Jawaban salah masuk ke catatan kesalahan, dan terhapus bila sudah benar.',
+    quizNew:'Mulai kuis baru', quizNotes:'Catatan kesalahan', bestScore:'Skor terakhir',
+    nextQ:'Soal berikutnya', again:'Coba lagi', toMap:'Kembali ke peta',
+    noteStart:'Ulangi yang salah', backHome:'Kembali', noteTitle:'Catatan kesalahan',
+    noteEmpty:'Catatan kesalahan masih kosong. Coba kuis baru.',
+    noteItemWrong:'Jawaban Anda: {a}', noteItemRight:'Jawaban benar: {b}',
+    qListen:'Dengarkan dan pilih huruf yang benar.', qSound:'Bagaimana bunyi huruf ini?',
+    qFill:'Pilih kata yang tepat untuk rumpang.', qWord:'Apa arti kata ini?',
+    correct:'Benar! Bagus sekali.', wrong:'Belum tepat. Jawabannya {ans}.',
+    qListenBtn:'🔊 Putar lagi',
+    resultGood:'Luar biasa!', resultMid:'Bagus, sedikit lagi!', resultLow:'Tidak apa-apa. Berlatih lagi pasti maju.',
+    resSub:'Anda benar {c} dari {n} soal. Yang salah tersimpan di catatan kesalahan.',
+    talkTitle:'Coba percakapan', talkSub:'Sapaan · nama · perkenalan · pekerjaan, plus nomor telepon penting',
+    talkGreet:'① Sapaan dan nama', talkSelf:'② Perkenalan dan pekerjaan',
+    talkNumbers:'③ Nomor telepon untuk hidup di Korea (resmi)',
+    numNotice:'Hanya nomor layanan resmi. Untuk hal yang tidak mendesak, tanya 1345 atau 1350 dulu. 119 untuk bahaya yang mengancam nyawa.',
+    tabMap:'Peta', tabL1:'Tahap 1', tabL2:'Tahap 2', tabQuiz:'Kuis', tabTalk:'Obrolan',
+    listenNormal:'🔊 Normal', listenSlow:'🐢 Pelan', listenWord:'🔊 Dengar kata',
+    pronCompare:'🎤 Bandingkan suara', pronTitle:'Bandingkan pelafalan',
+    pronSub:'Dengar suara contoh, rekam suara Anda, lalu dengarkan bergantian. Tanpa nilai.',
+    playOriginal:'🔊 Suara contoh', recordMine:'🎤 Rekam suara saya', playMine:'▶ Rekaman saya', alternate:'🔁 Dengarkan bergantian',
+    pronNotice:'Rekaman hanya tersimpan di perangkat ini dan tidak dikirim ke server. Tanpa izin mikrofon, bagian lain tetap bisa dipakai.',
+    settings:'Pengaturan', progressTitle:'Kemajuan belajar', resetAll:'Mulai dari awal',
+    dataNote:'Kemajuan hanya disimpan di browser ini. Tanpa akun, tanpa pengiriman data pribadi.',
+    resetConfirm:'Hapus semua catatan belajar? Tidak bisa dibatalkan.', resetDone:'Catatan belajar dihapus.',
+    speechNo:'Browser ini tidak dapat memutar suara. Anda tetap bisa belajar tanpa suara.',
+    micDenied:'Mikrofon tidak tersedia. Izinkan mikrofon di bilah alamat, atau cukup dengarkan suara contoh.',
+    micUnsupported:'Browser ini tidak mendukung rekaman. Berlatihlah dengan suara contoh lalu tirukan.',
+    recording:'Merekam… (maksimal 10 detik)', recorded:'Sudah direkam. Dengarkan rekaman Anda.',
+    traceGood:'Hebat! Bentuknya bagus.', traceOk:'Bagus! Satu kali lagi lebih baik.',
+    traceMore:'Tambah sedikit lagi? Pelan tidak masalah.',
+    stageSoonTitle:'Tahap ini sedang disiapkan', stageSoonBody:'Selesaikan tahap 1–2 dulu, kami akan memberi tahu saat tahap baru dibuka.',
+    footerLine:'Bahasa Korea · budaya · kehidupan untuk pendatang',
+    terms:'Ketentuan penggunaan', privacy:'Kebijakan privasi', contact:'Kontak',
+    langChanged:'Bahasa diubah', purposeSaved:'Tujuan belajar disimpan',
+    letterName:'Nama huruf', roman:'Romanisasi', wordLabel:'Kata contoh', close:'Tutup',
+    comboReady:'{c} + {v} = {r}', comboSay:'Baca {r} dengan suara keras',
+    numberCall:'Telepon', number1345:'Konsultasi izin tinggal, visa, kehidupan (20 bahasa)',
+    number1350:'Konsultasi upah dan kontrak kerja (Kementerian Tenaga Kerja)',
+    number119:'Kebakaran, ambulans, penyelamatan (24 jam)',
+    whoMe:'Saya', whoOther:'Lawan bicara'
+  },
+
+  /* ───────────── ภาษาไทย ───────────── */
+  th: {
+    tagline:'ภาษาเกาหลี · วัฒนธรรม · ชีวิตในเกาหลี สำหรับคนต่างชาติ',
+    welcomeTitle:'ฮันกึล เริ่มจากหนึ่งตัวอักษรวันนี้',
+    welcomeSub:'ภาษาเกาหลี วัฒนธรรม และชีวิตในเกาหลีสำหรับชาวต่างชาติ ระดับ 1–2 เรียนฟรี',
+    badgeFree:'ระดับ 1–2 ฟรี', badgeLang:'6 ภาษา', badgeNoAds:'ไม่มีโฆษณาในหน้าบทเรียน',
+    chooseLang:'เลือกภาษา', langHint:'หน้าจอ ความหมาย และคำแนะนำจะเปลี่ยนทันทีตามภาษาที่เลือก',
+    purposeQ:'ทำไมคุณจึงเรียนภาษาเกาหลี?',
+    purposeHint:'ระบบจะจำเป้าหมายไว้ในเครื่องนี้ ครั้งหน้าจะเรียนต่อได้ เปลี่ยนได้ตลอดเวลา',
+    purposeWorker:'ฉันทำงาน', purposeWorkerD:'คำที่ใช้ได้ทันทีที่ทำงานและในร้าน',
+    purposeStudent:'ฉันเรียนหนังสือ', purposeStudentD:'เรียนที่โรงเรียน เตรียมสอบ',
+    purposeCurious:'แค่อยากรู้', purposeCuriousD:'เรียนอ่านฮันกึลเล่น ๆ',
+    playMode:'โหมดเล่นฮันกึล', playModeDesc:'ตัวอักษรใหญ่ขึ้น เน้นเสียงและการลากตาม ช่วยให้เด็กและผู้เริ่มต้นเรียนง่าย',
+    start:'เริ่มเรียน',
+    mapTitle:'แผนที่ระดับ', mapSub:'ระดับ 1 และ 2 เปิดให้เรียนฟรี ระดับ 3–6 กำลังจัดทำ',
+    stageChip:'ระดับ {n}', open:'เปิด', cont:'เรียนต่อ', soon:'กำลังจัดทำ',
+    progressFmt:'ลากตาม {a}/24 · แบบทดสอบ {b} คะแนน', learnedFmt:'เรียนแล้ว {p}%',
+    s1name:'ก้าวแรกของฮันกึล', s1desc:'พยัญชนะพื้นฐาน 14 · สระพื้นฐาน 10 · ลำดับขีด · ทักทายและบอกชื่อ',
+    s2name:'ประกอบตัวอักษร', s2desc:'เครื่องประกอบพยัญชนะ+สระ · พยางค์และคำในชีวิตประจำวัน · แนะนำตัวและอาชีพ',
+    s3name:'ตัวสะกดและคำศัพท์', s3desc:'เสียงตัวสะกด 7 แบบและคำ 300 คำ · สั่งอาหารในร้าน',
+    s4name:'ประโยคและคำช่วย', s4desc:'รูปประโยคพื้นฐาน 5 แบบ · ถามทาง · นัดหมายทางโทรศัพท์',
+    s5name:'สถานการณ์ในชีวิต', s5desc:'โรงพยาบาล ธนาคาร เจ้าของบ้าน ที่ทำงาน โทรฉุกเฉิน',
+    s6name:'เตรียมสอบ TOPIK I', s6desc:'ข้อสอบจำลองระดับ 1 และ 2 ที่เราสร้างเอง',
+    consonants:'พยัญชนะ 14', vowels:'สระ 10',
+    cardHint:'แตะการ์ดเพื่อดูตัวใหญ่ ฟังเสียง ลากตาม และเปรียบเทียบเสียงพูด',
+    tryQuiz:'ทำแบบทดสอบ', tryTalk:'ลองบทสนทนา',
+    stage1Chip:'ระดับ 1', stage2Chip:'ระดับ 2', stage12Chip:'ระดับ 1–2',
+    comboTab:'ประกอบคำ', wordsTab:'คำในชีวิต', introTab:'แนะนำตัว',
+    listen:'🔊 ฟัง', write:'✍️ ลากตาม',
+    pickCon:'เลือกพยัญชนะ', pickVow:'เลือกสระ',
+    comboHint:'แตะพยัญชนะและสระเพื่อดูว่าตัวอักษรประกอบกันอย่างไร เริ่มจากคำที่ไม่มีตัวสะกด',
+    wordHint:'ดูความหมาย ฟังเสียง แล้วพูดตามเอง',
+    introHint:'ลองพูดโดยใส่ชื่อและประเทศของคุณเอง ช่วงแรกพูดช้า ๆ ก็ได้',
+    traceTitle:'ลากตาม',
+    traceHint:'ลากนิ้วหรือเมาส์ตามตัวอักษรจาง ๆ',
+    strokeOrder:'ดูลำดับขีด', clear:'ลบ', checkDone:'เขียนเสร็จ',
+    prev:'ก่อนหน้า', next:'ถัดไป', writeSub:'{ch} — {name}',
+    quizTitle:'แบบทดสอบ', quizSub:'ฟังแล้วเลือก · ดูตัวอักษรแล้วเลือกเสียง · เติมคำในช่องว่าง',
+    quizHomeTitle:'วันนี้จะทำกี่ข้อดี?',
+    quizHomeDesc:'ข้อที่ผิดจะถูกเก็บในสมุดข้อผิด พอทำถูกอีกครั้งจะถูกลบออก',
+    quizNew:'เริ่มแบบทดสอบใหม่', quizNotes:'สมุดข้อผิด', bestScore:'คะแนนครั้งก่อน',
+    nextQ:'ข้อถัดไป', again:'ทำอีกครั้ง', toMap:'กลับแผนที่',
+    noteStart:'ทำข้อที่ผิดอีกครั้ง', backHome:'ย้อนกลับ', noteTitle:'สมุดข้อผิด',
+    noteEmpty:'สมุดข้อผิดยังว่างอยู่ ลองทำแบบทดสอบใหม่',
+    noteItemWrong:'คำตอบของคุณ: {a}', noteItemRight:'คำตอบที่ถูก: {b}',
+    qListen:'ฟังแล้วเลือกตัวอักษรที่ถูกต้อง', qSound:'ตัวอักษรนี้ออกเสียงอย่างไร?',
+    qFill:'เลือกคำที่เติมในช่องว่างได้ถูกต้อง', qWord:'คำนี้หมายความว่าอะไร?',
+    correct:'ถูกต้อง! เก่งมาก', wrong:'ยังไม่ถูก คำตอบคือ {ans}',
+    qListenBtn:'🔊 ฟังอีกครั้ง',
+    resultGood:'ยอดเยี่ยม!', resultMid:'ดีมาก อีกนิดเดียว!', resultLow:'ไม่เป็นไร ทำอีกครั้งจะดีขึ้น',
+    resSub:'คุณตอบถูก {c} จาก {n} ข้อ ข้อที่ผิดถูกเก็บไว้ในสมุดข้อผิด',
+    talkTitle:'ลองบทสนทนา', talkSub:'ทักทาย · ชื่อ · แนะนำตัว · อาชีพ และเบอร์โทรที่ควรรู้',
+    talkGreet:'① ทักทายและบอกชื่อ', talkSelf:'② แนะนำตัวและอาชีพ',
+    talkNumbers:'③ เบอร์โทรสำหรับชีวิตในเกาหลี (ทางการ)',
+    numNotice:'ระบุเฉพาะเบอร์บริการทางการเท่านั้น เรื่องไม่เร่งด่วนให้ถาม 1345 หรือ 1350 ก่อน 119 สำหรับเหตุที่คุกคามชีวิต',
+    tabMap:'แผนที่', tabL1:'ระดับ 1', tabL2:'ระดับ 2', tabQuiz:'แบบทดสอบ', tabTalk:'สนทนา',
+    listenNormal:'🔊 ปกติ', listenSlow:'🐢 ช้า', listenWord:'🔊 ฟังคำ',
+    pronCompare:'🎤 เปรียบเทียบเสียง', pronTitle:'เปรียบเทียบการออกเสียง',
+    pronSub:'ฟังเสียงต้นแบบ อัดเสียงของคุณ แล้วฟังสลับกัน ระบบไม่ให้คะแนน',
+    playOriginal:'🔊 ฟังเสียงต้นแบบ', recordMine:'🎤 อัดเสียงของฉัน', playMine:'▶ เสียงที่อัด', alternate:'🔁 ฟังสลับกัน',
+    pronNotice:'เสียงอัดเก็บไว้ในเครื่องนี้เท่านั้น ไม่ส่งไปเซิร์ฟเวอร์ ถ้าไม่อนุญาตไมโครโฟน ส่วนอื่นยังเรียนได้ตามปกติ',
+    settings:'ตั้งค่า', progressTitle:'ความคืบหน้า', resetAll:'เริ่มใหม่ทั้งหมด',
+    dataNote:'ข้อมูลการเรียนเก็บไว้ในเบราว์เซอร์นี้เท่านั้น ไม่มีบัญชี ไม่ส่งข้อมูลส่วนตัว',
+    resetConfirm:'ลบข้อมูลการเรียนทั้งหมดหรือไม่? ย้อนกลับไม่ได้', resetDone:'ลบข้อมูลการเรียนแล้ว',
+    speechNo:'เบราว์เซอร์นี้เล่นเสียงไม่ได้ แต่ยังเรียนได้โดยไม่ใช้เสียง',
+    micDenied:'ใช้ไมโครโฟนไม่ได้ กรุณาอนุญาตไมโครโฟนบนแถบที่อยู่ หรือฟังเสียงต้นแบบอย่างเดียว',
+    micUnsupported:'เบราว์เซอร์นี้บันทึกเสียงไม่ได้ ฝึกโดยฟังเสียงต้นแบบแล้วพูดตาม',
+    recording:'กำลังอัด… (ไม่เกิน 10 วินาที)', recorded:'อัดแล้ว ฟังเสียงที่อัดได้เลย',
+    traceGood:'เก่งมาก! รูปทรงสวยแล้ว', traceOk:'ดีมาก! เขียนอีกครั้งจะยิ่งดี',
+    traceMore:'เขียนเพิ่มอีกนิดไหม? ช้า ๆ ก็ไม่เป็นไร',
+    stageSoonTitle:'ระดับนี้กำลังจัดทำ', stageSoonBody:'เรียนระดับ 1–2 ให้จบก่อน แล้วเราจะแจ้งเมื่อเปิดระดับใหม่',
+    footerLine:'ภาษาเกาหลี · วัฒนธรรม · ชีวิตในเกาหลี',
+    terms:'ข้อกำหนดการใช้งาน', privacy:'นโยบายความเป็นส่วนตัว', contact:'ติดต่อ',
+    langChanged:'เปลี่ยนภาษาแล้ว', purposeSaved:'บันทึกเป้าหมายการเรียนแล้ว',
+    letterName:'ชื่อตัวอักษร', roman:'ถอดเสียง', wordLabel:'คำตัวอย่าง', close:'ปิด',
+    comboReady:'{c} + {v} = {r}', comboSay:'อ่านออกเสียง {r}',
+    numberCall:'โทร', number1345:'ปรึกษาการพำนัก วีซ่า และชีวิตประจำวัน (20 ภาษา)',
+    number1350:'ปรึกษาค่าจ้างและสัญญาจ้าง (กระทรวงแรงงาน)',
+    number119:'ไฟไหม้ รถพยาบาล กู้ภัย (24 ชั่วโมง)',
+    whoMe:'ฉัน', whoOther:'คู่สนทนา'
+  },
+
+  /* ───────────── नेपाली ───────────── */
+  ne: {
+    tagline:'विदेशीका लागि कोरियन भाषा · संस्कृति · दैनिक जीवन',
+    welcomeTitle:'हाङ्गुल, आज एक अक्षरबाट',
+    welcomeSub:'कोरिया आएका विदेशीका लागि कोरियन भाषा, संस्कृति र दैनिक जीवनको जानकारी। तह १–२ निःशुल्क छ।',
+    badgeFree:'तह १–२ निःशुल्क', badgeLang:'६ भाषा', badgeNoAds:'पाठमा विज्ञापन छैन',
+    chooseLang:'भाषा छान्नुहोस्', langHint:'छानिएको भाषामा पूरा स्क्रिन, अर्थ र निर्देशन तुरुन्तै बदलिन्छ।',
+    purposeQ:'तपाईं किन कोरियन सिक्दै हुनुहुन्छ?',
+    purposeHint:'यो छनोट यही यन्त्रमा सुरक्षित हुन्छ, अर्को पटक त्यहीँबाट सुरु हुन्छ। जहिले पनि बदल्न सकिन्छ।',
+    purposeWorker:'म काम गर्छु', purposeWorkerD:'काम र पसलमा तुरुन्तै चाहिने शब्द',
+    purposeStudent:'म पढ्छु', purposeStudentD:'विद्यालय र परीक्षाको तयारी',
+    purposeCurious:'जिज्ञासाले', purposeCuriousD:'रमाइलोका लागि हाङ्गुल पढ्न',
+    playMode:'हाङ्गुल खेल मोड', playModeDesc:'अक्षर ठूलो, सुन्ने र लेख्नेमा जोड। बालबालिका र नयाँ सिक्नेका लागि राम्रो।',
+    start:'सुरु गर्नुहोस्',
+    mapTitle:'तहको नक्सा', mapSub:'तह १ र २ निःशुल्क खुला छ। तह ३–६ तयारीमा छ।',
+    stageChip:'तह {n}', open:'खोल्नुहोस्', cont:'अगाडि पढ्नुहोस्', soon:'तयारीमा',
+    progressFmt:'लेखाइ {a}/२४ · प्रश्न {b} अंक', learnedFmt:'{p}% सिकियो',
+    s1name:'हाङ्गुलको पहिलो कदम', s1desc:'१४ आधारभूत व्यञ्जन · १० आधारभूत स्वर · लेखाइ क्रम · अभिवादन र नाम',
+    s2name:'अक्षर जोड्ने', s2desc:'व्यञ्जन + स्वर जोड्ने · दैनिक अक्षरांश र शब्द · आत्मपरिचय र पेसा',
+    s3name:'अन्त्य व्यञ्जन र शब्द', s3desc:'७ अन्त्य ध्वनि र ३०० दैनिक शब्द · पसल र रेस्टुराँमा अर्डर',
+    s4name:'वाक्य र विभक्ति', s4desc:'५ आधारभूत वाक्य ढाँचा · बाटो सोध्ने · फोनमा भेटघाट',
+    s5name:'कोरियाको दैनिक अवस्था', s5desc:'अस्पताल, बैंक, घरधनी, कार्यस्थल, आपतकालीन फोन',
+    s6name:'TOPIK I तयारी', s6desc:'तह १ र २ का लागि हाम्रै नमुना परीक्षा',
+    consonants:'व्यञ्जन १४', vowels:'स्वर १०',
+    cardHint:'कार्ड थिच्नुहोस् — ठूलो देख्न, सुन्न, लेख्न र उच्चारण तुलना गर्न सकिन्छ।',
+    tryQuiz:'प्रश्न गर्नुहोस्', tryTalk:'संवाद हेर्नुहोस्',
+    stage1Chip:'तह १', stage2Chip:'तह २', stage12Chip:'तह १–२',
+    comboTab:'जोड्ने', wordsTab:'दैनिक शब्द', introTab:'आत्मपरिचय',
+    listen:'🔊 सुन्नुहोस्', write:'✍️ लेख्नुहोस्',
+    pickCon:'व्यञ्जन छान्नुहोस्', pickVow:'स्वर छान्नुहोस्',
+    comboHint:'व्यञ्जन र स्वर थिचेर अक्षर कसरी बन्छ हेर्नुहोस्। अन्त्य व्यञ्जन नभएको अक्षरबाट सुरु गर्नुहोस्।',
+    wordHint:'अर्थ हेर्नुहोस्, सुन्नुहोस्, अनि आफैँ भन्नुहोस्।',
+    introHint:'आफ्नो नाम र देश राखेर भन्नुहोस्। सुरुमा बिस्तारै भने पनि हुन्छ।',
+    traceTitle:'लेखाइ अभ्यास',
+    traceHint:'हल्का अक्षरमाथि औँला वा माउसले सारेर लेख्नुहोस्।',
+    strokeOrder:'लेखाइ क्रम', clear:'मेट्नुहोस्', checkDone:'लेखिसकें',
+    prev:'अघिल्लो', next:'अर्को', writeSub:'{ch} — {name}',
+    quizTitle:'प्रश्न', quizSub:'सुनेर छान्ने · अक्षर देखेर छान्ने · खाली ठाउँ भर्ने',
+    quizHomeTitle:'आज कति प्रश्न गर्ने?',
+    quizHomeDesc:'गलत प्रश्न गल्ती संग्रहमा जान्छ, फेरि सही गरेपछि हट्छ।',
+    quizNew:'नयाँ प्रश्न सुरु', quizNotes:'गल्ती संग्रह', bestScore:'अघिल्लो अंक',
+    nextQ:'अर्को प्रश्न', again:'फेरि गर्नुहोस्', toMap:'नक्सामा फर्कनुहोस्',
+    noteStart:'गल्ती फेरि अभ्यास', backHome:'फर्कनुहोस्', noteTitle:'गल्ती संग्रह',
+    noteEmpty:'गल्ती संग्रह खाली छ। नयाँ प्रश्न गर्नुहोस्।',
+    noteItemWrong:'तपाईंको उत्तर: {a}', noteItemRight:'सही उत्तर: {b}',
+    qListen:'सुनेर सही अक्षर छान्नुहोस्।', qSound:'यो अक्षरको ध्वनि के हो?',
+    qFill:'खाली ठाउँमा मिल्ने शब्द छान्नुहोस्।', qWord:'यो शब्दको अर्थ के हो?',
+    correct:'सही! धेरै राम्रो।', wrong:'मिलेन। सही उत्तर {ans} हो।',
+    qListenBtn:'🔊 फेरि सुन्नुहोस्',
+    resultGood:'उत्कृष्ट!', resultMid:'राम्रो, अझ अलिकति!', resultLow:'ठीक छ। फेरि गर्दा सुधार हुन्छ।',
+    resSub:'{n} मध्ये {c} सही भयो। गलत प्रश्न गल्ती संग्रहमा राखिएको छ।',
+    talkTitle:'संवाद झलक', talkSub:'अभिवादन · नाम · आत्मपरिचय · पेसा र उपयोगी फोन नम्बर',
+    talkGreet:'① अभिवादन र नाम', talkSelf:'② आत्मपरिचय र पेसा',
+    talkNumbers:'③ कोरियाको जीवनका फोन नम्बर (आधिकारिक)',
+    numNotice:'आधिकारिक हेल्पलाइन मात्र लेखिएको छ। अत्यावश्यक नभए 1345 वा 1350 मा सोध्नुहोस्। 119 ज्यानको खतरामा मात्र।',
+    tabMap:'नक्सा', tabL1:'तह १', tabL2:'तह २', tabQuiz:'प्रश्न', tabTalk:'संवाद',
+    listenNormal:'🔊 सामान्य', listenSlow:'🐢 बिस्तारै', listenWord:'🔊 शब्द सुन्नुहोस्',
+    pronCompare:'🎤 उच्चारण तुलना', pronTitle:'उच्चारण तुलना',
+    pronSub:'नमुना स्वर सुन्नुहोस्, आफ्नो स्वर रेकर्ड गर्नुहोस्, अनि पालैपालो सुन्नुहोस्। अंक दिइँदैन।',
+    playOriginal:'🔊 नमुना स्वर', recordMine:'🎤 मेरो स्वर रेकर्ड', playMine:'▶ मेरो रेकर्ड', alternate:'🔁 पालैपालो सुन्नुहोस्',
+    pronNotice:'रेकर्ड यही यन्त्रमा मात्र रहन्छ, सर्भरमा पठाइँदैन। माइक्रोफोन अनुमति नदिए पनि अरू पाठ चल्छ।',
+    settings:'सेटिङ', progressTitle:'सिकाइ अभिलेख', resetAll:'सुरुदेखि फेरि',
+    dataNote:'सिकाइ अभिलेख यही ब्राउजरमा मात्र सुरक्षित हुन्छ। खाता छैन, व्यक्तिगत डेटा पठाइँदैन।',
+    resetConfirm:'सबै सिकाइ अभिलेख मेट्ने? फर्काउन सकिँदैन।', resetDone:'सिकाइ अभिलेख मेटियो।',
+    speechNo:'यो ब्राउजरले आवाज बजाउन सक्दैन। आवाज बिना पनि सिक्न सकिन्छ।',
+    micDenied:'माइक्रोफोन उपलब्ध छैन। ठेगाना पट्टीमा माइक्रोफोन अनुमति दिनुहोस्, वा नमुना स्वर मात्र सुन्नुहोस्।',
+    micUnsupported:'यो ब्राउजरले रेकर्ड गर्न सक्दैन। नमुना स्वर सुनेर दोहोर्याएर अभ्यास गर्नुहोस्।',
+    recording:'रेकर्ड हुँदै… (बढीमा १० सेकेन्ड)', recorded:'रेकर्ड भयो। आफ्नो रेकर्ड सुन्नुहोस्।',
+    traceGood:'राम्रो! अक्षरको आकार सुन्दर छ।', traceOk:'राम्रो! एक पटक अझ लेख्दा अझ राम्रो हुन्छ।',
+    traceMore:'अझ अलिकति लेख्नुहोस् न? बिस्तारै भए पनि हुन्छ।',
+    stageSoonTitle:'यो तह तयारीमा छ', stageSoonBody:'पहिले तह १–२ सक्नुहोस्, नयाँ तह खुल्दा हामी जानकारी दिनेछौँ।',
+    footerLine:'विदेशीका लागि कोरियन भाषा · संस्कृति · दैनिक जीवन',
+    terms:'प्रयोगका सर्त', privacy:'गोपनीयता नीति', contact:'सम्पर्क',
+    langChanged:'भाषा बदलियो', purposeSaved:'सिकाइ लक्ष्य सुरक्षित भयो',
+    letterName:'अक्षरको नाम', roman:'रोमन लिपि', wordLabel:'नमुना शब्द', close:'बन्द',
+    comboReady:'{c} + {v} = {r}', comboSay:'{r} ठूलो स्वरले पढ्नुहोस्',
+    numberCall:'फोन', number1345:'बसाइ, भिसा र दैनिक जीवन परामर्श (२० भाषा)',
+    number1350:'ज्याला र रोजगार सम्झौता परामर्श (श्रम मन्त्रालय)',
+    number119:'आगलागी, एम्बुलेन्स, उद्धार (२४ घण्टा)',
+    whoMe:'म', whoOther:'अर्को व्यक्ति'
+  }
+};
+
+/* ══════════════════════════════════════════════════════════════
+   학습 자료 — 자모 24자의 획 데이터 · 대표 단어 · 문제 은행
+   획 좌표는 0~100 격자(화면 크기와 무관)
+   ══════════════════════════════════════════════════════════════ */
+
+/* 닫힌 글자(ㅇ)는 점을 이어 원으로 만든다 */
+function ring(cx, cy, r, start = -90, n = 40) {
+  const p = [];
+  for (let i = 0; i <= n; i++) {
+    const t = (start + (360 * i) / n) * Math.PI / 180;
+    p.push([+(cx + r * Math.cos(t)).toFixed(2), +(cy + r * Math.sin(t)).toFixed(2)]);
+  }
+  return p;
+}
+
+const STROKES = {
+  'ㄱ': [[[18,20],[80,20],[80,84]]],
+  'ㄴ': [[[26,16],[26,84],[82,84]]],
+  'ㄷ': [[[82,20],[22,20],[22,84],[82,84]]],
+  'ㄹ': [[[20,18],[82,18],[82,52],[20,52],[20,86],[82,86]]],
+  'ㅁ': [[[24,18],[24,84]],[[24,18],[80,18],[80,84]],[[24,84],[80,84]]],
+  'ㅂ': [[[26,16],[26,84]],[[76,16],[76,84]],[[26,50],[76,50]],[[26,84],[76,84]]],
+  'ㅅ': [[[50,18],[24,84]],[[50,18],[76,84]]],
+  'ㅇ': [ring(50,52,31)],
+  'ㅈ': [[[20,22],[80,22]],[[52,22],[22,86]],[[52,22],[82,86]]],
+  'ㅊ': [[[50,8],[50,18]],[[20,26],[80,26]],[[52,26],[26,88]],[[52,26],[78,88]]],
+  'ㅋ': [[[18,20],[80,20],[80,84]],[[18,52],[62,52]]],
+  'ㅌ': [[[82,20],[22,20],[22,84],[82,84]],[[22,52],[72,52]]],
+  'ㅍ': [[[24,14],[24,86]],[[76,14],[76,86]],[[12,32],[88,32]],[[14,86],[86,86]]],
+  'ㅎ': [[[50,6],[50,16]],[[24,26],[76,26]],ring(50,62,24)],
+  'ㅏ': [[[48,12],[48,88]],[[48,46],[74,46]]],
+  'ㅑ': [[[38,12],[38,88]],[[38,36],[62,36]],[[38,58],[62,58]]],
+  'ㅓ': [[[26,46],[48,46]],[[48,12],[48,88]]],
+  'ㅕ': [[[24,36],[46,36]],[[24,58],[46,58]],[[46,12],[46,88]]],
+  'ㅗ': [[[50,36],[50,64]],[[20,64],[80,64]]],
+  'ㅛ': [[[36,26],[36,60]],[[62,26],[62,60]],[[20,60],[80,60]]],
+  'ㅜ': [[[20,42],[80,42]],[[50,42],[50,86]]],
+  'ㅠ': [[[20,36],[80,36]],[[36,36],[36,78]],[[64,36],[64,78]]],
+  'ㅡ': [[[20,52],[80,52]]],
+  'ㅣ': [[[50,12],[50,88]]]
+};
+
+/* 대표 단어 뜻: 6개 언어 */
+const M = (ko,en,vi,id,th,ne) => ({ko,en,vi,id,th,ne});
+
+const CONSONANTS = [
+  { ch:'ㄱ', name:'기역', rom:'g / k', hint:{ko:'"그" 소리',en:'like "g" in go — softer k at the end',vi:'như "c" trong "ca" (nhẹ hơn "kh")',id:'seperti "g" pada "gas"',th:'เหมือน "ก" (ก ไก่)',ne:'"ग" जस्तो'}, word:'가방', mean:M('가방','bag','cặp sách','tas','กระเป๋า','झोला') },
+  { ch:'ㄴ', name:'니은', rom:'n', hint:{ko:'"느" 소리',en:'like "n" in no',vi:'như "n" trong "na"',id:'seperti "n" pada "nasi"',th:'เหมือน "น" (น หนู)',ne:'"न" जस्तो'}, word:'나라', mean:M('나라','country','đất nước','negara','ประเทศ','देश') },
+  { ch:'ㄷ', name:'디귿', rom:'d / t', hint:{ko:'"드" 소리',en:'like "d" in door — light t at the end',vi:'như "đ" nhưng nhẹ hơn',id:'seperti "d" pada "dari"',th:'เหมือน "ด" (ด เด็ก)',ne:'"द" जस्तो'}, word:'다리', mean:M('다리','leg','cái chân','kaki','ขา','खुट्टा') },
+  { ch:'ㄹ', name:'리을', rom:'r / l', hint:{ko:'"르" 소리',en:'between r and l',vi:'như "r" tiếng Việt, nhẹ hơn "l"',id:'antara "r" dan "l"',th:'ระหว่าง "ร" กับ "ล"',ne:'"र" र "ल" को बीच'}, word:'라면', mean:M('라면','ramen noodles','mì ramen','mi instan','บะหมี่กึ่งสำเร็จรูป','रामेन') },
+  { ch:'ㅁ', name:'미음', rom:'m', hint:{ko:'"므" 소리',en:'like "m" in mom',vi:'như "m" trong "mẹ"',id:'seperti "m" pada "makan"',th:'เหมือน "ม" (ม ม้า)',ne:'"म" जस्तो'}, word:'모자', mean:M('모자','hat','cái mũ','topi','หมวก','टोपी') },
+  { ch:'ㅂ', name:'비읍', rom:'b / p', hint:{ko:'"브" 소리',en:'like "b" in book — light p at the end',vi:'như "b" trong "ba", cuối âm gần "p"',id:'seperti "b" pada "buku"',th:'เหมือน "บ" (บ ใบไม้)',ne:'"ब" जस्तो'}, word:'바다', mean:M('바다','sea','biển','laut','ทะเล','समुद्र') },
+  { ch:'ㅅ', name:'시옷', rom:'s', hint:{ko:'"스" 소리',en:'like "s" in see, softer before i',vi:'như "x" trong "xa"',id:'seperti "s" pada "sapi"',th:'เหมือน "ซ" (ซ โซ่)',ne:'"स" जस्तो'}, word:'사과', mean:M('사과','apple','quả táo','apel','แอปเปิล','स्याउ') },
+  { ch:'ㅇ', name:'이응', rom:'silent / ng', hint:{ko:'처음엔 소리 없음, 끝엔 "응"',en:'silent at the start, ng at the end',vi:'câm ở đầu, "ng" ở cuối',id:'tidak berbunyi di awal, "ng" di akhir',th:'ไม่ออกเสียงตอนต้น เป็น "ง" เมื่ออยู่ท้าย',ne:'सुरुमा नबोलिने, अन्त्यमा "ङ"'}, word:'아기', mean:M('아기','baby','em bé','bayi','เด็กทารก','बच्चा') },
+  { ch:'ㅈ', name:'지읒', rom:'j', hint:{ko:'"즈" 소리',en:'like "j" in jam, soft',vi:'như "ch" nhưng mềm hơn',id:'seperti "j" pada "jam"',th:'เหมือน "จ" (จ จาน)',ne:'"ज" जस्तो'}, word:'집', mean:M('집','house, home','nhà','rumah','บ้าน','घर') },
+  { ch:'ㅊ', name:'치읓', rom:'ch', hint:{ko:'"츠" 소리 (숨을 더)',en:'like "ch" in chair, with a puff of air',vi:'như "ch" bật hơi mạnh',id:'seperti "c" pada "cabe" dengan hembusan',th:'เหมือน "ช" มีลม',ne:'"छ" जस्तो'}, word:'차', mean:M('차','car','xe hơi','mobil','รถ','गाडी') },
+  { ch:'ㅋ', name:'키읔', rom:'k', hint:{ko:'"크" 소리 (숨을 더)',en:'like "k" in kite, with a puff of air',vi:'như "kh" trong "không"',id:'seperti "k" dengan hembusan',th:'เหมือน "ค" (ค ควาย)',ne:'"ख" जस्तो'}, word:'코', mean:M('코','nose','cái mũi','hidung','จมูก','नाक') },
+  { ch:'ㅌ', name:'티읕', rom:'t', hint:{ko:'"트" 소리 (숨을 더)',en:'like "t" in top, with a puff of air',vi:'như "th" trong "thư"',id:'seperti "t" dengan hembusan',th:'เหมือน "ท" (ท ทหาร)',ne:'"थ" जस्तो'}, word:'토끼', mean:M('토끼','rabbit','con thỏ','kelinci','กระต่าย','खरायो') },
+  { ch:'ㅍ', name:'피읖', rom:'p', hint:{ko:'"프" 소리 (숨을 더)',en:'like "p" in pie, with a puff of air',vi:'như "ph" trong "phở"',id:'seperti "p" dengan hembusan',th:'เหมือน "พ" (พ พาน)',ne:'"फ" जस्तो'}, word:'포도', mean:M('포도','grapes','nho','anggur','องุ่น','अंगुर') },
+  { ch:'ㅎ', name:'히읗', rom:'h', hint:{ko:'"흐" 소리',en:'like "h" in hello, breathy',vi:'như "h" trong "hoa"',id:'seperti "h" pada "hari"',th:'เหมือน "ฮ" (ฮ นกฮูก)',ne:'"ह" जस्तो'}, word:'하늘', mean:M('하늘','sky','bầu trời','langit','ท้องฟ้า','आकाश') }
+];
+
+const VOWELS = [
+  { ch:'ㅏ', name:'아', rom:'a', hint:{ko:'"아" 소리',en:'like "a" in father',vi:'như "a" trong "ba"',id:'seperti "a" pada "ayah"',th:'เหมือน "า"',ne:'"आ" जस्तो'}, word:'아이', mean:M('아이','child','đứa trẻ','anak','เด็ก','बच्चा') },
+  { ch:'ㅑ', name:'야', rom:'ya', hint:{ko:'"야" 소리',en:'like "ya" in yard',vi:'như "ya"',id:'seperti "ya"',th:'เหมือน "ยา"',ne:'"या" जस्तो'}, word:'야구', mean:M('야구','baseball','bóng chày','bisbol','เบสบอล','बेसबल') },
+  { ch:'ㅓ', name:'어', rom:'eo', hint:{ko:'"어" 소리',en:'like "u" in cup, mouth open',vi:'như "ơ" nhưng miệng mở hơn',id:'seperti "e" pada "enak", mulut terbuka',th:'คล้าย "ออ" แต่ปากเปิดกว่า',ne:'"अ" र "ओ" बीचको'}, word:'어머니', mean:M('어머니','mother','mẹ','ibu','แม่','आमा') },
+  { ch:'ㅕ', name:'여', rom:'yeo', hint:{ko:'"여" 소리',en:'like "yu" in yuck',vi:'như "yơ"',id:'seperti "ye" cepat',th:'คล้าย "ยอ"',ne:'"य" + "अ" जस्तो'}, word:'여자', mean:M('여자','woman','phụ nữ','perempuan','ผู้หญิง','महिला') },
+  { ch:'ㅗ', name:'오', rom:'o', hint:{ko:'"오" 소리',en:'like "o" in go, lips rounded',vi:'như "ô" trong "ô"',id:'seperti "o" dengan bibir bulat',th:'เหมือน "โอ"',ne:'"ओ" जस्तो'}, word:'오이', mean:M('오이','cucumber','dưa leo','mentimun','แตงกวา','काँक्रो') },
+  { ch:'ㅛ', name:'요', rom:'yo', hint:{ko:'"요" 소리',en:'like "yo" in yo-yo',vi:'như "yô"',id:'seperti "yo"',th:'เหมือน "โย"',ne:'"यो" जस्तो'}, word:'요리', mean:M('요리','cooking','nấu ăn','memasak','การทำอาหาร','खाना पकाउने') },
+  { ch:'ㅜ', name:'우', rom:'u', hint:{ko:'"우" 소리',en:'like "oo" in moon',vi:'như "u" trong "mùa"',id:'seperti "u" pada "ibu"',th:'เหมือน "อู"',ne:'"उ" जस्तो'}, word:'우리', mean:M('우리','we, us','chúng ta','kita','พวกเรา','हामी') },
+  { ch:'ㅠ', name:'유', rom:'yu', hint:{ko:'"유" 소리',en:'like "you"',vi:'như "yu"',id:'seperti "yu"',th:'เหมือน "ยู"',ne:'"यु" जस्तो'}, word:'유리', mean:M('유리','glass','thủy tinh','kaca','แก้ว','सिसा') },
+  { ch:'ㅡ', name:'으', rom:'eu', hint:{ko:'"으" 소리',en:'like "u" in put, lips flat',vi:'như "ư" trong "tư"',id:'seperti "e" tetapi bibir datar',th:'คล้าย "อึ"',ne:'"इ" र "उ" बीचको'}, word:'음악', mean:M('음악','music','âm nhạc','musik','ดนตรี','संगीत') },
+  { ch:'ㅣ', name:'이', rom:'i', hint:{ko:'"이" 소리',en:'like "ee" in see',vi:'như "i" trong "mình"',id:'seperti "i" pada "ibu"',th:'เหมือน "อี"',ne:'"ई" जस्तो'}, word:'이름', mean:M('이름','name','tên','nama','ชื่อ','नाम') }
+];
+
+/* 조합기: 초성·중성 인덱스 */
+const CHO = [
+  {ch:'ㄱ',i:0,rom:'g'},{ch:'ㄴ',i:2,rom:'n'},{ch:'ㄷ',i:3,rom:'d'},{ch:'ㄹ',i:5,rom:'r'},
+  {ch:'ㅁ',i:6,rom:'m'},{ch:'ㅂ',i:7,rom:'b'},{ch:'ㅅ',i:9,rom:'s'},{ch:'ㅇ',i:11,rom:'-'},
+  {ch:'ㅈ',i:12,rom:'j'},{ch:'ㅊ',i:14,rom:'ch'},{ch:'ㅋ',i:15,rom:'k'},{ch:'ㅌ',i:16,rom:'t'},
+  {ch:'ㅍ',i:17,rom:'p'},{ch:'ㅎ',i:18,rom:'h'}
+];
+const JUNG = [
+  {ch:'ㅏ',i:0,rom:'a'},{ch:'ㅑ',i:2,rom:'ya'},{ch:'ㅓ',i:4,rom:'eo'},{ch:'ㅕ',i:6,rom:'yeo'},
+  {ch:'ㅗ',i:8,rom:'o'},{ch:'ㅛ',i:12,rom:'yo'},{ch:'ㅜ',i:13,rom:'u'},{ch:'ㅠ',i:17,rom:'yu'},
+  {ch:'ㅡ',i:18,rom:'eu'},{ch:'ㅣ',i:20,rom:'i'}
+];
+function compose(choIdx, jungIdx) {
+  return String.fromCharCode(0xAC00 + (choIdx * 21 + jungIdx) * 28);
+}
+
+/* 2단계 생활 단어 */
+const WORDS = [
+  { ko:'나', rom:'na', mean:M('나','I (casual)','tôi (thân mật)','aku (akrab)','ฉัน (สนิท)','म (घनिष्ठ)') },
+  { ko:'너', rom:'neo', mean:M('너','you (casual)','bạn (thân mật)','kamu (akrab)','เธอ (สนิท)','तिमी') },
+  { ko:'저', rom:'jeo', mean:M('저','I (polite)','tôi (lịch sự)','saya','ฉัน (สุภาพ)','म (विनम्र)') },
+  { ko:'우리', rom:'uri', mean:M('우리','we, our','chúng ta','kita','พวกเรา','हामी') },
+  { ko:'사람', rom:'saram', mean:M('사람','person','người','orang','คน','मान्छे') },
+  { ko:'이름', rom:'ireum', mean:M('이름','name','tên','nama','ชื่อ','नाम') },
+  { ko:'나라', rom:'nara', mean:M('나라','country','đất nước','negara','ประเทศ','देश') },
+  { ko:'집', rom:'jip', mean:M('집','house','nhà','rumah','บ้าน','घर') },
+  { ko:'물', rom:'mul', mean:M('물','water','nước','air','น้ำ','पानी') },
+  { ko:'밥', rom:'bap', mean:M('밥','rice, meal','cơm','nasi','ข้าว','भात') },
+  { ko:'친구', rom:'chingu', mean:M('친구','friend','bạn bè','teman','เพื่อน','साथी') },
+  { ko:'학교', rom:'hakgyo', mean:M('학교','school','trường học','sekolah','โรงเรียน','विद्यालय') }
+];
+
+/* 2단계 자기소개 표현 */
+const INTRO = [
+  { ko:'안녕하세요.', rom:'annyeonghaseyo', tr:{en:'Hello.',vi:'Xin chào.',id:'Halo.',th:'สวัสดีครับ/ค่ะ',ne:'नमस्ते।'} },
+  { ko:'만나서 반가워요.', rom:'mannaseo bangawoyo', tr:{en:'Nice to meet you.',vi:'Rất vui được gặp bạn.',id:'Senang bertemu Anda.',th:'ยินดีที่ได้รู้จัก',ne:'भेटेर खुसी लाग्यो।'} },
+  { ko:'제 이름은 민수예요.', rom:'je ireumeun Minsu-yeyo', tr:{en:'My name is Minsu.',vi:'Tên tôi là Minsu.',id:'Nama saya Minsu.',th:'ฉันชื่อมินซู',ne:'मेरो नाम मिन्सु हो।'} },
+  { ko:'저는 ○○ 사람이에요.', rom:'jeoneun ○○ saram-ieyo', tr:{en:'I am from ○○. (say your country)',vi:'Tôi là người ○○. (nói tên nước bạn)',id:'Saya orang ○○. (sebut negara Anda)',th:'ฉันเป็นคน ○○ (บอกชื่อประเทศของคุณ)',ne:'म ○○ देशको हुँ। (आफ्नो देश भन्नुहोस्)'} },
+  { ko:'저는 회사원이에요.', rom:'jeoneun hoesawon-ieyo', tr:{en:'I am an office worker.',vi:'Tôi là nhân viên công ty.',id:'Saya karyawan perusahaan.',th:'ฉันเป็นพนักงานบริษัท',ne:'म कम्पनी कर्मचारी हुँ।'} }
+];
+
+/* 회화 맛보기 */
+const TALK = {
+  greet: [
+    { who:'a', name:'수진', ko:'안녕하세요.', tr:{en:'Hello.',vi:'Xin chào.',id:'Halo.',th:'สวัสดีครับ/ค่ะ',ne:'नमस्ते।'} },
+    { who:'b', name:'민수', ko:'안녕하세요. 만나서 반가워요.', tr:{en:'Hello. Nice to meet you.',vi:'Xin chào. Rất vui được gặp bạn.',id:'Halo. Senang bertemu Anda.',th:'สวัสดี ยินดีที่ได้รู้จัก',ne:'नमस्ते। भेटेर खुसी लाग्यो।'} },
+    { who:'a', name:'수진', ko:'제 이름은 수진이에요. 이름이 뭐예요?', tr:{en:'My name is Sujin. What is your name?',vi:'Tên tôi là Sujin. Bạn tên là gì?',id:'Nama saya Sujin. Siapa nama Anda?',th:'ฉันชื่อซูจิน คุณชื่ออะไร?',ne:'मेरो नाम सुजिन हो। तपाईंको नाम के हो?'} },
+    { who:'b', name:'민수', ko:'저는 민수예요.', tr:{en:'I am Minsu.',vi:'Tôi là Minsu.',id:'Saya Minsu.',th:'ฉันชื่อมินซู',ne:'म मिन्सु हुँ।'} }
+  ],
+  self: [
+    { who:'a', name:'수진', ko:'어디에서 왔어요?', tr:{en:'Where are you from?',vi:'Bạn đến từ đâu?',id:'Anda dari mana?',th:'คุณมาจากไหน?',ne:'तपाईं कहाँबाट आउनुभयो?'} },
+    { who:'b', name:'민수', ko:'저는 베트남에서 왔어요.', tr:{en:'I am from Vietnam.',vi:'Tôi đến từ Việt Nam.',id:'Saya dari Vietnam.',th:'ฉันมาจากเวียดนาม',ne:'म भियतनामबाट आएको हुँ।'} },
+    { who:'a', name:'수진', ko:'무슨 일을 해요?', tr:{en:'What do you do?',vi:'Bạn làm nghề gì?',id:'Apa pekerjaan Anda?',th:'คุณทำงานอะไร?',ne:'तपाईं के काम गर्नुहुन्छ?'} },
+    { who:'b', name:'민수', ko:'저는 회사원이에요.', tr:{en:'I am an office worker.',vi:'Tôi là nhân viên công ty.',id:'Saya karyawan perusahaan.',th:'ฉันเป็นพนักงานบริษัท',ne:'म कम्पनी कर्मचारी हुँ।'} }
+  ]
+};
+
+/* 공식 안내 전화번호 */
+const NUMBERS = [
+  { tel:'1345', key:'number1345' },
+  { tel:'1350', key:'number1350' },
+  { tel:'119',  key:'number119' }
+];
+
+/* 문제 은행 — 유형: listen(듣고 고르기) · sound(글자→소리) · fill(빈칸) · word(단어 뜻) */
+const QUIZ = [
+  { id:'q01', stage:1, type:'listen', audio:'ㄱ', opts:['ㄱ','ㄴ','ㄷ','ㄹ'], ans:0 },
+  { id:'q02', stage:1, type:'listen', audio:'ㅁ', opts:['ㅁ','ㅂ','ㅅ','ㅇ'], ans:0 },
+  { id:'q03', stage:1, type:'listen', audio:'ㅏ', opts:['ㅏ','ㅓ','ㅗ','ㅜ'], ans:0 },
+  { id:'q04', stage:1, type:'listen', audio:'ㅜ', opts:['ㅜ','ㅠ','ㅡ','ㅣ'], ans:0 },
+  { id:'q05', stage:1, type:'listen', audio:'ㅅ', opts:['ㅅ','ㅈ','ㅊ','ㅋ'], ans:0 },
+  { id:'q06', stage:1, type:'sound', show:'ㄴ', opts:['n','m','d','r'], ans:0, tag:'ㄴ' },
+  { id:'q07', stage:1, type:'sound', show:'ㅓ', opts:['eo','o','u','a'], ans:0, tag:'ㅓ' },
+  { id:'q08', stage:1, type:'sound', show:'ㅎ', opts:['h','k','g','n'], ans:0, tag:'ㅎ' },
+  { id:'q09', stage:1, type:'sound', show:'ㅡ', opts:['eu','u','i','o'], ans:0, tag:'ㅡ' },
+  { id:'q10', stage:2, type:'fill', ko:'저는 ___ 사람이에요.', opts:['베트남','회사원','이름','학교'], ans:0,
+    tr:{en:'I am a ___ person.',vi:'Tôi là người ___.',id:'Saya orang ___.',th:'ฉันเป็นคน ___',ne:'म ___ देशको हुँ।'} },
+  { id:'q11', stage:2, type:'fill', ko:'제 ___은 민수예요.', opts:['이름','나라','물','집'], ans:0,
+    tr:{en:'My ___ is Minsu.',vi:'___ tôi là Minsu.',id:'___ saya Minsu.',th:'___ ของฉันคือมินซู',ne:'मेरो ___ मिन्सु हो।'} },
+  { id:'q12', stage:2, type:'fill', ko:'안녕___ .', opts:['하세요','감사','입니다','네'], ans:0,
+    tr:{en:'Hello. (polite greeting)',vi:'Xin chào. (chào lịch sự)',id:'Halo. (sapaan sopan)',th:'สวัสดี (สุภาพ)',ne:'नमस्ते। (विनम्र अभिवादन)'} },
+  { id:'q13', stage:2, type:'word', show:'밥', ans:1,
+    opts:[{ko:'물',mean:M('물','water','nước','air','น้ำ','पानी')},{ko:'밥',mean:M('밥','rice, meal','cơm','nasi','ข้าว','भात')},{ko:'집',mean:M('집','house','nhà','rumah','บ้าน','घर')},{ko:'친구',mean:M('친구','friend','bạn bè','teman','เพื่อน','साथी')}] },
+  { id:'q14', stage:2, type:'word', show:'친구', ans:2,
+    opts:[{ko:'이름',mean:M('이름','name','tên','nama','ชื่อ','नाम')},{ko:'나라',mean:M('나라','country','đất nước','negara','ประเทศ','देश')},{ko:'친구',mean:M('친구','friend','bạn bè','teman','เพื่อน','साथी')},{ko:'학교',mean:M('학교','school','trường học','sekolah','โรงเรียน','विद्यालय')}] },
+  { id:'q15', stage:2, type:'word', show:'물', ans:3,
+    opts:[{ko:'밥',mean:M('밥','rice, meal','cơm','nasi','ข้าว','भात')},{ko:'사람',mean:M('사람','person','người','orang','คน','मान्छे')},{ko:'집',mean:M('집','house','nhà','rumah','บ้าน','घर')},{ko:'물',mean:M('물','water','nước','air','น้ำ','पानी')}] },
+  { id:'q16', stage:2, type:'word', show:'학교', ans:1,
+    opts:[{ko:'친구',mean:M('친구','friend','bạn bè','teman','เพื่อน','साथी')},{ko:'학교',mean:M('학교','school','trường học','sekolah','โรงเรียน','विद्यालय')},{ko:'나라',mean:M('나라','country','đất nước','negara','ประเทศ','देश')},{ko:'이름',mean:M('이름','name','tên','nama','ชื่อ','नाम')}] }
+];
+
+/* 단계 지도 정보 */
+const STAGES = [
+  { n:1, key:'s1', open:true,  screen:'l1' },
+  { n:2, key:'s2', open:true,  screen:'l2' },
+  { n:3, key:'s3', open:false },
+  { n:4, key:'s4', open:false },
+  { n:5, key:'s5', open:false },
+  { n:6, key:'s6', open:false }
+];
+
+/* ══════════════════════════════════════════════════════════════
+   한글 공부방 · 앱 동작
+   ══════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  const KEY = 'hangeul.v1';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  /* ── 상태 ── */
+  const DEFAULTS = { lang: 'ko', purpose: null, play: false, traced: {}, quizBest: 0, notes: [], combo: { con: 0, vow: 0 }, visits: 0 };
+  let state = Object.assign({}, DEFAULTS);
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) state = Object.assign(state, JSON.parse(raw));
+  } catch (e) { /* 저장소를 쓸 수 없어도 학습은 계속된다 */ }
+  if (!I18N[state.lang]) state.lang = 'ko';
+  if (!state.combo || typeof state.combo.con !== 'number') state.combo = { con: 0, vow: 0 };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+  const T = (k) => (I18N[state.lang] && I18N[state.lang][k]) || I18N.ko[k] || k;
+  const tf = (k, vars) => T(k).replace(/\{(\w+)\}/g, (m, key) => (vars && vars[key] !== undefined ? vars[key] : m));
+  const curLangTag = () => (LANGS.find(l => l.code === state.lang) || LANGS[0]).tag;
+
+  /* ── 화면 전환 ── */
+  const SCREENS = ['welcome', 'map', 'l1', 'l2', 'write', 'quiz', 'talk'];
+  const TAB_OF = { map: 'map', l1: 'l1', l2: 'l2', quiz: 'quiz', talk: 'talk' };
+  let lastLesson = 'l1';
+
+  function show(name, opts) {
+    if (SCREENS.indexOf(name) < 0) name = 'map';
+    SCREENS.forEach(s => $('#scr-' + s).classList.toggle('on', s === name));
+    $('#tabbar').classList.toggle('on', name !== 'welcome');
+    document.body.classList.toggle('started', name !== 'welcome');
+    $$('#tabbar button').forEach(b => b.classList.toggle('on', TAB_OF[name] === b.dataset.go));
+    if (name !== 'write') stopStrokeAnimation();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (!opts || opts.focus !== false) {
+      const h = $('#scr-' + name).querySelector('h1');
+      if (h) { h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) {} }
+    }
+  }
+
+  /* ── 토스트 ── */
+  let toastTimer = null;
+  function toast(msg) {
+    const el = $('#toast');
+    el.textContent = msg;
+    el.style.opacity = '1';
+    el.style.transform = 'translate(-50%,0)';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transform = 'translate(-50%,20px)';
+    }, 2200);
+  }
+
+  /* ══════════════ 소리 (Web Speech API) ══════════════ */
+  const SAY = {
+    'ㄱ': '그', 'ㄴ': '느', 'ㄷ': '드', 'ㄹ': '르', 'ㅁ': '므', 'ㅂ': '브', 'ㅅ': '스', 'ㅇ': '응',
+    'ㅈ': '즈', 'ㅊ': '츠', 'ㅋ': '크', 'ㅌ': '트', 'ㅍ': '프', 'ㅎ': '흐',
+    'ㅏ': '아', 'ㅑ': '야', 'ㅓ': '어', 'ㅕ': '여', 'ㅗ': '오', 'ㅛ': '요', 'ㅜ': '우', 'ㅠ': '유', 'ㅡ': '으', 'ㅣ': '이'
+  };
+  let voices = [];
+  function loadVoices() {
+    try { voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : []; } catch (e) { voices = []; }
+  }
+  if ('speechSynthesis' in window) {
+    loadVoices();
+    window.speechSynthesis.addEventListener('voiceschanged', loadVoices);
+  }
+  let speakWarned = false;
+  function speak(text, rate, onend) {
+    if (!('speechSynthesis' in window) || !window.SpeechSynthesisUtterance) {
+      if (!speakWarned) { speakWarned = true; toast(T('speechNo')); }
+      if (onend) setTimeout(onend, 300);
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ko-KR';
+      u.rate = rate || 1;
+      u.pitch = 1;
+      const v = voices.find(v => /^ko([-_]|$)/i.test(v.lang)) || voices.find(v => /korean/i.test(v.name));
+      if (v) u.voice = v;
+      if (onend) u.onend = onend;
+      window.speechSynthesis.speak(u);
+    } catch (e) {
+      if (onend) setTimeout(onend, 300);
+    }
+  }
+  const sayJamo = (ch, rate) => speak(SAY[ch] || ch, rate);
+  function sayWord(w, rate) { speak(w, rate || 0.9); }
+
+  /* ══════════════ 자모 그리기 ══════════════ */
+  function ptsToD(pts) {
+    return pts.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ');
+  }
+  function letterPaths(ch, cls) {
+    const strokes = STROKES[ch];
+    if (!strokes) return '';
+    return strokes.map((s, i) => '<path class="' + (cls || '') + '" data-i="' + i + '" d="' + ptsToD(s) + '"/>').join('');
+  }
+  function letterSVG(ch, extra) {
+    return '<svg viewBox="0 0 100 100" role="img" aria-label="' + ch + '"' + (extra ? ' ' + extra : '') + '>' +
+      '<g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">' +
+      letterPaths(ch) + '</g></svg>';
+  }
+
+  /* ══════════════ 언어 ══════════════ */
+  function renderLangGrids() {
+    const html = LANGS.map(l =>
+      '<button type="button" data-lang="' + l.code + '" aria-pressed="' + (l.code === state.lang) + '">' +
+      '<span class="lg" aria-hidden="true">' + l.flag + '</span>' +
+      '<span><b>' + l.label + '</b><small>' + l.sub + '</small></span></button>'
+    ).join('');
+    $('#langGrid').innerHTML = html;
+    $('#langGrid2').innerHTML = html;
+  }
+  function setLang(code) {
+    if (!I18N[code]) return;
+    state.lang = code; save();
+    applyI18n();
+    toast(T('langChanged'));
+  }
+
+  /* ══════════════ 목적 ══════════════ */
+  const PURPOSES = [
+    { id: 'worker', em: '🧤' },
+    { id: 'student', em: '📚' },
+    { id: 'curious', em: '🙂' }
+  ];
+  function renderPurposes() {
+    const html = PURPOSES.map(p =>
+      '<button type="button" data-purpose="' + p.id + '" aria-pressed="' + (state.purpose === p.id) + '">' +
+      '<span class="em" aria-hidden="true">' + p.em + '</span>' +
+      '<span><b>' + T('purpose' + p.id.charAt(0).toUpperCase() + p.id.slice(1)) + '</b>' +
+      '<small>' + T('purpose' + p.id.charAt(0).toUpperCase() + p.id.slice(1) + 'D') + '</small></span></button>'
+    ).join('');
+    $('#purposeList').innerHTML = html;
+    $('#purposeList2').innerHTML = html;
+    $('#btnStart').disabled = !state.purpose;
+  }
+
+  /* ══════════════ 단계 지도 ══════════════ */
+  function tracedCount() { return CONSONANTS.concat(VOWELS).filter(j => state.traced[j.ch]).length; }
+  function stagePct() {
+    const t = tracedCount();
+    return { trace: t, pct: Math.round(t / 24 * 100) };
+  }
+  function renderStages() {
+    const p = stagePct();
+    $('#stageList').innerHTML = STAGES.map(st => {
+      const name = T(st.key + 'name'), desc = T(st.key + 'desc');
+      if (!st.open) {
+        return '<article class="stage">' +
+          '<div class="st-top"><span class="num">' + st.n + '</span><div><h3>' + name + '</h3>' +
+          '<div class="st-sub">' + desc + '</div></div>' +
+          '<span class="chip soon" style="margin-left:auto">' + T('soon') + '</span></div>' +
+          '</article>';
+      }
+      const pct = st.n === 1 ? p.pct : Math.min(100, Math.round(state.quizBest || 0));
+      return '<article class="stage open">' +
+        '<div class="st-top"><span class="num">' + st.n + '</span><div><h3>' + name + '</h3>' +
+        '<div class="st-sub">' + desc + '</div></div></div>' +
+        '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="bar-txt"><span>' + (st.n === 1 ? tf('progressFmt', { a: p.trace, b: Math.round(state.quizBest || 0) }) : tf('learnedFmt', { p: pct })) + '</span><span>' + pct + '%</span></div>' +
+        '<div class="st-act"><button class="btn-primary" data-stage="' + st.screen + '">' + T(pct > 0 ? 'cont' : 'open') + '</button>' +
+        '<button class="btn-ghost" data-quiz="' + st.n + '">' + T('tryQuiz') + '</button></div>' +
+        '</article>';
+    }).join('');
+  }
+
+  /* ══════════════ 1단계 글자 카드 ══════════════ */
+  let jamoSet = 'con';
+  function renderJamo() {
+    const list = jamoSet === 'con' ? CONSONANTS : VOWELS;
+    $('#jamoGrid').innerHTML = list.map(j =>
+      '<button type="button" class="jcard' + (state.traced[j.ch] ? ' done' : '') + '" data-jamo="' + j.ch + '">' +
+      letterSVG(j.ch) +
+      '<span class="jk">' + j.name + '</span><span class="jr">' + j.rom + '</span></button>'
+    ).join('');
+    $$('#l1seg button').forEach(b => b.classList.toggle('on', b.dataset.set === jamoSet));
+  }
+
+  /* 글자 상세 시트 */
+  let dlChar = null;
+  function refreshDetail() {
+    const j = CONSONANTS.concat(VOWELS).find(x => x.ch === dlChar);
+    if (!j) return;
+    $('#dlLetter').innerHTML = letterSVG(dlChar);
+    $('#dlName').textContent = T('letterName') + ' · ' + j.name;
+    $('#dlRom').textContent = T('roman') + ' · ' + j.rom;
+    $('#dlHint').textContent = (j.hint && j.hint[state.lang]) || '';
+    $('#dlWord').textContent = j.word;
+    $('#dlWordMean').textContent = j.mean[state.lang] || j.mean.en;
+  }
+  function openDetail(ch) {
+    const j = CONSONANTS.concat(VOWELS).find(x => x.ch === ch);
+    if (!j) return;
+    dlChar = ch;
+    refreshDetail();
+    openSheet('sheetLetter');
+  }
+  function openSheet(id) {
+    $('#' + id).classList.add('on');
+    document.body.style.overflow = 'hidden';
+    const b = $('#' + id).querySelector('.close');
+    if (b) setTimeout(() => b.focus({ preventScroll: true }), 30);
+  }
+  function closeSheets() {
+    $$('.sheet.on').forEach(s => s.classList.remove('on'));
+    document.body.style.overflow = '';
+  }
+
+  /* ══════════════ 2단계 조합기 ══════════════ */
+  function comboSyllable() {
+    const c = CHO[state.combo.con] || CHO[0];
+    const v = JUNG[state.combo.vow] || JUNG[0];
+    return { c, v, syl: compose(c.i, v.i), rom: (c.rom === '-' ? '' : c.rom) + v.rom };
+  }
+  function comboExample(syl) {
+    const w = WORDS.find(w => w.ko === syl);
+    return w ? w : null;
+  }
+  function renderCombo() {
+    const { c, v, syl, rom } = comboSyllable();
+    $('#comboCon').textContent = c.ch;
+    $('#comboVow').textContent = v.ch;
+    const res = $('#comboRes');
+    if (res.textContent !== syl) {
+      res.textContent = syl;
+      res.classList.remove('pulse');
+      void res.offsetWidth;
+      res.classList.add('pulse');
+    }
+    const ex = comboExample(syl);
+    $('#comboRom').textContent = '/' + rom + '/';
+    $('#comboEx').textContent = ex ? '💡 ' + ex.ko + ' — ' + (ex.mean[state.lang] || ex.mean.en) : '';
+    $('#pickCon').innerHTML = CHO.map((x, i) =>
+      '<button type="button" data-con="' + i + '" class="' + (i === state.combo.con ? 'on' : '') + '" aria-pressed="' + (i === state.combo.con) + '">' + x.ch + '</button>').join('');
+    $('#pickVow').innerHTML = JUNG.map((x, i) =>
+      '<button type="button" data-vow="' + i + '" class="' + (i === state.combo.vow ? 'on' : '') + '" aria-pressed="' + (i === state.combo.vow) + '">' + x.ch + '</button>').join('');
+  }
+  function renderWords() {
+    $('#wordGrid').innerHTML = WORDS.map(w =>
+      '<div class="wcard"><b>' + w.ko + '</b><span class="wm">' + (w.mean[state.lang] || w.mean.en) + '</span>' +
+      '<span class="wr">/' + w.rom + '/</span>' +
+      '<button type="button" class="spk" data-say="' + w.ko + '" aria-label="' + T('listen') + '">🔊</button></div>').join('');
+  }
+  function renderIntro() {
+    $('#introList').innerHTML = INTRO.map(s =>
+      '<div class="phrase"><div class="pp"><b>' + s.ko + '</b><div class="tr">' + (s.tr[state.lang] || s.tr.en) + '</div>' +
+      '<div class="tr" style="color:var(--ink-3);font-size:12px">/' + s.rom + '/</div></div>' +
+      '<button type="button" class="spk" data-say="' + s.ko.replace(/"/g, '') + '" aria-label="' + T('listen') + '">🔊</button></div>').join('');
+  }
+
+  /* ══════════════ 따라쓰기 ══════════════ */
+  let writeList = [], writeIdx = 0, writeSource = 'con';
+  const guideSvg = () => $('#guideSvg');
+  function openWrite(ch, source, list, idx) {
+    writeSource = source || 'con';
+    writeList = list && list.length ? list : [ch];
+    writeIdx = typeof idx === 'number' ? idx : Math.max(0, writeList.indexOf(ch));
+    renderWrite();
+    show('write');
+  }
+  function currentWriteChar() { return writeList[writeIdx] || writeList[0] || 'ㄱ'; }
+  function renderWrite() {
+    const ch = currentWriteChar();
+    const j = CONSONANTS.concat(VOWELS).find(x => x.ch === ch);
+    $('#writeSub').textContent = tf('writeSub', { ch: ch, name: j ? j.name : '/' + romOf(ch) + '/' });
+    const svg = guideSvg();
+    if (STROKES[ch]) {
+      svg.innerHTML = '<g class="guideG" fill="none" stroke="#EADFD2" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">' +
+        letterPaths(ch) + '</g><g class="animG" fill="none" stroke="#0E8E6E" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"></g>' +
+        '<g class="numG"></g>';
+    } else {
+      svg.innerHTML = '<text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-size="80" font-weight="700" fill="#EADFD2" font-family="Pretendard,\'Noto Sans KR\',sans-serif">' + ch + '</text>' +
+        '<g class="animG"></g><g class="numG"></g>';
+    }
+    clearInk();
+    $('#traceMsg').textContent = '';
+    $('#traceMsg').classList.remove('warn');
+    resetAnimButtons();
+  }
+  function romOf(syl) {
+    if (!syl) return '';
+    const code = syl.charCodeAt(0) - 0xAC00;
+    if (code >= 0 && code <= 11171) {
+      const ci = Math.floor(code / 588), ji = Math.floor((code % 588) / 28);
+      const c = CHO.find(x => x.i === ci), v = JUNG.find(x => x.i === ji);
+      if (c && v) return (c.rom === '-' ? '' : c.rom) + v.rom;
+    }
+    const w = WORDS.find(w => w.ko === syl);
+    return w ? w.rom : '';
+  }
+
+  /* 캔버스 */
+  const canvas = $('#inkCanvas');
+  const ctx = canvas.getContext('2d');
+  let inkPts = [], inkLen = 0, drawing = false, lastPt = null;
+
+  function fitCanvas() {
+    const r = canvas.getBoundingClientRect();
+    if (!r.width) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    canvas.width = Math.round(r.width * dpr);
+    canvas.height = Math.round(r.height * dpr);
+    ctx.setTransform(canvas.width / 100, 0, 0, canvas.height / 100, 0, 0);
+    ctx.lineWidth = 5.5;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#2B3A4A';
+    redrawInk();
+  }
+  function redrawInk() {
+    ctx.clearRect(0, 0, 100, 100);
+    if (!inkPts.length) return;
+    for (let i = 1; i < inkPts.length; i++) {
+      const a = inkPts[i - 1], b = inkPts[i];
+      if (a[2] === 'up' || b[2] === 'up') continue;
+      ctx.beginPath();
+      ctx.moveTo(a[0], a[1]);
+      ctx.lineTo(b[0], b[1]);
+      ctx.stroke();
+    }
+  }
+  function pos(e) {
+    const r = canvas.getBoundingClientRect();
+    return [((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.height) * 100, 'draw'];
+  }
+  canvas.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    drawing = true;
+    lastPt = pos(e);
+    inkPts.push(lastPt);
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!drawing) return;
+    e.preventDefault();
+    const p = pos(e);
+    const d = Math.hypot(p[0] - lastPt[0], p[1] - lastPt[1]);
+    if (d < 0.7) return;
+    inkLen += d;
+    inkPts.push(p);
+    lastPt = p;
+    ctx.beginPath();
+    ctx.moveTo(inkPts[inkPts.length - 2][0], inkPts[inkPts.length - 2][1]);
+    ctx.lineTo(p[0], p[1]);
+    ctx.stroke();
+  });
+  const endStroke = () => { if (drawing) { drawing = false; inkPts.push([lastPt[0], lastPt[1], 'up']); lastPt = null; } };
+  canvas.addEventListener('pointerup', endStroke);
+  canvas.addEventListener('pointercancel', endStroke);
+  canvas.addEventListener('pointerleave', (e) => { if (drawing && e.buttons === 0) endStroke(); });
+
+  function clearInk() {
+    inkPts = []; inkLen = 0; lastPt = null; drawing = false;
+    ctx.clearRect(0, 0, 100, 100);
+    stopStrokeAnimation();
+  }
+
+  function judge() {
+    const ch = currentWriteChar();
+    const guide = STROKES[ch] ? STROKES[ch].flat() : null;
+    let coverage = 0;
+    if (guide && inkPts.length > 2) {
+      const samples = guide.filter((_, i) => i % 3 === 0);
+      let hit = 0;
+      samples.forEach(g => {
+        for (let i = 0; i < inkPts.length; i++) {
+          const p = inkPts[i];
+          if (Math.hypot(p[0] - g[0], p[1] - g[1]) < 11) { hit++; break; }
+        }
+      });
+      coverage = hit / Math.max(1, samples.length);
+    }
+    return { coverage, len: inkLen };
+  }
+
+  function checkWriting() {
+    const { coverage, len } = judge();
+    const msg = $('#traceMsg');
+    if (len < 35) {
+      msg.textContent = T('traceMore');
+      msg.classList.add('warn');
+      return;
+    }
+    const good = coverage >= 0.5 || (!STROKES[currentWriteChar()] && len >= 80);
+    msg.textContent = good ? T('traceGood') : T('traceOk');
+    msg.classList.toggle('warn', !good);
+    const ch = currentWriteChar();
+    if (!state.traced[ch]) {
+      state.traced[ch] = 1;
+      save();
+      renderJamo();
+      renderStages();
+    }
+    $('#btnCheck').textContent = '✓ ' + T('checkDone');
+  }
+
+  /* 획순 애니메이션 */
+  let animTimers = [];
+  function stopStrokeAnimation() {
+    animTimers.forEach(t => clearTimeout(t));
+    animTimers = [];
+    const g = guideSvg().querySelector('.animG');
+    if (g) g.innerHTML = '';
+    const ng = guideSvg().querySelector('.numG');
+    if (ng) ng.innerHTML = '';
+    const b = $('#btnStroke');
+    if (b) b.classList.remove('on');
+  }
+  function resetAnimButtons() { const b = $('#btnStroke'); if (b) { b.classList.remove('on'); b.textContent = T('strokeOrder'); } }
+  function playStrokeOrder() {
+    const ch = currentWriteChar();
+    const strokes = STROKES[ch];
+    if (!strokes) { toast(T('strokeOrder') + ' — ' + ch); return; }
+    stopStrokeAnimation();
+    const g = guideSvg().querySelector('.animG');
+    const ng = guideSvg().querySelector('.numG');
+    $('#btnStroke').classList.add('on');
+    let acc = 0;
+    strokes.forEach((s, i) => {
+      const d = ptsToD(s);
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', d);
+      path.setAttribute('stroke-dasharray', '0 1000');
+      path.style.opacity = '1';
+      g.appendChild(path);
+      const len = 260 + s.length * 40;
+      const t1 = setTimeout(() => {
+        try {
+          const L = path.getTotalLength();
+          path.style.transition = 'stroke-dashoffset ' + len + 'ms linear';
+          path.setAttribute('stroke-dasharray', L + ' ' + L);
+          path.setAttribute('stroke-dashoffset', L);
+          void path.getBoundingClientRect();
+          path.setAttribute('stroke-dashoffset', 0);
+        } catch (e) {
+          path.style.strokeDasharray = 'none';
+        }
+        const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        dot.setAttribute('cx', s[0][0]); dot.setAttribute('cy', s[0][1]); dot.setAttribute('r', '3.4');
+        dot.setAttribute('fill', '#EF8234');
+        ng.appendChild(dot);
+        const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        label.setAttribute('x', s[0][0] + 4.5); label.setAttribute('y', Math.max(6, s[0][1] - 5));
+        label.setAttribute('font-size', '5.2'); label.setAttribute('fill', '#B75A16');
+        label.setAttribute('font-weight', '700');
+        label.textContent = String(i + 1);
+        ng.appendChild(label);
+      }, acc);
+      animTimers.push(t1);
+      acc += len + 180;
+    });
+    animTimers.push(setTimeout(() => { $('#btnStroke').classList.remove('on'); }, acc + 200));
+  }
+
+  /* ══════════════ 발음 비교 ══════════════ */
+  let mediaRecorder = null, recChunks = [], recUrl = null, recStream = null, recTimer = null, micUnavailable = false;
+  let spkChar = 'ㄱ';
+  function openSpeak(ch) {
+    spkChar = ch;
+    const el = $('#spkChar');
+    if (STROKES[ch]) {
+      el.innerHTML = '<span style="display:inline-block;width:92px;height:92px;color:var(--ink)">' + letterSVG(ch) + '</span>';
+      el.style.lineHeight = '0';
+    } else {
+      el.textContent = ch;
+      el.style.lineHeight = '1.1';
+    }
+    const j = CONSONANTS.concat(VOWELS).find(x => x.ch === ch);
+    $('#spkHint').textContent = j ? j.name + ' · ' + (j.hint[state.lang] || '') : '/' + ch + '/';
+    $('#micMsg').style.display = 'none';
+    $('#spkMine').disabled = !recUrl;
+    $('#spkAlt').disabled = !recUrl;
+    openSheet('sheetSpeak');
+  }
+  async function toggleRecord() {
+    const btn = $('#spkRec'), msg = $('#micMsg');
+    if (mediaRecorder && mediaRecorder.state === 'recording') {
+      mediaRecorder.stop();
+      return;
+    }
+    if (micUnavailable || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+      msg.textContent = T('micUnsupported');
+      msg.style.display = 'block';
+      micUnavailable = true;
+      return;
+    }
+    try {
+      recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch (e) {
+      msg.textContent = T('micDenied');
+      msg.style.display = 'block';
+      return;
+    }
+    recChunks = [];
+    recUrl = null;
+    try {
+      mediaRecorder = new MediaRecorder(recStream);
+    } catch (e) {
+      msg.textContent = T('micUnsupported');
+      msg.style.display = 'block';
+      return;
+    }
+    mediaRecorder.ondataavailable = (ev) => { if (ev.data && ev.data.size) recChunks.push(ev.data); };
+    mediaRecorder.onstop = () => {
+      clearTimeout(recTimer);
+      try { recStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+      if (recChunks.length) {
+        recUrl = URL.createObjectURL(new Blob(recChunks, { type: recChunks[0].type || 'audio/webm' }));
+        $('#spkMine').disabled = false;
+        $('#spkAlt').disabled = false;
+        toast(T('recorded'));
+      }
+      btn.classList.remove('on');
+      btn.textContent = T('recordMine');
+      msg.style.display = 'none';
+    };
+    msg.style.display = 'none';
+    mediaRecorder.start();
+    btn.classList.add('on');
+    btn.textContent = '■ ' + T('recording');
+    recTimer = setTimeout(() => { if (mediaRecorder && mediaRecorder.state === 'recording') mediaRecorder.stop(); }, 10000);
+  }
+  function playRec() {
+    if (!recUrl) return;
+    const a = new Audio(recUrl);
+    a.play().catch(() => {});
+    return a;
+  }
+  function playAlternate() {
+    speak(SAY[spkChar] || spkChar, 1, () => {
+      if (!recUrl) return;
+      const a = new Audio(recUrl);
+      a.onended = () => setTimeout(() => speak(SAY[spkChar] || spkChar, 1), 350);
+      a.play().catch(() => {});
+    });
+  }
+
+  /* ══════════════ 회화 ══════════════ */
+  function renderTalk() {
+    const line = (s) =>
+      '<div class="bubble"><span class="who' + (s.who === 'b' ? ' b' : '') + '">' + (s.name || (s.who === 'b' ? 'B' : 'A')) + '</span>' +
+      '<div class="bt"><b>' + s.ko + '</b><span>' + (s.tr[state.lang] || s.tr.en) + '</span></div>' +
+      '<button type="button" class="spk" data-say="' + s.ko + '" aria-label="' + T('listen') + '" style="flex:0 0 auto;width:40px;height:40px;border-radius:11px;background:var(--primary-l);color:var(--primary-d);font-weight:800">🔊</button></div>';
+    $('#talkGreetList').innerHTML = TALK.greet.map(line).join('');
+    $('#talkSelfList').innerHTML = TALK.self.map(line).join('');
+    $('#numList').innerHTML = NUMBERS.map(n =>
+      '<div class="num-card"><span class="tel">' + n.tel + '</span><span class="nd">' + T(n.key) + '</span>' +
+      '<a class="call" href="tel:' + n.tel + '">' + T('numberCall') + '</a></div>').join('');
+  }
+
+  /* ══════════════ 문제 · 오답노트 ══════════════ */
+  let quiz = null; // {ids, idx, correct, wrong}
+  const notes = () => state.notes || [];
+  function saveNotes(list) { state.notes = Array.from(new Set(list)); save(); renderNoteCount(); }
+
+  function renderNoteCount() {
+    const n = notes().length;
+    $('#noteCount').textContent = n ? '(' + n + ')' : '';
+    $('#quizBestCard').style.display = state.quizBest ? 'block' : 'none';
+    $('#bestScore').textContent = (state.quizBest || 0) + '%';
+  }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function startQuiz(ids) {
+    if (!ids || !ids.length) return;
+    quiz = { ids: shuffle(ids), idx: 0, correct: 0, wrong: [], answered: null };
+    $('#quizHome').style.display = 'none';
+    $('#quizResult').style.display = 'none';
+    $('#quizNoteView').style.display = 'none';
+    $('#quizPlay').style.display = 'block';
+    renderQuestion();
+  }
+  function renderQuestion() {
+    const q = QUIZ.find(x => x.id === quiz.ids[quiz.idx]);
+    if (!q) return finishQuiz();
+    $('#qProg').textContent = (quiz.idx + 1) + ' / ' + quiz.ids.length;
+    $('#qTag').textContent = T(q.stage === 1 ? 'stage1Chip' : 'stage2Chip');
+    $('#qFeed').textContent = '';
+    $('#qFeed').className = 'qfeed';
+    $('#qNext').style.display = 'none';
+    const typeKey = { listen: 'qListen', sound: 'qSound', fill: 'qFill', word: 'qWord' }[q.type];
+    $('#qText').innerHTML = T(typeKey) +
+      (q.type === 'fill' ? '<div style="font-size:24px;margin-top:8px">' + q.ko.replace('___', '<u style="color:var(--accent)">___</u>') + '</div>' +
+        '<div class="hint" style="font-weight:600">' + (q.tr[state.lang] || q.tr.en) + '</div>' : '');
+    const qm = $('#qMain');
+    if (q.type === 'sound' || q.type === 'word') {
+      qm.style.display = 'block';
+      qm.textContent = q.show;
+    } else {
+      qm.style.display = 'none';
+    }
+    let optsHtml = '';
+    if (q.type === 'listen') {
+      optsHtml = '<button type="button" id="qAudio" class="audio" style="grid-column:1/-1;width:100%">' + T('qListenBtn') + '</button>';
+    }
+    const opts = q.opts.map((o, i) => {
+      const label = (q.type === 'word') ? (o.mean[state.lang] || o.mean.en) + ' <small style="color:var(--ink-3);font-weight:600">(' + o.ko + ')</small>' : o;
+      return '<button type="button" data-opt="' + i + '"><span class="k">' + (i + 1) + '</span><span>' + label + '</span></button>';
+    }).join('');
+    $('#qOpts').innerHTML = optsHtml + opts;
+    if (q.type === 'listen') {
+      $('#qAudio').addEventListener('click', () => sayJamo(q.audio, 0.95));
+      setTimeout(() => sayJamo(q.audio, 0.95), 350);
+    }
+    if (quiz.answered != null) restoreAnswered(q);
+  }
+  function optLabel(q, o) {
+    return q.type === 'word' ? (o.mean[state.lang] || o.mean.en) + ' (' + o.ko + ')' : o;
+  }
+  function restoreAnswered(q) {
+    const idx = quiz.answered;
+    if (idx == null) return;
+    const btns = $$('#qOpts button[data-opt]');
+    const right = idx === q.ans;
+    btns.forEach(b => { b.disabled = true; });
+    if (btns[idx]) btns[idx].classList.add(right ? 'ok' : 'no');
+    if (!right && btns[q.ans]) btns[q.ans].classList.add('ok');
+    $('#qFeed').textContent = right ? T('correct') : tf('wrong', { ans: optLabel(q, q.opts[q.ans]) });
+    $('#qFeed').className = 'qfeed ' + (right ? 'ok' : 'no');
+    $('#qNext').style.display = 'inline-flex';
+  }
+  function answer(btn, idx) {
+    const q = QUIZ.find(x => x.id === quiz.ids[quiz.idx]);
+    if (!q || btn.disabled || quiz.answered != null) return;
+    quiz.answered = idx;
+    $$('#qOpts button[data-opt]').forEach(b => { b.disabled = true; });
+    const right = idx === q.ans;
+    if (right) {
+      btn.classList.add('ok');
+      quiz.correct++;
+      $('#qFeed').textContent = T('correct');
+      $('#qFeed').className = 'qfeed ok';
+      if (notes().indexOf(q.id) >= 0) saveNotes(notes().filter(x => x !== q.id));
+    } else {
+      btn.classList.add('no');
+      $$('#qOpts button[data-opt]')[q.ans].classList.add('ok');
+      quiz.wrong.push(q.id);
+      $('#qFeed').textContent = tf('wrong', { ans: optLabel(q, q.opts[q.ans]) });
+      $('#qFeed').className = 'qfeed no';
+      if (notes().indexOf(q.id) < 0) saveNotes(notes().concat([q.id]));
+    }
+    $('#qNext').style.display = 'inline-flex';
+    $('#qNext').focus({ preventScroll: true });
+  }
+  function nextQuestion() {
+    quiz.answered = null;
+    quiz.idx++;
+    if (quiz.idx >= quiz.ids.length) finishQuiz();
+    else { renderQuestion(); window.scrollTo({ top: 0 }); }
+  }
+  function finishQuiz() {
+    const total = quiz.ids.length, c = quiz.correct;
+    const pct = Math.round(c / total * 100);
+    if (pct > (state.quizBest || 0)) { state.quizBest = pct; save(); }
+    $('#quizPlay').style.display = 'none';
+    $('#quizResult').style.display = 'block';
+    $('#resEmoji').textContent = pct >= 80 ? '🎉' : pct >= 50 ? '👍' : '🌱';
+    $('#resTitle').textContent = pct >= 80 ? T('resultGood') : pct >= 50 ? T('resultMid') : T('resultLow');
+    $('#resSub').textContent = tf('resSub', { n: total, c: c });
+    $('#resScore').textContent = c;
+    $('#resTotal').textContent = total;
+    renderNoteCount();
+    renderStages();
+  }
+  function renderNotes() {
+    const list = notes().map(id => QUIZ.find(q => q.id === id)).filter(Boolean);
+    if (!list.length) {
+      $('#noteCard').innerHTML = '<p class="hint">' + T('noteEmpty') + '</p>';
+      $('#noteStart').disabled = true;
+    } else {
+      $('#noteStart').disabled = false;
+      $('#noteCard').innerHTML = '<h2 style="font-size:18px">' + T('noteTitle') + ' <span class="chip">' + list.length + '</span></h2>' +
+        '<div class="phrase-list" style="margin-top:10px">' + list.map(q => {
+          const ans = q.type === 'word' ? (q.opts[q.ans].mean[state.lang] || q.opts[q.ans].mean.en) : q.opts[q.ans];
+          const prompt = q.type === 'listen' ? T('qListen') : q.type === 'sound' ? q.show + ' — ' + T('qSound') : q.type === 'fill' ? q.ko : q.show;
+          return '<div class="phrase"><div class="pp"><b style="font-size:16px">' + prompt + '</b>' +
+            '<div class="tr">' + tf('noteItemRight', { b: ans }) + '</div></div></div>';
+        }).join('') + '</div>';
+    }
+    $('#quizHome').style.display = 'none';
+    $('#quizPlay').style.display = 'none';
+    $('#quizResult').style.display = 'none';
+    $('#quizNoteView').style.display = 'block';
+  }
+
+  /* ══════════════ 언어 적용 ══════════════ */
+  function applyI18n() {
+    document.documentElement.lang = state.lang;
+    document.body.classList.toggle('play', !!state.play);
+    $('#brandSub').textContent = T('tagline');
+    $('#langCode').textContent = curLangTag();
+    $$('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (I18N[state.lang][k] !== undefined) el.textContent = T(k);
+    });
+    $('#btnStart').disabled = !state.purpose;
+    $('#playToggle').checked = !!state.play;
+    $('#playToggle2').checked = !!state.play;
+    renderLangGrids();
+    renderPurposes();
+    renderStages();
+    renderJamo();
+    renderCombo();
+    renderWords();
+    renderIntro();
+    renderTalk();
+    renderNoteCount();
+    renderProgressBox();
+    if (dlChar && $('#sheetLetter').classList.contains('on')) refreshDetail();
+    if ($('#scr-write').classList.contains('on')) renderWrite();
+    if ($('#scr-quiz').classList.contains('on') && quiz && $('#quizPlay').style.display !== 'none') renderQuestion();
+    if (quiz && $('#quizResult').style.display === 'block') {
+      $('#resTitle').textContent = (quiz.correct / quiz.ids.length) >= 0.8 ? T('resultGood') : (quiz.correct / quiz.ids.length) >= 0.5 ? T('resultMid') : T('resultLow');
+      $('#resSub').textContent = tf('resSub', { n: quiz.ids.length, c: quiz.correct });
+    }
+    if ($('#quizNoteView').style.display === 'block') renderNotes();
+  }
+
+  function renderProgressBox() {
+    const t = tracedCount();
+    const box = $('#progressBox');
+    if (!box) return;
+    box.innerHTML = '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+      '<span class="chip">' + tf('progressFmt', { a: t, b: Math.round(state.quizBest || 0) }) + '</span>' +
+      '<span class="chip">' + T('quizNotes') + ' ' + notes().length + '</span></div>';
+  }
+
+  /* ══════════════ 이벤트 ══════════════ */
+  function bind() {
+    document.addEventListener('click', (e) => {
+      const langBtn = e.target.closest('[data-lang]');
+      if (langBtn) { setLang(langBtn.dataset.lang); if ($('#sheetLang').classList.contains('on')) closeSheets(); return; }
+
+      const pb = e.target.closest('[data-purpose]');
+      if (pb) {
+        state.purpose = pb.dataset.purpose; save();
+        renderPurposes();
+        toast(T('purposeSaved'));
+        return;
+      }
+
+      const go = e.target.closest('[data-go]');
+      if (go) {
+        const g = go.dataset.go;
+        if (g === 'l1' || g === 'l2') lastLesson = g;
+        if (g === 'quiz') {
+          quiz = null;
+          $('#quizPlay').style.display = 'none';
+          $('#quizResult').style.display = 'none';
+          $('#quizNoteView').style.display = 'none';
+          $('#quizHome').style.display = 'block';
+          renderNoteCount();
+        }
+        show(g);
+        return;
+      }
+
+      const st = e.target.closest('[data-stage]');
+      if (st) { show(st.dataset.stage); return; }
+
+      const qz = e.target.closest('[data-quiz]');
+      if (qz) {
+        const stage = Number(qz.dataset.quiz);
+        show('quiz');
+        startQuiz(QUIZ.filter(q => q.stage === stage).map(q => q.id));
+        return;
+      }
+
+      const jm = e.target.closest('[data-jamo]');
+      if (jm) { openDetail(jm.dataset.jamo); return; }
+
+      const say = e.target.closest('[data-say]');
+      if (say) { sayWord(say.dataset.say.trim(), 0.9); return; }
+
+      const opt = e.target.closest('#qOpts button[data-opt]');
+      if (opt) { answer(opt, Number(opt.dataset.opt)); return; }
+
+      const con = e.target.closest('[data-con]');
+      if (con) { state.combo.con = Number(con.dataset.con); save(); renderCombo(); return; }
+
+      const vow = e.target.closest('[data-vow]');
+      if (vow) { state.combo.vow = Number(vow.dataset.vow); save(); renderCombo(); return; }
+
+      if (e.target.closest('[data-close]')) { closeSheets(); return; }
+    });
+
+    $('#btnLang').addEventListener('click', () => openSheet('sheetLang'));
+    $('#btnSet').addEventListener('click', () => { renderProgressBox(); openSheet('sheetSet'); });
+    $('#btnStart').addEventListener('click', () => { if (!state.purpose) return; show('map'); });
+
+    $('#playToggle').addEventListener('change', (e) => setPlay(e.target.checked));
+    $('#playToggle2').addEventListener('change', (e) => setPlay(e.target.checked));
+
+    $('#l1seg').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-set]');
+      if (!b) return;
+      jamoSet = b.dataset.set;
+      renderJamo();
+    });
+
+    $('#l2seg').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-set]');
+      if (!b) return;
+      $$('#l2seg button').forEach(x => x.classList.toggle('on', x === b));
+      const s = b.dataset.set;
+      $('#l2combo').style.display = s === 'combo' ? 'block' : 'none';
+      $('#l2words').style.display = s === 'words' ? 'block' : 'none';
+      $('#l2intro').style.display = s === 'intro' ? 'block' : 'none';
+    });
+
+    $('#l1Quiz').addEventListener('click', () => { show('quiz'); startQuiz(QUIZ.filter(q => q.stage === 1).map(q => q.id)); });
+    $('#l2Quiz').addEventListener('click', () => { show('quiz'); startQuiz(QUIZ.filter(q => q.stage === 2).map(q => q.id)); });
+    $('#l1Talk').addEventListener('click', () => show('talk'));
+    $('#l2Talk').addEventListener('click', () => show('talk'));
+
+    /* 상세 시트 */
+    $('#dlListen').addEventListener('click', () => sayJamo(dlChar, 1));
+    $('#dlSlow').addEventListener('click', () => sayJamo(dlChar, 0.65));
+    $('#dlWordSpeak').addEventListener('click', () => {
+      const j = CONSONANTS.concat(VOWELS).find(x => x.ch === dlChar);
+      if (j) sayWord(j.word, 0.9);
+    });
+    $('#dlWrite').addEventListener('click', () => {
+      const list = jamoSet === 'con' ? CONSONANTS : VOWELS;
+      const idx = Math.max(0, list.findIndex(x => x.ch === dlChar));
+      closeSheets();
+      openWrite(dlChar, jamoSet, list.map(x => x.ch), idx);
+    });
+    $('#dlSpeak').addEventListener('click', () => { openSpeak(dlChar); });
+
+    /* 조합기 */
+    $('#comboSpeak').addEventListener('click', () => {
+      const { syl } = comboSyllable();
+      speak(syl, 0.9);
+    });
+    $('#comboWrite').addEventListener('click', () => {
+      const { syl } = comboSyllable();
+      openWrite(syl, 'syl', [syl], 0);
+    });
+
+    /* 따라쓰기 */
+    $('#btnStroke').addEventListener('click', playStrokeOrder);
+    $('#btnClear').addEventListener('click', () => {
+      clearInk();
+      $('#traceMsg').textContent = '';
+      $('#btnCheck').textContent = T('checkDone');
+      resetAnimButtons();
+    });
+    $('#btnCheck').addEventListener('click', checkWriting);
+    $('#writeBack').addEventListener('click', () => {
+      closeSheets();
+      show(writeSource === 'syl' ? 'l2' : 'l1');
+    });
+    $('#writePrev').addEventListener('click', () => stepWrite(-1));
+    $('#writeNext').addEventListener('click', () => stepWrite(1));
+
+    /* 발음 비교 */
+    $('#spkOrig').addEventListener('click', () => speak(SAY[spkChar] || spkChar, 1));
+    $('#spkRec').addEventListener('click', toggleRecord);
+    $('#spkMine').addEventListener('click', playRec);
+    $('#spkAlt').addEventListener('click', playAlternate);
+
+    /* 문제 */
+    $('#quizNew').addEventListener('click', () => startQuiz(QUIZ.map(q => q.id)));
+    $('#quizNotes').addEventListener('click', () => renderNotes());
+    $('#qNext').addEventListener('click', nextQuestion);
+    $('#resAgain').addEventListener('click', () => startQuiz(QUIZ.map(q => q.id)));
+    $('#resNotes').addEventListener('click', () => renderNotes());
+    $('#resHome').addEventListener('click', () => { show('map'); });
+    $('#noteStart').addEventListener('click', () => { if (notes().length) startQuiz(notes().slice()); });
+    $('#noteBack').addEventListener('click', () => {
+      $('#quizNoteView').style.display = 'none';
+      $('#quizHome').style.display = 'block';
+      renderNoteCount();
+    });
+
+    /* 초기화 */
+    $('#btnReset').addEventListener('click', () => {
+      if (!window.confirm(T('resetConfirm'))) return;
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      state = Object.assign({}, DEFAULTS, { lang: state.lang, purpose: state.purpose, play: state.play });
+      quiz = null;
+      applyI18n();
+      closeSheets();
+      show(state.purpose ? 'map' : 'welcome');
+      toast(T('resetDone'));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeSheets();
+    });
+
+    window.addEventListener('resize', () => {
+      if ($('#scr-write').classList.contains('on')) {
+        fitCanvas();
+      }
+    });
+    window.addEventListener('orientationchange', () => setTimeout(fitCanvas, 250));
+  }
+
+  function stepWrite(d) {
+    if (writeSource === 'syl') {
+      const v = (state.combo.vow + d + JUNG.length) % JUNG.length;
+      state.combo.vow = v; save();
+      renderCombo();
+      const { syl } = comboSyllable();
+      writeList = [syl];
+      writeIdx = 0;
+      renderWrite();
+      return;
+    }
+    writeIdx = (writeIdx + d + writeList.length) % writeList.length;
+    renderWrite();
+  }
+
+  function setPlay(on) {
+    state.play = !!on; save();
+    document.body.classList.toggle('play', state.play);
+    $('#playToggle').checked = state.play;
+    $('#playToggle2').checked = state.play;
+  }
+
+  /* ══════════════ 시작 ══════════════ */
+  bind();
+  applyI18n();
+  // 글자 상세 시트가 열려 있으면 언어 변경 시 갱신되도록(위 applyI18n)
+  if (state.purpose) show('map');
+  else show('welcome');
+
+  $('#scr-write').addEventListener('transitionend', fitCanvas);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && $('#scr-write').classList.contains('on')) fitCanvas();
+  });
+  // 따라쓰기 화면 진입 시 캔버스 크기 맞춤
+  const origShow = show;
+  show = function (name, opts) {
+    origShow(name, opts);
+    if (name === 'write') setTimeout(fitCanvas, 60);
+  };
+  const _renderWrite = renderWrite;
+  renderWrite = function () { _renderWrite(); setTimeout(fitCanvas, 30); };
+
+  // 최초 방문 표시
+  state.visits = (state.visits || 0) + 1;
+  save();
+})();
+
+</script>
+</body>
+</html>
