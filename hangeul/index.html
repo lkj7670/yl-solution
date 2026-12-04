@@ -2876,5 +2876,17 @@ const STAGES = [
 })();
 
 </script>
+<script>
+/* 오프라인에서도 열리게: 사이트 공용 서비스워커(../sw.js)를 등록한다.
+   v26 이전에는 한글 공부방이 서비스워커를 아예 등록하지 않아
+   인터넷이 끊기면 브라우저의 기본 오프라인 화면만 떴다. */
+(function () {
+  try {
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
+      navigator.serviceWorker.register('../sw.js');
+    }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

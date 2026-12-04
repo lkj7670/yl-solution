@@ -1,11 +1,155 @@
-/* YL 솔루션 — 체험판용 최소 서비스 워커
-   화면을 캐시하지 않습니다(항상 최신 배포본을 그대로 받아옵니다).
-   목적: company.html이 등록하는 ./sw.js 404를 없애고, 설치·활성만 처리합니다. */
-self.addEventListener('install', function () { self.skipWaiting(); });
+/* YL솔루션 — 오프라인 캐시 (v26)
+ *
+ * v26에서 바뀐 것 (2026-12-05)
+ *  v25까지는 화면을 하나도 저장하지 않고, 활성화될 때 **같은 출처의 모든 캐시를 지웠다**.
+ *  그래서 장사의 비서(company.html)·한글 공부방을 한 번 열면
+ *  딜러리 작업실 쪽에 저장해 둔 캐시(Dealer-studio)까지 사라져,
+ *  오프라인에서 작업실 앱들이 하얀 화면이 됐다.
+ *  1) 장사의 비서·한글 공부방·YL 작업장·약관을 사전 캐시에 넣었다.
+ *  2) 설치 실패가 전체를 죽이지 않게 파일마다 따로 넣는다.
+ *  3) 캐시 청소는 이 서비스워커 이름표(yl-site-)로 시작하는 것만.
+ *  4) 오프라인 화면 폴백: 정확히 일치 → 쿼리 무시 → '/hangeul' ↔ 'hangeul/index.html' → 루트 index.
+ */
+var CACHE = 'yl-site-v26';
+var FILES = [
+  './',
+  'index.html',
+  'company.html',
+  'hangeul/index.html',
+  'studio.html',
+  'studio-data.js',
+  'studio-manifest.json',
+  'studio-icon-180.png',
+  'studio-icon-192.png',
+  'studio-icon-512.png',
+  'legal/terms.html',
+  'legal/privacy.html'
+];
+
+var BASE = (function () {
+  try { return new URL('./', self.location).pathname; } catch (err) { return '/'; }
+})();
+
+var OFFLINE_HTML = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">'
+  + '<meta name="viewport" content="width=device-width,initial-scale=1">'
+  + '<title>오프라인 — YL솔루션</title>'
+  + '<style>body{margin:0;padding:28px 20px;font-family:"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;'
+  + 'background:#0a1730;color:#eef3ff;line-height:1.7}'
+  + 'h1{font-size:1.2rem;margin:0 0 6px}p{color:#a9b8d4;margin:0 0 18px;font-size:.95rem}'
+  + 'a{display:block;padding:14px 16px;margin:0 0 10px;background:#122449;border:1px solid #24406e;border-radius:12px;'
+  + 'color:#8fc0ff;font-weight:700;text-decoration:none}</style></head><body>'
+  + '<h1>인터넷이 끊겨 있어요</h1>'
+  + '<p>이 화면은 아직 폰에 저장되지 않았습니다. 아래 저장된 화면은 그대로 열립니다.</p>'
+  + '<a href="' + BASE + 'company.html">💼 장사의 비서</a>'
+  + '<a href="' + BASE + 'hangeul/">ㄱ 한글 공부방</a>'
+  + '<a href="' + BASE + 'studio.html">🛠 YL 작업장</a>'
+  + '<a href="' + BASE + '">🏢 YL솔루션 홈</a>'
+  + '</body></html>';
+
+self.addEventListener('install', function (e) {
+  e.waitUntil(
+    caches.open(CACHE).then(function (c) {
+      return Promise.all(FILES.map(function (u) {
+        /* 파일마다 따로: 하나가 404여도 설치 전체가 죽지 않는다. */
+        return c.add(new Request(u, { cache: 'reload' }))['catch'](function () { /* 무시 */ });
+      }));
+    }).then(function () { return self.skipWaiting(); })
+  );
+});
+
 self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+      return Promise.all(keys.filter(function (k) {
+        /* 내 이름표(yl-site-)와, v25까지 쓰던 작업장 캐시(yl-studio-)만 정리.
+           Dealer-studio 쪽 캐시는 절대 건드리지 않는다. */
+        return (k.indexOf('yl-site-') === 0 || k.indexOf('yl-studio-') === 0) && k !== CACHE;
+      }).map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
+  );
+});
+
+function offlineNavigate(req) {
+  var cands = [];
+  function add(p) { if (p && cands.indexOf(p) < 0) cands.push(p); }
+  try {
+    var path = new URL(req.url).pathname;
+    add(path);
+    if (path.charAt(path.length - 1) === '/') {
+      add(path + 'index.html');
+    } else if (!/\.[a-zA-Z0-9]+$/.test(path)) {
+      add(path + '/');
+      add(path + '/index.html');
+    }
+  } catch (err) { /* 주소를 못 읽으면 기본 후보만 */ }
+  add(BASE + 'index.html');
+  add(BASE);
+
+  return caches.open(CACHE).then(function (c) {
+    return c.match(req, { ignoreSearch: true }).then(function (hit) {
+      var i = 0;
+      function step() {
+        if (i >= cands.length) return null;
+        var key = cands[i++];
+        return c.match(key, { ignoreSearch: true }).then(function (h) { return h || step(); });
+      }
+      return hit || step();
+    }).then(function (res) {
+      if (res) return res;
+      return new Response(OFFLINE_HTML, {
+        status: 200,
+        headers: { 'Content-Type': 'text/html; charset=utf-8' }
+      });
+    });
+  });
+}
+
+self.addEventListener('fetch', function (e) {
+  var req = e.request;
+  if (req.method !== 'GET') return;
+  var same = false, isLive = false;
+  try {
+    var u = new URL(req.url);
+    same = u.origin === self.location.origin;
+    /* 작업장 현황은 배포하자마자 반영돼야 하므로 캐시를 끼우지 않는다. */
+    isLive = /\/studio-data\.js$/.test(u.pathname) || /\/company-(version|notices)\.json$/.test(u.pathname);
+  } catch (err) { same = false; }
+  if (!same) return;
+
+  if (isLive) {
+    e.respondWith(fetch(req, { cache: 'no-store' })['catch'](function () {
+      return caches.match(req, { ignoreSearch: true }).then(function (hit) {
+        return hit || new Response('{}', { status: 200, headers: { 'Content-Type': 'application/json' } });
+      });
+    }));
+    return;
+  }
+
+  if (req.mode === 'navigate') {
+    e.respondWith(
+      fetch(req).then(function (res) {
+        if (res && res.ok && res.type === 'basic') {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        }
+        return res;
+      })['catch'](function () { return offlineNavigate(req); })
+    );
+    return;
+  }
+
+  e.respondWith(
+    caches.match(req).then(function (hit) {
+      return hit || caches.match(req, { ignoreSearch: true });
+    }).then(function (hit) {
+      var net = fetch(req).then(function (res) {
+        if (res && res.ok && res.type === 'basic') {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        }
+        return res;
+      })['catch'](function () { return hit || Response.error(); });
+      return hit || net;
+    })
   );
 });
