@@ -392,12 +392,6 @@
   .mb-txt{min-width:0;display:block}
   .mb-txt b{display:block;font-size:12.5px;font-weight:900;letter-spacing:-.02em;line-height:1.35;word-break:keep-all}
   .mb-txt small{display:block;font-size:10px;color:#a8c1e4;margin-top:2px;word-break:keep-all}
-  .mb-form{
-    flex:0 0 auto;display:inline-flex;align-items:center;height:34px;padding:0 11px;border-radius:10px;
-    background:linear-gradient(135deg,#2f7bff,#1657d8);color:#fff;font-size:11.5px;font-weight:900;
-    white-space:nowrap;box-shadow:0 8px 18px -10px rgba(47,123,255,.95);
-  }
-  .mb-form:active{transform:translateY(1px)}
 
   .meet{
     margin-bottom:12px;border-radius:var(--r);padding:15px 14px;scroll-margin-top:132px;
@@ -432,10 +426,6 @@
     background:#f2f7ff;border:1px dashed #b9d2f4;
     font-size:11.5px;font-weight:800;color:#13408f;line-height:1.55;word-break:keep-all;
   }
-  .meet-form{margin-top:12px;padding:12px;border-radius:13px;background:#0e2450;color:#fff}
-  .meet-form b{display:block;font-size:12.5px;font-weight:900;letter-spacing:-.02em}
-  .meet-form p{font-size:11px;color:#a8c1e4;margin-top:5px;line-height:1.6;word-break:keep-all}
-  .meet-form .btn{width:100%;margin-top:10px}
   .meet-note{font-size:10.5px;color:#4a638c;margin-top:9px;line-height:1.55}
 
   /* 해야 할 일 · 1순위(최우선) 카드 */
@@ -1006,7 +996,6 @@
           <span class="mb-ico" aria-hidden="true">📋</span>
           <span class="mb-txt"><b id="mbTitle"></b><small id="mbSub"></small></span>
         </button>
-        <a class="mb-form" id="mbForm" href="#" target="_blank" rel="noopener">설문 답하기</a>
       </div>
 
       <!-- 🏛️ 2027 국가지원사업 공지 배너 — 팝업을 닫아도 여기서 언제든 다시 엽니다 -->
@@ -1190,11 +1179,6 @@
         </div>
         <p class="meet-lead" id="meetLead"></p>
         <div class="meet-items" id="meetItems"></div>
-        <div class="meet-form" id="meetForm" hidden>
-          <b id="meetFormTitle"></b>
-          <p id="meetFormDesc"></p>
-          <a class="btn btn-main" id="meetFormBtn" href="#" target="_blank" rel="noopener"></a>
-        </div>
         <p class="meet-note" id="meetNote"></p>
       </section>
 
@@ -2130,14 +2114,6 @@
     /* 띠 */
     $('mbTitle').textContent = mt.bandText || mt.title || '오늘의 회의 안건';
     $('mbSub').textContent = mt.bandSub || '';
-    var sv = mt.survey || {};
-    if(sv.url){
-      $('mbForm').href = sv.url;
-      $('mbForm').hidden = false;
-      $('mbForm').textContent = '설문 답하기';
-    }else{
-      $('mbForm').hidden = true;
-    }
 
     /* 카드 */
     $('meetBadge').textContent = mt.badge || '오늘의 회의 안건';
@@ -2162,17 +2138,6 @@
     });
     $('meetItems').innerHTML = html;
 
-    var fb = $('meetForm');
-    if(sv.url){
-      fb.hidden = false;
-      $('meetFormTitle').textContent = sv.title || '설문으로 바로 답하기';
-      $('meetFormDesc').textContent = sv.desc || '';
-      $('meetFormDesc').hidden = !sv.desc;
-      $('meetFormBtn').href = sv.url;
-      $('meetFormBtn').textContent = sv.btn || '📝 설문으로 답하기 →';
-    }else{
-      fb.hidden = true;
-    }
     $('meetNote').textContent = mt.note || '';
     $('meetNote').hidden = !mt.note;
   }
