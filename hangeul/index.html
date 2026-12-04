@@ -1364,6 +1364,11 @@ const STAGES = [
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
 
   const T = (k) => (I18N[state.lang] && I18N[state.lang][k]) || I18N.ko[k] || k;
+  /* 뜻 표시: 한국어 화면에서 단어와 뜻이 같아지면 영어 뜻으로 대신한다 */
+  const meanOf = (m, ko) => {
+    const v = m[state.lang] || m.en;
+    return (state.lang === 'ko' && ko && v === ko && m.en) ? m.en : v;
+  };
   const tf = (k, vars) => T(k).replace(/\{(\w+)\}/g, (m, key) => (vars && vars[key] !== undefined ? vars[key] : m));
   const curLangTag = () => (LANGS.find(l => l.code === state.lang) || LANGS[0]).tag;
 
@@ -1582,7 +1587,7 @@ const STAGES = [
     }
     const ex = comboExample(syl);
     $('#comboRom').textContent = '/' + rom + '/';
-    $('#comboEx').textContent = ex ? '💡 ' + ex.ko + ' — ' + (ex.mean[state.lang] || ex.mean.en) : '';
+    $('#comboEx').textContent = ex ? '💡 ' + ex.ko + ' — ' + meanOf(ex.mean, ex.ko) : '';
     $('#pickCon').innerHTML = CHO.map((x, i) =>
       '<button type="button" data-con="' + i + '" class="' + (i === state.combo.con ? 'on' : '') + '" aria-pressed="' + (i === state.combo.con) + '">' + x.ch + '</button>').join('');
     $('#pickVow').innerHTML = JUNG.map((x, i) =>
@@ -1590,7 +1595,7 @@ const STAGES = [
   }
   function renderWords() {
     $('#wordGrid').innerHTML = WORDS.map(w =>
-      '<div class="wcard"><b>' + w.ko + '</b><span class="wm">' + (w.mean[state.lang] || w.mean.en) + '</span>' +
+      '<div class="wcard"><b>' + w.ko + '</b><span class="wm">' + meanOf(w.mean, w.ko) + '</span>' +
       '<span class="wr">/' + w.rom + '/</span>' +
       '<button type="button" class="spk" data-say="' + w.ko + '" aria-label="' + T('listen') + '">🔊</button></div>').join('');
   }
@@ -1954,7 +1959,7 @@ const STAGES = [
       optsHtml = '<button type="button" id="qAudio" class="audio" style="grid-column:1/-1;width:100%">' + T('qListenBtn') + '</button>';
     }
     const opts = q.opts.map((o, i) => {
-      const label = (q.type === 'word') ? (o.mean[state.lang] || o.mean.en) + ' <small style="color:var(--ink-3);font-weight:600">(' + o.ko + ')</small>' : o;
+      const label = (q.type === 'word') ? meanOf(o.mean, o.ko) + ' <small style="color:var(--ink-3);font-weight:600">(' + o.ko + ')</small>' : o;
       return '<button type="button" data-opt="' + i + '"><span class="k">' + (i + 1) + '</span><span>' + label + '</span></button>';
     }).join('');
     $('#qOpts').innerHTML = optsHtml + opts;
@@ -1965,7 +1970,7 @@ const STAGES = [
     if (quiz.answered != null) restoreAnswered(q);
   }
   function optLabel(q, o) {
-    return q.type === 'word' ? (o.mean[state.lang] || o.mean.en) + ' (' + o.ko + ')' : o;
+    return q.type === 'word' ? meanOf(o.mean, o.ko) + ' (' + o.ko + ')' : o;
   }
   function restoreAnswered(q) {
     const idx = quiz.answered;
@@ -2031,7 +2036,7 @@ const STAGES = [
       $('#noteStart').disabled = false;
       $('#noteCard').innerHTML = '<h2 style="font-size:18px">' + T('noteTitle') + ' <span class="chip">' + list.length + '</span></h2>' +
         '<div class="phrase-list" style="margin-top:10px">' + list.map(q => {
-          const ans = q.type === 'word' ? (q.opts[q.ans].mean[state.lang] || q.opts[q.ans].mean.en) : q.opts[q.ans];
+          const ans = q.type === 'word' ? meanOf(q.opts[q.ans].mean, q.opts[q.ans].ko) : q.opts[q.ans];
           const prompt = q.type === 'listen' ? T('qListen') : q.type === 'sound' ? q.show + ' — ' + T('qSound') : q.type === 'fill' ? q.ko : q.show;
           return '<div class="phrase"><div class="pp"><b style="font-size:16px">' + prompt + '</b>' +
             '<div class="tr">' + tf('noteItemRight', { b: ans }) + '</div></div></div>';
