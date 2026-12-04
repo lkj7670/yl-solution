@@ -352,6 +352,8 @@
   .tipcard{background:#FBF6EF;border:1px dashed var(--line-2);border-radius:14px;padding:12px;margin-top:10px}
   .tipcard .chips button{box-shadow:none}
   #l6seg button{font-size:12.5px;padding:10px 3px;white-space:nowrap;letter-spacing:-.02em}
+  /* 한국어 예문은 낱말 중간에서 줄바꿈되지 않게 */
+  .role-line .bt b,.gcard .gex b,.phrase b,.bubble .bt b,.qtext{word-break:keep-all}
   /* .opts 안의 기본 버튼이 흰 배경에 흰 글씨로 보이지 않던 문제 수정 */
   .opts .btn-primary{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 5px 0 var(--primary-d);justify-content:center}
   .opts .btn-primary:active{transform:translateY(3px);box-shadow:0 2px 0 var(--primary-d)}
