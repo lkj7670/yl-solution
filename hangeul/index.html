@@ -352,6 +352,11 @@
   .tipcard{background:#FBF6EF;border:1px dashed var(--line-2);border-radius:14px;padding:12px;margin-top:10px}
   .tipcard .chips button{box-shadow:none}
   #l6seg button{font-size:12.5px;padding:10px 3px;white-space:nowrap;letter-spacing:-.02em}
+  /* .opts 안의 기본 버튼이 흰 배경에 흰 글씨로 보이지 않던 문제 수정 */
+  .opts .btn-primary{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 5px 0 var(--primary-d);justify-content:center}
+  .opts .btn-primary:active{transform:translateY(3px);box-shadow:0 2px 0 var(--primary-d)}
+  .opts .btn-primary[disabled]{background:#C6D4CF;border-color:#C6D4CF;box-shadow:0 5px 0 #AEBDB7;color:#fff}
+  .opts .btn-ghost{color:var(--ink)}
   @media(min-width:560px){.final-grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
