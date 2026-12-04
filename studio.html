@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>🏢 YL솔루션 작업장</title>
-<meta name="description" content="주식회사 와이엘솔루션 앱 7종 바로가기와 진행 현황을 한 화면에서 봅니다.">
+<meta name="description" content="주식회사 와이엘솔루션 앱 8종 바로가기와 진행 현황을 한 화면에서 봅니다.">
 <meta name="theme-color" content="#0a1730">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -807,6 +807,35 @@
   }
   .docband:active{transform:translateY(1px)}
 
+  /* '앱 현황' 맨 위 — 한글 공부방 1·2단계 앱 바로 열기 띠(초록) */
+  .appband{
+    position:relative;display:flex;align-items:center;gap:9px;width:100%;text-align:left;
+    margin:0 0 12px;padding:8px 10px 8px 13px;border-radius:14px;overflow:hidden;
+    border:1px solid rgba(126,240,200,.45);color:#fff;
+    background:linear-gradient(135deg,#0e8e6e 0%,#0a6e55 58%,#075243 100%);
+    box-shadow:0 14px 30px -24px rgba(14,142,110,.95);
+  }
+  .appband::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+    background:linear-gradient(#9df7d4,#0e8e6e);
+  }
+  .appband-ico{
+    flex:0 0 auto;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+    font-size:16px;line-height:1;background:rgba(157,247,212,.18);border:1px solid rgba(157,247,212,.36);
+  }
+  .appband-txt{flex:1;min-width:0;display:block}
+  .appband-txt b{
+    display:block;font-size:12.5px;font-weight:900;letter-spacing:-.02em;line-height:1.3;
+    word-break:keep-all;
+  }
+  .appband-txt small{display:block;font-size:10px;color:#a9e6d2;margin-top:1px;line-height:1.4;word-break:keep-all}
+  .appband-go{
+    flex:0 0 auto;display:inline-flex;align-items:center;height:28px;padding:0 9px;border-radius:9px;
+    background:rgba(157,247,212,.16);border:1px solid rgba(157,247,212,.45);color:#d6fff0;
+    font-size:10.5px;font-weight:900;white-space:nowrap;
+  }
+  .appband:active{transform:translateY(1px)}
+
   /* '앱 현황' — 한글 공부방 기획안(검토 중) 바로 열기 카드(보라) */
   .planband{
     position:relative;display:block;width:100%;text-align:left;margin:0 0 12px;padding:11px 12px 11px 15px;
@@ -969,7 +998,7 @@
         <span class="brand-mark" aria-hidden="true">🏢</span>
         <span class="brand-txt">
           <b>🏢 YL솔루션 작업장</b>
-          <small>주식회사 와이엘솔루션 · 앱 7종</small>
+          <small>주식회사 와이엘솔루션 · 앱 8종</small>
         </span>
       </div>
       <div class="hd-act">
@@ -1008,12 +1037,22 @@
         <span class="bizband-go">다시 보기</span>
       </button>
 
+      <!-- 🔤 한글 공부방 1·2단계 — 방금 공개한 앱을 바로 엽니다(초록) -->
+      <a class="appband" href="./hangeul/" target="_blank" rel="noopener" aria-label="한글 공부방 1·2단계 앱 열기 — 6개 언어 무료">
+        <span class="appband-ico" aria-hidden="true">🔤</span>
+        <span class="appband-txt">
+          <b>한글 공부방 1·2단계 공개</b>
+          <small>6개 언어 · 글자 카드·따라쓰기·조합기·퀴즈 — 무료로 열기</small>
+        </span>
+        <span class="appband-go">열기</span>
+      </a>
+
       <!-- 📚 한글 공부방 기획안 — 아직 기획·검토 단계임을 배지로 밝히고, 누르면 와작 안에서 바로 엽니다 -->
       <button class="planband" type="button" data-doc="docs/hangeul-study-plan.html" data-title="📚 한글 공부방 기획안 (검토 중)" aria-label="한글 공부방 기획안 열어 보기 — 기획안 검토 중">
         <span class="pb-top">
           <span class="pb-ico" aria-hidden="true">📚</span>
           <span class="pb-titles">
-            <span class="pb-name">한글 공부방<span class="pb-badge">기획안 · 검토 중</span></span>
+            <span class="pb-name">한글 공부방<span class="pb-badge">앱 1·2단계 공개 · 기획안 검토 중</span></span>
             <span class="pb-sub">외국인에게 한글 한 자부터, 자기 언어로 · 6단계 80시간</span>
           </span>
           <span class="pb-go">열어보기</span>
@@ -1068,7 +1107,7 @@
       </section>
 
       <div class="stat" id="statLine" aria-label="진행 요약"></div>
-        <section class="grid" id="appCards" aria-label="앱 7종 진행 현황"></section>
+        <section class="grid" id="appCards" aria-label="앱 8종 진행 현황"></section>
       </details>
 
       <!-- 🎧 오늘의 한 곡 — 유튜브 공식 채널 영상만 임베드합니다(음원 파일 업로드·추출 없음) -->

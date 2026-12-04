@@ -17,8 +17,8 @@
      note    카드 아래 한 줄 안내
    ============================================================ */
 window.STUDIO_DATA = {
-  updatedAt: "2026-12-04T17:05:00+09:00",
-  version: "3.0",
+  updatedAt: "2026-12-04T21:05:00+09:00",
+  version: "3.1",
 
   /* ============================================================
      📋 오늘의 회의 안건 — 다른 사람과 통화·논의할 안건을 화면 맨 위에 세웁니다.
@@ -106,6 +106,7 @@ window.STUDIO_DATA = {
 
   shortcuts: [
     { id: "company",   icon: "💼", name: "장사의 비서",        badge: "라이브", tone: "live", url: "https://lkj7670.github.io/yl-solution/company.html" },
+    { id: "hangeul",   icon: "🔤", name: "한글 공부방",        badge: "1·2단계 무료", tone: "live", url: "https://lkj7670.github.io/yl-solution/hangeul/" },
     { id: "daily-pay", icon: "🧮", name: "일급계산기", badge: "출시 준비", tone: "soon", url: "https://lkj7670.github.io/Dealer-studio/daily-pay.html" },
     { id: "admin",     icon: "📒", name: "입금대장", badge: "출시 준비", tone: "soon", url: "https://lkj7670.github.io/Dealer-studio/daily-pay-admin.html" },
     { id: "haru",      icon: "👵", name: "쉬운비서 하루", badge: "라이브", tone: "live", url: "https://lkj7670.github.io/Dealer-studio/haru/" },
@@ -136,6 +137,31 @@ window.STUDIO_DATA = {
         { label: "장사의 비서 열기", url: "https://lkj7670.github.io/yl-solution/company.html", primary: true }
       ],
       note: "50~60대 사장님·예비 사장님용. 체험판은 이 폰에만 저장됩니다."
+    },
+    {
+      id: "hangeul",
+      icon: "🔤",
+      name: "한글 공부방 (1~2단계)",
+      file: "hangeul/index.html",
+      badge: "1·2단계 무료",
+      tone: "live",
+      version: "2026-12-04a",
+      done: [
+        "1·2단계 공개 — 기본 자음 14자·모음 10자 → 글자 조합",
+        "6개 언어 화면(한국어·영어·베트남어·인도네시아어·태국어·네팔어)",
+        "글자 카드 · 획순 따라쓰기 · 발음 비교(천천히 듣기 0.7배속)",
+        "자음+모음 조합기 · 생활 단어 · 자기소개 · 회화 맛보기",
+        "문제 풀이와 오답노트, 고른 언어·학습 목적 저장"
+      ],
+      todo: [
+        "3~6단계 준비 — 받침과 생활 단어부터",
+        "실사용 외국인 피드백 반영"
+      ],
+      links: [
+        { label: "한글 공부방 열기", url: "https://lkj7670.github.io/yl-solution/hangeul/", primary: true },
+        { label: "기획안 보기", url: "docs/hangeul-study-plan.html" }
+      ],
+      note: "외국인을 위한 한국어·문화·생활 학습 앱입니다. 1~2단계는 무료로 열려 있고 3~6단계는 준비 중입니다."
     },
     {
       id: "daily-pay",
