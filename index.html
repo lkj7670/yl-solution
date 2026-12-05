@@ -135,6 +135,15 @@
   .hero-note{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:24px;color:#8ba4c8;font-size:12.8px;font-weight:600}
   .hero-note span{display:inline-flex;align-items:center;gap:7px}
   .hero-note svg{width:14px;height:14px;color:#5a9bff;flex:0 0 auto}
+  .hero-hg{
+    display:inline-flex;align-items:center;gap:9px;margin-top:18px;padding:9px 15px 9px 12px;
+    border-radius:999px;background:rgba(18,181,140,.12);border:1px solid rgba(94,224,190,.38);
+    color:#c9f4e6;font-size:12.8px;font-weight:700;line-height:1.4;word-break:keep-all;
+    transition:background .18s,border-color .18s,transform .18s;
+  }
+  .hero-hg:hover{background:rgba(18,181,140,.2);border-color:rgba(120,240,205,.6);transform:translateY(-1px)}
+  .hero-hg b{color:#fff;font-weight:800}
+  .hero-hg .arw{color:#7ee2c6;font-weight:800}
 
   /* 히어로 우측 비주얼 */
   .hero-visual{position:relative}
@@ -161,6 +170,103 @@
   .hv-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:15px;border-top:1px dashed rgba(255,255,255,.14)}
   .hv-foot span{font-size:11.5px;color:#8ba1c2;font-weight:600}
   .hv-foot b{font-size:13.5px;color:#a8cbff;font-weight:800}
+
+  /* ── 한글 공부방 배너 (외국인용) ─────────── */
+  .hg-band{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(720px 340px at 90% -16%,rgba(14,142,110,.17),transparent 62%),
+      radial-gradient(600px 320px at 2% 10%,rgba(247,201,72,.28),transparent 60%),
+      linear-gradient(180deg,#FFF7EF,#FFFCF8 58%,#FFF6ED);
+    border-top:1px solid #F6E6D5;border-bottom:1px solid #F1DEC9;
+    padding:clamp(22px,2.8vw,34px) 0 clamp(34px,4.6vw,58px);
+  }
+  #hangeul{scroll-margin-top:84px}
+  .hg-card{
+    position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+    gap:clamp(24px,3.4vw,48px);align-items:center;
+    background:#fff;border:1px solid #F2DFCB;border-radius:26px;
+    padding:clamp(22px,3.2vw,40px) clamp(20px,3.2vw,42px) clamp(22px,3.2vw,40px) clamp(26px,3.6vw,48px);
+    box-shadow:0 30px 66px -40px rgba(90,55,15,.55),inset 0 1px 0 #fff;
+  }
+  .hg-card::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:26px 0 0 26px;
+    background:linear-gradient(180deg,#12B58C,#0E8E6E 52%,#F7C948);
+  }
+  .hg-badge{
+    display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;
+    background:#E6F6F1;border:1px solid #BDE8DA;color:#0A6E55;font-size:12.6px;font-weight:900;letter-spacing:-.01em;
+  }
+  .hg-hello{
+    margin-top:14px;font-size:13.4px;font-weight:800;color:#A9691F;line-height:1.7;
+    word-break:keep-all;font-family:var(--font),"Noto Sans Thai","Noto Sans Devanagari","Noto Sans";
+  }
+  .hg-hello b{font-weight:900;color:#0E8E6E}
+  .hg-copy h2{
+    margin-top:8px;font-size:clamp(23px,2.95vw,35px);line-height:1.32;font-weight:900;
+    letter-spacing:-.04em;color:var(--ink);word-break:keep-all;
+  }
+  .hg-copy h2 .hg-hl{
+    background:linear-gradient(100deg,#12B58C,#0E8E6E 62%,#0A6E55);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hg-copy h2 .hg-en{
+    display:block;margin-top:7px;font-size:12.6px;font-weight:800;letter-spacing:.13em;
+    text-transform:uppercase;color:#8A7A66;
+  }
+  .hg-lead{margin-top:14px;font-size:14.6px;line-height:1.78;color:var(--ink-2);word-break:keep-all;max-width:34em}
+  .hg-lead b{color:#0A6E55;font-weight:800}
+  .hg-langline{
+    margin-top:12px;font-size:13px;font-weight:800;color:#5A4A38;line-height:1.75;word-break:keep-all;
+    font-family:var(--font),"Noto Sans Thai","Noto Sans Devanagari","Noto Sans";
+  }
+  .hg-langline em{font-style:normal;color:#9A8A76;font-weight:700;margin-right:6px}
+  .hg-feats{display:grid;gap:11px;margin-top:20px}
+  .hg-feats li{display:flex;gap:11px;align-items:flex-start;font-size:13.8px;line-height:1.62;color:var(--ink-2);word-break:keep-all}
+  .hg-feats .ic{
+    flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:#E6F6F1;border:1px solid #CDEDE2;color:#0A6E55;font-size:15px;margin-top:1px;
+  }
+  .hg-feats b{color:var(--ink);font-weight:800}
+  .hg-cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:24px}
+  .hg-cta{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;height:60px;padding:0 30px;
+    border-radius:15px;background:linear-gradient(135deg,#12B58C,#0A6E55);color:#fff;
+    font-weight:900;font-size:16.4px;letter-spacing:-.02em;
+    box-shadow:0 20px 40px -18px rgba(10,110,85,.9);
+    transition:transform .18s,box-shadow .18s;
+  }
+  .hg-cta:hover{transform:translateY(-2px);box-shadow:0 26px 46px -18px rgba(10,110,85,1)}
+  .hg-cta span{font-size:17px}
+  .hg-note{margin-top:12px;font-size:12.3px;color:#8A7A66;line-height:1.65;word-break:keep-all}
+  .hg-pv{
+    background:#FFFBF5;border:1px solid #F1E1CE;border-radius:20px;padding:18px;
+    box-shadow:0 20px 44px -32px rgba(80,50,10,.6),inset 0 1px 0 #fff;
+  }
+  .hg-pv-top{display:flex;align-items:center;gap:10px;padding-bottom:13px;border-bottom:1px dashed #EAD8C2}
+  .hg-pv-logo{
+    width:38px;height:38px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;
+    background:linear-gradient(150deg,#12B58C,#0A6E55);color:#fff;font-weight:900;font-size:17px;
+  }
+  .hg-pv-top b{display:block;font-size:13.6px;font-weight:900;color:var(--ink);line-height:1.3;letter-spacing:-.02em}
+  .hg-pv-top small{display:block;font-size:10.8px;color:#8A7A66;margin-top:1px}
+  .hg-free{
+    margin-left:auto;flex:0 0 auto;font-size:10.5px;font-weight:900;color:#0A6E55;
+    background:#E6F6F1;border:1px solid #BDE8DA;padding:4px 9px;border-radius:999px;white-space:nowrap;
+  }
+  .hg-langs{display:flex;flex-wrap:wrap;gap:5px;margin-top:13px}
+  .hg-langs li{
+    font-size:11.2px;font-weight:800;color:#4A5568;background:#fff;border:1px solid #EEDFCC;
+    padding:4px 8px;border-radius:7px;line-height:1.4;
+    font-family:var(--font),"Noto Sans Thai","Noto Sans Devanagari","Noto Sans";
+  }
+  .hg-stages{margin-top:13px;display:grid;gap:7px}
+  .hg-stages li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;font-size:11.9px;line-height:1.45;color:#6B5B48;word-break:keep-all}
+  .hg-stages b{display:block;color:var(--ink);font-weight:800;font-size:12.5px;letter-spacing:-.02em}
+  .hg-no{
+    width:22px;height:22px;border-radius:7px;background:#E6F6F1;color:#0A6E55;
+    font-weight:900;font-size:11.4px;display:grid;place-items:center;
+  }
 
   /* ── 신뢰 스트립 ──────────────────────── */
   .strip{background:var(--navy-900);color:#fff;border-top:1px solid rgba(255,255,255,.07)}
@@ -496,6 +602,8 @@
     .about-in{grid-template-columns:1fr;gap:32px}
     .app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     .as-list{grid-template-columns:1fr;gap:12px}
+    .hg-card{grid-template-columns:1fr;gap:26px}
+    .hg-pv{max-width:560px}
   }
   @media (max-width:860px){
     .svc-grid{grid-template-columns:1fr}
@@ -563,6 +671,14 @@
     .m-ic{width:46px;height:46px;font-size:21px;border-radius:12px}
     .m-head h3{font-size:18px}
     .m-actions .btn{width:100%;flex:1 1 100%}
+    .hg-card{padding:20px 17px 20px 22px;border-radius:20px}
+    .hg-card::before{width:5px;border-radius:20px 0 0 20px}
+    .hg-copy h2{font-size:clamp(21px,6vw,26px)}
+    .hg-lead{font-size:13.7px}
+    .hg-feats li{font-size:13.2px;gap:10px}
+    .hg-cta{width:100%;height:56px;font-size:15.2px;padding:0 16px}
+    .hg-pv{padding:15px;border-radius:17px;max-width:none}
+    .hg-stages li{font-size:11.6px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -627,6 +743,8 @@
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>자체 개발 앱 8종</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>4종 무료 체험</span>
         </p>
+
+        <a class="hero-hg" href="#hangeul">🇰🇷 <span><b>외국인이신가요?</b> 무료 한글 공부방 1~6단계</span> <span class="arw" aria-hidden="true">→</span></a>
       </div>
 
       <div class="hero-visual">
@@ -658,6 +776,51 @@
           </div>
           <p class="am-note">※ 화면은 예시입니다.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 한글 공부방 — 외국인을 위한 무료 학습 -->
+  <section class="hg-band" id="hangeul" aria-labelledby="hgTitle">
+    <div class="wrap">
+      <div class="hg-card reveal">
+        <div class="hg-copy">
+          <span class="hg-badge"><span aria-hidden="true">🇰🇷</span>1~6단계 전체 무료 공개 · 6개 언어</span>
+          <p class="hg-hello">안녕하세요! <span lang="en">Hello!</span> <span lang="vi">Xin chào!</span> <span lang="id">Halo!</span> <span lang="th">สวัสดี!</span> <span lang="ne">नमस्ते!</span></p>
+          <h2 id="hgTitle">외국인을 위한 <span class="hg-hl">무료 한글 공부방</span><span class="hg-en">Free Korean Study</span></h2>
+          <p class="hg-lead">한국에 처음 온 외국인 근로자·유학생·이주민을 위해 만든 한글 학습 앱입니다. 자음·모음부터 받침, 생활 회화, TOPIK I 문제까지 <b>1~6단계를 설치 없이 무료로</b> 배웁니다.</p>
+          <p class="hg-langline"><em>지원 언어</em>한국어 · English · Tiếng Việt · Bahasa Indonesia · ภาษาไทย · नेपाली</p>
+          <ul class="hg-feats">
+            <li><span class="ic" aria-hidden="true">✍️</span><span><b>자음·모음 획순 따라쓰기</b> — 24자 낱자를 순서대로 따라 쓰며 글자 모양을 익힙니다.</span></li>
+            <li><span class="ic" aria-hidden="true">🔊</span><span><b>보통·0.7배속 발음 듣기</b> — 원음을 듣고 내 목소리를 녹음해 번갈아 들어 봅니다.</span></li>
+            <li><span class="ic" aria-hidden="true">🏥</span><span><b>생활·직장·병원 회화</b> — 편의점 주문부터 근무지·병원·은행 상황 표현까지.</span></li>
+            <li><span class="ic" aria-hidden="true">📱</span><span><b>설치·회원가입 없이 100% 무료</b> — 링크만 열면 폰·PC에서 바로, 학습 화면 광고 없음.</span></li>
+          </ul>
+          <div class="hg-cta-row">
+            <a class="hg-cta" href="./hangeul/">🇰🇷 지금 바로 한글 공부 시작하기 <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="hg-note">회원가입·결제 없이 바로 열립니다. 학습 기록은 그 휴대폰에만 저장됩니다.</p>
+        </div>
+
+        <aside class="hg-pv" aria-label="한글 공부방 1~6단계 커리큘럼 미리보기">
+          <div class="hg-pv-top">
+            <span class="hg-pv-logo" aria-hidden="true">ㄱ</span>
+            <span><b>한글 공부방</b><small>Hangeul Study Room · 6개 언어</small></span>
+            <span class="hg-free">전체 무료</span>
+          </div>
+          <ul class="hg-langs">
+            <li>한국어</li><li>English</li><li>Tiếng Việt</li>
+            <li>Bahasa Indonesia</li><li>ภาษาไทย</li><li>नेपाली</li>
+          </ul>
+          <ol class="hg-stages">
+            <li><span class="hg-no">1</span><span><b>한글 첫걸음</b>자음 14자·모음 10자, 획순, 인사와 이름</span></li>
+            <li><span class="hg-no">2</span><span><b>글자 조합</b>조합기, 생활 단어, 자기소개</span></li>
+            <li><span class="hg-no">3</span><span><b>받침과 생활 단어</b>받침 7소리, 편의점·식당 주문</span></li>
+            <li><span class="hg-no">4</span><span><b>문장과 조사</b>문장 5형식, 길 묻기, 전화 약속</span></li>
+            <li><span class="hg-no">5</span><span><b>한국 생활 상황</b>병원·은행·집주인·근무지·긴급 전화</span></li>
+            <li><span class="hg-no">6</span><span><b>TOPIK I 대비</b>문법·어휘, 실전 문제, 면접 표현</span></li>
+          </ol>
+        </aside>
       </div>
     </div>
   </section>
@@ -764,8 +927,8 @@
             <span class="ac-st live">바로 체험</span>
           </div>
           <h3>한글 공부방</h3>
-          <p>자음·모음부터 받침까지, 듣고 따라 하는 한글</p>
-          <span class="ac-cat">어르신·교육</span>
+          <p>자음·모음부터 TOPIK I까지, 1~6단계 무료</p>
+          <span class="ac-cat">외국인·교육</span>
           <span class="ac-more">자세히 보기 →</span>
           <button class="ac-hit" type="button" data-open="hangeul" aria-label="한글 공부방 자세히 보기"></button>
         </article>
@@ -1232,12 +1395,12 @@
       note:"체험판은 잠금 없이 열려 있습니다. 입력한 내용은 그 휴대폰(브라우저)에만 저장됩니다."
     },
     hangeul: {
-      name:"한글 공부방", emoji:"한", tint:"edu", label:"외국인·초보자를 위한 한글 학습",
+      name:"한글 공부방", emoji:"한", tint:"edu", label:"외국인·초보자를 위한 한글 학습 · 1~6단계 전체 무료",
       status:"live", url:"https://lkj7670.github.io/yl-solution/hangeul/",
-      desc:"한글을 처음 배우는 외국인과 초보자를 위해 만든 학습 앱입니다. 자음·모음부터 받침, 자기소개 표현까지 단계별로 듣고 따라 말합니다. 지금은 1·2단계가 무료로 열려 있고, 3~6단계는 준비 중입니다.",
-      who:"한글을 처음 시작하는 외국인 근로자·이주민과 가르쳐 주시는 분",
-      feat:["1단계 낱자(자음·모음) → 2단계 받침·기본 문장","글자와 소리를 함께 듣고 따라 말하는 연습","자기소개 같은 실제 상황 표현과 역할극","회원가입 없이 무료, 3~6단계는 준비 중"],
-      note:"지금 열려 있는 단계는 1·2단계입니다. 다음 단계가 열리면 앱 안에서 알려 드립니다."
+      desc:"한글을 처음 배우는 외국인과 초보자를 위해 만든 학습 앱입니다. 자음·모음에서 받침, 생활 회화, TOPIK I 문제까지 1~6단계 전체를 6개 언어로 배웁니다. 학습 화면은 광고 없이 무료로 열려 있습니다.",
+      who:"한국에 온 외국인 근로자·유학생·이주민과 가르쳐 주시는 분",
+      feat:["1~3단계 낱자·글자 조합·받침과 생활 단어","4~6단계 문장과 조사·한국 생활 5상황·TOPIK I 대비","보통·0.7배속 발음 듣기와 내 발음 녹음 비교, 획순 따라쓰기","6개 언어(한국어·English·베트남어·인도네시아어·태국어·네팔어), 회원가입 없이 전체 무료"],
+      note:"1~6단계 전체가 무료로 열려 있습니다. 학습 기록은 그 휴대폰 브라우저에만 저장됩니다."
     },
     haru: {
       name:"쉬운비서 하루", emoji:"🧓", tint:"edu", label:"70대 이상을 위한 큰 글씨·말로 쓰는 도우미",
