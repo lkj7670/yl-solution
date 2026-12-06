@@ -2350,7 +2350,7 @@ function checkVersion(){
       var seen=null;try{seen=localStorage.getItem(SEEN_KEY)}catch(e){}
       if(seen&&seen!==d.v&&Array.isArray(d.notes)&&d.notes.length){
         openSheet('<div class="sheet-h"><b>새로워졌어요</b><button type="button" class="sheet-x" data-act="sheet-close">✕</button></div>'+
-          '<p class="sub" style="margin-bottom:10px">「장사의 비서」로 화면을 새로 만들었습니다.</p>'+
+          '<p class="sub" style="margin-bottom:10px">새로워진 내용을 알려 드려요.</p>'+
           '<ul style="margin:0 0 14px;padding-left:18px;font-size:14px;line-height:1.7;color:var(--ink2)">'+d.notes.map(function(n){return '<li>'+esc(n)+'</li>'}).join('')+'</ul>'+
           '<button type="button" class="btn primary full" data-act="sheet-close">알겠어요</button>');
       }
