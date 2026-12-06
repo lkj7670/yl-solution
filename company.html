@@ -164,6 +164,48 @@ h1,h2,h3,p{margin:0}
 .bigbtn.pri{background:linear-gradient(160deg,#1B64DA,#3182F6);border-color:#1B64DA}
 .bigbtn.pri .bn{color:#fff}
 .bigbtn.pri .bm{color:rgba(255,255,255,.85)}
+/* ── 홈: 시재 마감 바로가기 ── */
+.cashhome{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(160deg,#0B8A4B,#12A85C);border:1px solid #0B8A4B;border-radius:18px;padding:14px 16px;margin-bottom:12px;box-shadow:0 3px 12px rgba(11,138,75,.22);color:#fff}
+.cashhome:active{transform:scale(.99)}
+.cashhome .che{font-size:26px;flex:none;line-height:1}
+.cashhome .cht{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cashhome .cht b{font-size:19px;font-weight:900;letter-spacing:-.5px;color:#fff}
+.cashhome .cht span{font-size:13.5px;color:rgba(255,255,255,.92);font-weight:700}
+.cashhome .chg{margin-left:auto;font-size:24px;color:rgba(255,255,255,.9);flex:none}
+/* ── 시재 마감 화면 ── */
+.cashbig{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:15px 16px;margin-bottom:12px}
+.cashbig .cl{font-size:15px;font-weight:900;color:var(--ink);margin-bottom:9px;display:flex;align-items:center;gap:7px;letter-spacing:-.3px}
+.cashbig .cl .step{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:999px;background:var(--soft);color:var(--brand);font-size:12.5px;font-weight:900;flex:none}
+.cashbig label{display:block;font-size:13.5px;font-weight:800;color:var(--ink2);margin-bottom:6px}
+.cashres{background:#0E1B2E;color:#fff;border:0;border-radius:20px;padding:17px 16px;margin-bottom:12px;box-shadow:0 6px 20px rgba(14,27,46,.2)}
+.cashres .rl{font-size:13.5px;color:#A9B8D4;font-weight:800;margin-bottom:2px}
+.cashres .rv{font-size:31px;font-weight:900;letter-spacing:-1px;font-variant-numeric:tabular-nums;line-height:1.15;color:#fff}
+.cashres .rv small{font-size:16px;font-weight:800;margin-left:3px}
+.cashres .inp{background:#fff;color:var(--ink)}
+.cashdiff{margin-top:12px;border-radius:14px;padding:11px 13px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.cashdiff .dl{font-size:13px;font-weight:800;color:#C8D3E5}
+.cashdiff .dv{font-size:23px;font-weight:900;letter-spacing:-.5px;font-variant-numeric:tabular-nums;color:#fff;line-height:1.3}
+.cashdiff.ok{background:rgba(11,138,75,.26);border-color:rgba(74,222,128,.5)}
+.cashdiff.bad{background:rgba(192,43,62,.26);border-color:rgba(244,114,128,.55)}
+.cashweek{margin-top:10px;font-size:13.5px;font-weight:700;color:#C8D3E5;line-height:1.6}
+.catgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:9px}
+.catbtn{min-height:64px;border:1.5px solid var(--line2);background:#fff;border-radius:14px;font-size:14.5px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 4px;color:var(--ink)}
+.catbtn .ce{font-size:20px;line-height:1.1}
+.catbtn.on{background:var(--soft);border-color:var(--brand);color:var(--brand)}
+.cashout{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.cashout:last-child{border-bottom:0}
+.cashout .cn{flex:1;min-width:0;font-size:15px;font-weight:800}
+.cashout .cn span{display:block;font-size:12.5px;color:var(--muted);font-weight:700;margin-top:1px}
+.cashout .cv{font-size:15.5px;font-weight:900;font-variant-numeric:tabular-nums;flex:none}
+.cashout .cx{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:900;color:var(--muted);flex:none;font-size:14px}
+.cashrecent{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.cashrecent:last-child{border-bottom:0}
+.cashrecent .cd{font-weight:900;flex:none;width:96px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cashrecent .cs{flex:1;min-width:0;color:var(--ink2);font-weight:700}
+.cashrecent .cf{font-weight:900;font-variant-numeric:tabular-nums;flex:none;color:var(--muted)}
+.cashrecent .cf.ok{color:var(--ok)}
+.cashrecent .cf.bad{color:var(--bad)}
+@media(max-width:360px){.cashres .rv{font-size:26px}.cashrecent .cd{width:82px;font-size:12.5px}}
 .utilrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
 .util{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;background:#fff;border:1px solid var(--line);border-radius:14px;font-size:13px;font-weight:900;color:var(--ink2);box-shadow:var(--sh)}
 .util:active{background:#F2F6FB}
@@ -1081,7 +1123,7 @@ GROUPS.forEach(function(g){GROUP_BY[g.k]=g;g.subs.forEach(function(k){SUBS[k].ke
 /* 장사의 비서 — 앱 코어 (state · router · helpers) */
 'use strict';
 var KEY='yls_boss_v2', SEEN_KEY='yls_seen_ver', UNLOCK_KEY='yls_boss_unlocked';
-var APP_VERSION='2026-12-03a';
+var APP_VERSION='2026-12-06a';
 var GEM={shop:'🏪',field:'🚚',sales:'🤝',solo:'📄',office:'🏛'};
 var S=null, stack=[], UI={add:false,doc:null,tab:null}, SAVE_OK=true, HIDDEN_AT=0;
 var MONEY_KEYS={todayIn:1,monthIn:1,monthOut:1,net:1,avg:1,unpaid:1};
@@ -1102,10 +1144,12 @@ function nm(s){s=String(s||'');if(!s)return '';if(S&&S.settings.mask){return s.s
 function telHref(p){return 'tel:'+String(p||'').replace(/[^0-9+]/g,'')}
 function ph(p){p=String(p||'');if(!p)return '';if(S&&S.settings.mask){var d=p.replace(/[^0-9]/g,'');if(d.length>=7)return d.slice(0,3)+'-****-'+d.slice(-4);return '****'}return p}
 
-function blank(){return {v:2,profile:null,settings:{mask:false,pin:'',auto:0},recs:[],people:[],items:[],dues:[],checks:{},lastBackup:0,createdAt:Date.now()}}
+function blank(){return {v:2,profile:null,settings:{mask:false,pin:'',auto:0},recs:[],people:[],items:[],dues:[],checks:{},cash:{},lastBackup:0,createdAt:Date.now()}}
 function load(){
   try{var raw=localStorage.getItem(KEY);if(!raw)return blank();var o=JSON.parse(raw);if(!o||typeof o!=='object')return blank();
     o.v=2;o.recs=o.recs||[];o.people=o.people||[];o.items=o.items||[];o.dues=o.dues||[];o.checks=o.checks||{};
+    o.cash=(o.cash&&typeof o.cash==='object'&&!Array.isArray(o.cash))?o.cash:{};
+    (function(){var lim=ymd(new Date(Date.now()-3*365*86400000));Object.keys(o.cash).forEach(function(k){if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||k<lim)delete o.cash[k]})})();
     o.settings=o.settings||{mask:false,pin:'',auto:0};o.settings.pin=o.settings.pin||'';o.settings.auto=o.settings.auto||0;
     return o;
   }catch(e){return blank()}
@@ -1335,6 +1379,10 @@ function vHome(){
       '<button type="button" class="util" data-act="backup"><span class="em" aria-hidden="true">💾</span>백업</button>'+
       '<button type="button" class="util" data-act="fb-open"><span class="em" aria-hidden="true">🎤</span>의견 보내기</button>'+
     '</div>'+
+    '<button type="button" class="cashhome" data-act="go" data-view="cash">'+
+      '<span class="che" aria-hidden="true">🧾</span>'+
+      '<span class="cht"><b>오늘 시재 마감</b><span>현금 세어 보고 1분이면 끝나요</span></span>'+
+      '<span class="chg" aria-hidden="true">›</span></button>'+
     (needBackup?'<div class="note" style="margin-bottom:12px;display:flex;align-items:center;gap:8px"><span style="flex:1">기록이 20건을 넘었어요. 폰을 잃어버리기 전에 백업해 두세요.</span><button type="button" class="btn small soft" data-act="backup">백업</button></div>':'')+
     '<div class="today"><div class="tl"><span class="dot"></span>오늘 챙길 일</div>'+
       '<div class="tt">'+esc(line.main)+'</div><div class="ts">'+esc(line.sub||'')+'</div>'+
@@ -1366,6 +1414,166 @@ function btnSub(v){
 function paneHead(title,sub2,right){
   return '<div class="panehead"><button type="button" class="backbtn" data-act="back" aria-label="이전">←</button>'+
     '<div class="ph-t"><h1>'+esc(title)+'</h1><p>'+esc(sub2||'')+'</p></div>'+(right||'')+'</div>';
+}
+
+/* ── 시재 마감 (2026-12-06 A안) ── */
+var CASH_CATS=[['식자재','🥬'],['알바 일당','👷'],['배달·기타','🛵']];
+
+function cashNum(v){var n=Number(String(v==null?'':v).replace(/[^0-9.-]/g,''));return isFinite(n)?n:0}
+function cashCall(v){if(v==null||v==='')return null;var n=Number(String(v).replace(/[^0-9]/g,''));return isFinite(n)?n:null}
+function cashOutSum(d){var t=0;((d&&d.outs)||[]).forEach(function(o){t+=Number(o.a)||0});return t}
+function cashExpected(d){return cashNum(d.start)+cashNum(d.cash)-cashOutSum(d)}
+function cashSales(d){return cashNum(d.cash)+cashNum(d.card)}
+function cashDateLabel(k){var p=String(k||'').split('-');return p.length>2?((+p[1])+'월 '+(+p[2])+'일'):''}
+function cashWeekday(k){try{return ['일','월','화','수','목','금','토'][parseYmd(k).getDay()]+'요일'}catch(e){return ''}}
+function cashShift(k,n){var d=parseYmd(k);d.setDate(d.getDate()+n);return ymd(d)}
+function cashMasked(){return !!(S&&S.settings&&S.settings.mask)}
+function cashWon(n){return cashMasked()?'••••':fmt(n)+'원'}
+
+function cashDraftFrom(r){
+  r=r||{};
+  var outs=[];
+  if(Array.isArray(r.outs))outs=r.outs.map(function(o){return {c:o&&o.c?o.c:'식자재',a:Number(o&&o.a)||0,m:(o&&o.m)||''}});
+  return {start:(r.start==null?'':String(r.start)),cash:(r.cash==null?'':String(r.cash)),card:(r.card==null?'':String(r.card)),outs:outs,count:((r.count==null||r.count==='')?'':String(r.count))};
+}
+function cashDraft(){
+  var t=ymd();
+  if(!UI.cash||UI.cashDate!==t){
+    UI.cashDate=t;
+    UI.cash=cashDraftFrom(S.cash&&S.cash[t]);
+    UI.cashCat='식자재';
+    UI.cashOutAmt='';
+    UI.cashOutMemo='';
+  }
+  return UI.cash;
+}
+function cashPrevKey(){
+  var t=ymd(),keys=[];
+  var all=S.cash||{};
+  for(var k in all){if(Object.prototype.hasOwnProperty.call(all,k)&&k<t)keys.push(k)}
+  keys.sort();
+  return keys.length?keys[keys.length-1]:null;
+}
+function cashCloseOf(r){if(!r)return 0;var c=cashCall(r.count);return c===null?cashExpected(r):c}
+function cashDiffInfo(d){var pay=cashExpected(d),c=cashCall(d&&d.count);if(c===null)return {known:false,pay:pay};return {known:true,pay:pay,diff:c-pay}}
+function cashPrune(){
+  if(!S||!S.cash)return;
+  var lim=ymd(new Date(Date.now()-3*365*86400000));
+  Object.keys(S.cash).forEach(function(k){if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||k<lim)delete S.cash[k]});
+}
+function cashWeekHTML(d){
+  var m=cashMasked(),t=ymd(),lk=cashShift(t,-7);
+  var r=S.cash&&S.cash[lk];
+  if(!r)return '지난주 같은 요일('+cashDateLabel(lk)+' '+cashWeekday(lk)+') 기록이 없어서 비교하지 못했어요.';
+  var prev=cashSales(r),cur=cashSales(d);
+  if(!prev)return '지난주 같은 요일('+cashDateLabel(lk)+') 매출이 0원이라 비교하기 어려워요.';
+  var pct=Math.round((cur-prev)/prev*1000)/10;
+  var sign=pct>0?'+':pct<0?'-':'';
+  var txt=sign+Math.abs(pct)+'%';
+  return '지난주 같은 요일('+cashDateLabel(lk)+') 매출 '+(m?'••••':fmt(prev)+'원')+'보다 <b style="color:#fff">'+txt+'</b>';
+}
+function cashNow(){
+  if(!UI.cash)return;
+  var d=UI.cash,top=$('cashResTop'),box=$('cashDiffBox'),wk=$('cashWeek'),os=$('cashOutSum');
+  if(!top||!box)return;
+  var m=cashMasked(),pay=cashExpected(d),info=cashDiffInfo(d);
+  top.innerHTML='<div class="rl">금고에 있어야 할 현금</div><div class="rv">'+(m?'••••':fmt(pay))+(m?'':'<small>원</small>')+'</div>';
+  var cls='cashdiff';
+  if(info.known)cls+=(info.diff<0?' bad':' ok');
+  box.className=cls;
+  if(!info.known){
+    box.innerHTML='<div class="dl">실제 세어 본 현금을 적으면</div><div class="dv" style="font-size:17px;font-weight:800">과부족을 바로 알려 드려요</div>';
+  }else if(info.diff===0){
+    box.innerHTML='<div class="dl">과부족</div><div class="dv">딱 맞아요 👍</div>';
+  }else{
+    box.innerHTML='<div class="dl">과부족 · '+(info.diff>0?'남았어요':'모자라요')+'</div><div class="dv">'+(info.diff>0?'+':'-')+cashWon(Math.abs(info.diff))+'</div>';
+  }
+  if(wk)wk.innerHTML=cashWeekHTML(d);
+  if(os)os.innerHTML=cashWon(cashOutSum(d));
+}
+function cashLoadPrev(){
+  var d=cashDraft(),k=cashPrevKey();
+  if(!k){toast('불러올 지난 마감 기록이 없어요. 직접 적어 주세요');return}
+  var close=cashCloseOf(S.cash[k]);
+  d.start=String(close);
+  render();
+  toast(cashDateLabel(k)+' 마감 시재 '+cashWon(close)+'을 넣었어요');
+}
+function cashOutAdd(){
+  var d=cashDraft(),cat=UI.cashCat||'식자재';
+  var amt=cashCall(($('cashOutAmt')||{}).value);
+  if(!amt||amt<=0){toast('금액을 먼저 적어 주세요');var a=$('cashOutAmt');if(a)a.focus();return}
+  var memo=(($('cashOutMemo')||{}).value||'').trim().slice(0,40);
+  d.outs.push({c:cat,a:amt,m:memo});
+  UI.cashOutAmt='';UI.cashOutMemo='';
+  render();
+  toast(cat+' '+cashWon(amt)+'을 넣었어요');
+}
+function cashSave(){
+  var d=cashDraft(),t=ymd();
+  var any=(cashCall(d.start)!==null)||(cashCall(d.cash)!==null)||(cashCall(d.card)!==null)||d.outs.length||(cashCall(d.count)!==null);
+  if(!any){toast('금액을 하나라도 적어 주세요');return}
+  S.cash=S.cash||{};
+  S.cash[t]={start:cashNum(d.start),cash:cashNum(d.cash),card:cashNum(d.card),
+    outs:(d.outs||[]).map(function(o){return {c:o.c,a:Number(o.a)||0,m:o.m||''}}),
+    count:cashCall(d.count),savedAt:Date.now()};
+  cashPrune();
+  save();
+  UI.cashDate=t;
+  render();
+  var info=cashDiffInfo(S.cash[t]);
+  toast('오늘 마감을 저장했어요'+(info.known?(info.diff===0?' · 딱 맞아요':(info.diff>0?' · +':'-')+cashWon(Math.abs(info.diff))):''));
+}
+function vCash(){
+  var s=sub();if(!s)return vIntro();
+  var d=cashDraft(),t=ymd(),cat=UI.cashCat||'식자재',m=cashMasked();
+  var prevKey=cashPrevKey();
+  var recent=Object.keys(S.cash||{}).sort().reverse().slice(0,7);
+  var h=[];
+  h.push('<section class="screen">');
+  h.push(paneHead('오늘 시재 마감','금고 현금 맞추기 · '+cashDateLabel(t)+' '+cashWeekday(t)));
+  h.push('<div class="note" style="margin-bottom:10px;padding:9px 12px;font-size:12.5px"><b>①</b> 시작 시재 <b>②</b> 오늘 매출 <b>③</b> 나간 돈 — 큰 숫자 3개만 적으면 끝나요.</div>');
+  h.push('<div class="cashbig"><div class="cl"><span class="step">1</span>시작 시재(거스름돈)</div>');
+  h.push('<div class="amountwrap"><input id="cashStart" class="inp money" type="number" inputmode="numeric" placeholder="0" value="'+esc(d.start)+'"><span class="won">원</span></div>');
+  h.push('<button type="button" class="btn soft full" style="margin-top:9px;min-height:48px" data-act="cash-load">어제 시재 불러오기</button>');
+  h.push('<p class="note" style="margin-top:9px;font-size:12.5px">'+(prevKey?'지난 마감('+cashDateLabel(prevKey)+') 시재를 그대로 넣어 드려요.':'지난 마감 기록이 없어요. 직접 적어 주세요.')+'</p>');
+  h.push('</div>');
+  h.push('<div class="cashbig"><div class="cl"><span class="step">2</span>오늘 매출</div>');
+  h.push('<div class="field"><label>현금 매출</label><div class="amountwrap"><input id="cashCash" class="inp money" type="number" inputmode="numeric" placeholder="0" value="'+esc(d.cash)+'"><span class="won">원</span></div>');
+  h.push('<div class="quick"><button type="button" data-act="cash-qamt" data-v="10000">+1만</button><button type="button" data-act="cash-qamt" data-v="50000">+5만</button><button type="button" data-act="cash-qamt" data-v="100000">+10만</button><button type="button" data-act="cash-qamt" data-v="0">지우기</button></div></div>');
+  h.push('<div class="field" style="margin-bottom:0"><label>카드·이체 매출</label><div class="amountwrap"><input id="cashCard" class="inp money" type="number" inputmode="numeric" placeholder="0" value="'+esc(d.card)+'"><span class="won">원</span></div></div>');
+  h.push('</div>');
+  h.push('<div class="cashbig"><div class="cl"><span class="step">3</span>오늘 금고에서 나간 돈<span class="card-sub" id="cashOutSum" style="margin-left:auto">'+cashWon(cashOutSum(d))+'</span></div>');
+  h.push('<div class="catgrid">'+CASH_CATS.map(function(c){return '<button type="button" class="catbtn'+(c[0]===cat?' on':'')+'" data-act="cash-cat" data-c="'+esc(c[0])+'"><span class="ce" aria-hidden="true">'+c[1]+'</span>'+esc(c[0])+'</button>'}).join('')+'</div>');
+  h.push('<div style="display:flex;gap:8px">'+
+    '<div class="amountwrap" style="flex:1;min-width:0"><input id="cashOutAmt" class="inp money" type="number" inputmode="numeric" placeholder="금액" value="'+esc(UI.cashOutAmt||'')+'"><span class="won">원</span></div>'+
+    '<input id="cashOutMemo" class="inp" type="text" style="flex:1;min-width:0" placeholder="메모 (선택) 예: 채소" value="'+esc(UI.cashOutMemo||'')+'"></div>');
+  h.push('<button type="button" class="btn primary full" style="margin-top:8px;min-height:48px" data-act="cash-out-add">'+esc(cat)+' 넣기</button>');
+  if(d.outs.length){
+    h.push('<div style="margin-top:6px">'+d.outs.map(function(o,i){
+      return '<div class="cashout"><div class="cn">'+esc(o.c)+(o.m?'<span>'+esc(o.m)+'</span>':'')+'</div><div class="cv">'+cashWon(o.a)+'</div><button type="button" class="cx" data-act="cash-out-del" data-i="'+i+'" aria-label="지우기">✕</button></div>';
+    }).join('')+'</div>');
+  }else{
+    h.push('<p class="note" style="margin-top:10px;font-size:12.5px">금고에서 돈이 나갔을 때만 적어 주세요. 여러 건이면 하나씩 넣으면 합쳐집니다.</p>');
+  }
+  h.push('</div>');
+  h.push('<div class="cashres"><div id="cashResTop"></div>');
+  h.push('<div style="margin:14px 0 0"><label style="display:block;color:#C8D3E5;font-size:13px;font-weight:800;margin-bottom:6px">실제 세어 본 현금</label><div class="amountwrap"><input id="cashCount" class="inp money" type="number" inputmode="numeric" placeholder="0" value="'+esc(d.count)+'"><span class="won">원</span></div></div>');
+  h.push('<div id="cashDiffBox" class="cashdiff"></div><div id="cashWeek" class="cashweek"></div></div>');
+  h.push('<button type="button" class="btn primary big full" data-act="cash-save">🧾 오늘 마감 저장</button>');
+  h.push('<button type="button" class="btn ghost full" data-act="cash-reset" style="min-height:44px;margin-top:4px">오늘 입력 비우기</button>');
+  h.push('<p class="footnote" style="padding-top:10px">이 화면은 매장 관리를 돕는 <b>보조 메모</b>입니다. 세무 신고용 공식 장부가 아닙니다.<br>기록은 이 폰에만 저장되고 3년 동안 보관됩니다.</p>');
+  if(recent.length){
+    h.push('<div class="card"><div class="card-h"><span class="card-t">최근 마감</span><span class="card-sub">'+recent.length+'건</span></div>');
+    h.push(recent.map(function(k){
+      var r=S.cash[k],info=cashDiffInfo(r),cls='cf',txt='—';
+      if(info.known){cls+=info.diff===0?' ok':info.diff<0?' bad':' ok';txt=info.diff===0?'딱 맞음':(info.diff>0?'+':'-')+cashWon(Math.abs(info.diff));}
+      return '<div class="cashrecent"><span class="cd">'+(k===t?'오늘':cashDateLabel(k))+'</span><span class="cs">매출 '+cashWon(cashSales(r))+'</span><span class="'+cls+'">'+txt+'</span></div>';
+    }).join(''));
+    h.push('</div>');
+  }
+  h.push('</section>');
+  return h.join('');
 }
 
 /* ── 10초 기록 ── */
@@ -1810,7 +2018,7 @@ function confirmSheet(title,body,okLabel,danger,fn){
 function render(){
   var top=stack[stack.length-1]||{v:'intro'},view=top.v,arg=top.a;
   var head=$('appHead');
-  var showHead=['home','rec','people','items','dues','docs','tax','calc','set'].indexOf(view)>=0;
+  var showHead=['home','rec','people','items','dues','docs','tax','calc','cash','set'].indexOf(view)>=0;
   head.classList.toggle('hidden',!showHead);
   if(showHead){
     var st=$('headSub');
@@ -1819,7 +2027,7 @@ function render(){
   }
   var mb=$('btnMask');
   if(mb){mb.classList.toggle('on',!!S.settings.mask);mb.setAttribute('aria-label',S.settings.mask?'가림 끄기':'개인정보 가림 켜기')}
-  var fb=$('fbBar');if(fb)fb.classList.toggle('hidden',['home','rec','people','items','dues','docs','tax','calc','set'].indexOf(view)<0);
+  var fb=$('fbBar');if(fb)fb.classList.toggle('hidden',['home','rec','people','items','dues','docs','tax','calc','cash','set'].indexOf(view)<0);
   var html='';
   switch(view){
     case 'intro':html=vIntro();break;
@@ -1827,6 +2035,7 @@ function render(){
     case 'sub':html=vSub(arg);break;
     case 'ready':html=vReady(arg);break;
     case 'home':html=vHome();break;
+    case 'cash':html=vCash();break;
     case 'rec':html=vRec();break;
     case 'people':html=vPeople();break;
     case 'items':html=vItems();break;
@@ -1839,6 +2048,7 @@ function render(){
   }
   $('main').innerHTML=html;
   if(view==='calc')calcNow();
+  if(view==='cash')cashNow();
 }
 
 function startApp(stage,key){
@@ -1871,7 +2081,7 @@ function doRestore(file){
     confirmSheet('백업 불러오기','지금 이 폰의 기록 <b>'+S.recs.length+'건</b>을 백업 파일의 <b>'+cnt+'건</b>으로 덮어씁니다. 되돌릴 수 없습니다.','덮어쓰기',true,function(){
       var fresh=blank();
       fresh.profile=d.profile||null;fresh.settings=Object.assign({mask:false,pin:'',auto:0},d.settings||{});
-      fresh.recs=d.recs||[];fresh.people=d.people||[];fresh.items=d.items||[];fresh.dues=d.dues||[];fresh.checks=d.checks||{};
+      fresh.recs=d.recs||[];fresh.people=d.people||[];fresh.items=d.items||[];fresh.dues=d.dues||[];fresh.checks=d.checks||{};fresh.cash=(d.cash&&typeof d.cash==='object')?d.cash:{};
       fresh.lastBackup=d.lastBackup||0;
       S=fresh;save();closeSheet();
       if(S.profile&&SUBS[S.profile.sub])resetTo('home');else resetTo('intro');
@@ -1926,6 +2136,23 @@ function onClick(e){
     case 'reset':
       confirmSheet('업종 다시 설정','지금까지 남긴 기록·고객·기한은 그대로 있습니다. 1페이지부터 업종만 다시 고릅니다.','다시 설정',false,function(){
         S.profile=null;save();closeSheet();resetTo('intro');
+      });break;
+    case 'cash-load':cashLoadPrev();break;
+    case 'cash-cat':
+      UI.cashCat=ds.c||'식자재';
+      document.querySelectorAll('[data-act="cash-cat"]').forEach(function(b){b.classList.toggle('on',b===el)});
+      var ca=$('cashOutAmt');if(ca)try{ca.focus()}catch(err){}break;
+    case 'cash-qamt':
+      var cqi=$('cashCash');if(!cqi)break;
+      var cqv=(ds.v==='0')?'':String((Number(cqi.value)||0)+Number(ds.v));
+      cqi.value=cqv;cashDraft();UI.cash.cash=cqv;cashNow();break;
+    case 'cash-out-add':cashOutAdd();break;
+    case 'cash-out-del':
+      if(UI.cash&&UI.cash.outs){UI.cash.outs.splice(+ds.i,1);render();toast('지웠어요')}break;
+    case 'cash-save':cashSave();break;
+    case 'cash-reset':
+      confirmSheet('오늘 입력 비우기','오늘 적은 값만 비웁니다. 이미 저장한 마감 기록은 지워지지 않아요.','비우기',true,function(){
+        UI.cash=cashDraftFrom(null);UI.cashDate=ymd();UI.cashCat='식자재';UI.cashOutAmt='';UI.cashOutMemo='';closeSheet();render();
       });break;
     case 'mask':
       S.settings.mask=!S.settings.mask;save();render();toast(S.settings.mask?'금액·이름을 가립니다':'가림을 껐어요');break;
@@ -2074,7 +2301,17 @@ function pinForgot(){
 
 function onInput(e){
   var id=e.target&&e.target.id||'';
-  if(id==='recAmount')UI.recAmount=e.target.value;
+  if(id==='cashStart'||id==='cashCash'||id==='cashCard'||id==='cashCount'){
+    var cd=cashDraft();
+    if(id==='cashStart')cd.start=e.target.value;
+    else if(id==='cashCash')cd.cash=e.target.value;
+    else if(id==='cashCard')cd.card=e.target.value;
+    else cd.count=e.target.value;
+    cashNow();
+  }
+  else if(id==='cashOutAmt')UI.cashOutAmt=e.target.value;
+  else if(id==='cashOutMemo')UI.cashOutMemo=e.target.value;
+  else if(id==='recAmount')UI.recAmount=e.target.value;
   else if(id==='recWho')UI.recWho=e.target.value;
   else if(id==='recMemo')UI.recMemo=e.target.value;
   else if(id==='docTo'){UI.docTo=e.target.value;refreshDoc()}
