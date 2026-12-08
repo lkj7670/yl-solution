@@ -60,7 +60,7 @@
     border-bottom:1px solid var(--line);
   }
   .brand{display:flex;flex-direction:column;line-height:1.15;min-width:0;flex:1}
-  .brand-k{font-weight:800;font-size:19px;letter-spacing:-.02em}
+  .brand-k{font-weight:800;font-size:19px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .brand-s{font-size:11.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
   .langbtn{
     display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:14px;background:#fff;
@@ -68,6 +68,20 @@
   }
   .langbtn:active{transform:translateY(1px);box-shadow:none}
   .iconbtn{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#fff;border:2px solid var(--line);font-size:18px;font-weight:800}
+  /* ── 상단 바로가기: 이전 · 새로고침 · 공유 ── */
+  .navgrp{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+  .navbtn{width:33px;height:38px;display:grid;place-items:center;border-radius:11px;background:#fff;border:2px solid var(--line);color:var(--ink-2)}
+  .navbtn svg{width:19px;height:19px;display:block}
+  .navbtn:active{transform:translateY(1px);background:var(--primary-l);color:var(--primary-d)}
+  @media(max-width:400px){
+    .appbar{gap:6px;padding:9px 10px}
+    .navgrp{gap:4px}
+    .navbtn{width:30px;height:36px;border-radius:10px}
+    .navbtn svg{width:17px;height:17px}
+    .brand-k{font-size:17.5px}
+    .langbtn{padding:8px 9px;font-size:13px;gap:4px}
+    .iconbtn{width:36px;height:36px;font-size:17px}
+  }
   /* ── 화면 ── */
   main{flex:1;padding:16px 16px 96px}
   .screen{display:none;animation:fade .22s ease}
@@ -435,6 +449,17 @@
     <div class="brand">
       <span class="brand-k">한글 공부방</span>
       <span class="brand-s" id="brandSub">Hangeul Study Room</span>
+    </div>
+    <div class="navgrp" id="navGrp" role="group" aria-label="화면 이동">
+      <button class="navbtn" id="btnBack" type="button" aria-label="이전 화면" title="이전 화면">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 4.8 7.3 12l7.2 7.2" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="navbtn" id="btnReload" type="button" aria-label="새로고침" title="새로고침">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.2 12a7.2 7.2 0 1 1-2.15-5.13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M19.6 4.4v4.7h-4.7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="navbtn" id="btnShare" type="button" aria-label="공유" title="공유">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6v10.2" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M8.4 7.2 12 3.6l3.6 3.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.8 12.6v5.6c0 .9.7 1.6 1.6 1.6h9.2c.9 0 1.6-.7 1.6-1.6v-5.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
     </div>
     <button class="langbtn" id="btnLang" aria-label="Language"><span id="langCode">KO</span><span aria-hidden="true">🌐</span></button>
     <button class="iconbtn" id="btnSet" aria-label="Settings" aria-haspopup="dialog">⚙</button>
@@ -1439,6 +1464,43 @@ const I18N_EXTRA = {"ko": {"welcomeSub": "한국에 온 외국인을 위한 한�
 Object.keys(I18N_EXTRA).forEach(function (code) {
   if (I18N[code]) Object.assign(I18N[code], I18N_EXTRA[code]);
 });
+
+/* ── 상단 바로가기(이전·새로고침·공유) 말 — 6개 언어 ── */
+const I18N_NAV = {
+  ko: { navGroup:'화면 이동', navBack:'이전 화면', navReload:'새로고침', navShare:'공유',
+        shareTitle:'한글 공부방 — Hangeul Study Room',
+        shareText:'외국인을 위한 한국어 · 한국문화 · 한국생활 안내. 1~6단계 전체 무료예요.',
+        linkCopied:'주소가 복사되었어요. 붙여넣기 해서 보내세요.',
+        copyFail:'주소를 복사하지 못했어요. 위쪽 주소창의 주소를 복사해 주세요.' },
+  en: { navGroup:'Page controls', navBack:'Back', navReload:'Refresh', navShare:'Share',
+        shareTitle:'Hangeul Study Room',
+        shareText:'Korean language, culture and daily life for people in Korea. All six stages are free.',
+        linkCopied:'Link copied. Paste it wherever you want to send it.',
+        copyFail:'Could not copy the link. Please copy the address from the address bar.' },
+  vi: { navGroup:'Điều hướng', navBack:'Quay lại', navReload:'Tải lại', navShare:'Chia sẻ',
+        shareTitle:'Phòng học Hangeul',
+        shareText:'Tiếng Hàn, văn hóa và đời sống Hàn Quốc cho người mới đến. Cả 6 giai đoạn đều miễn phí.',
+        linkCopied:'Đã sao chép liên kết. Dán vào nơi bạn muốn gửi.',
+        copyFail:'Không sao chép được liên kết. Hãy sao chép địa chỉ ở thanh địa chỉ phía trên.' },
+  id: { navGroup:'Navigasi', navBack:'Kembali', navReload:'Muat ulang', navShare:'Bagikan',
+        shareTitle:'Ruang Belajar Hangeul',
+        shareText:'Bahasa, budaya, dan kehidupan Korea untuk pendatang. Keenam tahap gratis.',
+        linkCopied:'Tautan disalin. Tempelkan di tempat yang ingin Anda kirimi.',
+        copyFail:'Tautan tidak bisa disalin. Silakan salin alamat dari bilah alamat di atas.' },
+  th: { navGroup:'การนำทาง', navBack:'ย้อนกลับ', navReload:'โหลดใหม่', navShare:'แชร์',
+        shareTitle:'ห้องเรียนฮันกึล',
+        shareText:'ภาษา วัฒนธรรม และชีวิตในเกาหลีสำหรับผู้ที่เพิ่งมา ทั้ง 6 ระดับเรียนฟรี',
+        linkCopied:'คัดลอกลิงก์แล้ว วางในที่ที่ต้องการส่ง',
+        copyFail:'คัดลอกลิงก์ไม่ได้ กรุณาคัดลอกที่อยู่จากแถบที่อยู่ด้านบน' },
+  ne: { navGroup:'नेभिगेसन', navBack:'पछाडि', navReload:'पुनः लोड', navShare:'साझा',
+        shareTitle:'हाङ्गुल अध्ययन कक्ष',
+        shareText:'कोरियामा आउनुभएकाहरूका लागि कोरियन भाषा, संस्कृति र दैनिक जीवन। सबै ६ तह निःशुल्क छन्।',
+        linkCopied:'लिंक प्रतिलिपि भयो। पठाउन चाहेको ठाउँमा टाँस्नुहोस्।',
+        copyFail:'लिंक प्रतिलिपि गर्न सकिएन। माथिको ठेगाना पट्टीबाट ठेगाना प्रतिलिपि गर्नुहोस्।' }
+};
+Object.keys(I18N_NAV).forEach(function (code) {
+  if (I18N[code]) Object.assign(I18N[code], I18N_NAV[code]);
+});
 /* ══════════════════════════════════════════════════════════════
    학습 자료 — 자모 24자의 획 데이터 · 대표 단어 · 문제 은행
    획 좌표는 0~100 격자(화면 크기와 무관)
@@ -1670,19 +1732,91 @@ const STAGES = [
   const SCREENS = ['welcome', 'map', 'l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'write', 'quiz', 'talk'];
   const TAB_OF = { map: 'map', l1: 'learn', l2: 'learn', l3: 'learn', l4: 'learn', l5: 'learn', l6: 'learn', quiz: 'quiz', talk: 'talk' };
   let lastLesson = 'l1';
+  /* 상단 '이전' 버튼이 되돌아갈 화면 순서 — 마지막 항목이 지금 보는 화면 */
+  const navStack = ['welcome'];
+  let navGoingBack = false;
+  const screenOn = () => SCREENS.filter(s => $('#scr-' + s).classList.contains('on'))[0] || 'welcome';
 
   function show(name, opts) {
     if (SCREENS.indexOf(name) < 0) name = 'map';
+    const wasOn = screenOn();
     SCREENS.forEach(s => $('#scr-' + s).classList.toggle('on', s === name));
     $('#tabbar').classList.toggle('on', name !== 'welcome');
     document.body.classList.toggle('started', name !== 'welcome');
     $$('#tabbar button').forEach(b => b.classList.toggle('on', TAB_OF[name] === b.dataset.go));
     if (name !== 'write') stopStrokeAnimation();
     window.scrollTo({ top: 0, behavior: 'auto' });
+    /* 뒤로 가기 기록 — 뒤로 가는 중에는 쌓지 않는다. 같은 화면이면 그대로 둔다. */
+    if (!navGoingBack && wasOn && wasOn !== name) {
+      navStack.push(name);
+      if (navStack.length > 40) navStack.shift();
+    }
     if (!opts || opts.focus !== false) {
       const h = $('#scr-' + name).querySelector('h1');
       if (h) { h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) {} }
     }
+  }
+
+  /* ══════════════ 상단 바로가기: 이전 · 새로고침 · 공유 ══════════════ */
+  function navBack() {
+    /* 열린 창(언어·설정·글자 상세)이 있으면 먼저 닫는다 */
+    if ($('.sheet.on')) { closeSheets(); return; }
+    if (navStack.length > 1) {
+      navStack.pop();
+      const target = navStack[navStack.length - 1];
+      navGoingBack = true;
+      try { show(target, { focus: false }); } finally { navGoingBack = false; }
+      return;
+    }
+    /* 첫 화면: 들어온 곳이 있으면 그리로, 없으면(홈화면 앱) YL솔루션 홈으로 */
+    if (window.history.length > 1) { window.history.back(); return; }
+    location.href = '../index.html';
+  }
+
+  function navReload() {
+    try { location.reload(); } catch (e) { location.href = location.pathname + location.search; }
+  }
+
+  function navShare() {
+    const url = location.href;
+    const data = { title: T('shareTitle'), text: T('shareText'), url: url };
+    try {
+      if (navigator.share) {
+        /* 사용자가 공유창을 닫으면 AbortError로 거절된다 — 알리지 않는다 */
+        navigator.share(data).catch(() => {});
+        return;
+      }
+    } catch (e) { /* 공유를 못 쓰는 브라우저는 주소 복사로 */ }
+    copyLink(url);
+  }
+
+  function copyLink(url) {
+    const done = () => toast(T('linkCopied'));
+    const fail = () => toast(T('copyFail'));
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(() => legacyCopy(url, done, fail));
+        return;
+      }
+    } catch (e) { /* 아래 예전 방식으로 */ }
+    legacyCopy(url, done, fail);
+  }
+
+  function legacyCopy(url, done, fail) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { ta.setSelectionRange(0, url.length); } catch (e) {}
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) done(); else fail();
+    } catch (e) { fail(); }
   }
 
   /* ── 토스트 ── */
@@ -2387,6 +2521,14 @@ const STAGES = [
     document.body.classList.toggle('play', !!state.play);
     $('#brandSub').textContent = T('tagline');
     $('#langCode').textContent = curLangTag();
+    /* 상단 바로가기 버튼 이름도 고른 언어로 */
+    const navLabels = [['#btnBack', 'navBack'], ['#btnReload', 'navReload'], ['#btnShare', 'navShare']];
+    navLabels.forEach(([sel, key]) => {
+      const b = $(sel);
+      if (b) { b.setAttribute('aria-label', T(key)); b.title = T(key); }
+    });
+    const ng = $('#navGrp');
+    if (ng) ng.setAttribute('aria-label', T('navGroup'));
     $$('[data-i18n]').forEach(el => {
       const k = el.getAttribute('data-i18n');
       if (I18N[state.lang][k] !== undefined) el.textContent = T(k);
@@ -2892,6 +3034,9 @@ const STAGES = [
     $('#l5Talk').addEventListener('click', () => show('talk'));
 
     /* 초기화 */
+    $('#btnBack').addEventListener('click', navBack);
+    $('#btnReload').addEventListener('click', navReload);
+    $('#btnShare').addEventListener('click', navShare);
     $('#btnReset').addEventListener('click', () => {
       if (!window.confirm(T('resetConfirm'))) return;
       try { localStorage.removeItem(KEY); } catch (e) {}
