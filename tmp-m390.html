@@ -10,40 +10,42 @@
 </style>
 </head>
 <body>
-<iframe id="fr"></iframe>
+<iframe id="fr" src="hangeul/" width="390" height="844" title="한글 공부방 390 화면"></iframe>
 <div id="out"></div>
 <script>
-(async function () {
+(function () {
   var fr = document.getElementById('fr');
-  var text = await (await fetch('hangeul/index.html?nc=' + Date.now())).text();
-  var base = new URL('hangeul/', location.href).href;
-  var w = fr.contentWindow;
-  w.__errs = [];
-  w.addEventListener('error', function (e) { w.__errs.push('error:' + e.message + ' @L' + e.lineno); });
-  w.addEventListener('unhandledrejection', function (e) { w.__errs.push('promise:' + (e.reason && e.reason.message)); });
-  var d = fr.contentDocument;
-  d.open();
-  d.write(text.replace('<head>', '<head><base href="' + base + '">'));
-  d.close();
-  await new Promise(function (r) { setTimeout(r, 1600); });
-  function rect(el) { var q = el.getBoundingClientRect(); return [Math.round(q.x), Math.round(q.y), Math.round(q.width), Math.round(q.height)]; }
-  var bk = d.querySelector('.brand-k');
-  var m = {
-    errs: w.__errs,
-    innerW: w.innerWidth,
-    innerH: w.innerHeight,
-    docScrollW: d.documentElement.scrollWidth,
-    bodyScrollW: d.body.scrollWidth,
-    header: rect(d.querySelector('.appbar')),
-    brand: rect(d.querySelector('.brand')),
-    brandK: { text: bk.textContent.trim(), client: bk.clientWidth, scroll: bk.scrollWidth },
-    buttons: Array.prototype.map.call(d.querySelectorAll('.appbar button'), function (b) {
-      return [b.id, b.getAttribute('aria-label'), rect(b), b.offsetParent !== null ? 'shown' : 'hidden'];
-    })
-  };
-  window.__m = m;
-  document.getElementById('out').textContent = JSON.stringify(m, null, 1);
-  document.title = 'READY';
+  fr.addEventListener('load', function () {
+    setTimeout(function () {
+      var w = fr.contentWindow, d = fr.contentDocument;
+      w.__errs = [];
+      w.addEventListener('error', function (e) { w.__errs.push('error:' + e.message + ' @L' + e.lineno); });
+      w.addEventListener('unhandledrejection', function (e) { w.__errs.push('promise:' + (e.reason && e.reason.message)); });
+      function rect(el) { var q = el.getBoundingClientRect(); return [Math.round(q.x), Math.round(q.y), Math.round(q.width), Math.round(q.height)]; }
+      var bk = d.querySelector('.brand-k');
+      var m = {
+        errs: w.__errs,
+        innerW: w.innerWidth,
+        innerH: w.innerHeight,
+        docScrollW: d.documentElement.scrollWidth,
+        bodyScrollW: d.body.scrollWidth,
+        header: rect(d.querySelector('.appbar')),
+        brand: rect(d.querySelector('.brand')),
+        brandK: { text: bk.textContent.trim(), client: bk.clientWidth, scroll: bk.scrollWidth },
+        rendered: {
+          langTiles: d.querySelectorAll('#langGrid button').length,
+          stages: d.querySelectorAll('#stageList article').length,
+          cultureBody: (d.querySelector('#cultureBody') || {}).innerHTML ? 'filled' : 'empty'
+        },
+        buttons: Array.prototype.map.call(d.querySelectorAll('.appbar button'), function (b) {
+          return [b.id, b.getAttribute('aria-label'), rect(b), b.offsetParent !== null ? 'shown' : 'hidden'];
+        })
+      };
+      window.__m = m;
+      document.getElementById('out').textContent = JSON.stringify(m, null, 1);
+      document.title = 'READY';
+    }, 1400);
+  });
 })();
 </script>
 </body>
