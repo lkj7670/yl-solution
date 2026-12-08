@@ -1901,12 +1901,13 @@ function vVat(){
   var v=vatStats(),p=v.p,o=v.s,unk=(vatType()==='unknown');
   var nlim=Math.min(o.noneList.length,12+(UI.vatMore||0));
   var clim=Math.min(o.cardList.length,6+(UI.vatMore||0));
-  var typeTxt=o.simple?('간이과세 · 부가율 '+o.rate+'%'):(unk?'모름 — 일반과세 10%로 계산':'일반과세 · 10%');
+  var typeTxt=o.simple?('간이과세 · 부가율 '+o.rate+'%'):(unk?'모름 · 일반 10%로 계산':'일반과세 10%');
   var rngTxt=ymdKo(ymd(new Date(p.startT)))+'~'+ymdKo(ymd(new Date(p.endT-1)));
   return '<section class="screen">'+paneHead('부가세 미리보기','예상 금액입니다 · 신고·납부는 홈택스에서')+
 
     '<div class="card"><div class="card-h"><span class="card-t">'+esc(p.label)+'</span><span class="card-sub">'+ddayLabel(o.dday)+'</span></div>'+
-      '<p class="sub">신고·납부 <b>'+p.due.getFullYear()+'년 '+p.dueTxt+'</b>까지 · '+esc(typeTxt)+'</p></div>'+
+      '<p class="sub">신고·납부 <b>'+p.due.getFullYear()+'년 '+p.dueTxt+'</b>까지</p>'+
+      '<p class="sub" style="margin-top:3px">계산 기준 · '+esc(typeTxt)+'</p></div>'+
 
     '<div class="card"><div class="card-h"><span class="card-t">납부 예상</span><span class="card-sub">'+rngTxt+'</span></div>'+
       '<div class="vatline"><span>매출세액</span><b>'+money(o.salesTax)+'</b></div>'+
