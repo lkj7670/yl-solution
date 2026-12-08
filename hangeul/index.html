@@ -360,6 +360,68 @@
   .opts .btn-primary[disabled]{background:#C6D4CF;border-color:#C6D4CF;box-shadow:0 5px 0 #AEBDB7;color:#fff}
   .opts .btn-ghost{color:var(--ink)}
   @media(min-width:560px){.final-grid{grid-template-columns:repeat(3,1fr)}}
+
+  /* ── 한국 문화·관광 ── */
+  .homecard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:2px 0 18px;padding:16px;border-radius:18px;background:linear-gradient(135deg,#0E8E6E,#0A6E55);color:#fff;box-shadow:0 12px 26px -16px rgba(10,110,85,.95)}
+  .homecard .hc-em{font-size:30px;line-height:1}
+  .homecard .hc-tx{flex:1;min-width:0}
+  .homecard b{font-size:18px;display:block;letter-spacing:-.02em}
+  .homecard small{font-size:12px;display:block;margin-top:3px;opacity:.92;line-height:1.4}
+  .homecard .hc-go{font-size:22px;opacity:.85}
+  .ccat{background:#fff;border:2px solid var(--line);border-radius:18px;margin-bottom:12px;overflow:hidden}
+  .ccat.open{border-color:#BFE6D9;box-shadow:var(--shadow)}
+  .cchead{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:14px;text-align:left}
+  .cchead .cem{font-size:26px;line-height:1}
+  .cchead .ct{flex:1;min-width:0}
+  .cchead .ct b{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em}
+  .cchead .ct small{display:block;font-size:12.5px;color:var(--ink-3);margin-top:3px;line-height:1.45}
+  .ccount{font-size:12px;font-weight:800;color:var(--primary-d);background:var(--primary-l);border-radius:99px;padding:3px 9px}
+  .chev{font-size:13px;color:var(--ink-3);transition:transform .2s}
+  .ccat.open .chev{transform:rotate(180deg)}
+  .cbody{padding:2px 14px 14px;border-top:1px dashed var(--line-2)}
+  .citem{padding:12px 0;border-bottom:1px solid var(--line)}
+  .citem:last-child{border-bottom:0}
+  .cihead b{font-size:16.5px;font-weight:800}
+  .crom{font-size:12px;color:var(--ink-3);margin-left:6px;font-weight:700}
+  .cdesc{font-size:14px;color:var(--ink-2);margin-top:4px;line-height:1.55;word-break:keep-all}
+  .clinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .clink{display:inline-flex;flex-direction:column;gap:1px;justify-content:center;padding:8px 11px;border-radius:12px;background:#FBF7F1;border:1.5px solid var(--line-2);min-height:44px}
+  .clink .cn{font-size:13.5px;font-weight:800;color:var(--primary-d)}
+  .clink .cs{font-size:11px;color:var(--ink-3)}
+  .clink.map{background:var(--accent-l);border-color:#F6D2B4}
+  .clink.map .cn{color:#B75A16}
+  .cmap iframe{width:100%;height:300px;border:0;border-radius:14px;background:#EDE7DF}
+  .cmapalt{display:inline-block;margin-top:8px;font-size:13px;font-weight:800;color:var(--primary-d);text-decoration:underline;min-height:32px}
+  .csub2{font-size:14px;font-weight:800;margin:18px 0 8px}
+  .cregion{display:flex;flex-wrap:wrap;gap:8px}
+  .cregion a{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border-radius:12px;background:var(--primary-l);color:var(--primary-d);font-weight:800;font-size:14px}
+  .famtabs{display:flex;gap:6px;margin:10px 0}
+  .famtabs .famtab{flex:1;min-height:46px;border-radius:12px;background:#F1EEE9;font-weight:800;font-size:13.5px;color:var(--ink-2);padding:4px}
+  .famtabs .famtab.on{background:var(--primary);color:#fff}
+  .famtabs .famtab b{font-size:11px;opacity:.85}
+  .inst{border-top:1px solid var(--line);padding:10px 0}
+  .iname b{font-size:15.5px;font-weight:800}
+  .iname span{font-size:11.5px;color:var(--ink-3);margin-left:6px}
+  .idesc{font-size:13.5px;color:var(--ink-2);margin-top:2px;line-height:1.5;word-break:keep-all}
+  .ilink{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:12.5px;font-weight:800;color:var(--primary-d);min-height:32px}
+  .kogl{font-size:10.5px;background:#EDF6F2;color:var(--primary-d);border-radius:99px;padding:2px 7px;font-weight:800}
+  .iprep{display:inline-block;margin-top:6px;font-size:12px;color:var(--ink-3);background:#F1EEE9;border-radius:99px;padding:3px 9px}
+  .era{border:1.5px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden;background:#fff}
+  .erahead{display:flex;align-items:center;gap:8px;width:100%;padding:12px;text-align:left;min-height:52px}
+  .erahead b{font-size:15.5px}
+  .erahead span{font-size:11.5px;color:var(--ink-3);flex:1;text-align:left}
+  .erahead i{font-style:normal;color:var(--ink-3);font-size:12px}
+  .era.open .erahead i{transform:rotate(180deg)}
+  .erabody{padding:0 12px 12px;border-top:1px dashed var(--line-2)}
+  .eline{font-size:14px;color:var(--ink-2);line-height:1.6;margin-top:8px;word-break:keep-all}
+  .etags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .etag{font-size:12px;background:#FBF7F1;border:1px solid var(--line-2);border-radius:99px;padding:3px 9px;color:var(--ink-2)}
+  .scene{background:#FBF7F1;border:1px dashed var(--line-2);border-radius:14px;padding:12px;margin-top:10px}
+  .scene > b{font-size:14px}
+  .sline{display:flex;gap:8px;margin-top:8px;align-items:flex-start}
+  .sline .who{font-size:11px;font-weight:800;color:#B75A16;background:var(--accent-l);border-radius:8px;padding:2px 7px;flex:0 0 auto;margin-top:2px}
+  .sline b{font-size:15px;display:block;line-height:1.45;word-break:keep-all}
+  .sline .tr{font-size:12.5px;color:var(--ink-3);display:block;margin-top:1px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -420,7 +482,33 @@
         <h1 data-i18n="mapTitle"></h1>
         <p data-i18n="mapSub"></p>
       </div>
+      <button class="homecard" data-go="culture">
+        <span class="hc-em" aria-hidden="true">🇰🇷</span>
+        <span class="hc-tx"><b data-i18n="cHomeCard"></b><small data-i18n="cHomeSub"></small></span>
+        <span class="hc-go" aria-hidden="true">›</span>
+      </button>
       <div class="stages" id="stageList"></div>
+      <footer class="site-footer">
+        <b>주식회사 와이엘솔루션</b> · 사업자등록번호 743-86-03239<br>
+        한글 공부방(Hangeul Study Room) — <span data-i18n="footerLine"></span>
+        <div class="fl">
+          <a href="../legal/terms.html" data-i18n="terms"></a>
+          <a href="../legal/privacy.html" data-i18n="privacy"></a>
+          <a href="../legal/privacy.html#contact" data-i18n="contact"></a>
+        </div>
+        <div style="margin-top:8px">© 2026 주식회사 와이엘솔루션. All rights reserved.</div>
+      </footer>
+    </section>
+
+
+    <!-- 한국 문화·관광 -->
+    <section class="screen" id="scr-culture">
+      <div class="maphead">
+        <h1 data-i18n="cultureTitle"></h1>
+        <p data-i18n="cultureSub"></p>
+      </div>
+      <div id="cultureBody"></div>
+      <p class="notice" style="margin-top:14px" data-i18n="cultureNotice"></p>
       <footer class="site-footer">
         <b>주식회사 와이엘솔루션</b> · 사업자등록번호 743-86-03239<br>
         한글 공부방(Hangeul Study Room) — <span data-i18n="footerLine"></span>
@@ -739,6 +827,7 @@
     <button data-go="learn"><span class="ic">📖</span><span data-i18n="tabLearn"></span></button>
     <button data-go="quiz"><span class="ic">✏️</span><span data-i18n="tabQuiz"></span></button>
     <button data-go="talk"><span class="ic">💬</span><span data-i18n="tabTalk"></span></button>
+    <button data-go="culture"><span class="ic">🌏</span><span data-i18n="tabCulture"></span></button>
   </nav>
 </div>
 
@@ -2863,6 +2952,1120 @@ const STAGES = [
   };
   const _renderWrite = renderWrite;
   renderWrite = function () { _renderWrite(); setTimeout(fitCanvas, 30); };
+
+
+/* ══════════════════════════════════════════════════════════════
+   한국 문화·관광 종합 자료 (1) — 카테고리 앞 4개
+   모든 소개 글은 우리가 새로 쓴 것이고, 사진·영상·음원은 넣지 않는다.
+   ══════════════════════════════════════════════════════════════ */
+
+/* 언어별 관광공사 누리집 주소 */
+const VK = {
+  ko: 'https://korean.visitkorea.or.kr/main/main.do',
+  en: 'https://english.visitkorea.or.kr/svc/main/index.do',
+  vi: 'https://english.visitkorea.or.kr/svc/br/ktovietnam',
+  id: 'https://english.visitkorea.or.kr/svc/main/index.do',
+  th: 'https://english.visitkorea.or.kr/svc/br/KTOThailand',
+  ne: 'https://english.visitkorea.or.kr/svc/main/index.do'
+};
+
+const CULTURE = [
+  /* ── 1. 배우·연기 ── */
+  {
+    id: 'actor', em: '🎬',
+    name: { ko:'한국 배우·연기', en:'Actors', vi:'Diễn viên', id:'Aktor', th:'นักแสดง', ne:'अभिनेता' },
+    sub: {
+      ko:'드라마와 영화에서 만나는 배우들. 사진 없이 이름·소개·소속사 링크만 올립니다.',
+      en:'Actors from Korean dramas and films. Names, short notes and official agency links only — no photos.',
+      vi:'Diễn viên trong phim Hàn. Chỉ có tên, lời giới thiệu và link công ty quản lý — không có ảnh.',
+      id:'Aktor drama dan film Korea. Hanya nama, keterangan singkat, dan tautan agensi resmi — tanpa foto.',
+      th:'นักแสดงจากซีรีส์และภาพยนตร์เกาหลี มีเพียงชื่อ คำอธิบายสั้น และลิงก์ต้นสังกัด — ไม่มีรูป',
+      ne:'कोरियन ड्रामा र चलचित्रका कलाकार। नाम, छोटो परिचय र आधिकारिक एजेन्सी लिंक मात्र — फोटो छैन।'
+    },
+    items: [
+      { ko:'이병헌', rom:'Lee Byung-hun', q:'이병헌',
+        d:{ ko:'1990년대부터 활동한 배우. 영화 《광해》와 드라마 《오징어 게임》에 나왔습니다.',
+            en:'An actor since the 1990s. He appeared in the film Masquerade and the series Squid Game.',
+            vi:'Diễn viên hoạt động từ thập niên 1990. Anh đóng phim điện ảnh Masquerade và phim bộ Squid Game.',
+            id:'Aktor yang aktif sejak 1990-an. Ia bermain di film Masquerade dan serial Squid Game.',
+            th:'นักแสดงที่ทำงานตั้งแต่ทศวรรษ 1990 เขาแสดงในภาพยนตร์ Masquerade และซีรีส์ Squid Game',
+            ne:'सन् १९९० देखि काम गर्दै आएका अभिनेता। उनले चलचित्र Masquerade र सिरिज Squid Game मा अभिनय गरे।' },
+        L:[{ n:'BH엔터테인먼트 (소속사)', u:'https://www.bhent.co.kr/artist/', s:'bhent.co.kr' }] },
+
+      { ko:'박보검', rom:'Park Bo-gum', q:'박보검',
+        d:{ ko:'드라마 《응답하라 1988》의 바둑기사 최택 역할로 유명해졌습니다. 노래와 뮤지컬도 합니다.',
+            en:'He became famous as the baduk player Taek in Reply 1988. He also sings and performs in musicals.',
+            vi:'Anh nổi tiếng với vai kỳ thủ cờ vây Taek trong Reply 1988. Anh cũng hát và diễn nhạc kịch.',
+            id:'Ia terkenal sebagai pemain baduk Taek di Reply 1988. Ia juga bernyanyi dan bermain musikal.',
+            th:'เขามีชื่อเสียงจากบทนักหมากล้อมแท็กใน Reply 1988 และยังร้องเพลงและเล่นละครเวที',
+            ne:'Reply 1988 मा बडुक खेलाडी तेकको भूमिकाबाट चर्चित। उनी गाउने र म्युजिकलमा पनि अभिनय गर्छन्।' },
+        L:[{ n:'더블랙레이블 (소속사)', u:'https://theblacklabel.com/', s:'theblacklabel.com' }] },
+
+      { ko:'김수현', rom:'Kim Soo-hyun', q:'김수현',
+        d:{ ko:'《별에서 온 그대》, 《눈물의 여왕》의 주인공. 2007년에 데뷔했습니다.',
+            en:'The lead of My Love from the Star and Queen of Tears. He debuted in 2007.',
+            vi:'Nam chính của My Love from the Star và Queen of Tears. Anh ra mắt năm 2007.',
+            id:'Pemeran utama My Love from the Star dan Queen of Tears. Ia debut pada 2007.',
+            th:'นักแสดงนำใน My Love from the Star และ Queen of Tears เขาเปิดตัวปี 2007',
+            ne:'My Love from the Star र Queen of Tears का मुख्य कलाकार। उनले सन् २००७ मा डेब्यु गरे।' },
+        L:[{ n:'골드메달리스트 (소속사)', u:'http://goldmedalist.co.kr/', s:'goldmedalist.co.kr' }] },
+
+      { ko:'이정재', rom:'Lee Jung-jae', q:'이정재',
+        d:{ ko:'《오징어 게임》의 성기훈. 영화 《신과함께》에도 나왔고 직접 연출도 합니다.',
+            en:'Seong Gi-hun in Squid Game. He also appeared in Along with the Gods and works as a director.',
+            vi:'Seong Gi-hun trong Squid Game. Anh cũng đóng Along with the Gods và làm đạo diễn.',
+            id:'Seong Gi-hun di Squid Game. Ia juga bermain di Along with the Gods dan menyutradarai film.',
+            th:'ซองกีฮุนใน Squid Game เขายังแสดงใน Along with the Gods และทำงานเป็นผู้กำกับ',
+            ne:'Squid Game का सेयोङ गि-हुन। उनले Along with the Gods मा पनि अभिनय गरे र निर्देशन पनि गर्छन्।' },
+        L:[{ n:'아티스트컴퍼니 (소속사)', u:'http://artistcompany.co.kr/', s:'artistcompany.co.kr' }] },
+
+      { ko:'한소희', rom:'Han So-hee', q:'한소희',
+        d:{ ko:'《부부의 세계》로 이름을 알렸고 《경성크리처》에 나왔습니다.',
+            en:'She rose to fame in The World of the Married and appeared in Gyeongseong Creature.',
+            vi:'Cô nổi tiếng với The World of the Married và đóng trong Gyeongseong Creature.',
+            id:'Ia terkenal lewat The World of the Married dan bermain di Gyeongseong Creature.',
+            th:'เธอมีชื่อเสียงจาก The World of the Married และแสดงใน Gyeongseong Creature',
+            ne:'The World of the Married बाट चर्चित भइन् र Gyeongseong Creature मा अभिनय गरिन्।' },
+        L:[{ n:'9아토엔터테인먼트 (소속사)', u:'https://9atoent.com/', s:'9atoent.com' }] },
+
+      { ko:'송강호', rom:'Song Kang-ho', q:'송강호',
+        d:{ ko:'《기생충》, 《택시운전사》의 주연. 칸 영화제 남우주연상을 받았습니다.',
+            en:'Star of Parasite and A Taxi Driver. He won the Best Actor award at the Cannes Film Festival.',
+            vi:'Diễn viên chính của Parasite và A Taxi Driver. Anh đoạt giải Nam diễn viên chính tại Cannes.',
+            id:'Pemeran utama Parasite dan A Taxi Driver. Ia meraih penghargaan aktor terbaik di Cannes.',
+            th:'นักแสดงนำใน Parasite และ A Taxi Driver เขาได้รับรางวัลนักแสดงนำชายที่เทศกาลหนังเมืองคานส์',
+            ne:'Parasite र A Taxi Driver का मुख्य कलाकार। उनले कान्स फिल्म महोत्सवमा उत्कृष्ट अभिनेताको पुरस्कार पाए।' },
+        L:[] },
+
+      { ko:'공유', rom:'Gong Yoo', q:'공유',
+        d:{ ko:'《도깨비》, 영화 《부산행》에 나온 배우입니다.',
+            en:'He appeared in the series Goblin and the film Train to Busan.',
+            vi:'Anh đóng trong phim bộ Goblin và phim điện ảnh Train to Busan.',
+            id:'Ia bermain di serial Goblin dan film Train to Busan.',
+            th:'เขาแสดงในซีรีส์ Goblin และภาพยนตร์ Train to Busan',
+            ne:'उनले सिरिज Goblin र चलचित्र Train to Busan मा अभिनय गरे।' },
+        L:[] },
+
+      { ko:'김혜수', rom:'Kim Hye-soo', q:'김혜수',
+        d:{ ko:'1986년에 데뷔한 배우. 《품위있는 그녀》, 《소년심판》에 나왔습니다.',
+            en:'She debuted in 1986 and appeared in Hyena on the Keyboard-era dramas such as Juvenile Justice.',
+            vi:'Cô ra mắt năm 1986 và đóng trong Juvenile Justice và các phim khác.',
+            id:'Ia debut pada 1986 dan bermain di Juvenile Justice serta drama lainnya.',
+            th:'เธอเปิดตัวปี 1986 และแสดงใน Juvenile Justice และซีรีส์อื่น ๆ',
+            ne:'उनले सन् १९८६ मा डेब्यु गरिन् र Juvenile Justice लगायत सिरिजमा अभिनय गरिन्।' },
+        L:[] }
+    ]
+  },
+
+  /* ── 2. 관광 ── */
+  {
+    id: 'tour', em: '🗺️',
+    name: { ko:'관광', en:'Tourism', vi:'Du lịch', id:'Wisata', th:'การท่องเที่ยว', ne:'पर्यटन' },
+    sub: {
+      ko:'공식 관광 정보와 일정 짜는 도구, 여행 중 도움받는 곳입니다.',
+      en:'Official travel information, itinerary tools and help while you travel.',
+      vi:'Thông tin du lịch chính thức, công cụ lên lịch trình và nơi hỗ trợ khi đi du lịch.',
+      id:'Informasi wisata resmi, alat menyusun rencana perjalanan, dan bantuan saat bepergian.',
+      th:'ข้อมูลท่องเที่ยวอย่างเป็นทางการ เครื่องมือวางแผนทริป และที่ช่วยเหลือระหว่างเดินทาง',
+      ne:'आधिकारिक पर्यटन जानकारी, यात्रा योजना बनाउने साधन र यात्रामा सहयोग पाउने ठाउँ।'
+    },
+    map: true,
+    items: [
+      { ko:'한국관광공사 VISITKOREA', rom:'VisitKorea (KTO)', q:'한국관광공사',
+        d:{ ko:'관광지·음식·숙박·교통을 여러 언어로 소개하는 공식 누리집입니다. 고른 언어에 맞춰 열립니다.',
+            en:'The official site for attractions, food, stays and transport, in many languages. It opens in your chosen language.',
+            vi:'Trang chính thức về điểm đến, ẩm thực, chỗ ở và giao thông, bằng nhiều ngôn ngữ. Mở theo ngôn ngữ bạn chọn.',
+            id:'Situs resmi destinasi, kuliner, penginapan, dan transportasi dalam banyak bahasa. Terbuka sesuai bahasa pilihan Anda.',
+            th:'เว็บไซต์ทางการเรื่องสถานที่ อาหาร ที่พัก และการเดินทาง หลายภาษา เปิดตามภาษาที่คุณเลือก',
+            ne:'आकर्षण, खाना, बास र यातायातको आधिकारिक साइट, धेरै भाषामा। तपाईंले छानेको भाषामा खुल्छ।' },
+        L:[{ n:'VISITKOREA', u:'__VK__', s:'visitkorea.or.kr' }] },
+
+      { ko:'추천 여정 (일정 템플릿)', rom:'Suggested itineraries', q:'한국 여행 코스',
+        d:{ ko:'1박 2일, 3박 4일처럼 미리 짜 둔 여행 일정을 골라 쓸 수 있습니다.',
+            en:'Ready-made itineraries such as 2-day or 4-day trips that you can copy.',
+            vi:'Lịch trình có sẵn như 2 ngày hoặc 4 ngày để bạn dùng lại.',
+            id:'Rencana perjalanan siap pakai seperti 2 hari atau 4 hari yang bisa Anda tiru.',
+            th:'แผนเดินทางสำเร็จรูป เช่น 2 วันหรือ 4 วัน เลือกใช้ได้เลย',
+            ne:'२ दिन वा ४ दिनको तयारी यात्रा योजना, जुन तपाईंले प्रयोग गर्न सक्नुहुन्छ।' },
+        L:[{ n:'VISITKOREA 추천 여정', u:'https://english.visitkorea.or.kr/svc/whereToGo/hdrdslt/hdrdsltList.do?menuSn=217', s:'visitkorea.or.kr' }] },
+
+      { ko:'여정 플래너', rom:'Travel planner', q:'한국 여행 계획',
+        d:{ ko:'지도에서 장소를 골라 내 일정을 직접 만들고 저장할 수 있습니다.',
+            en:'Pick places on a map to build and save your own itinerary.',
+            vi:'Chọn địa điểm trên bản đồ để tự tạo và lưu lịch trình của bạn.',
+            id:'Pilih tempat di peta untuk menyusun dan menyimpan rencana perjalanan Anda sendiri.',
+            th:'เลือกสถานที่บนแผนที่เพื่อสร้างและบันทึกแผนเดินทางของคุณเอง',
+            ne:'नक्सामा ठाउँ छानेर आफ्नै यात्रा योजना बनाउनुहोस् र सुरक्षित गर्नुहोस्।' },
+        L:[{ n:'VISITKOREA 여정 플래너', u:'https://english.visitkorea.or.kr/svc/travelplanner/new/travelPlannerDesign.do', s:'visitkorea.or.kr' }] },
+
+      { ko:'지역별 관광 안내', rom:'Korea by region', q:'대한민국 지도',
+        d:{ ko:'서울·부산·경주·제주 등 지역을 골라 그 지역 볼거리를 볼 수 있습니다.',
+            en:'Choose a region such as Seoul, Busan, Gyeongju or Jeju and browse what to see there.',
+            vi:'Chọn vùng như Seoul, Busan, Gyeongju hay Jeju để xem nơi nên đến.',
+            id:'Pilih daerah seperti Seoul, Busan, Gyeongju, atau Jeju untuk melihat tempat menariknya.',
+            th:'เลือกภูมิภาค เช่น โซล ปูซาน คยองจู หรือเชจู เพื่อดูสถานที่น่าสนใจ',
+            ne:'सियोल, बुसान, ग्योङजु वा जेजु जस्ता क्षेत्र छानेर त्यहाँका दर्शनीय स्थल हेर्नुहोस्।' },
+        L:[{ n:'VISITKOREA 지역별 안내', u:'https://english.visitkorea.or.kr/svc/whereToGo/allRgn/allRegionList.do?menuSn=1061', s:'visitkorea.or.kr' }] },
+
+      { ko:'꼭 가봐야 할 100곳', rom:'100 must-visit spots', q:'한국 여행지 추천',
+        d:{ ko:'한국관광공사가 고른 대표 여행지 100곳을 소개합니다.',
+            en:'A hundred representative places chosen by the Korea Tourism Organization.',
+            vi:'Một trăm địa điểm tiêu biểu do Tổng cục Du lịch Hàn Quốc chọn.',
+            id:'Seratus tempat perwakilan pilihan Korea Tourism Organization.',
+            th:'หนึ่งร้อยสถานที่ตัวแทนที่การท่องเที่ยวเกาหลีเลือกไว้',
+            ne:'कोरिया पर्यटन संगठनले छानेका एक सय प्रतिनिधि स्थल।' },
+        L:[{ n:'VISITKOREA 100선', u:'https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=145437', s:'visitkorea.or.kr' }] },
+
+      { ko:'1330 관광통역안내', rom:'1330 travel helpline', q:'1330 관광안내',
+        d:{ ko:'전화 1330으로 여행 정보를 물어볼 수 있습니다. 영어·베트남어·태국어·인도네시아어 상담이 됩니다.',
+            en:'Call 1330 for travel help. Advice is available in English, Vietnamese, Thai and Indonesian.',
+            vi:'Gọi 1330 để được tư vấn du lịch. Có tiếng Anh, Việt, Thái và Indonesia.',
+            id:'Telepon 1330 untuk bantuan wisata. Tersedia bahasa Inggris, Vietnam, Thailand, dan Indonesia.',
+            th:'โทร 1330 เพื่อขอข้อมูลการเดินทาง มีภาษาอังกฤษ เวียดนาม ไทย และอินโดนีเซีย',
+            ne:'यात्रा सहयोगका लागि १३३० मा फोन गर्नुहोस्। अंग्रेजी, भियतनामी, थाई र इन्डोनेसियालीमा सल्लाह पाइन्छ।' },
+        L:[{ n:'1330 안내 (VISITKOREA)', u:'https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140632&menuSn=454', s:'visitkorea.or.kr' }] }
+    ]
+  },
+
+  /* ── 3. 전국의 명소 ── */
+  {
+    id: 'place', em: '📍', mapLinks: true,
+    name: { ko:'전국의 명소', en:'Places to visit', vi:'Điểm đến', id:'Tempat populer', th:'สถานที่ยอดนิยม', ne:'दर्शनीय स्थल' },
+    sub: {
+      ko:'지역별로 대표하는 곳을 골랐습니다. 각 항목의 지도 링크로 바로 찾아갈 수 있습니다.',
+      en:'Representative places by region. The map link on each item takes you there.',
+      vi:'Những nơi tiêu biểu theo vùng. Link bản đồ ở mỗi mục giúp bạn tìm đường.',
+      id:'Tempat perwakilan tiap daerah. Tautan peta di setiap muka membawa Anda ke sana.',
+      th:'สถานที่ตัวแทนของแต่ละภูมิภาค ลิงก์แผนที่ในแต่ละรายการพาไปถึงที่ได้',
+      ne:'क्षेत्रअनुसार प्रतिनिधि स्थल। प्रत्येकमा रहेको नक्सा लिंकले त्यहाँ पुर्‍याउँछ।'
+    },
+    items: [
+      { ko:'남산 N서울타워', rom:'N Seoul Tower', q:'N서울타워 남산',
+        d:{ ko:'서울 한가운데 있는 전망대. 도시 전체가 내려다보입니다.',
+            en:'A lookout tower in the middle of Seoul with a view over the whole city.',
+            vi:'Đài quan sát giữa lòng Seoul, nhìn được toàn thành phố.',
+            id:'Menara pandang di tengah Seoul dengan pemandangan seluruh kota.',
+            th:'หอชมวิวกลางกรุงโซล มองเห็นเมืองทั้งเมือง',
+            ne:'सियोलको बीचमा रहेको अवलोकन टावर, जहाँबाट सारा सहर देखिन्छ।' } },
+
+      { ko:'북촌한옥마을', rom:'Bukchon Hanok Village', q:'북촌한옥마을',
+        d:{ ko:'옛 한옥이 모여 있는 동네. 골목을 걸으며 사진을 찍는 사람이 많습니다.',
+            en:'A neighbourhood of old hanok houses. Many people walk the alleys and take photos.',
+            vi:'Khu phố với những ngôi nhà hanok cổ. Nhiều người đi dạo và chụp ảnh.',
+            id:'Kawasan rumah hanok lama. Banyak orang berjalan di gangnya dan berfoto.',
+            th:'ย่านบ้านฮันอกเก่า ผู้คนเดินชมตรอกและถ่ายรูปกันมาก',
+            ne:'पुराना हानोक घर भएको टोल। धेरै मानिस गल्लीमा हिँडेर फोटो खिच्छन्।' } },
+
+      { ko:'첨성대', rom:'Cheomseongdae', q:'첨성대',
+        d:{ ko:'신라 시대에 만든 천문 관측대. 7세기에 지은 건축물입니다.',
+            en:'An astronomical observatory built in the Silla period, in the 7th century.',
+            vi:'Đài quan sát thiên văn thời Silla, xây vào thế kỷ 7.',
+            id:'Observatorium astronomi dari masa Silla, dibangun pada abad ke-7.',
+            th:'หอดูดาวสมัยชิลลา สร้างในศตวรรษที่ 7',
+            ne:'सिला कालमा बनेको खगोल अवलोकन स्तम्भ, सातौं शताब्दीको।' } },
+
+      { ko:'동궁과 월지', rom:'Donggung Palace and Wolji Pond', q:'동궁과 월지',
+        d:{ ko:'신라 왕궁 터의 연못. 밤에 비치는 조명이 유명합니다.',
+            en:'The pond of the Silla palace site, famous for its night lighting.',
+            vi:'Hồ trong khu cung điện Silla, nổi tiếng với ánh đèn ban đêm.',
+            id:'Kolam bekas istana Silla, terkenal dengan lampu malamnya.',
+            th:'สระในเขตพระราชวังชิลลา มีชื่อเสียงเรื่องไฟประดับยามค่ำ',
+            ne:'सिला दरबारको पोखरी, रातको बत्तीका लागि प्रसिद्ध।' } },
+
+      { ko:'해운대 해수욕장', rom:'Haeundae Beach', q:'해운대 해수욕장',
+        d:{ ko:'부산을 대표하는 해변. 여름에 사람이 가장 많습니다.',
+            en:"Busan's best-known beach, busiest in summer.",
+            vi:'Bãi biển tiêu biểu của Busan, đông nhất vào mùa hè.',
+            id:'Pantai paling terkenal di Busan, paling ramai pada musim panas.',
+            th:'หาดที่ดังที่สุดของปูซาน คึกคักที่สุดในฤดูร้อน',
+            ne:'बुसानको प्रतिनिधि समुद्री तट, गर्मीमा सबैभन्दा भीड हुन्छ।' } },
+
+      { ko:'감천문화마을', rom:'Gamcheon Culture Village', q:'감천문화마을',
+        d:{ ko:'언덕에 색색의 집이 모인 마을. 영화 촬영지로도 알려졌습니다.',
+            en:'A hillside village of colourful houses, also known as a film location.',
+            vi:'Ngôi làng trên đồi với những ngôi nhà nhiều màu, từng là nơi quay phim.',
+            id:'Desa di lereng bukit dengan rumah berwarna-warni, pernah jadi lokasi film.',
+            th:'หมู่บ้านบนเนินที่มีบ้านสีสันสดใส เคยเป็นสถานที่ถ่ายทำภาพยนตร์',
+            ne:'पहाडमा रंगीचंगी घर भएको गाउँ, चलचित्र छायांकन स्थलका रूपमा पनि परिचित।' } },
+
+      { ko:'전주한옥마을', rom:'Jeonju Hanok Village', q:'전주한옥마을',
+        d:{ ko:'한옥 골목과 먹거리가 있는 마을. 한복을 입고 걷는 사람이 많습니다.',
+            en:'A village of hanok alleys and food. Many visitors walk around in hanbok.',
+            vi:'Làng với ngõ hanok và đồ ăn. Nhiều người mặc hanbok đi dạo.',
+            id:'Desa dengan gang hanok dan kuliner. Banyak pengunjung berjalan mengenakan hanbok.',
+            th:'หมู่บ้านที่มีตรอกบ้านฮันอกและอาหาร ผู้คนนิยมใส่ชุดฮันบกเดินชม',
+            ne:'हानोक गल्ली र खानाको गाउँ। धेरै मानिस हानबोक लगाएर हिँड्छन्।' } },
+
+      { ko:'성산일출봉', rom:'Seongsan Ilchulbong', q:'성산일출봉',
+        d:{ ko:'제주 동쪽의 화산 분화구. 해돋이를 보러 많이 갑니다.',
+            en:'A volcanic crater on east Jeju, popular for sunrise.',
+            vi:'Miệng núi lửa ở phía đông Jeju, nơi nhiều người đến ngắm bình minh.',
+            id:'Kawah gunung api di Jeju timur, populer untuk melihat matahari terbit.',
+            th:'ปล่องภูเขาไฟทางตะวันออกของเชจู นิยมไปชมพระอาทิตย์ขึ้น',
+            ne:'पूर्वी जेजुको ज्वालामुखी क्रेटर, सूर्योदय हेर्न लोकप्रिय।' } },
+
+      { ko:'경포대', rom:'Gyeongpodae', q:'경포대',
+        d:{ ko:'동해 바다를 바라보는 정자와 호수, 해변이 이어집니다.',
+            en:'A pavilion facing the East Sea, with a lake and beach nearby.',
+            vi:'Đình nhìn ra biển Đông, gần đó có hồ và bãi biển.',
+            id:'Paviliun menghadap Laut Timur, dekat dengan danau dan pantai.',
+            th:'ศาลาที่มองเห็นทะเลตะวันออก ใกล้กับทะเลสาบและหาด',
+            ne:'पूर्वी समुद्र हेर्ने प्याभिलियन, नजिकै ताल र समुद्री तट।' } },
+
+      { ko:'하회마을', rom:'Hahoe Village', q:'하회마을',
+        d:{ ko:'낙동강이 감싸 도는 전통 마을. 유네스코 세계유산입니다.',
+            en:'A traditional village wrapped by the Nakdong River, a UNESCO World Heritage site.',
+            vi:'Làng truyền thống được sông Nakdong bao quanh, Di sản Thế giới UNESCO.',
+            id:'Desa tradisional yang dikelilingi Sungai Nakdong, Situs Warisan Dunia UNESCO.',
+            th:'หมู่บ้านดั้งเดิมที่ล้อมรอบด้วยแม่น้ำนักดง เป็นมรดกโลกยูเนสโก',
+            ne:'नाकडोङ नदीले घेरेको परम्परागत गाउँ, युनेस्को विश्व सम्पदा।' } }
+    ],
+    /* 지역 관광 공식 누리집 (확인한 곳만) */
+    regions: [
+      { n:{ko:'서울',en:'Seoul',vi:'Seoul',id:'Seoul',th:'โซล',ne:'सियोल'}, u:'https://english.visitseoul.net/' },
+      { n:{ko:'경주',en:'Gyeongju',vi:'Gyeongju',id:'Gyeongju',th:'คยองจู',ne:'ग्योङजु'}, u:'https://www.gyeongju.go.kr/tour/' },
+      { n:{ko:'부산',en:'Busan',vi:'Busan',id:'Busan',th:'ปูซาน',ne:'बुसान'}, u:'https://www.visitbusan.net/' },
+      { n:{ko:'전주',en:'Jeonju',vi:'Jeonju',id:'Jeonju',th:'ชอนจู',ne:'जेओन्जु'}, u:'https://tour.jeonju.go.kr/' },
+      { n:{ko:'제주',en:'Jeju',vi:'Jeju',id:'Jeju',th:'เชจู',ne:'जेजु'}, u:'https://www.visitjeju.net/' },
+      { n:{ko:'안동',en:'Andong',vi:'Andong',id:'Andong',th:'อันดง',ne:'आन्दोङ'}, u:'https://www.andong.go.kr/' }
+    ]
+  },
+
+  /* ── 4. 문화재 ── */
+  {
+    id: 'heritage', em: '🏛️', mapLinks: true,
+    name: { ko:'문화재', en:'Heritage', vi:'Di sản', id:'Warisan', th:'มรดก', ne:'सम्पदा' },
+    sub: {
+      ko:'국가유산청 국가유산포털과 대표 문화재를 연결했습니다. 사진은 넣지 않고 공식 페이지로 보냅니다.',
+      en:'Links to the National Heritage Portal and representative heritage. No photos — official pages only.',
+      vi:'Liên kết tới Cổng Di sản Quốc gia và các di sản tiêu biểu. Không có ảnh — chỉ trang chính thức.',
+      id:'Tautan ke Portal Warisan Nasional dan warisan perwakilan. Tanpa foto — hanya halaman resmi.',
+      th:'ลิงก์ไปยังพอร์ทัลมรดกแห่งชาติและมรดกตัวแทน ไม่มีรูป — ไปยังหน้าทางการเท่านั้น',
+      ne:'राष्ट्रिय सम्पदा पोर्टल र प्रतिनिधि सम्पदाका लिंक। फोटो छैन — आधिकारिक पृष्ठ मात्र।'
+    },
+    items: [
+      { ko:'국가유산청 국가유산포털', rom:'National Heritage Portal', q:'국가유산포털',
+        d:{ ko:'우리나라 국가유산을 검색하고 설명을 읽을 수 있는 공식 누리집입니다.',
+            en:'The official site where you can search Korean national heritage and read about it.',
+            vi:'Trang chính thức để tra cứu di sản quốc gia Hàn Quốc và đọc giải thích.',
+            id:'Situs resmi untuk mencari warisan nasional Korea dan membaca penjelasannya.',
+            th:'เว็บไซต์ทางการสำหรับค้นหามรดกแห่งชาติเกาหลีและอ่านคำอธิบาย',
+            ne:'कोरियाको राष्ट्रिय सम्पदा खोज्ने र विवरण पढ्ने आधिकारिक साइट।' },
+        L:[{ n:'국가유산포털', u:'https://www.heritage.go.kr/main/', s:'heritage.go.kr' },
+           { n:'유네스코 등재유산', u:'https://www.heritage.go.kr/heri/idx/index.do', s:'heritage.go.kr' }] },
+
+      { ko:'경복궁', rom:'Gyeongbokgung Palace', hq:'경복궁', q:'경복궁',
+        d:{ ko:'조선 왕조의 법궁. 1395년에 지었고 지금은 관광객이 가장 많이 찾는 궁궐입니다.',
+            en:'The main palace of the Joseon dynasty, built in 1395 and now the most visited palace.',
+            vi:'Cung điện chính của triều Joseon, xây năm 1395, nay là cung được khách tham quan nhiều nhất.',
+            id:'Istana utama dinasti Joseon, dibangun 1395, kini istana paling banyak dikunjungi.',
+            th:'พระราชวังหลักของราชวงศ์โชซอน สร้างปี 1395 ปัจจุบันเป็นวังที่มีผู้เยี่ยมชมมากที่สุด',
+            ne:'जोसन राजवंशको मुख्य दरबार, सन् १३९५ मा बनेको, अहिले सबैभन्दा धेरै घुमिने दरबार।' } },
+
+      { ko:'창덕궁', rom:'Changdeokgung Palace', hq:'창덕궁', q:'창덕궁',
+        d:{ ko:'조선 왕들이 가장 오래 머문 궁궐. 뒤편 정원이 유네스코 세계유산입니다.',
+            en:'The palace where Joseon kings stayed longest. its rear garden is a UNESCO World Heritage site.',
+            vi:'Cung điện các vua Joseon ở lâu nhất. Khu vườn phía sau là Di sản Thế giới UNESCO.',
+            id:'Istana tempat raja Joseon paling lama tinggal. Taman belakangnya Situs Warisan Dunia UNESCO.',
+            th:'วังที่กษัตริย์โชซอนประทับนานที่สุด สวนด้านหลังเป็นมรดกโลกยูเนสโก',
+            ne:'जोसन राजाहरू सबैभन्दा लामो समय बसेको दरबार। पछाडिको बगैंचा युनेस्को विश्व सम्पदा।' } },
+
+      { ko:'종묘', rom:'Jongmyo Shrine', hq:'종묘', q:'종묘',
+        d:{ ko:'조선 왕과 왕비의 신위를 모신 사당. 제례와 제례악이 함께 전해집니다.',
+            en:'A shrine for the tablets of Joseon kings and queens, with its rite and ritual music kept alive.',
+            vi:'Đền thờ bài vị các vua và hoàng hậu Joseon, còn giữ lễ tế và nhạc lễ.',
+            id:'Kuil tablet raja dan ratu Joseon, lengkap dengan upacara dan musik ritualnya.',
+            th:'ศาลบรรพบุรุษของกษัตริย์และราชินีโชซอน ยังคงพิธีและดนตรีประกอบพิธี',
+            ne:'जोसन राजा र रानीको सम्झना-पाटी राखिएको मन्दिर, अनुष्ठान र त्यसको संगीत अझै जीवित।' } },
+
+      { ko:'불국사와 석굴암', rom:'Bulguksa and Seokguram', hq:'불국사', q:'불국사',
+        d:{ ko:'경주 토함산의 절과 돌로 만든 불상. 8세기 통일신라 때 만들었습니다.',
+            en:'A temple and a stone Buddha on Mount Toham in Gyeongju, made in the 8th century.',
+            vi:'Ngôi chùa và tượng Phật bằng đá trên núi Toham, Gyeongju, làm từ thế kỷ 8.',
+            id:'Kuil dan patung Buddha batu di Gunung Toham, Gyeongju, dibuat abad ke-8.',
+            th:'วัดและพระพุทธรูปหินบนเขาทโอฮัม คยองจู สร้างในศตวรรษที่ 8',
+            ne:'ग्योङजुको तोहाम पहाडमा रहेको मन्दिर र ढुंगाको बुद्ध मूर्ति, आठौं शताब्दीको।' } },
+
+      { ko:'수원화성', rom:'Suwon Hwaseong Fortress', hq:'수원화성', q:'수원화성',
+        d:{ ko:'18세기에 쌓은 성곽. 성 안에 마을과 길이 그대로 남아 있습니다.',
+            en:'A fortress built in the 18th century, with the town and roads inside still in place.',
+            vi:'Thành lũy xây thế kỷ 18, bên trong vẫn còn làng và đường phố.',
+            id:'Benteng abad ke-18; desa dan jalan di dalamnya masih ada.',
+            th:'ป้อมปราการที่สร้างในศตวรรษที่ 18 ภายในยังมีหมู่บ้านและถนน',
+            ne:'१८औं शताब्दीमा बनेको किल्ला, भित्रको बस्ती र बाटो अझै छ।' } },
+
+      { ko:'하회·양동마을', rom:'Hahoe and Yangdong Villages', hq:'양동마을', q:'하회마을',
+        d:{ ko:'조선 시대 씨족 마을 두 곳. 둘 다 유네스코 세계유산입니다.',
+            en:'Two clan villages from the Joseon period, both UNESCO World Heritage sites.',
+            vi:'Hai làng thị tộc thời Joseon, cả hai là Di sản Thế giới UNESCO.',
+            id:'Dua desa klan dari masa Joseon, keduanya Situs Warisan Dunia UNESCO.',
+            th:'หมู่บ้านตระกูลสองแห่งจากยุคโชซอน ทั้งคู่เป็นมรดกโลกยูเนสโก',
+            ne:'जोसन कालका दुई कुल गाउँ, दुवै युनेस्को विश्व सम्पदा।' } },
+
+      { ko:'남한산성', rom:'Namhansanseong', hq:'남한산성', q:'남한산성',
+        d:{ ko:'서울 남쪽의 산성. 병자호란 때 임금이 이곳으로 피했습니다.',
+            en:'A mountain fortress south of Seoul where the king took refuge during the 1636 war.',
+            vi:'Thành trên núi phía nam Seoul, nơi nhà vua lánh nạn năm 1636.',
+            id:'Benteng gunung di selatan Seoul, tempat raja mengungsi pada 1636.',
+            th:'ป้อมบนเขาทางใต้ของโซล ที่กษัตริย์ลี้ภัยในปี 1636',
+            ne:'सियोलको दक्षिणमा पहाडी किल्ला, सन् १६३६ को युद्धमा राजा यहीँ लुकेका थिए।' } },
+
+      { ko:'조선왕릉', rom:'Royal Tombs of Joseon', hq:'조선왕릉', q:'조선왕릉',
+        d:{ ko:'조선 왕과 왕비의 무덤 40기. 서울과 경기 등 여러 곳에 흩어져 있습니다.',
+            en:'Forty tombs of Joseon kings and queens, spread across Seoul, Gyeonggi and other areas.',
+            vi:'Bốn mươi lăng mộ vua và hoàng hậu Joseon, rải rác ở Seoul, Gyeonggi và nhiều nơi.',
+            id:'Empat puluh makam raja dan ratu Joseon, tersebar di Seoul, Gyeonggi, dan daerah lain.',
+            th:'สุสานหลวง 40 แห่งของกษัตริย์และราชินีโชซอน กระจายในโซล คยองกี และอื่น ๆ',
+            ne:'जोसन राजा र रानीका ४० चिहान, सियोल, ग्योङगी लगायत ठाउँमा छरिएका।' } }
+    ]
+  },
+
+  /* ── 5. 드라마 ── */
+  {
+    id: 'drama', em: '📺',
+    name: { ko:'드라마 소개', en:'Dramas', vi:'Phim truyền hình', id:'Drama', th:'ซีรีส์', ne:'ड्रामा' },
+    sub: {
+      ko:'줄거리를 그대로 옮기지 않고 한 줄 소개와 공식 페이지 링크만 올립니다. 대사·자막·스틸은 넣지 않습니다.',
+      en:'One-line notes and official page links only — no copied plots, dialogue, subtitles or stills.',
+      vi:'Chỉ có lời giới thiệu một dòng và link trang chính thức — không sao chép nội dung, phụ đề hay ảnh.',
+      id:'Hanya keterangan satu baris dan tautan halaman resmi — tanpa menyalin jalan cerita, dialog, atau gambar.',
+      th:'มีเพียงคำอธิบายหนึ่งบรรทัดและลิงก์หน้าทางการ — ไม่คัดลอกเนื้อเรื่อง บทพูด หรือภาพ',
+      ne:'एक हरफ परिचय र आधिकारिक पृष्ठ लिंक मात्र — कथा, संवाद वा तस्बिर प्रतिलिपि गरिएको छैन।'
+    },
+    items: [
+      { ko:'오징어 게임', rom:'Squid Game', q:'오징어 게임',
+        d:{ ko:'빚에 쫓기는 사람들이 큰 상금을 걸고 게임에 나서는 이야기. 2021년 공개됐습니다.',
+            en:'People chased by debt join a game with a huge prize. Released in 2021.',
+            vi:'Những người mang nợ tham gia trò chơi với giải thưởng lớn. Ra mắt năm 2021.',
+            id:'Orang-orang terlilit utang mengikuti permainan berhadiah besar. Rilis 2021.',
+            th:'คนที่หนี้ท่วมเข้าร่วมเกมที่ชิงรางวัลก้อนใหญ่ เปิดตัวปี 2021',
+            ne:'ऋणमा फसेका मानिस ठूलो पुरस्कारको खेलमा सहभागी हुन्छन्। सन् २०२१ मा सार्वजनिक।' },
+        L:[{ n:'넷플릭스 공식 페이지', u:'https://www.netflix.com/title/81040344', s:'netflix.com' }] },
+
+      { ko:'사랑의 불시착', rom:'Crash Landing on You', q:'사랑의 불시착',
+        d:{ ko:'패러글라이딩 사고로 북한에 떨어진 재벌 딸과 군인의 이야기. 2019년 작품입니다.',
+            en:'A chaebol heiress lands in North Korea by paragliding accident and meets an army officer. 2019.',
+            vi:'Tiểu thư tập đoàn rơi xuống Bắc Hàn do tai nạn dù lượn và gặp một sĩ quan. Phim 2019.',
+            id:'Pewaris konglomerat jatuh di Korea Utara karena kecelakaan paralayang dan bertemu perwira. 2019.',
+            th:'ทายาทบริษัทตกลงในเกาหลีเหนือจากอุบัติเหตุดิ่งพสุธาและพบนายทหาร ผลงานปี 2019',
+            ne:'प्याराग्लाइडिङ दुर्घटनाले उत्तर कोरिया पुगेकी व्यवसायी छोरी र एक सैनिकको कथा। सन् २०१९।' },
+        L:[{ n:'넷플릭스 공식 페이지', u:'https://www.netflix.com/title/81159258', s:'netflix.com' }] },
+
+      { ko:'더 글로리', rom:'The Glory', q:'더 글로리',
+        d:{ ko:'학교 폭력 피해자가 오랜 준비 끝에 복수를 시작하는 이야기. 2022년 작품입니다.',
+            en:'A survivor of school violence prepares for years and begins revenge. 2022.',
+            vi:'Nạn nhân bạo lực học đường chuẩn bị nhiều năm rồi bắt đầu trả thù. Phim 2022.',
+            id:'Korban kekerasan sekolah bersiap bertahun-tahun lalu memulai balas dendam. 2022.',
+            th:'เหยื่อความรุนแรงในโรงเรียนเตรียมตัวนานหลายปีแล้วเริ่มแก้แค้น ผลงานปี 2022',
+            ne:'विद्यालय हिंसाको सिकार भएकी युवती लामो तयारीपछि बदला लिन थाल्छिन्। सन् २०२२।' },
+        L:[{ n:'넷플릭스 공식 페이지', u:'https://www.netflix.com/title/81519223', s:'netflix.com' }] },
+
+      { ko:'눈물의 여왕', rom:'Queen of Tears', q:'눈물의 여왕',
+        d:{ ko:'부부 위기를 겪는 재벌 상속녀와 그 남편의 이야기. 2024년 작품입니다.',
+            en:'A chaebol heiress and her husband go through a marriage crisis. 2024.',
+            vi:'Nữ thừa kế tập đoàn và chồng trải qua khủng hoảng hôn nhân. Phim 2024.',
+            id:'Pewaris konglomerat dan suaminya mengalami krisis pernikahan. 2024.',
+            th:'ทายาทบริษัทและสามีเผชิญวิกฤตชีวิตคู่ ผลงานปี 2024',
+            ne:'व्यवसायिक परिवारकी छोरी र उनका पति वैवाहिक संकटबाट गुज्र्छन्। सन् २०२४।' },
+        L:[{ n:'넷플릭스 공식 페이지', u:'https://www.netflix.com/title/81707950', s:'netflix.com' }] },
+
+      { ko:'폭싹 속았수다', rom:'When Life Gives You Tangerines', q:'폭싹 속았수다',
+        d:{ ko:'제주에서 태어난 두 사람이 함께 살아온 긴 세월을 사계절로 풀어낸 이야기. 2025년 작품입니다.',
+            en:'A long life of two people born in Jeju, told through four seasons. 2025.',
+            vi:'Cuộc đời dài của hai người sinh ra ở Jeju, kể qua bốn mùa. Phim 2025.',
+            id:'Kehidupan panjang dua orang yang lahir di Jeju, diceritakan lewat empat musim. 2025.',
+            th:'ชีวิตยาวนานของคนสองคนที่เกิดบนเกาะเชจู เล่าผ่านสี่ฤดู ผลงานปี 2025',
+            ne:'जेजुमा जन्मेका दुई मानिसको लामो जीवन, चार ऋतुको कथामा। सन् २०२५।' },
+        L:[{ n:'넷플릭스 공식 페이지', u:'https://www.netflix.com/title/81681535', s:'netflix.com' }] }
+    ],
+    /* 방송사·플랫폼 공식 채널 (확인함) */
+    channels: [
+      { n:'KBS Drama (공식 유튜브)', u:'https://www.youtube.com/@KBSdrama' },
+      { n:'MBC DRAMA (공식 유튜브)', u:'https://www.youtube.com/@MBCdrama' },
+      { n:'SBS (공식 유튜브)', u:'https://www.youtube.com/@SBSNOW' },
+      { n:'JTBC (공식 유튜브)', u:'https://www.youtube.com/@JTBC' },
+      { n:'Netflix Korea (공식 유튜브)', u:'https://www.youtube.com/@NetflixKorea' }
+    ],
+    /* 우리가 새로 쓴 상황 회화 — 드라마 장면 느낌만 살렸습니다 */
+    scenes: [
+      {
+        t:{ ko:'첫 만남', en:'First meeting', vi:'Lần đầu gặp', id:'Pertemuan pertama', th:'พบกันครั้งแรก', ne:'पहिलो भेट' },
+        who:['민지','준호'],
+        lines:[
+          { k:'저기요, 혹시 이 근처에 약국 있어요?',
+            tr:{ en:'Excuse me, is there a pharmacy near here?', vi:'Xin lỗi, gần đây có hiệu thuốc không?', id:'Permisi, apakah ada apotek di dekat sini?', th:'ขอโทษนะ แถวนี้มียาไหม', ne:'माफ गर्नुहोस्, यहाँ नजिक औषधि पसल छ?' } },
+          { k:'네, 저기 편의점 옆에 있어요. 같이 가 드릴까요?',
+            tr:{ en:'Yes, next to the convenience store over there. Shall I walk you?', vi:'Có, ở cạnh cửa hàng tiện lợi đằng kia. Tôi đưa bạn đi nhé?', id:'Ya, di sebelah minimarket sana. Mau saya antar?', th:'มี อยู่ข้างร้านสะดวกซื้อตรงนั้น ให้ผมไปส่งไหม', ne:'छ, त्यहाँ पसलको छेउमा छ। सँगै जाऊँ?' } },
+          { k:'고마워요. 처음 와서 길을 몰라서요.',
+            tr:{ en:'Thank you. I just arrived and don\'t know the way.', vi:'Cảm ơn. Tôi mới đến nên không biết đường.', id:'Terima kasih. Saya baru datang jadi belum tahu jalan.', th:'ขอบคุณ ฉันเพิ่งมาเลยไม่รู้ทาง', ne:'धन्यवाद। म नयाँ आएको, बाटो थाहा भएन।' } }
+        ]
+      },
+      {
+        t:{ ko:'늦은 사과', en:'A late apology', vi:'Lời xin lỗi muộn', id:'Permintaan maaf terlambat', th:'คำขอโทษที่มาช้า', ne:'ढिलो क्षमा' },
+        who:['수진','민수'],
+        lines:[
+          { k:'그때 내가 너무 심하게 말했지. 미안해.',
+            tr:{ en:'I spoke too harshly back then. I\'m sorry.', vi:'Lúc đó tôi nói quá nặng. Xin lỗi.', id:'Saat itu aku bicara terlalu kasar. Maaf.', th:'ตอนนั้นฉันพูดแรงเกินไป ขอโทษนะ', ne:'त्यतिबेला मैले धेरै कडा बोलेँ। माफ गर।' } },
+          { k:'괜찮아. 나도 이해했어. 이제 그만 이야기하자.',
+            tr:{ en:'It\'s okay. I understood. Let\'s leave it there.', vi:'Không sao. Tôi hiểu mà. Thôi bỏ qua đi.', id:'Tidak apa-apa. Aku mengerti. Sudahlah.', th:'ไม่เป็นไร ฉันเข้าใจ พอเถอะ', ne:'ठीक छ। मैले बुझेँ। अब नबोलौँ।' } },
+          { k:'고마워. 같이 밥 먹으러 갈래?',
+            tr:{ en:'Thank you. Want to go eat together?', vi:'Cảm ơn. Đi ăn cùng nhau nhé?', id:'Terima kasih. Mau makan bersama?', th:'ขอบคุณ ไปกินข้าวด้วยกันไหม', ne:'धन्यवाद। सँगै खाना खान जाऊँ?' } }
+        ]
+      }
+    ]
+  },
+
+  /* ── 6. 케이팝·가수 ── */
+  {
+    id: 'kpop', em: '🎤',
+    name: { ko:'케이팝·가수', en:'K-pop artists', vi:'Nghệ sĩ K-pop', id:'Artis K-pop', th:'ศิลปินเคป็อป', ne:'के-पप कलाकार' },
+    sub: {
+      ko:'공식 유튜브 채널로 연결합니다. 사진·음원·가사는 넣지 않습니다.',
+      en:'Links to official YouTube channels. No photos, audio files or lyrics.',
+      vi:'Liên kết tới kênh YouTube chính thức. Không có ảnh, tệp âm thanh hay lời bài hát.',
+      id:'Tautan ke kanal YouTube resmi. Tanpa foto, berkas audio, atau lirik.',
+      th:'ลิงก์ไปยังช่องยูทูบทางการ ไม่มีรูป ไฟล์เสียง หรือเนื้อเพลง',
+      ne:'आधिकारिक युट्युब च्यानलका लिंक। फोटो, अडियो फाइल वा गीतका शब्द छैनन्।'
+    },
+    items: [
+      { ko:'BTS (방탄소년단)', rom:'BTS', q:'BTS',
+        d:{ ko:'2013년에 데뷔한 7인조 그룹. 노래와 춤, 세계 투어로 알려졌습니다.',
+            en:'A seven-member group that debuted in 2013, known for songs, dance and world tours.',
+            vi:'Nhóm bảy thành viên ra mắt năm 2013, nổi tiếng với ca khúc, vũ đạo và tour thế giới.',
+            id:'Grup tujuh anggota yang debut pada 2013, terkenal dengan lagu, tari, dan tur dunia.',
+            th:'วงเจ็ดสมาชิกเปิดตัวปี 2013 มีชื่อเสียงด้านเพลง เต้น และทัวร์โลก',
+            ne:'सन् २०१३ मा डेब्यु भएको सात सदस्यीय समूह, गीत, नृत्य र विश्व भ्रमणका लागि चर्चित।' },
+        L:[{ n:'BANGTANTV (공식 유튜브)', u:'https://www.youtube.com/@BTS', s:'youtube.com' }] },
+
+      { ko:'BLACKPINK', rom:'BLACKPINK', q:'BLACKPINK',
+        d:{ ko:'2016년에 데뷔한 4인조 그룹. 강한 무대와 랩이 특징입니다.',
+            en:'A four-member group that debuted in 2016, known for strong stages and rap.',
+            vi:'Nhóm bốn thành viên ra mắt năm 2016, nổi bật với sân khấu mạnh và rap.',
+            id:'Grup empat anggota yang debut pada 2016, dikenal dengan panggung kuat dan rap.',
+            th:'วงสี่สมาชิกเปิดตัวปี 2016 จุดเด่นคือการแสดงที่ทรงพลังและแร็ป',
+            ne:'सन् २०१६ मा डेब्यु भएको चार सदस्यीय समूह, शक्तिशाली प्रस्तुति र र्‍यापका लागि परिचित।' },
+        L:[{ n:'BLACKPINK (공식 유튜브)', u:'https://www.youtube.com/@BLACKPINK', s:'youtube.com' }] },
+
+      { ko:'TWICE', rom:'TWICE', q:'TWICE',
+        d:{ ko:'2015년에 데뷔한 9인조 그룹. 밝고 쉬운 멜로디의 노래가 많습니다.',
+            en:'A nine-member group that debuted in 2015, with bright, easy melodies.',
+            vi:'Nhóm chín thành viên ra mắt năm 2015, với giai điệu tươi sáng, dễ nghe.',
+            id:'Grup sembilan anggota yang debut pada 2015, dengan melodi cerah dan mudah.',
+            th:'วงเก้าสมาชิกเปิดตัวปี 2015 มีท่วงทำนองสดใสฟังง่าย',
+            ne:'सन् २०१५ मा डेब्यु भएको नौ सदस्यीय समूह, उज्यालो र सजिलो धुनका लागि।' },
+        L:[{ n:'TWICE (공식 유튜브)', u:'https://www.youtube.com/@TWICE', s:'youtube.com' }] },
+
+      { ko:'Stray Kids', rom:'Stray Kids', q:'Stray Kids',
+        d:{ ko:'2018년에 데뷔한 그룹. 멤버들이 곡을 직접 만드는 것으로 유명합니다.',
+            en:'A group that debuted in 2018, known for writing their own songs.',
+            vi:'Nhóm ra mắt năm 2018, nổi tiếng vì tự sáng tác.',
+            id:'Grup yang debut pada 2018, terkenal karena menulis lagunya sendiri.',
+            th:'วงเปิดตัวปี 2018 มีชื่อเสียงจากการแต่งเพลงเอง',
+            ne:'सन् २०१८ मा डेब्यु भएको समूह, आफैं गीत लेख्ने भनेर चर्चित।' },
+        L:[{ n:'Stray Kids (공식 유튜브)', u:'https://www.youtube.com/@StrayKids', s:'youtube.com' }] },
+
+      { ko:'aespa', rom:'aespa', q:'aespa',
+        d:{ ko:'2020년에 데뷔한 4인조 그룹. 전자음과 가상 세계 콘셉트가 특징입니다.',
+            en:'A four-member group that debuted in 2020, with electronic sounds and a virtual-world concept.',
+            vi:'Nhóm bốn thành viên ra mắt năm 2020, với âm điện tử và ý tưởng thế giới ảo.',
+            id:'Grup empat anggota yang debut pada 2020, dengan suara elektronik dan konsep dunia virtual.',
+            th:'วงสี่สมาชิกเปิดตัวปี 2020 จุดเด่นคือเสียงอิเล็กทรอนิกส์และแนวคิดโลกเสมือน',
+            ne:'सन् २०२० मा डेब्यु भएको चार सदस्यीय समूह, इलेक्ट्रोनिक ध्वनि र भर्चुअल संसारको अवधारणा।' },
+        L:[{ n:'aespa (공식 유튜브)', u:'https://www.youtube.com/@aespa', s:'youtube.com' }] },
+
+      { ko:'PSY (싸이)', rom:'PSY', q:'싸이',
+        d:{ ko:'《강남스타일》로 세계에 알려진 가수. 2001년에 데뷔했습니다.',
+            en:'The singer behind Gangnam Style, known worldwide. He debuted in 2001.',
+            vi:'Ca sĩ của Gangnam Style nổi tiếng toàn cầu. Anh ra mắt năm 2001.',
+            id:'Penyanyi di balik Gangnam Style yang mendunia. Ia debut pada 2001.',
+            th:'นักร้องเจ้าของ Gangnam Style ที่โด่งดังทั่วโลก เขาเปิดตัวปี 2001',
+            ne:'Gangnam Style बाट विश्वभर चर्चित गायक। उनले सन् २००१ मा डेब्यु गरे।' },
+        L:[{ n:'officialpsy (공식 유튜브)', u:'https://www.youtube.com/@officialpsy', s:'youtube.com' }] },
+
+      { ko:'아이유 (IU)', rom:'IU', q:'아이유',
+        d:{ ko:'2008년에 데뷔한 가수. 노래를 직접 쓰고 배우로도 활동합니다.',
+            en:'A singer who debuted in 2008, writing her own songs and acting as well.',
+            vi:'Ca sĩ ra mắt năm 2008, tự viết nhạc và cũng đóng phim.',
+            id:'Penyanyi yang debut pada 2008, menulis lagunya sendiri dan juga berakting.',
+            th:'นักร้องเปิดตัวปี 2008 แต่งเพลงเองและแสดงด้วย',
+            ne:'सन् २००८ मा डेब्यु भएकी गायिका, आफैं गीत लेख्छिन् र अभिनय पनि गर्छिन्।' },
+        L:[{ n:'이지금 [IU Official] (공식 유튜브)', u:'https://www.youtube.com/@dlwlrma', s:'youtube.com' }] }
+    ]
+  },
+
+  /* ── 7. 전통문화 ── */
+  {
+    id: 'trad', em: '🥁',
+    name: { ko:'전통문화', en:'Tradition', vi:'Văn hóa truyền thống', id:'Tradisi', th:'วัฒนธรรมดั้งเดิม', ne:'परम्परागत संस्कृति' },
+    sub: {
+      ko:'판소리·민요·명절·한복·전통놀이·애국가와 국악기 55종. 우리가 쓴 설명과 공공기관 공식 링크만 올립니다.',
+      en:'Pansori, folk song, holidays, hanbok, folk games, the national anthem and 55 instruments — our own notes and official links only.',
+      vi:'Pansori, dân ca, ngày lễ, hanbok, trò chơi dân gian, quốc ca và 55 nhạc cụ — chỉ lời giới thiệu của chúng tôi và link chính thức.',
+      id:'Pansori, lagu rakyat, hari raya, hanbok, permainan rakyat, lagu kebangsaan, dan 55 alat musik — hanya catatan kami dan tautan resmi.',
+      th:'พันโซรี เพลงพื้นบ้าน เทศกาล ฮันบก การเล่นพื้นบ้าน เพลงชาติ และเครื่องดนตรี 55 ชนิด — คำอธิบายของเราและลิงก์ทางการเท่านั้น',
+      ne:'पान्सोरी, लोकगीत, चाडपर्व, हानबोक, लोक खेल, राष्ट्रगान र ५५ वाद्यवादन — हाम्रै विवरण र आधिकारिक लिंक मात्र।'
+    },
+    items: [
+      { ko:'판소리', rom:'Pansori', q:'판소리',
+        d:{ ko:'한 사람이 북 장단에 맞춰 긴 이야기를 소리·말·몸짓으로 들려주는 공연입니다. 유네스코 인류무형문화유산입니다.',
+            en:'One singer tells a long story with song, speech and gesture to a drum beat. UNESCO intangible heritage.',
+            vi:'Một người kể chuyện dài bằng hát, nói và động tác theo nhịp trống. Di sản phi vật thể UNESCO.',
+            id:'Satu penyanyi membawakan kisah panjang dengan nyanyian, tutur, dan gerak diiringi drum. Warisan takbenda UNESCO.',
+            th:'นักร้องคนเดียวเล่าเรื่องยาวด้วยการขับร้อง คำพูด และท่าทาง ประกอบจังหวะกลอง เป็นมรดกภูมิปัญญายูเนสโก',
+            ne:'एक गायकले ढोलको तालमा गीत, वाणी र हाउभाउले लामो कथा सुनाउँछन्। युनेस्को अमूर्त सम्पदा।' },
+        L:[{ n:'유네스코 무형유산 (Pansori)', u:'https://ich.unesco.org/en/RL/pansori-00070', s:'ich.unesco.org' },
+           { n:'국가유산포털 검색', u:'__HERI__판소리', s:'heritage.go.kr' }] },
+
+      { ko:'아리랑', rom:'Arirang', q:'아리랑',
+        d:{ ko:'오래전부터 불러온 한국의 대표 민요. 지역마다 가락이 다릅니다. 유네스코 인류무형문화유산입니다.',
+            en:'Korea’s best-known folk song, sung for generations with regional variations. UNESCO intangible heritage.',
+            vi:'Dân ca tiêu biểu của Hàn Quốc, được hát từ lâu với giai điệu khác nhau theo vùng. Di sản phi vật thể UNESCO.',
+            id:'Lagu rakyat paling dikenal di Korea, dinyanyikan turun-temurun dengan variasi daerah. Warisan takbenda UNESCO.',
+            th:'เพลงพื้นบ้านที่เป็นที่รู้จักที่สุดของเกาหลี ร้องสืบต่อกันมา แต่ละถิ่นทำนองต่างกัน เป็นมรดกภูมิปัญญายูเนสโก',
+            ne:'कोरियाको सबैभन्दा परिचित लोकगीत, पुस्तौंदेखि गाइने, क्षेत्रअनुसार धुन फरक। युनेस्को अमूर्त सम्पदा।' },
+        L:[{ n:'유네스코 무형유산 (Arirang)', u:'https://ich.unesco.org/en/RL/arirang-traditional-folk-song-in-the-republic-of-korea-00445', s:'ich.unesco.org' }] },
+
+      { ko:'설·추석', rom:'Seollal and Chuseok', q:'설날 추석',
+        d:{ ko:'설은 음력 1월 1일, 추석은 음력 8월 15일입니다. 가족이 모여 차례를 지내고 음식을 나눕니다.',
+            en:'Seollal is the lunar new year and Chuseok the harvest holiday. Families gather for rites and share food.',
+            vi:'Seollal là Tết âm lịch, Chuseok là Tết Trung thu. Gia đình sum họp, cúng và chia sẻ đồ ăn.',
+            id:'Seollal adalah tahun baru Imlek, Chuseok hari panen. Keluarga berkumpul, berdoa, dan berbagi makanan.',
+            th:'ซอลลัลคือวันขึ้นปีใหม่จันทรคติ ชูซอกคือวันไหว้พระจันทร์ ครอบครัวมารวมกันทำพิธีและแบ่งปันอาหาร',
+            ne:'सोलल चन्द्र नयाँ वर्ष र चुसोक फसल चाड हो। परिवार भेला भई कर्मकाण्ड गर्छन् र खाना बाँड्छन्।' },
+        L:[{ n:'국립민속박물관', u:'https://www.nfm.go.kr/', s:'nfm.go.kr' }] },
+
+      { ko:'한복', rom:'Hanbok', q:'한복',
+        d:{ ko:'저고리와 치마, 저고리와 바지로 이루어진 한국의 전통 옷. 명절과 결혼식에 입습니다.',
+            en:'Korea’s traditional clothing: a jacket with a skirt or trousers, worn at holidays and weddings.',
+            vi:'Trang phục truyền thống Hàn Quốc: áo với váy hoặc quần, mặc vào ngày lễ và đám cưới.',
+            id:'Pakaian tradisional Korea: atasan dengan rok atau celana, dipakai saat hari raya dan pernikahan.',
+            th:'ชุดพื้นเมืองเกาหลี เสื้อกับกระโปรงหรือกางเกง ใส่ในเทศกาลและงานแต่ง',
+            ne:'कोरियाको परम्परागत पोशाक: ज्याकेट र स्कर्ट वा पाइन्ट, चाड र विवाहमा लगाइन्छ।' },
+        L:[{ n:'한국공예디자인문화진흥원', u:'https://www.kcdf.or.kr/', s:'kcdf.or.kr' }] },
+
+      { ko:'전통놀이', rom:'Folk games', q:'윷놀이',
+        d:{ ko:'윷놀이·제기차기·연날리기·널뛰기처럼 명절에 하던 놀이입니다. 지금도 설에 많이 합니다.',
+            en:'Games such as yut throwing, jegi kicking, kite flying and seesaw jumping, still played at Seollal.',
+            vi:'Trò chơi như ném yut, đá cầu, thả diều, nhảy bập bênh, vẫn chơi vào dịp Tết.',
+            id:'Permainan seperti yut, sepak jegi, layang-layang, dan jungkat, masih dimainkan saat Seollal.',
+            th:'การเล่น เช่น ยุต แจกี๋ ว่าว และกระดานกระดก ยังเล่นในวันซอลลัล',
+            ne:'युत, जेगी, चंगा उडाउने र सिउँदो जस्ता खेल, अझै सोललमा खेलिन्छ।' },
+        L:[{ n:'국립민속박물관', u:'https://www.nfm.go.kr/', s:'nfm.go.kr' }] },
+
+      { ko:'애국가', rom:'Aegukga (national anthem)', q:'애국가',
+        d:{ ko:'대한민국의 국가. 곡과 가사 모두 저작재산권 보호 기간이 끝나 자유롭게 부를 수 있습니다. 녹음 음원은 올리지 않습니다.',
+            en:'The national anthem of Korea. Both music and words are out of copyright, so anyone may sing it. We do not host recordings.',
+            vi:'Quốc ca Hàn Quốc. Cả nhạc và lời đã hết thời hạn bản quyền nên ai cũng có thể hát. Chúng tôi không đăng bản thu âm.',
+            id:'Lagu kebangsaan Korea. Musik dan liriknya sudah bebas hak cipta sehingga siapa pun boleh menyanyikannya. Kami tidak menyimpan rekaman.',
+            th:'เพลงชาติเกาหลี ทั้งทำนองและเนื้อพ้นอายุลิขสิทธิ์แล้ว ทุกคนร้องได้ เราไม่ได้เก็บไฟล์บันทึกเสียง',
+            ne:'कोरियाको राष्ट्रगान। धुन र शब्द दुवैको प्रतिलिपि अधिकार सकिएको छ, जोसुकैले गाउन सक्छ। हामी रेकर्डिङ राख्दैनौँ।' },
+        L:[] }
+    ],
+    /* 국악기 — 국립국악원 국악사전 3D악기 (공공누리 제4유형) */
+    famTitle: { ko:'국악기 55종', en:'55 Korean instruments', vi:'55 nhạc cụ Hàn Quốc', id:'55 alat musik Korea', th:'เครื่องดนตรีเกาหลี 55 ชนิด', ne:'५५ कोरियन वाद्यवादन' },
+    famNote: {
+      ko:'국립국악원 국악사전의 분류대로 현악기·관악기·타악기로 나눴습니다. 설명은 우리가 쓴 것이고, 링크는 공공누리 제4유형(출처표시·상업적 이용금지·변경금지) 자료입니다. 악기 설명은 한국어·영어로 먼저 올렸고 다른 언어는 준비 중입니다.',
+      en:'Grouped as the National Gugak Center does: strings, winds, percussion. Our own notes; links are KOGL Type 4 (credit, no commercial use, no changes). Instrument notes are in Korean and English for now.',
+      vi:'Chia theo cách của Trung tâm Gugak Quốc gia: dây, hơi, gõ. Lời giới thiệu của chúng tôi; link là KOGL loại 4. Ghi chú nhạc cụ hiện có tiếng Hàn và tiếng Anh.',
+      id:'Dikelompokkan seperti National Gugak Center: gesek/petik, tiup, pukul. Catatan kami; tautan berlisensi KOGL Tipe 4. Keterangan alat musik baru dalam Korea dan Inggris.',
+      th:'แบ่งตาม国立국악원: เครื่องสาย เครื่องเป่า เครื่องตี คำอธิบายของเรา ลิงก์เป็น KOGL ประเภท 4 คำอธิบายเครื่องดนตรีมีภาษาเกาหลีและอังกฤษก่อน',
+      ne:'राष्ट्रिय गुगाक केन्द्रको वर्गीकरणअनुसार: तार, फुके, ठोकिने। विवरण हाम्रै; लिंक KOGL प्रकार ४। वाद्यवादनको विवरण अहिले कोरियन र अंग्रेजीमा।'
+    },
+    fams: [
+      {
+        id:'string', n:{ ko:'현악기', en:'Strings', vi:'Đàn dây', id:'Alat gesek/petik', th:'เครื่องสาย', ne:'तार वाद्य' },
+        items:[
+          { ko:'거문고', en:'Geomungo', u:'4?instrument=004', d:'6줄을 술대로 치는 악기. 깊고 씩씩한 소리가 납니다.', de:'Six strings struck with a plectrum, with a deep, strong sound.' },
+          { ko:'가야금(정악가야금)', en:'Gayageum', u:'3?instrument=003', d:'12줄을 손가락으로 뜯는 악기. 맑고 우아한 소리가 납니다.', de:'Twelve strings plucked by hand, with a clear, elegant sound.' },
+          { ko:'해금', en:'Haegeum', u:'43?instrument=043', d:'두 줄을 활로 켜는 악기. 국악에서 가장 널리 쓰입니다.', de:'A two-string fiddle played with a bow, the most widely used in Korean music.' },
+          { ko:'아쟁(7현)', en:'Ajaeng (7 strings)', u:'1?instrument=001', d:'7줄을 활로 켜는 악기. 낮고 구성진 소리가 납니다.', de:'Seven strings bowed with a stick, low and plaintive.' },
+          { ko:'아쟁(9현)', en:'Ajaeng (9 strings)', u:'2?instrument=002', d:'9줄을 활로 켜는 악기. 궁중 음악에 씁니다.', de:'Nine strings bowed, used in court music.' },
+          { ko:'양금', en:'Yanggeum', u:'21?instrument=021', d:'쇠줄을 채로 치는 악기. 맑은 소리가 납니다.', de:'Metal strings struck with small hammers, bright in tone.' },
+          { ko:'향비파', en:'Hyang bipa', u:'44?instrument=044', d:'배 모양 몸통에 5줄이 있는 악기. 향악에 썼습니다.', de:'A pear-shaped five-string lute used in native Korean music.' },
+          { ko:'당비파', en:'Dang bipa', u:'12?instrument=012', d:'당나라에서 온 4줄 비파. 궁중 음악에 썼습니다.', de:'A four-string lute from Tang China, used in court music.' },
+          { ko:'월금', en:'Wolgeum', u:'26?instrument=026', d:'달 모양 몸통에 4줄이 있는 악기.', de:'A moon-shaped lute with four strings.' },
+          { ko:'대쟁', en:'Daejaeng', u:'65?instrument=054', d:'15줄의 큰 줄 악기. 궁중 음악에 썼습니다.', de:'A large 15-string zither used in court music.' },
+          { ko:'금', en:'Geum', u:'59?instrument=049', d:'옛 중국에서 전해진 줄 악기. 궁중 음악에 썼습니다.', de:'An ancient zither from China, used in court music.' },
+          { ko:'슬', en:'Seul', u:'58?instrument=048', d:'25줄의 큰 줄 악기. 제례 음악에 썼습니다.', de:'A large 25-string zither used in ritual music.' }
+        ]
+      },
+      {
+        id:'wind', n:{ ko:'관악기', en:'Winds', vi:'Đàn hơi', id:'Alat tiup', th:'เครื่องเป่า', ne:'फुके वाद्य' },
+        items:[
+          { ko:'대금(정악대금)', en:'Daegeum', u:'32?instrument=032', d:'옆으로 부는 큰 피리. 깊고 은은한 소리가 납니다.', de:'A large transverse flute with a deep, soft tone.' },
+          { ko:'향피리', en:'Hyang piri', u:'45?instrument=045', d:'우리나라 피리. 민속 음악과 행렬에 널리 씁니다.', de:'The Korean double-reed pipe, widely used in folk music.' },
+          { ko:'당피리', en:'Dang piri', u:'47?instrument=047', d:'당나라에서 온 피리. 궁중 음악의 주 선율을 맡았습니다.', de:'A double-reed pipe from Tang China, leading court music.' },
+          { ko:'세피리', en:'Se piri', u:'17?instrument=017', d:'가늘고 높은 소리의 피리. 줄풍류에 씁니다.', de:'A small, high-pitched pipe used in string ensemble music.' },
+          { ko:'태평소', en:'Taepyeongso', u:'38?instrument=038', d:'크고 짧은 나팔 모양 관악기. 행렬과 농악에 씁니다.', de:'A short, loud shawm used in processions and farmers’ music.' },
+          { ko:'단소', en:'Danso', u:'11?instrument=011', d:'짧은 세로 피리. 배우기 쉬워 학교에서도 씁니다.', de:'A short vertical flute, easy to learn and common in schools.' },
+          { ko:'소금', en:'Sogeum', u:'19?instrument=019', d:'작은 가로 피리. 맑고 높은 소리가 납니다.', de:'A small transverse flute, clear and high.' },
+          { ko:'당적', en:'Dangjeok', u:'63?instrument=052', d:'당나라에서 온 가로 피리. 궁중 음악에 썼습니다.', de:'A transverse flute from Tang China, used in court music.' },
+          { ko:'적', en:'Jeok', u:'30?instrument=030', d:'옆으로 부는 피리. 제례 음악에 썼습니다.', de:'A transverse flute used in ritual music.' },
+          { ko:'생황', en:'Saenghwang', u:'16?instrument=016', d:'여러 대의 대나무 관을 모아 부는 악기. 화음이 납니다.', de:'Bamboo pipes blown together, producing chords.' },
+          { ko:'훈', en:'Hun', u:'46?instrument=046', d:'흙으로 빚은 달걀 모양 관악기. 부드러운 소리가 납니다.', de:'An egg-shaped clay ocarina with a soft sound.' },
+          { ko:'나발', en:'Nabal', u:'6?instrument=006', d:'길고 곧은 나팔. 군대와 행렬에서 썼습니다.', de:'A long straight trumpet used in processions and the military.' },
+          { ko:'나각', en:'Naggak', u:'5?instrument=005', d:'소뿔로 만든 나팔. 행렬 음악에 썼습니다.', de:'A horn made of ox horn, used in processional music.' },
+          { ko:'소', en:'So', u:'18?instrument=018', d:'세로로 부는 피리. 옛 궁중 음악에 썼습니다.', de:'A vertical pipe used in old court music.' },
+          { ko:'약', en:'Yak', u:'20?instrument=020', d:'옛 궁중 제례에 쓰던 작은 관악기입니다.', de:'A small wind instrument used in old court rites.' }
+        ]
+      },
+      {
+        id:'perc', n:{ ko:'타악기', en:'Percussion', vi:'Nhạc cụ gõ', id:'Alat pukul', th:'เครื่องตี', ne:'ठोकिने वाद्य' },
+        items:[
+          { ko:'장구', en:'Janggu', u:'29?instrument=029', d:'모래시계 모양 북. 왼손은 손바닥, 오른손은 채로 칩니다.', de:'An hourglass drum played with the left hand and a right stick.' },
+          { ko:'징', en:'Jing', u:'36?instrument=036', d:'큰 쇠 접시를 채로 치는 악기. 웅장한 소리가 납니다.', de:'A large metal gong struck with a padded mallet.' },
+          { ko:'꽹과리', en:'Kkwaenggwari', u:'', d:'작고 높은 쇠 접시. 농악에서 박자를 이끕니다. (자료 준비 중)', de:'A small, high hand gong that leads farmers’ music. (link coming)' },
+          { ko:'북', en:'Buk', u:'', d:'가죽을 씌운 큰 북. 농악과 판소리에 씁니다. (자료 준비 중)', de:'A large drum, used in farmers’ music and pansori. (link coming)' },
+          { ko:'자바라', en:'Jabara', u:'28?instrument=028', d:'작은 쇠 접시 두 개를 마주 쳐 소리 냅니다.', de:'Small metal cymbals clashed together.' },
+          { ko:'운라', en:'Unra', u:'25?instrument=025', d:'작은 쇠 접시 10개를 틀에 매단 악기.', de:'Ten small gongs hung in a frame.' },
+          { ko:'박', en:'Bak', u:'60?instrument=055', d:'여섯 쪽의 나무판을 모아 친 박자 악기. 음악의 시작과 끝을 알립니다.', de:'Six wooden slabs clapped to mark the start and end.' },
+          { ko:'축', en:'Chuk', u:'37?instrument=037', d:'나무 상자 안쪽을 막대로 긁는 악기. 음악의 시작에 씁니다.', de:'A wooden box scraped with a stick, played at the start.' },
+          { ko:'어', en:'Eo', u:'22?instrument=022', d:'호랑이 모양 나무 악기. 등을 긁어 음악의 끝을 알립니다.', de:'A tiger-shaped scraper played at the end.' },
+          { ko:'편종', en:'Pyeonjong', u:'42?instrument=042', d:'쇠 종을 크기순으로 매단 악기. 궁중 음악에서 선율을 연주합니다.', de:'Bronze bells hung in order, playing melody in court music.' },
+          { ko:'편경', en:'Pyeongyeong', u:'41?instrument=041', d:'돌판을 크기순으로 매단 악기. 편종과 함께 씁니다.', de:'Stone slabs hung in order, played with the bells.' },
+          { ko:'특종', en:'Teukjong', u:'40?instrument=040', d:'큰 쇠 종 하나를 매단 악기.', de:'A single large bronze bell.' },
+          { ko:'특경', en:'Teukgyeong', u:'39?instrument=039', d:'큰 돌판 하나를 매단 악기.', de:'A single large stone slab chime.' },
+          { ko:'방향', en:'Banghyang', u:'13?instrument=013', d:'쇠판을 매달아 친 악기. 궁중 음악에 썼습니다.', de:'Hanging metal plates struck in court music.' },
+          { ko:'지', en:'Ji', u:'34?instrument=034', d:'막대기로 바닥을 치는 악기. 박자를 잡습니다.', de:'A stick struck on a board to keep time.' },
+          { ko:'부', en:'Bu', u:'14?instrument=014', d:'작은 북을 손으로 치는 악기.', de:'A small drum struck by hand.' },
+          { ko:'교방고', en:'Gyobanggo', u:'62?instrument=051', d:'네 발 달린 틀에 얹은 북. 궁중 정재에 씁니다.', de:'A drum on a four-legged stand, used in court dance.' },
+          { ko:'좌고', en:'Jwago', u:'33?instrument=033', d:'궁중 음악에서 왼쪽에 놓는 북.', de:'A drum placed on the left in court music.' },
+          { ko:'진고', en:'Jingo', u:'35?instrument=035', d:'큰 북. 궁중 음악에서 씁니다.', de:'A large drum used in court music.' },
+          { ko:'용고', en:'Yonggo', u:'64?instrument=053', d:'용 그림을 단 북. 행렬 음악에 씁니다.', de:'A drum painted with a dragon, used in processions.' },
+          { ko:'절고', en:'Jeolgo', u:'31?instrument=031', d:'궁중 제례 음악에 쓰는 북.', de:'A drum used in court ritual music.' },
+          { ko:'건고', en:'Geongo', u:'61?instrument=050', d:'제례 음악에서 쓰는 큰 북.', de:'A large drum used in ritual music.' },
+          { ko:'응고', en:'Eunggo', u:'27?instrument=027', d:'작은 북. 궁중 음악에서 씁니다.', de:'A small drum used in court music.' },
+          { ko:'삭고', en:'Sakgo', u:'15?instrument=015', d:'작은 북. 궁중 음악에서 씁니다.', de:'A small drum used in court music.' },
+          { ko:'뇌고', en:'Noego', u:'9?instrument=009', d:'천둥을 상징하는 북. 제례 음악에 씁니다.', de:'A drum symbolising thunder, used in ritual music.' },
+          { ko:'노고', en:'Nogo', u:'7?instrument=007', d:'제례 음악에 쓰는 북.', de:'A drum used in ritual music.' },
+          { ko:'영고', en:'Yeonggo', u:'23?instrument=023', d:'제례 음악에 쓰는 북.', de:'A drum used in ritual music.' },
+          { ko:'뇌도', en:'Noedo', u:'10?instrument=010', d:'작은 북. 제례 음악에 씁니다.', de:'A small drum used in ritual music.' },
+          { ko:'영도', en:'Yeongdo', u:'24?instrument=024', d:'작은 북. 제례 음악에 씁니다.', de:'A small drum used in ritual music.' },
+          { ko:'노도', en:'Nodo', u:'8?instrument=008', d:'작은 북. 제례 음악에 씁니다.', de:'A small drum used in ritual music.' }
+        ]
+      }
+    ]
+  },
+
+  /* ── 8. 한국사 ── */
+  {
+    id: 'history', em: '📜',
+    name: { ko:'한국사', en:'Korean history', vi:'Lịch sử Hàn Quốc', id:'Sejarah Korea', th:'ประวัติศาสตร์เกาหลี', ne:'कोरियाली इतिहास' },
+    sub: {
+      ko:'시대 순서로 짧게 정리했습니다. 어려운 낱말은 쉬운 말로 풀었고, 시대를 누르면 펼쳐집니다.',
+      en:'A short walk through the eras. Tap an era to open it.',
+      vi:'Tóm tắt ngắn theo thời kỳ. Nhấn vào một thời kỳ để mở.',
+      id:'Ringkasan singkat menurut zaman. Ketuk zaman untuk membukanya.',
+      th:'สรุปสั้น ๆ ตามยุคสมัย แตะที่ยุคเพื่อเปิด',
+      ne:'समयक्रमअनुसार छोटो सार। कुनै कालखण्ड थिच्दा खुल्छ।'
+    },
+    eras: [
+      { ko:'선사 시대', rom:'Prehistoric Korea', q:'한국 선사시대',
+        lines:{
+          ko:['사람들이 뗀석기를 쓰고 동굴과 막집에서 살던 때입니다.','신석기 시대에는 농사를 짓고 빗살무늬 토기를 만들었습니다.','청동기 시대에는 고인돌을 세우고 계급이 생겼습니다.'],
+          en:['People used chipped stone tools and lived in caves and simple shelters.','In the Neolithic age they farmed and made comb-pattern pottery.','In the Bronze age they built dolmens and social ranks appeared.'],
+          vi:['Người ta dùng đồ đá ghè và sống trong hang, lều đơn sơ.','Thời đồ đá mới họ trồng trọt và làm gốm hoa văn lược.','Thời đồ đồng họ dựng mộ đá dolmen và xã hội có thứ bậc.'],
+          id:['Orang memakai alat batu dan tinggal di gua serta pondok sederhana.','Pada zaman batu baru mereka bertani dan membuat tembikar bercorak sisir.','Pada zaman perunggu mereka mendirikan dolmen dan muncul kelas sosial.'],
+          th:['ผู้คนใช้เครื่องมือหินและอาศัยในถ้ำหรือเพิงง่าย ๆ','ยุคหินใหม่มีการเพาะปลูกและทำเครื่องปั้นดินเผาลายหวี','ยุคสำริดมีการสร้างโดลเมนและเกิดชนชั้น'],
+          ne:['मानिसले ढुंगाका हतियार प्रयोग गर्थे र गुफा तथा साधारण ओतमा बस्थे।','नवपाषाण युगमा खेती गर्न र कंघी-नक्साका भाँडा बनाउन थाले।','कांस्य युगमा डोल्मेन बनाइयो र सामाजिक तह देखा पर्‍यो।']
+        },
+        events:{
+          ko:['구석기 유적: 연천 전곡리','신석기: 농경 시작','청동기: 고인돌·비파형 동검'],
+          en:['Palaeolithic site: Jeongok-ri, Yeoncheon','Neolithic: farming begins','Bronze age: dolmens and mandolin-shaped daggers'],
+          vi:['Di chỉ đồ đá cũ: Jeongok-ri','Đồ đá mới: bắt đầu nông nghiệp','Đồ đồng: dolmen, dao hình đàn'],
+          id:['Situs batu tua: Jeongok-ri','Batu baru: pertanian mulai','Perunggu: dolmen dan belati bentuk mandolin'],
+          th:['แหล่งหินเก่า: ชอนก็ก-รี','หินใหม่: เริ่มเกษตรกรรม','สำริด: โดลเมนและมีดรูปพิณ'],
+          ne:['पुरापाषाण स्थल: जेओङगोक-री','नवपाषाण: कृषिको सुरुवात','कांस्य: डोल्मेन र म्यान्डोलिन आकारका छुरा']
+        },
+        L:[{ n:'우리역사넷 (국사편찬위원회)', u:'https://contents.history.go.kr/', s:'history.go.kr' },
+           { n:'국립중앙박물관', u:'https://www.museum.go.kr/', s:'museum.go.kr' }] },
+
+      { ko:'고조선과 여러 나라', rom:'Gojoseon and early states', q:'고조선',
+        lines:{
+          ko:['고조선은 우리 역사에서 가장 먼저 기록에 나오는 나라입니다.','세워진 때와 영토가 어디까지였는지는 지금도 여러 견해가 있습니다.','이어서 부여·고구려 초기·삼한 같은 나라들이 한반도와 만주에 자리 잡았습니다.'],
+          en:['Gojoseon is the first state named in Korean records.','Scholars still debate when it began and how far it reached.','Later, states such as Buyeo and the Samhan took shape in Manchuria and on the peninsula.'],
+          vi:['Gọi Choson là nhà nước đầu tiên được ghi trong sử liệu Hàn Quốc.','Thời điểm lập quốc và lãnh thổ vẫn còn nhiều ý kiến.','Sau đó các nước như Phù Dư và Tam Hàn hình thành.'],
+          id:['Gojoseon adalah negara pertama yang tercatat dalam sejarah Korea.','Kapan berdiri dan seberapa luas wilayahnya masih diperdebatkan.','Lalu muncul negara seperti Buyeo dan Samhan.'],
+          th:['โคโชซอนเป็นรัฐแรกที่ปรากฏในบันทึกประวัติศาสตร์เกาหลี','ยังมีข้อถกเถียงเรื่องปีที่ตั้งและเขตแดน','ต่อมามีรัฐอย่างพูยอและซัมฮัน'],
+          ne:['गोजोसन कोरियाली अभिलेखमा उल्लेख भएको पहिलो राज्य हो।','कहिले स्थापना भयो र कति क्षेत्रमा फैलियो भन्नेमा अझै विभिन्न मत छन्।','पछि बुयो र सामहान जस्ता राज्य बने।']
+        },
+        events:{
+          ko:['청동기 문화와 고인돌','철기 문화의 확산','여러 나라의 성장'],
+          en:['Bronze culture and dolmens','Spread of iron culture','Growth of several states'],
+          vi:['Văn hóa đồng và dolmen','Lan tỏa văn hóa sắt','Các nước cùng phát triển'],
+          id:['Budaya perunggu dan dolmen','Penyebaran budaya besi','Beberapa negara tumbuh'],
+          th:['วัฒนธรรมสำริดและโดลเมน','การแพร่ของวัฒนธรรมเหล็ก','รัฐต่าง ๆ เจริญขึ้น'],
+          ne:['कांस्य संस्कृति र डोल्मेन','फलाम संस्कृतिको फैलाव','विभिन्न राज्यको विकास']
+        },
+        L:[{ n:'우리역사넷', u:'https://contents.history.go.kr/', s:'history.go.kr' },
+           { n:'국가유산포털 검색', u:'__HERI__고조선', s:'heritage.go.kr' }] },
+
+      { ko:'삼국 시대와 가야', rom:'Three Kingdoms and Gaya', q:'삼국시대',
+        lines:{
+          ko:['고구려·백제·신라가 한반도와 만주에서 세력을 키웠습니다.','가야는 낙동강 아래쪽에 여러 작은 나라로 모여 있었습니다.','불교가 들어오고 금속 활자·건축·예술이 크게 발달했습니다.'],
+          en:['Goguryeo, Baekje and Silla grew across the peninsula and Manchuria.','Gaya was a group of small states along the lower Nakdong River.','Buddhism arrived and architecture, metalwork and art flourished.'],
+          vi:['Cao Câu Ly, Bách Tế, Tân La lớn mạnh.','Gaya là tập hợp các nước nhỏ ven sông Nakdong.','Phật giáo du nhập, kiến trúc và nghệ thuật phát triển.'],
+          id:['Goguryeo, Baekje, dan Silla berkembang.','Gaya adalah kumpulan negara kecil di hilir Sungai Nakdong.','Buddhisme masuk, seni dan arsitektur maju.'],
+          th:['โคกูรยอ แพกเจ และชิลลาเติบโตขึ้น','คายาเป็นกลุ่มรัฐเล็ก ๆ ริมแม่น้ำนักดง','พุทธศาสนาเข้ามา ศิลปะและสถาปัตยกรรมรุ่งเรือง'],
+          ne:['गोगुर्यो, बेक्जे र सिला बलियो भए।','गाया नाकडोङ तल्लो भेगका साना राज्यको समूह थियो।','बुद्ध धर्म आयो, कला र वास्तुकला फस्टाए।']
+        },
+        events:{
+          ko:['고구려·백제·신라의 성장','가야 연맹','불교 전래와 문화 발전'],
+          en:['Growth of the three kingdoms','The Gaya confederacy','Buddhism and cultural flowering'],
+          vi:['Ba nước lớn mạnh','Liên minh Gaya','Phật giáo và văn hóa phát triển'],
+          id:['Tiga kerajaan tumbuh','Konfederasi Gaya','Buddhisme dan budaya berkembang'],
+          th:['สามราชอาณาจักรเติบโต','สมาพันธรัฐคายา','พุทธศาสนาและวัฒนธรรมรุ่งเรือง'],
+          ne:['तीन राज्यको विकास','गाया संघ','बुद्ध धर्म र संस्कृतिको विकास']
+        },
+        L:[{ n:'우리역사넷', u:'https://contents.history.go.kr/', s:'history.go.kr' },
+           { n:'국립중앙박물관', u:'https://www.museum.go.kr/', s:'museum.go.kr' }] },
+
+      { ko:'통일신라와 발해', rom:'Unified Silla and Balhae', q:'통일신라 발해',
+        lines:{
+          ko:['신라는 7세기 후반에 삼국을 하나로 모았습니다.','발해는 만주와 한반도 북쪽에 세워진 나라입니다.','이 시기에 불국사·석굴암 같은 건축과 학문이 발달했습니다.'],
+          en:['Silla unified the three kingdoms in the late 7th century.','Balhae was founded in Manchuria and the northern peninsula.','Architecture such as Bulguksa and Seokguram and scholarship flourished.'],
+          vi:['Tân La thống nhất ba nước cuối thế kỷ 7.','Bột Hải lập ở Mãn Châu và phía bắc bán đảo.','Kiến trúc Bulguksa, Seokguram và học thuật phát triển.'],
+          id:['Silla menyatukan tiga kerajaan pada akhir abad ke-7.','Balhae berdiri di Manchuria dan utara semenanjung.','Arsitektur Bulguksa dan Seokguram berkembang.'],
+          th:['ชิลลารวมสามอาณาจักรช่วงปลายศตวรรษที่ 7','บัลแฮตั้งในแมนจูเรียและตอนเหนือของคาบสมุทร','สถาปัตยกรรมและวิชาการรุ่งเรือง'],
+          ne:['सिलाले सातौं शताब्दीको उत्तरार्धमा तीन राज्य एकीकृत गर्‍यो।','बाल्हे मन्चुरिया र उत्तरी प्रायद्वीपमा स्थापित भयो।','बुल्गुक्सा र सेओक्गुराम जस्ता वास्तुकला र विद्या फस्टाए।']
+        },
+        events:{
+          ko:['삼국 통일','발해 건국','불국사·석굴암'],
+          en:['Unification of the three kingdoms','Founding of Balhae','Bulguksa and Seokguram'],
+          vi:['Thống nhất ba nước','Thành lập Bột Hải','Bulguksa và Seokguram'],
+          id:['Penyatuan tiga kerajaan','Berdirinya Balhae','Bulguksa dan Seokguram'],
+          th:['รวมสามอาณาจักร','ตั้งบัลแฮ','พุทธกุกซาและซอกกูรัม'],
+          ne:['तीन राज्यको एकीकरण','बाल्हेको स्थापना','बुल्गुक्सा र सेओक्गुराम']
+        },
+        L:[{ n:'우리역사넷', u:'https://contents.history.go.kr/', s:'history.go.kr' },
+           { n:'국가유산포털 불국사', u:'__HERI__불국사', s:'heritage.go.kr' }] },
+
+      { ko:'고려', rom:'Goryeo', q:'고려',
+        lines:{
+          ko:['918년에 세워져 1392년까지 이어진 나라입니다.','금속 활자 인쇄와 청자가 발달했고 《팔만대장경》을 만들었습니다.','몽골의 침입을 겪은 뒤 개경으로 돌아와 나라를 이어 갔습니다.'],
+          en:['Founded in 918 and lasting until 1392.','Metal-type printing and celadon flourished, and the Tripitaka Koreana was carved.','After Mongol invasions the court returned to Gaegyeong.'],
+          vi:['Lập năm 918, tồn tại đến 1392.','In kim loại và gốm men ngọc phát triển, khắc Đại tạng kinh.','Sau xâm lược Mông Cổ, triều đình trở về Gaegyeong.'],
+          id:['Berdiri 918 hingga 1392.','Cetak logam dan seladon maju, Tripitaka Koreana dibuat.','Setelah invasi Mongol, istana kembali ke Gaegyeong.'],
+          th:['ตั้งปี 918 ถึง 1392','การพิมพ์ตัวโลหะและเครื่องเคลือบเซลาดอนรุ่งเรือง มีการแกะพระไตรปิฎก','หลังการรุกรานของมองโกล ราชสำนักกลับมาแคกยอง'],
+          ne:['सन् ९१८ मा स्थापित, १३९२ सम्म रह्यो।','धातु अक्षर छापा र सेलाडन फस्टाए, त्रिपिटक कोरियाना बनाइयो।','मंगोल आक्रमणपछि दरबार गेग्योङ फर्कियो।']
+        },
+        events:{
+          ko:['918년 고려 건국','《팔만대장경》','고려청자'],
+          en:['Goryeo founded in 918','Tripitaka Koreana','Goryeo celadon'],
+          vi:['Cao Ly lập năm 918','Đại tạng kinh','Gốm Cao Ly'],
+          id:['Goryeo berdiri 918','Tripitaka Koreana','Seladon Goryeo'],
+          th:['ก่อตั้งโครยอปี 918','พระไตรปิฎก','เครื่องเคลือบโครยอ'],
+          ne:['सन् ९१८ मा गोर्यो स्थापना','त्रिपिटक कोरियाना','गोर्यो सेलाडन']
+        },
+        L:[{ n:'우리역사넷', u:'https://contents.history.go.kr/', s:'history.go.kr' },
+           { n:'국립중앙박물관', u:'https://www.museum.go.kr/', s:'museum.go.kr' }] },
+
+      { ko:'조선', rom:'Joseon', q:'조선',
+        lines:{
+          ko:['1392년에 세워져 1910년까지 이어졌습니다.','1443년에 훈민정음(한글)이 만들어졌습니다.','유교를 바탕으로 정치와 교육 제도를 정비했습니다.'],
+          en:['Founded in 1392 and lasting until 1910.','Hunminjeongeum, the Korean alphabet, was created in 1443.','Politics and education were organised around Confucianism.'],
+          vi:['Lập năm 1392, tồn tại đến 1910.','Hunminjeongeum (chữ Hàn) được tạo năm 1443.','Chính trị và giáo dục dựa trên Nho giáo.'],
+          id:['Berdiri 1392 hingga 1910.','Hunminjeongeum (huruf Korea) dibuat pada 1443.','Politik dan pendidikan berlandaskan Konfusianisme.'],
+          th:['ตั้งปี 1392 ถึง 1910','ฮุนมินจองอึม (อักษรเกาหลี) สร้างปี 1443','การเมืองและการศึกษาอิงลัทธิขงจื๊อ'],
+          ne:['सन् १३९२ मा स्थापित, १९१० सम्म रह्यो।','हुन्मिनजोङउम (कोरियन वर्णमाला) सन् १४४३ मा बनाइयो।','राजनीति र शिक्षा कन्फ्युसियनवादमा आधारित भए।']
+        },
+        events:{
+          ko:['1392년 조선 건국','1443년 훈민정음 창제','임진왜란(1592)','수원화성·조선왕릉'],
+          en:['Joseon founded in 1392','Hangul created in 1443','Imjin War (1592)','Hwaseong Fortress and royal tombs'],
+          vi:['Triều Joseon lập 1392','Hangul tạo năm 1443','Chiến tranh Imjin (1592)','Pháo đài Hwaseong, lăng vua'],
+          id:['Joseon berdiri 1392','Hangul dibuat 1443','Perang Imjin (1592)','Benteng Hwaseong dan makam raja'],
+          th:['ก่อตั้งโชซอนปี 1392','สร้างอักษรฮันกึลปี 1443','สงครามอิมจิน (1592)','ป้อมฮวาซองและสุสานหลวง'],
+          ne:['सन् १३९२ मा जोसन स्थापना','सन् १४४३ मा हानगुल सिर्जना','इम्जिन युद्ध (१५९२)','ह्वासोङ किल्ला र राजकीय चिहान']
+        },
+        L:[{ n:'우리역사넷', u:'https://contents.history.go.kr/', s:'history.go.kr' },
+           { n:'국가유산포털 조선왕릉', u:'__HERI__조선왕릉', s:'heritage.go.kr' }] },
+
+      { ko:'근대', rom:'Modern era', q:'한국 근대',
+        lines:{
+          ko:['1876년 개항 이후 외국과의 교류가 늘었습니다.','1910년부터 1945년까지 일제의 지배를 받았습니다.','독립을 위해 만세 운동과 의열 투쟁이 이어졌습니다.'],
+          en:['After the ports opened in 1876, contact with other countries grew.','Korea was under Japanese rule from 1910 to 1945.','Movements for independence continued throughout.'],
+          vi:['Sau khi mở cửa năm 1876, giao lưu với nước ngoài tăng.','Từ 1910 đến 1945 chịu ách thống trị Nhật.','Các phong trào độc lập tiếp diễn.'],
+          id:['Setelah pelabuhan dibuka 1876, hubungan luar meningkat.','1910–1945 di bawah kekuasaan Jepang.','Gerakan kemerdekaan berlanjut.'],
+          th:['หลังเปิดประเทศปี 1876 การติดต่อต่างชาติเพิ่มขึ้น','อยู่ใต้การปกครองญี่ปุ่น 1910–1945','ขบวนการเรียกร้องเอกราชดำเนินต่อ'],
+          ne:['सन् १८७६ मा बन्दरगाह खुलपछि विदेशी सम्पर्क बढ्यो।','सन् १९१०–१९४५ जापानी शासनमा रह्यो।','स्वतन्त्रताका लागि आन्दोलन चलिरहे।']
+        },
+        events:{
+          ko:['1876년 개항','1919년 3·1 운동','1945년 광복'],
+          en:['Ports opened in 1876','March 1st Movement in 1919','Liberation in 1945'],
+          vi:['Mở cửa 1876','Phong trào 1/3/1919','Giải phóng 1945'],
+          id:['Pelabuhan dibuka 1876','Gerakan 1 Maret 1919','Kemerdekaan 1945'],
+          th:['เปิดประเทศ 1876','ขบวนการ 1 มีนาคม 1919','ปลดแอก 1945'],
+          ne:['सन् १८७६ मा बन्दरगाह खुल्यो','१९१९ को १ मार्च आन्दोलन','१९४५ मा स्वतन्त्रता']
+        },
+        L:[{ n:'우리역사넷', u:'https://contents.history.go.kr/', s:'history.go.kr' }] },
+
+      { ko:'현대', rom:'Contemporary Korea', q:'대한민국 현대',
+        lines:{
+          ko:['1945년에 광복을 맞았고 1948년에 대한민국 정부가 섰습니다.','한국 전쟁을 겪은 뒤 산업화와 민주화를 거쳐 오늘에 이르렀습니다.','지금은 한글과 케이팝·드라마·영화가 세계에 알려져 있습니다.'],
+          en:['Korea was liberated in 1945 and the Republic of Korea was founded in 1948.','After the Korean War, industrialisation and democratisation followed.','Today Hangul, K-pop, dramas and films are known worldwide.'],
+          vi:['Giải phóng 1945, chính phủ Đại Hàn Dân Quốc thành lập 1948.','Sau chiến tranh Triều Tiên là công nghiệp hóa và dân chủ hóa.','Ngày nay Hangul, K-pop, phim ảnh nổi tiếng toàn cầu.'],
+          id:['Merdeka 1945, pemerintah Korea Selatan berdiri 1948.','Setelah Perang Korea, industrialisasi dan demokratisasi.','Kini Hangul, K-pop, drama, dan film dikenal dunia.'],
+          th:['ปลดแอก 1945 รัฐบาลเกาหลีใต้ตั้ง 1948','หลังสงครามเกาหลีมีการพัฒนาอุตสาหกรรมและประชาธิปไตย','ปัจจุบันฮันกึล เคป็อป ซีรีส์ และภาพยนตร์เป็นที่รู้จักทั่วโลก'],
+          ne:['सन् १९४५ मा स्वतन्त्रता, १९४८ मा कोरिया गणतन्त्र स्थापना।','कोरियाली युद्धपछि औद्योगीकरण र लोकतन्त्रीकरण भयो।','आज हानगुल, के-पप, ड्रामा र चलचित्र विश्वभर परिचित छन्।']
+        },
+        events:{
+          ko:['1945년 광복','1948년 정부 수립','1950~1953년 한국 전쟁','한강의 기적과 민주화'],
+          en:['Liberation in 1945','Government founded in 1948','Korean War 1950–1953','Rapid growth and democratisation'],
+          vi:['Giải phóng 1945','Lập chính phủ 1948','Chiến tranh 1950–1953','Tăng trưởng nhanh và dân chủ hóa'],
+          id:['Merdeka 1945','Pemerintah berdiri 1948','Perang Korea 1950–1953','Pertumbuhan pesat dan demokratisasi'],
+          th:['ปลดแอก 1945','ตั้งรัฐบาล 1948','สงครามเกาหลี 1950–1953','เติบโตเร็วและประชาธิปไตย'],
+          ne:['सन् १९४५ स्वतन्त्रता','सन् १९४८ सरकार स्थापना','कोरियाली युद्ध १९५०–१९५३','द्रुत विकास र लोकतन्त्रीकरण']
+        },
+        L:[{ n:'우리역사넷', u:'https://contents.history.go.kr/', s:'history.go.kr' },
+           { n:'국립중앙박물관', u:'https://www.museum.go.kr/', s:'museum.go.kr' }] }
+    ],
+    note:{
+      ko:'고조선의 건국 연대와 영토처럼 학자들 사이에 견해가 다른 부분은 단정하지 않고 적었습니다. 옛 기록에 전하는 단군 이야기는 신화로 전해지는 기록입니다.',
+      en:'Where scholars disagree — such as the founding date and extent of Gojoseon — we do not state one answer. The Dangun story comes down as myth recorded in old texts.',
+      vi:'Những điểm còn tranh luận — như năm lập quốc và lãnh thổ Gọi Choson — chúng tôi không khẳng định. Chuyện Dangun là truyền thuyết ghi trong sử cũ.',
+      id:['Titik yang masih diperdebatkan — seperti tahun berdiri dan wilayah Gojoseon — tidak kami pastikan. Kisah Dangun adalah mitos dalam catatan lama.'][0],
+      th:'จุดที่ยังถกเถียง เช่น ปีตั้งและเขตแดนโคโชซอน เราไม่ยืนยัน เรื่องดันกุนเป็นตำนานในบันทึกเก่า',
+      ne:'विद्वानहरूमा मतभेद भएका विषय — जस्तै गोजोसनको स्थापना मिति र क्षेत्र — हामी निश्चित भन्दैनौँ। दानगुनको कथा पुरानो अभिलेखमा आएको पुराण हो।'
+    }
+  }
+];
+
+/* ══════════════════════════════════════════════════════════════
+   한국 문화·관광 화면 — 그리기와 동작
+   ══════════════════════════════════════════════════════════════ */
+
+/* 화면 목록에 추가 */
+SCREENS.push('culture');
+TAB_OF.culture = 'culture';
+
+const CUL_I18N = {
+  ko: {
+    tabCulture:'문화', cultureTitle:'한국 문화·관광', 
+    cultureSub:'배우·관광·명소·문화재·드라마·케이팝·전통문화·한국사를 한 화면에서 골라 봅니다.',
+    cultureNotice:'모든 소개 글은 우리가 새로 썼습니다. 사진·영상·음원은 올리지 않고 공식 페이지로 연결합니다.',
+    cHomeCard:'한국 문화·관광 둘러보기', cHomeSub:'배우 · 관광 · 명소 · 문화재 · 드라마 · 케이팝 · 전통문화 · 한국사',
+    cMapTitle:'대한민국 지도', cMapFallback:'지도가 안 보이면 여기서 열기', cMapOpen:'지도에서 보기',
+    cRegions:'지역 관광 공식 누리집', cChannels:'방송사·플랫폼 공식 채널',
+    cScenes:'드라마처럼 말해 보기', cSceneNote:'작품 대사가 아니라, 드라마 장면 느낌만 살려 우리가 새로 쓴 짧은 회화입니다.',
+    cEvents:'주요 사건', cKogl:'공공누리 제4유형', cPrep:'자료 준비 중',
+    cSource:'출처', cOpen:'펼치기'
+  },
+  en: {
+    tabCulture:'Culture', cultureTitle:'Korean culture & travel',
+    cultureSub:'Actors, travel, places, heritage, dramas, K-pop, traditions and history — all on one screen.',
+    cultureNotice:'Every note here is written by us. No photos, video or audio: each item links to an official page.',
+    cHomeCard:'Explore Korean culture', cHomeSub:'Actors · Travel · Places · Heritage · Dramas · K-pop · Tradition · History',
+    cMapTitle:'Map of Korea', cMapFallback:'If the map does not show, open it here', cMapOpen:'Open in maps',
+    cRegions:'Official regional tourism sites', cChannels:'Official broadcaster and platform channels',
+    cScenes:'Talk like a drama scene', cSceneNote:'These are not lines from any show — short dialogues we wrote to practise the feeling of a scene.',
+    cEvents:'Key events', cKogl:'KOGL Type 4', cPrep:'Link coming',
+    cSource:'Source', cOpen:'Open'
+  },
+  vi: {
+    tabCulture:'Văn hóa', cultureTitle:'Văn hóa & du lịch Hàn Quốc',
+    cultureSub:'Diễn viên, du lịch, điểm đến, di sản, phim, K-pop, truyền thống và lịch sử trong một màn hình.',
+    cultureNotice:'Mọi lời giới thiệu do chúng tôi viết. Không có ảnh, video hay âm thanh: mỗi mục dẫn tới trang chính thức.',
+    cHomeCard:'Khám phá văn hóa Hàn Quốc', cHomeSub:'Diễn viên · Du lịch · Điểm đến · Di sản · Phim · K-pop · Truyền thống · Lịch sử',
+    cMapTitle:'Bản đồ Hàn Quốc', cMapFallback:'Nếu không thấy bản đồ, mở tại đây', cMapOpen:'Xem trên bản đồ',
+    cRegions:'Trang du lịch địa phương chính thức', cChannels:'Kênh chính thức của đài và nền tảng',
+    cScenes:'Nói như trong phim', cSceneNote:'Đây không phải lời thoại của phim nào — là đoạn hội thoại ngắn chúng tôi tự viết.',
+    cEvents:'Sự kiện chính', cKogl:'KOGL loại 4', cPrep:'Đang chuẩn bị',
+    cSource:'Nguồn', cOpen:'Mở'
+  },
+  id: {
+    tabCulture:'Budaya', cultureTitle:'Budaya & wisata Korea',
+    cultureSub:'Aktor, wisata, tempat, warisan, drama, K-pop, tradisi, dan sejarah dalam satu layar.',
+    cultureNotice:'Semua keterangan ditulis kami sendiri. Tanpa foto, video, atau audio: setiap item menuju halaman resmi.',
+    cHomeCard:'Jelajahi budaya Korea', cHomeSub:'Aktor · Wisata · Tempat · Warisan · Drama · K-pop · Tradisi · Sejarah',
+    cMapTitle:'Peta Korea', cMapFallback:'Jika peta tidak muncul, buka di sini', cMapOpen:'Lihat di peta',
+    cRegions:'Situs wisata daerah resmi', cChannels:'Kanal resmi stasiun TV dan platform',
+    cScenes:'Bicara seperti adegan drama', cSceneNote:'Ini bukan dialog dari drama mana pun — percakapan singkat yang kami tulis sendiri.',
+    cEvents:'Peristiwa penting', cKogl:'KOGL Tipe 4', cPrep:'Tautan menyusul',
+    cSource:'Sumber', cOpen:'Buka'
+  },
+  th: {
+    tabCulture:'วัฒนธรรม', cultureTitle:'วัฒนธรรมและการท่องเที่ยวเกาหลี',
+    cultureSub:'นักแสดง ท่องเที่ยว สถานที่ มรดก ซีรีส์ เคป็อป ประเพณี และประวัติศาสตร์ ในหน้าจอเดียว',
+    cultureNotice:'คำอธิบายทั้งหมดเราเขียนเอง ไม่มีรูป วิดีโอ หรือเสียง แต่ละรายการลิงก์ไปหน้าทางการ',
+    cHomeCard:'ชมวัฒนธรรมเกาหลี', cHomeSub:'นักแสดง · ท่องเที่ยว · สถานที่ · มรดก · ซีรีส์ · เคป็อป · ประเพณี · ประวัติศาสตร์',
+    cMapTitle:'แผนที่เกาหลี', cMapFallback:'ถ้าแผนที่ไม่แสดง เปิดที่นี่', cMapOpen:'ดูบนแผนที่',
+    cRegions:'เว็บท่องเที่ยวท้องถิ่นทางการ', cChannels:'ช่องทางการของสถานีและแพลตฟอร์ม',
+    cScenes:'พูดแบบฉากในซีรีส์', cSceneNote:'ไม่ใช่บทพูดจากเรื่องใด เป็นบทสนทนาสั้น ๆ ที่เราเขียนเอง',
+    cEvents:'เหตุการณ์สำคัญ', cKogl:'KOGL ประเภท 4', cPrep:'กำลังเตรียมข้อมูล',
+    cSource:'แหล่งที่มา', cOpen:'เปิด'
+  },
+  ne: {
+    tabCulture:'संस्कृति', cultureTitle:'कोरियाली संस्कृति र पर्यटन',
+    cultureSub:'कलाकार, पर्यटन, दर्शनीय स्थल, सम्पदा, ड्रामा, के-पप, परम्परा र इतिहास एकै स्क्रिनमा।',
+    cultureNotice:'सबै परिचय हामीले लेखेका हौँ। फोटो, भिडियो वा अडियो छैनन्; हरेक लिंक आधिकारिक पृष्ठमा जान्छ।',
+    cHomeCard:'कोरियाली संस्कृति हेर्नुहोस्', cHomeSub:'कलाकार · पर्यटन · दर्शनीय स्थल · सम्पदा · ड्रामा · के-पप · परम्परा · इतिहास',
+    cMapTitle:'कोरियाको नक्सा', cMapFallback:'नक्सा नदेखिए यहाँ खोल्नुहोस्', cMapOpen:'नक्सामा हेर्नुहोस्',
+    cRegions:'क्षेत्रीय पर्यटनका आधिकारिक साइट', cChannels:'प्रसारण र प्लेटफर्मका आधिकारिक च्यानल',
+    cScenes:'ड्रामा जस्तै बोल्नुहोस्', cSceneNote:'यी कुनै ड्रामाका संवाद होइनन् — हामीले लेखेका छोटा संवाद हुन्।',
+    cEvents:'मुख्य घटना', cKogl:'KOGL प्रकार ४', cPrep:'लिंक तयार हुँदै',
+    cSource:'स्रोत', cOpen:'खोल्नुहोस्'
+  }
+};
+Object.keys(CUL_I18N).forEach(function (code) {
+  if (I18N[code]) Object.assign(I18N[code], CUL_I18N[code]);
+});
+
+let cOpen = '';
+let cFam = 'string';
+let cEra = '';
+
+const culT = (o) => (o && (o[state.lang] || o.en)) || '';
+const heriUrl = (q) => 'https://www.heritage.go.kr/heri/unified/renewUnifiedList.do?shapes=0&pageIndex=1&region=1&query=' + encodeURIComponent(q) + '&pageNo=1_1_1_1';
+const mapUrl = (q) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+const vkUrl = () => VK[state.lang] || VK.en;
+
+function culLinks(it, withMap) {
+  let out = '';
+  (it.L || []).forEach(function (l) {
+    let u = l.u;
+    if (u === '__VK__') u = vkUrl();
+    else if (u.indexOf('__HERI__') === 0) u = heriUrl(u.slice(8));
+    out += '<a class="clink" href="' + u + '" target="_blank" rel="noopener noreferrer">' +
+      '<span class="cn">' + escHtml(l.n) + '</span>' +
+      (l.s ? '<span class="cs">' + escHtml(l.s) + ' ↗</span>' : '') + '</a>';
+  });
+  if (withMap && it.q) {
+    out += '<a class="clink map" href="' + mapUrl(it.q) + '" target="_blank" rel="noopener noreferrer">' +
+      '<span class="cn">📍 ' + escHtml(T('cMapOpen')) + '</span><span class="cs">Google Maps ↗</span></a>';
+  }
+  return out ? '<div class="clinks">' + out + '</div>' : '';
+}
+
+function culItem(it, withMap) {
+  return '<article class="citem">' +
+    '<div class="cihead"><b>' + escHtml(it.ko) + '</b>' +
+    (it.rom ? '<span class="crom">' + escHtml(it.rom) + '</span>' : '') + '</div>' +
+    (it.d ? '<p class="cdesc">' + escHtml(culT(it.d)) + '</p>' : '') +
+    culLinks(it, withMap) + '</article>';
+}
+
+function culMapBlock() {
+  return '<div class="cmap">' +
+    '<iframe title="' + escHtml(T('cMapTitle')) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" ' +
+    'src="https://www.openstreetmap.org/export/embed.html?bbox=124.3%2C32.9%2C132.0%2C38.7&amp;layer=mapnik"></iframe>' +
+    '<a class="cmapalt" href="https://www.openstreetmap.org/#map=7/36.4/127.8" target="_blank" rel="noopener noreferrer">' +
+    escHtml(T('cMapFallback')) + ' ↗</a></div>';
+}
+
+function culRegions(list) {
+  return '<h4 class="csub2">' + escHtml(T('cRegions')) + '</h4><div class="cregion">' +
+    list.map(function (r) {
+      return '<a href="' + r.u + '" target="_blank" rel="noopener noreferrer">' + escHtml(culT(r.n)) + '</a>';
+    }).join('') + '</div>';
+}
+
+function culChannels(list) {
+  return '<h4 class="csub2">' + escHtml(T('cChannels')) + '</h4><div class="clinks wide">' +
+    list.map(function (c) {
+      return '<a class="clink" href="' + c.u + '" target="_blank" rel="noopener noreferrer">' +
+        '<span class="cn">' + escHtml(c.n) + '</span><span class="cs">YouTube ↗</span></a>';
+    }).join('') + '</div>';
+}
+
+function culScenes(list) {
+  return '<h4 class="csub2">' + escHtml(T('cScenes')) + '</h4>' +
+    '<p class="hint">' + escHtml(T('cSceneNote')) + '</p>' +
+    list.map(function (s, si) {
+      return '<div class="scene"><b>' + escHtml(culT(s.t)) + '</b>' +
+        s.lines.map(function (ln, i) {
+          return '<div class="sline"><span class="who">' + escHtml(s.who[i % s.who.length]) + '</span>' +
+            '<div><b>' + escHtml(ln.k) + '</b><span class="tr">' + escHtml(culT(ln.tr)) + '</span></div></div>';
+        }).join('') + '</div>';
+    }).join('');
+}
+
+function culFams(cat) {
+  const fam = cat.fams.filter(function (f) { return f.id === cFam; })[0] || cat.fams[0];
+  const tabs = cat.fams.map(function (f) {
+    return '<button type="button" class="famtab' + (f.id === fam.id ? ' on' : '') + '" data-cfam="' + f.id + '">' +
+      escHtml(culT(f.n)) + ' <b>' + f.items.length + '</b></button>';
+  }).join('');
+  const list = fam.items.map(function (it) {
+    const u = it.u ? 'https://www.gugak.go.kr/ency/theme/3d/view/' + it.u : '';
+    return '<div class="inst"><div class="iname"><b>' + escHtml(it.ko) + '</b><span>' + escHtml(it.en) + '</span></div>' +
+      '<p class="idesc">' + escHtml(state.lang === 'ko' ? it.d : it.de) + '</p>' +
+      (u ? '<a class="ilink" href="' + u + '" target="_blank" rel="noopener noreferrer">국립국악원 국악사전 ↗ <span class="kogl">' +
+        escHtml(T('cKogl')) + '</span></a>'
+        : '<span class="iprep">' + escHtml(T('cPrep')) + '</span>') + '</div>';
+  }).join('');
+  return '<h4 class="csub2">' + escHtml(culT(cat.famTitle)) + '</h4>' +
+    '<p class="hint">' + escHtml(culT(cat.famNote)) + '</p>' +
+    '<div class="famtabs">' + tabs + '</div><div class="instlist">' + list + '</div>';
+}
+
+function culEras(cat) {
+  return cat.eras.map(function (e) {
+    const open = cEra === e.ko;
+    const lines = (e.lines[state.lang] || e.lines.en).map(function (l) { return '<p class="eline">' + escHtml(l) + '</p>'; }).join('');
+    const evs = (e.events[state.lang] || e.events.en).map(function (v) { return '<span class="etag">' + escHtml(v) + '</span>'; }).join('');
+    return '<div class="era' + (open ? ' open' : '') + '">' +
+      '<button type="button" class="erahead" data-era="' + escHtml(e.ko) + '" aria-expanded="' + open + '">' +
+      '<b>' + escHtml(e.ko) + '</b><span>' + escHtml(e.rom) + '</span><i>▾</i></button>' +
+      (open ? '<div class="erabody">' + lines + '<div class="etags">' + evs + '</div>' + culLinks(e) + '</div>' : '') +
+      '</div>';
+  }).join('') + '<p class="hint" style="margin-top:12px">' + escHtml(culT(cat.note)) + '</p>';
+}
+
+function renderCulture() {
+  const box = $('#cultureBody');
+  if (!box) return;
+  box.innerHTML = CULTURE.map(function (cat) {
+    const open = cOpen === cat.id;
+    let count = 0;
+    if (cat.items) count += cat.items.length;
+    if (cat.fams) cat.fams.forEach(function (f) { count += f.items.length; });
+    if (cat.eras) count += cat.eras.length;
+    let body = '';
+    if (open) {
+      if (cat.map) body += culMapBlock();
+      if (cat.items) body += cat.items.map(function (it) { return culItem(it, !!cat.mapLinks); }).join('');
+      if (cat.regions) body += culRegions(cat.regions);
+      if (cat.channels) body += culChannels(cat.channels);
+      if (cat.scenes) body += culScenes(cat.scenes);
+      if (cat.fams) body += culFams(cat);
+      if (cat.eras) body += culEras(cat);
+    }
+    return '<div class="ccat' + (open ? ' open' : '') + '">' +
+      '<button type="button" class="cchead" data-ccat="' + cat.id + '" aria-expanded="' + open + '">' +
+      '<span class="cem" aria-hidden="true">' + cat.em + '</span>' +
+      '<span class="ct"><b>' + escHtml(culT(cat.name)) + '</b><small>' + escHtml(culT(cat.sub)) + '</small></span>' +
+      '<span class="ccount">' + count + '</span><span class="chev" aria-hidden="true">▾</span></button>' +
+      (open ? '<div class="cbody">' + body + '</div>' : '') +
+      '</div>';
+  }).join('');
+}
+
+document.addEventListener('click', function (e) {
+  const head = e.target.closest('[data-ccat]');
+  if (head) {
+    const id = head.getAttribute('data-ccat');
+    cOpen = (cOpen === id) ? '' : id;
+    renderCulture();
+    const el = document.querySelector('#cultureBody [data-ccat="' + id + '"]');
+    if (el && cOpen) el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    return;
+  }
+  const fam = e.target.closest('[data-cfam]');
+  if (fam) { cFam = fam.getAttribute('data-cfam'); renderCulture(); return; }
+  const era = e.target.closest('[data-era]');
+  if (era) {
+    const k = era.getAttribute('data-era');
+    cEra = (cEra === k) ? '' : k;
+    renderCulture();
+    return;
+  }
+});
+
+/* 언어가 바뀌면 이 화면도 다시 그린다 */
+const _applyI18nBase = applyI18n;
+applyI18n = function () { _applyI18nBase(); renderCulture(); };
+
+renderCulture();
 
   // 최초 방문 표시
   state.visits = (state.visits || 0) + 1;
