@@ -421,6 +421,11 @@
   .sline{display:flex;gap:8px;margin-top:8px;align-items:flex-start}
   .sline .who{font-size:11px;font-weight:800;color:#B75A16;background:var(--accent-l);border-radius:8px;padding:2px 7px;flex:0 0 auto;margin-top:2px}
   .sline b{font-size:15px;display:block;line-height:1.45;word-break:keep-all}
+  .offlist{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+  .offitem{display:block;padding:12px 14px;border-radius:14px;background:#fff;border:2px solid var(--line);min-height:56px}
+  .offitem b{font-size:15px;display:block;font-weight:800}
+  .offitem .offd{font-size:13px;color:var(--ink-2);display:block;margin-top:2px;line-height:1.5;word-break:keep-all}
+  .offitem .cs{font-size:11px;color:var(--ink-3);display:block;margin-top:3px}
   .sline .tr{font-size:12.5px;color:var(--ink-3);display:block;margin-top:1px;line-height:1.45}
 </style>
 </head>
@@ -3831,6 +3836,60 @@ const CULTURE = [
 ];
 
 /* ══════════════════════════════════════════════════════════════
+   공식 기관 링크 모음 — 문화·관광 화면 맨 아래
+   ══════════════════════════════════════════════════════════════ */
+const OFFICIAL = [
+  { n:'한국관광공사 (KTO)', u:'https://knto.or.kr/index', s:'knto.or.kr',
+    d:{ ko:'한국 관광을 알리는 공공기관입니다.', en:'The public agency that promotes travel to Korea.',
+        vi:'Cơ quan công lập quảng bá du lịch Hàn Quốc.', id:'Badan publik yang mempromosikan wisata Korea.',
+        th:'หน่วยงานรัฐที่ส่งเสริมการท่องเที่ยวเกาหลี', ne:'कोरिया पर्यटन प्रवर्द्धन गर्ने सार्वजनिक निकाय।' } },
+  { n:'VISITKOREA', u:'__VK__', s:'visitkorea.or.kr',
+    d:{ ko:'관광지·음식·숙박을 여러 언어로 안내하는 공식 여행 사이트입니다.', en:'Official travel site for places, food and stays, in many languages.',
+        vi:'Trang du lịch chính thức về điểm đến, ẩm thực, chỗ ở, nhiều ngôn ngữ.', id:'Situs wisata resmi untuk tempat, kuliner, dan penginapan dalam banyak bahasa.',
+        th:'เว็บท่องเที่ยวทางการเรื่องสถานที่ อาหาร ที่พัก หลายภาษา', ne:'स्थल, खाना र बासको आधिकारिक यात्रा साइट, धेरै भाषामा।' } },
+  { n:'세종학당재단', u:'https://www.ksif.or.kr/', s:'ksif.or.kr',
+    d:{ ko:'외국인에게 한국어와 한국 문화를 가르치는 기관입니다. 세계 여러 곳에 세종학당이 있습니다.', en:'Teaches Korean language and culture abroad through King Sejong Institutes.',
+        vi:'Dạy tiếng Hàn và văn hóa Hàn ở nước ngoài qua các Học viện Sejong.', id:'Mengajar bahasa dan budaya Korea lewat King Sejong Institute di berbagai negara.',
+        th:'สอนภาษาและวัฒนธรรมเกาหลีผ่านสถาบันคิงเซจงทั่วโลก', ne:'विदेशमा सেজोङ संस्थानमार्फत कोरियन भाषा र संस्कृति सिकाउँछ।' } },
+  { n:'국립국어원', u:'https://www.korean.go.kr/', s:'korean.go.kr',
+    d:{ ko:'한국어 표준과 사전을 만드는 국가 기관입니다.', en:'The national institute that sets Korean language standards and dictionaries.',
+        vi:'Cơ quan quốc gia xây dựng chuẩn tiếng Hàn và từ điển.', id:'Lembaga nasional yang menetapkan standar bahasa Korea dan kamus.',
+        th:'สถาบันแห่งชาติที่กำหนดมาตรฐานภาษาเกาหลีและพจนานุกรม', ne:'कोरियन भाषाको मानक र शब्दकोश बनाउने राष्ट्रिय संस्थान।' } },
+  { n:'국립국악원', u:'https://www.gugak.go.kr/', s:'gugak.go.kr',
+    d:{ ko:'국악을 공연·연구·교육하는 국가 기관입니다. 악기 자료를 공개합니다.', en:'The national centre for Korean music performance, research and education.',
+        vi:'Trung tâm quốc gia biểu diễn, nghiên cứu và giảng dạy nhạc cổ truyền Hàn Quốc.', id:'Pusat nasional pertunjukan, riset, dan pendidikan musik tradisional Korea.',
+        th:'ศูนย์แห่งชาติดนตรีเกาหลีด้านการแสดง วิจัย และสอน', ne:'कोरियन परम्परागत संगीतको प्रदर्शन, अनुसन्धान र शिक्षाको राष्ट्रिय केन्द्र।' } },
+  { n:'국가유산포털', u:'https://www.heritage.go.kr/main/', s:'heritage.go.kr',
+    d:{ ko:'국가유산을 검색하고 설명을 읽는 공식 포털입니다.', en:'The official portal to search national heritage and read about it.',
+        vi:'Cổng chính thức tra cứu di sản quốc gia.', id:'Portal resmi untuk mencari warisan nasional.',
+        th:'พอร์ทัลทางการสำหรับค้นหามรดกแห่งชาติ', ne:'राष्ट्रिय सम्पदा खोज्ने आधिकारिक पोर्टल।' } },
+  { n:'국립중앙박물관', u:'https://www.museum.go.kr/', s:'museum.go.kr',
+    d:{ ko:'한국의 역사와 문화 유물을 전시하는 국립 박물관입니다.', en:'The national museum of Korean history and culture.',
+        vi:'Bảo tàng quốc gia về lịch sử và văn hóa Hàn Quốc.', id:'Museum nasional sejarah dan budaya Korea.',
+        th:'พิพิธภัณฑ์แห่งชาติด้านประวัติศาสตร์และวัฒนธรรมเกาหลี', ne:'कोरियाको इतिहास र संस्कृतिको राष्ट्रिय संग्रहालय।' } },
+  { n:'국립민속박물관', u:'https://www.nfm.go.kr/', s:'nfm.go.kr',
+    d:{ ko:'한국인의 생활 문화와 명절 풍습을 보여 주는 박물관입니다.', en:'A museum of everyday Korean life and seasonal customs.',
+        vi:'Bảo tàng về đời sống và phong tục lễ tết của người Hàn.', id:'Museum tentang kehidupan sehari-hari dan adat musiman Korea.',
+        th:'พิพิธภัณฑ์วิถีชีวิตและประเพณีตามเทศกาลของคนเกาหลี', ne:'कोरियाली दैनिक जीवन र चाडपर्वका चलन देखाउने संग्रहालय।' } },
+  { n:'우리역사넷', u:'https://contents.history.go.kr/', s:'history.go.kr',
+    d:{ ko:'국사편찬위원회가 운영하는 한국사 자료 사이트입니다.', en:'Korean history materials run by the National Institute of Korean History.',
+        vi:'Trang tư liệu lịch sử Hàn Quốc của Viện Biên soạn Quốc sử.', id:'Situs materi sejarah Korea dari Institut Sejarah Nasional.',
+        th:'เว็บข้อมูลประวัติศาสตร์เกาหลีของสถาบันประวัติศาสตร์แห่งชาติ', ne:'राष्ट्रिय इतिहास संस्थानले चलाएको कोरियाली इतिहास सामग्री साइट।' } },
+  { n:'한국콘텐츠진흥원 (KOCCA)', u:'https://www.kocca.kr/kocca/main.do', s:'kocca.kr',
+    d:{ ko:'방송·음악·게임 같은 문화 콘텐츠 산업을 지원하는 기관입니다.', en:'Supports cultural content industries such as broadcast, music and games.',
+        vi:'Hỗ trợ ngành nội dung văn hóa như truyền hình, âm nhạc, game.', id:'Mendukung industri konten budaya seperti siaran, musik, dan gim.',
+        th:'สนับสนุนอุตสาหกรรมคอนเทนต์วัฒนธรรม เช่น กระจายเสียง ดนตรี เกม', ne:'प्रसारण, संगीत र खेल जस्ता सांस्कृतिक सामग्री उद्योगलाई सहयोग गर्छ।' } },
+  { n:'KOFICE (한국국제문화교류진흥원)', u:'https://www.kofice.or.kr/www/main.do', s:'kofice.or.kr',
+    d:{ ko:'한국 문화를 세계에 알리는 교류 기관입니다.', en:'Promotes cultural exchange that introduces Korean culture abroad.',
+        vi:'Cơ quan giao lưu giới thiệu văn hóa Hàn ra thế giới.', id:'Lembaga pertukaran yang memperkenalkan budaya Korea ke dunia.',
+        th:'หน่วยงานแลกเปลี่ยนที่เผยแพร่วัฒนธรรมเกาหลีสู่โลก', ne:'कोरियाली संस्कृति विश्वमा चिनाउने सांस्कृतिक आदानप्रदान निकाय।' } },
+  { n:'유네스코 세계유산 (한국)', u:'https://whc.unesco.org/en/statesparties/kr', s:'unesco.org',
+    d:{ ko:'유네스코가 등재한 한국의 세계유산을 소개하는 공식 누리집입니다.', en:'UNESCO’s official list of World Heritage sites in Korea.',
+        vi:'Danh sách chính thức của UNESCO về di sản thế giới tại Hàn Quốc.', id:'Daftar resmi UNESCO Situs Warisan Dunia di Korea.',
+        th:'รายชื่อมรดกโลกในเกาหลีอย่างเป็นทางการของยูเนสโก', ne:'कोरियाका विश्व सम्पदाको युनेस्कोको आधिकारिक सूची।' } }
+];
+
+/* ══════════════════════════════════════════════════════════════
    한국 문화·관광 화면 — 그리기와 동작
    ══════════════════════════════════════════════════════════════ */
 
@@ -3848,7 +3907,7 @@ const CUL_I18N = {
     cRegions:'지역 관광 공식 누리집', cChannels:'방송사·플랫폼 공식 채널',
     cScenes:'드라마처럼 말해 보기', cSceneNote:'작품 대사가 아니라, 드라마 장면 느낌만 살려 우리가 새로 쓴 짧은 회화입니다.',
     cEvents:'주요 사건', cKogl:'공공누리 제4유형', cPrep:'자료 준비 중',
-    cSource:'출처', cOpen:'펼치기', cHeriPortal:'국가유산포털'
+    cSource:'출처', cOpen:'펼치기', cHeriPortal:'국가유산포털', cOfficials:'공식 기관 링크 모음'
   },
   en: {
     tabCulture:'Culture', cultureTitle:'Korean culture & travel',
@@ -3859,7 +3918,7 @@ const CUL_I18N = {
     cRegions:'Official regional tourism sites', cChannels:'Official broadcaster and platform channels',
     cScenes:'Talk like a drama scene', cSceneNote:'These are not lines from any show — short dialogues we wrote to practise the feeling of a scene.',
     cEvents:'Key events', cKogl:'KOGL Type 4', cPrep:'Link coming',
-    cSource:'Source', cOpen:'Open', cHeriPortal:'National Heritage Portal'
+    cSource:'Source', cOpen:'Open', cHeriPortal:'National Heritage Portal', cOfficials:'Official institutions'
   },
   vi: {
     tabCulture:'Văn hóa', cultureTitle:'Văn hóa & du lịch Hàn Quốc',
@@ -3870,7 +3929,7 @@ const CUL_I18N = {
     cRegions:'Trang du lịch địa phương chính thức', cChannels:'Kênh chính thức của đài và nền tảng',
     cScenes:'Nói như trong phim', cSceneNote:'Đây không phải lời thoại của phim nào — là đoạn hội thoại ngắn chúng tôi tự viết.',
     cEvents:'Sự kiện chính', cKogl:'KOGL loại 4', cPrep:'Đang chuẩn bị',
-    cSource:'Nguồn', cOpen:'Mở', cHeriPortal:'Cổng di sản quốc gia'
+    cSource:'Nguồn', cOpen:'Mở', cHeriPortal:'Cổng di sản quốc gia', cOfficials:'Cơ quan chính thức'
   },
   id: {
     tabCulture:'Budaya', cultureTitle:'Budaya & wisata Korea',
@@ -3881,7 +3940,7 @@ const CUL_I18N = {
     cRegions:'Situs wisata daerah resmi', cChannels:'Kanal resmi stasiun TV dan platform',
     cScenes:'Bicara seperti adegan drama', cSceneNote:'Ini bukan dialog dari drama mana pun — percakapan singkat yang kami tulis sendiri.',
     cEvents:'Peristiwa penting', cKogl:'KOGL Tipe 4', cPrep:'Tautan menyusul',
-    cSource:'Sumber', cOpen:'Buka', cHeriPortal:'Portal Warisan Nasional'
+    cSource:'Sumber', cOpen:'Buka', cHeriPortal:'Portal Warisan Nasional', cOfficials:'Lembaga resmi'
   },
   th: {
     tabCulture:'วัฒนธรรม', cultureTitle:'วัฒนธรรมและการท่องเที่ยวเกาหลี',
@@ -3892,7 +3951,7 @@ const CUL_I18N = {
     cRegions:'เว็บท่องเที่ยวท้องถิ่นทางการ', cChannels:'ช่องทางการของสถานีและแพลตฟอร์ม',
     cScenes:'พูดแบบฉากในซีรีส์', cSceneNote:'ไม่ใช่บทพูดจากเรื่องใด เป็นบทสนทนาสั้น ๆ ที่เราเขียนเอง',
     cEvents:'เหตุการณ์สำคัญ', cKogl:'KOGL ประเภท 4', cPrep:'กำลังเตรียมข้อมูล',
-    cSource:'แหล่งที่มา', cOpen:'เปิด', cHeriPortal:'พอร์ทัลมรดกแห่งชาติ'
+    cSource:'แหล่งที่มา', cOpen:'เปิด', cHeriPortal:'พอร์ทัลมรดกแห่งชาติ', cOfficials:'หน่วยงานทางการ'
   },
   ne: {
     tabCulture:'संस्कृति', cultureTitle:'कोरियाली संस्कृति र पर्यटन',
@@ -3903,7 +3962,7 @@ const CUL_I18N = {
     cRegions:'क्षेत्रीय पर्यटनका आधिकारिक साइट', cChannels:'प्रसारण र प्लेटफर्मका आधिकारिक च्यानल',
     cScenes:'ड्रामा जस्तै बोल्नुहोस्', cSceneNote:'यी कुनै ड्रामाका संवाद होइनन् — हामीले लेखेका छोटा संवाद हुन्।',
     cEvents:'मुख्य घटना', cKogl:'KOGL प्रकार ४', cPrep:'लिंक तयार हुँदै',
-    cSource:'स्रोत', cOpen:'खोल्नुहोस्', cHeriPortal:'राष्ट्रिय सम्पदा पोर्टल'
+    cSource:'स्रोत', cOpen:'खोल्नुहोस्', cHeriPortal:'राष्ट्रिय सम्पदा पोर्टल', cOfficials:'आधिकारिक निकाय'
   }
 };
 Object.keys(CUL_I18N).forEach(function (code) {
@@ -4015,6 +4074,16 @@ function culEras(cat) {
   }).join('') + '<p class="hint" style="margin-top:12px">' + escHtml(culT(cat.note)) + '</p>';
 }
 
+function culOfficials() {
+  return '<h4 class="csub2" style="margin-top:24px">' + escHtml(T('cOfficials')) + '</h4>' +
+    '<div class="offlist">' + OFFICIAL.map(function (o) {
+      const u = o.u === '__VK__' ? vkUrl() : o.u;
+      return '<a class="offitem" href="' + u + '" target="_blank" rel="noopener noreferrer">' +
+        '<b>' + escHtml(o.n) + '</b><span class="offd">' + escHtml(culT(o.d)) + '</span>' +
+        '<span class="cs">' + escHtml(o.s) + ' ↗</span></a>';
+    }).join('') + '</div>';
+}
+
 function renderCulture() {
   const box = $('#cultureBody');
   if (!box) return;
@@ -4041,7 +4110,7 @@ function renderCulture() {
       '<span class="ccount">' + count + '</span><span class="chev" aria-hidden="true">▾</span></button>' +
       (open ? '<div class="cbody">' + body + '</div>' : '') +
       '</div>';
-  }).join('');
+  }).join('') + culOfficials();
 }
 
 document.addEventListener('click', function (e) {
