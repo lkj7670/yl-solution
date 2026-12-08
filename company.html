@@ -236,6 +236,24 @@ textarea.inp{resize:vertical;min-height:92px}
 .quick button{border:1px solid var(--line2);background:#fff;border-radius:10px;padding:8px 11px;font-size:13.5px;font-weight:800;min-height:40px}
 .quick button:active{background:var(--soft);border-color:var(--brandline);color:var(--brand)}
 .chips{display:flex;gap:7px;flex-wrap:wrap}
+.vathome{display:flex;flex-direction:column;gap:5px;width:100%;text-align:left;background:linear-gradient(160deg,#EEF4FF,#E2EBFF);border:1px solid #C6D9FA;border-radius:18px;padding:12px 15px;margin-bottom:12px;color:var(--ink)}
+.vathome:active{transform:scale(.99)}
+.vathome .vr{display:flex;align-items:center;gap:9px;min-width:0;width:100%}
+.vathome .ve{font-size:23px;flex:none;line-height:1}
+.vathome .vr b{flex:1;min-width:0;font-size:17px;font-weight:900;letter-spacing:-.4px;color:#12408F;line-height:1.3}
+.vathome .vb{flex:none;font-size:12.5px;font-weight:900;color:var(--brand);background:#fff;border:1px solid var(--brandline);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.vathome .vs2{font-size:13px;color:#34507F;font-weight:700;line-height:1.4;padding-left:32px}
+.vatline{display:flex;align-items:baseline;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px;font-weight:800;color:var(--ink2)}
+.vatline:first-of-type{border-top:0}
+.vatline span{flex:1;min-width:0}
+.vatline b{flex:none;font-variant-numeric:tabular-nums;font-weight:900;letter-spacing:-.3px}
+.vatline.tot{border-top:2px solid var(--ink);margin-top:3px;padding-top:11px;font-size:16px;color:var(--ink)}
+.vatline.tot b{font-size:24px;color:var(--brand);letter-spacing:-.8px}
+.vcalc{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px;font-weight:700;color:var(--ink2)}
+.vcalc:first-of-type{border-top:0}
+.vcalc span{flex:1;min-width:0}
+.vcalc b{flex:none;font-variant-numeric:tabular-nums;font-weight:900}
+.freebox{margin-top:10px;background:var(--okbg);border:1px solid var(--okline);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--ok);font-weight:700;line-height:1.55}
 .chip{border:1.5px solid var(--line2);background:#fff;border-radius:999px;padding:9px 13px;font-size:14.5px;font-weight:800;min-height:44px;display:inline-flex;align-items:center;gap:4px}
 .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .chip.mini{font-size:12.5px;padding:6px 10px;min-height:36px}
@@ -1125,7 +1143,7 @@ GROUPS.forEach(function(g){GROUP_BY[g.k]=g;g.subs.forEach(function(k){SUBS[k].ke
 /* 장사의 비서 — 앱 코어 (state · router · helpers) */
 'use strict';
 var KEY='yls_boss_v2', SEEN_KEY='yls_seen_ver', UNLOCK_KEY='yls_boss_unlocked';
-var APP_VERSION='2026-12-08a';
+var APP_VERSION='2026-12-08b';
 var GEM={shop:'🏪',field:'🚚',sales:'🤝',solo:'📄',office:'🏛'};
 var S=null, stack=[], UI={add:false,doc:null,tab:null}, SAVE_OK=true, HIDDEN_AT=0;
 var MONEY_KEYS={todayIn:1,monthIn:1,monthOut:1,net:1,avg:1,unpaid:1};
@@ -1146,13 +1164,15 @@ function nm(s){s=String(s||'');if(!s)return '';if(S&&S.settings.mask){return s.s
 function telHref(p){return 'tel:'+String(p||'').replace(/[^0-9+]/g,'')}
 function ph(p){p=String(p||'');if(!p)return '';if(S&&S.settings.mask){var d=p.replace(/[^0-9]/g,'');if(d.length>=7)return d.slice(0,3)+'-****-'+d.slice(-4);return '****'}return p}
 
-function blank(){return {v:2,profile:null,settings:{mask:false,pin:'',auto:0},recs:[],people:[],items:[],dues:[],checks:{},cash:{},lastBackup:0,createdAt:Date.now()}}
+function blank(){return {v:2,profile:null,settings:{mask:false,pin:'',auto:0,vatType:'',vatRate:0,vatOpen:'',rcpLast:'none'},recs:[],people:[],items:[],dues:[],checks:{},cash:{},lastBackup:0,createdAt:Date.now()}}
 function load(){
   try{var raw=localStorage.getItem(KEY);if(!raw)return blank();var o=JSON.parse(raw);if(!o||typeof o!=='object')return blank();
     o.v=2;o.recs=o.recs||[];o.people=o.people||[];o.items=o.items||[];o.dues=o.dues||[];o.checks=o.checks||{};
     o.cash=(o.cash&&typeof o.cash==='object'&&!Array.isArray(o.cash))?o.cash:{};
     (function(){var lim=ymd(new Date(Date.now()-3*365*86400000));Object.keys(o.cash).forEach(function(k){if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||k<lim)delete o.cash[k]})})();
     o.settings=o.settings||{mask:false,pin:'',auto:0};o.settings.pin=o.settings.pin||'';o.settings.auto=o.settings.auto||0;
+    o.settings.vatType=o.settings.vatType||'';o.settings.vatRate=Number(o.settings.vatRate)||0;
+    o.settings.vatOpen=o.settings.vatOpen||'';o.settings.rcpLast=o.settings.rcpLast||'none';
     return o;
   }catch(e){return blank()}
 }
@@ -1271,6 +1291,65 @@ function statNav(k){
   switch(k){case 'unpaid':return 'rec';case 'due':return 'dues';case 'deals':return 'rec';case 'items':return 'items';case 'tax':return 'tax';default:return 'rec'}
 }
 
+/* ── 부가세 미리보기 (2026-12-08 승인 · 국세청/법령 확인값) ──
+   일반: 납부 = 매출 공급대가×10/110 − 증빙 매입×10/110
+   간이: 납부 = 공급대가×업종부가율×10% − 세금계산서 매입 공급대가×0.5%
+   계산만 합니다. 신고·납부 대행 없음. */
+var VAT_RATES=[15,20,25,30,40];
+function vatType(){var t=S&&S.settings&&S.settings.vatType;return (t==='normal'||t==='simple')?t:'unknown'}
+function vatSimple(){return vatType()==='simple'}
+function vatRate(){var r=Number(S&&S.settings&&S.settings.vatRate);return VAT_RATES.indexOf(r)>=0?r:15}
+function vatPeriod(){
+  var now=new Date(),y=now.getFullYear();
+  if(vatSimple())return {y:y,kind:'simple',label:y+'년 1월~12월',startT:new Date(y,0,1).getTime(),endT:new Date(y+1,0,1).getTime(),due:new Date(y+1,0,25),dueTxt:'1월 25일'};
+  if(now.getMonth()>=6)return {y:y,kind:'h2',label:y+'년 2기(7월~12월)',startT:new Date(y,6,1).getTime(),endT:new Date(y+1,0,1).getTime(),due:new Date(y+1,0,25),dueTxt:'1월 25일'};
+  return {y:y,kind:'h1',label:y+'년 1기(1월~6월)',startT:new Date(y,0,1).getTime(),endT:new Date(y,6,1).getTime(),due:new Date(y,6,25),dueTxt:'7월 25일'};
+}
+function vatShort(n){
+  if(S&&S.settings&&S.settings.mask)return '••••';
+  n=Math.round(Number(n)||0);
+  var a=Math.abs(n);
+  if(a>=1e8){var e=n/1e8;return (e%1===0?fmt(e):e.toFixed(1))+'억 원'}
+  if(a>=1e4){var v=n/1e4;return (Math.abs(v)>=1000?fmt(Math.round(v)):(v%1===0?fmt(v):v.toFixed(1)))+'만 원'}
+  return fmt(n)+'원';
+}
+function vatDDay(d){var t=new Date();t.setHours(0,0,0,0);var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());return Math.round((x-t)/86400000)}
+function vatStats(){
+  var p=vatPeriod(),o={sales:0,salesN:0,okSum:0,okN:0,cardSum:0,cardN:0,noneSum:0,noneN:0,plainN:0,noneList:[],cardList:[]};
+  S.recs.forEach(function(r){
+    if(!(r.t>=p.startT&&r.t<p.endT))return;
+    var a=Number(r.amount)||0;
+    if(r.kind==='in'){o.sales+=a;o.salesN++;return}
+    if(r.kind!=='out')return;
+    var e=r.rcp||'';
+    if(e==='ok'){o.okSum+=a;o.okN++}
+    else if(e==='card'){o.cardSum+=a;o.cardN++;o.cardList.push(r)}
+    else{o.noneSum+=a;o.noneN++;o.noneList.push(r);if(!e)o.plainN++}
+  });
+  o.noneList.sort(function(a,b){return b.t-a.t});
+  o.cardList.sort(function(a,b){return b.t-a.t});
+  var simple=vatSimple(),rate=vatRate();
+  if(simple){
+    o.salesTax=Math.round(o.sales*rate/1000);        /* 공급대가 × 부가율 × 10% */
+    o.credit=Math.round(o.okSum*0.005);              /* 세금계산서 받은 매입 공급대가 × 0.5% */
+    o.cardCredit=Math.round(o.cardSum*0.005);
+  }else{
+    o.salesTax=Math.round(o.sales*10/110);
+    o.credit=Math.round(o.okSum*10/110);
+    o.cardCredit=Math.round(o.cardSum*10/110);
+  }
+  o.tax=Math.max(0,o.salesTax-o.credit);
+  o.simple=simple;o.rate=rate;
+  /* 연 환산 공급대가 (간이 4,800만 원 면제 판단 · 제69조) */
+  var opT=0;try{opT=S.settings.vatOpen?parseYmd(S.settings.vatOpen).getTime():0}catch(e){opT=0}
+  var stT=Math.max(p.startT,opT||0), endT=Math.min(Date.now(),p.endT-1);
+  o.days=Math.max(1,Math.round((endT-stT)/86400000)+1);
+  o.annual=Math.round(o.sales/o.days*365);
+  o.free=o.annual<48000000;
+  o.dday=vatDDay(p.due);
+  return {p:p,s:o};
+}
+
 
 /* ===== views1.js ===== */
 /* 장사의 비서 — 화면 1: 첫 대면 · 직군 · 업종 · 준비 · 홈 */
@@ -1376,6 +1455,7 @@ function vHome(){
   var s=sub(), g=grp();
   if(!s)return vIntro();
   var line=todayLine();
+  var vv=vatStats(),vs=vv.s,vp=vv.p;
   var recent=S.recs.slice(0,3);
   var needBackup=(S.recs.length>=20&&Date.now()-(S.lastBackup||0)>7*86400000);
   return '<section class="screen">'+
@@ -1391,6 +1471,10 @@ function vHome(){
       '<span class="che" aria-hidden="true">🧾</span>'+
       '<span class="cht"><b>오늘 시재 마감</b><span>현금 세어 보고 1분이면 끝나요</span></span>'+
       '<span class="chg" aria-hidden="true">›</span></button>'+
+    '<button type="button" class="vathome" data-act="go" data-view="vat">'+
+      '<span class="vr"><span class="ve" aria-hidden="true">🧾</span><b>부가세 '+ddayLabel(vs.dday)+' · 약 '+vatShort(vs.tax)+'</b><span class="vb" aria-hidden="true">보기 ›</span></span>'+
+      '<span class="vs2">'+vp.dueTxt+' 신고 · '+(vs.noneN?'증빙 없는 지출 '+vs.noneN+'건 확인':'증빙 없는 지출 없음')+'</span>'+
+      (vatType()==='unknown'?'<span class="vs2" style="color:var(--warn)">과세유형을 설정에서 골라 주세요</span>':'')+'</button>'+
     (needBackup?'<div class="note" style="margin-bottom:12px;display:flex;align-items:center;gap:8px"><span style="flex:1">기록이 20건을 넘었어요. 폰을 잃어버리기 전에 백업해 두세요.</span><button type="button" class="btn small soft" data-act="backup">백업</button></div>':'')+
     '<div class="today"><div class="tl"><span class="dot"></span>오늘 챙길 일</div>'+
       '<div class="tt">'+esc(line.main)+'</div><div class="ts">'+esc(line.sub||'')+'</div>'+
@@ -1591,6 +1675,8 @@ function vCash(){
 function vRec(){
   var s=sub();if(!s)return vIntro();
   var types=s.recTypes, cur=UI.recType||types[0][0];
+  var kind0=UI.recKind||types[0][1];
+  var rcpCur=UI.recRcp||S.settings.rcpLast||'none';
   var m0=monthStart();
   var dues=S.recs.filter(function(r){return r.kind==='due'&&!r.paid});
   return '<section class="screen">'+paneHead('10초 기록','금액은 크게, 나머지는 비워도 됩니다')+
@@ -1600,6 +1686,11 @@ function vRec(){
       }).join('')+'</div>'+
       '<div class="field"><label>금액</label><div class="amountwrap"><input id="recAmount" class="inp money" type="number" inputmode="numeric" placeholder="0" value="'+esc(UI.recAmount||'')+'"><span class="won">원</span></div>'+
         '<div class="quick"><button type="button" data-act="qamt" data-v="10000">+1만</button><button type="button" data-act="qamt" data-v="50000">+5만</button><button type="button" data-act="qamt" data-v="100000">+10만</button><button type="button" data-act="qamt" data-v="0">지우기</button></div></div>'+
+      '<div class="field'+(kind0==='out'?'':' hidden')+'" id="recRcpRow"><label>증빙 <span style="color:var(--muted);font-weight:700">(부가세 공제)</span></label>'+
+        '<div class="chips">'+[['ok','세금계산서·현금영수증 받음'],['card','카드·간이영수증만'],['none','못 받음·모름']].map(function(x){
+          return '<button type="button" class="chip'+(x[0]===rcpCur?' on':'')+'" data-act="rec-rcp" data-v="'+x[0]+'">'+x[1]+'</button>'
+        }).join('')+'</div>'+
+        '<p class="sub" style="margin-top:6px">지출에만 물어봐요. 안 고르면 「못 받음·모름」으로 남습니다.</p></div>'+
       '<div class="field"><label>'+esc(s.personLabel||'상대')+' <span style="color:var(--muted);font-weight:700">(선택)</span></label><input id="recWho" class="inp" type="text" placeholder="예: 딜러리" value="'+esc(UI.recWho||'')+'"></div>'+
       '<div class="field"><label>메모 <span style="color:var(--muted);font-weight:700">(선택)</span></label><input id="recMemo" class="inp" type="text" placeholder="예: 딜러리 상사 납품" value="'+esc(UI.recMemo||'')+'"></div>'+
       '<label class="filebtn"><span aria-hidden="true">📷</span> 영수증·현장 사진<input type="file" accept="image/*" id="recPhoto" data-act="photo"></label>'+
@@ -1795,6 +1886,69 @@ function vTax(){
   '</section>';
 }
 
+/* ── 부가세 미리보기 (2026-12-08 승인 1장 기획안) ── */
+function vatRowHTML(r){
+  var cur=r.rcp||'none';
+  return '<div class="listitem"><div class="li-h"><span class="li-n">'+esc(r.type||'지출')+(r.who?' · '+esc(nm(r.who)):'')+'</span>'+
+    '<span class="li-v" style="color:var(--bad)">-'+money(r.amount)+'</span></div>'+
+    '<div class="li-m">'+ymdKo(ymd(new Date(r.t)))+(r.memo?' · '+esc(r.memo):'')+(r.rcp?'':' · 증빙 미분류')+'</div>'+
+    '<div class="li-a">'+[['ok','세금계산서 받음'],['card','카드만'],['none','못 받음']].map(function(x){
+      return '<button type="button" class="btn small'+(cur===x[0]?' soft':'')+'" data-act="vat-rcp" data-id="'+r.id+'" data-v="'+x[0]+'">'+x[1]+'</button>'
+    }).join('')+'</div></div>';
+}
+function vVat(){
+  var s=sub();if(!s)return vIntro();
+  var v=vatStats(),p=v.p,o=v.s,unk=(vatType()==='unknown');
+  var nlim=Math.min(o.noneList.length,12+(UI.vatMore||0));
+  var clim=Math.min(o.cardList.length,6+(UI.vatMore||0));
+  var typeTxt=o.simple?('간이과세 · 부가율 '+o.rate+'%'):(unk?'모름 — 일반과세 10%로 계산':'일반과세 · 10%');
+  var rngTxt=ymdKo(ymd(new Date(p.startT)))+'~'+ymdKo(ymd(new Date(p.endT-1)));
+  return '<section class="screen">'+paneHead('부가세 미리보기','예상 금액입니다 · 신고·납부는 홈택스에서')+
+
+    '<div class="card"><div class="card-h"><span class="card-t">'+esc(p.label)+'</span><span class="card-sub">'+ddayLabel(o.dday)+'</span></div>'+
+      '<p class="sub">신고·납부 <b>'+p.due.getFullYear()+'년 '+p.dueTxt+'</b>까지 · '+esc(typeTxt)+'</p></div>'+
+
+    '<div class="card"><div class="card-h"><span class="card-t">납부 예상</span><span class="card-sub">'+rngTxt+'</span></div>'+
+      '<div class="vatline"><span>매출세액</span><b>'+money(o.salesTax)+'</b></div>'+
+      '<div class="vatline"><span>매입세액(공제)</span><b'+(o.credit>0?' style="color:var(--ok)"':'')+'>'+(o.credit>0?'-':'')+money(o.credit)+'</b></div>'+
+      '<div class="vatline tot"><span>납부 예상액</span><b>'+(o.simple&&o.free?'0원':money(o.tax))+'</b></div>'+
+      (o.simple&&o.free?'<p class="sub" style="margin-top:6px">납부 면제 대상이면 0원입니다. 계산대로면 <b>'+money(o.tax)+'</b>입니다.</p>':'')+
+      (o.simple&&o.free?'<div class="freebox">연 환산 공급대가가 4,800만 원 미만이라 <b>납부 면제 대상</b>일 수 있어요. 다만 신고는 1월 25일까지 해야 합니다.</div>':'')+
+    '</div>'+
+
+    (unk?'<div class="warnbox" style="margin-bottom:12px">과세유형을 아직 몰라서 일반과세(10%)로 계산했어요. 사업자등록증·부가세 신고서의 과세유형을 확인해 주세요.<div style="margin-top:8px"><button type="button" class="btn small" data-act="go" data-view="set">설정에서 과세유형 고르기</button></div></div>':'')+
+
+    '<div class="card"><div class="card-h"><span class="card-t">계산 내역</span></div>'+
+      '<div class="vcalc"><span>매출 기록 '+o.salesN+'건</span><b>'+money(o.sales)+'</b></div>'+
+      (o.simple?
+        '<div class="vcalc"><span>매출세액 = 공급대가 × '+o.rate+'% × 10%</span><b>'+money(o.salesTax)+'</b></div>'+
+        '<div class="vcalc"><span>세금계산서 받은 매입 '+o.okN+'건 · ×0.5%</span><b'+(o.credit>0?' style="color:var(--ok)"':'')+'>'+(o.credit>0?'-':'')+money(o.credit)+'</b></div>'
+        :
+        '<div class="vcalc"><span>매출세액 = 매출 × 10/110</span><b>'+money(o.salesTax)+'</b></div>'+
+        '<div class="vcalc"><span>증빙 있는 지출 '+o.okN+'건 · 매입 × 10/110</span><b'+(o.credit>0?' style="color:var(--ok)"':'')+'>'+(o.credit>0?'-':'')+money(o.credit)+'</b></div>')+
+      '<p class="sub" style="margin-top:8px">매출은 [매출]로 남긴 들어온 돈 기준입니다. 받을 돈(미수)은 입금 확인하면 들어갑니다.</p>'+
+      (o.simple?'<p class="sub" style="margin-top:6px">연 환산 공급대가 약 <b>'+shortWon(o.annual)+'원</b> ('+o.days+'일 기록 기준)'+(o.free?'':' — 4,800만 원 이상이라 납부 대상입니다.')+(o.days<30?'<br>기록이 짧아 예상이 정확하지 않을 수 있어요.':'')+'</p>':'')+
+    '</div>'+
+
+    '<div class="card"><div class="card-h"><span class="card-t">증빙 없는 지출</span><span class="card-sub">'+o.noneN+'건 · '+shortWon(o.noneSum)+'원</span></div>'+
+      '<p class="sub" style="margin-bottom:9px">한 번만 눌러 바꾸면 위 숫자가 바로 다시 계산됩니다.</p>'+
+      (o.noneN?o.noneList.slice(0,nlim).map(vatRowHTML).join(''):'<div class="empty">증빙을 고르지 않은 지출이 없어요.<br>기록할 때 증빙을 골라 두면 여기 안 쌓입니다.</div>')+
+      (o.noneList.length>nlim?'<button type="button" class="btn full" data-act="vat-more" style="margin-top:8px">'+(o.noneList.length-nlim)+'건 더 보기</button>':'')+
+      (o.plainN?'<p class="note" style="margin-top:9px">증빙을 고르기 전에 남긴 지출 '+o.plainN+'건은 「못 받음」으로 봤습니다. 받은 게 있으면 위에서 눌러 주세요.</p>':'')+
+    '</div>'+
+
+    (o.cardN?'<div class="card"><div class="card-h"><span class="card-t">카드·간이영수증만</span><span class="card-sub">'+o.cardN+'건 · '+shortWon(o.cardSum)+'원</span></div>'+
+      '<p class="sub" style="margin-bottom:9px">조건이 맞으면 약 <b>'+money(o.cardCredit)+'</b> 더 줄어들 수 있어요. 홈택스에 사업용 카드를 등록하고 부가세가 따로 적힌 전표여야 하며, 간이영수증은 대개 공제가 안 됩니다.</p>'+
+      o.cardList.slice(0,clim).map(vatRowHTML).join('')+
+      (o.cardList.length>clim?'<button type="button" class="btn full" data-act="vat-more" style="margin-top:8px">'+(o.cardList.length-clim)+'건 더 보기</button>':'')+
+    '</div>':'')+
+
+    '<div class="note">예상 금액입니다. 실제 신고·납부는 홈택스에서 진행하시고, 정확한 세액은 세무사 확인을 권합니다.</div>'+
+    '<p class="footnote">접대·비영업용 승용차·택시·유흥 지출은 증빙이 있어도 공제되지 않을 수 있습니다(확인 후보).<br>'+
+      '<a href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스 바로가기</a> · 국세상담 <a href="tel:126">126</a></p>'+
+  '</section>';
+}
+
 /* ── 빠진 항목 계산기 ── */
 function vCalc(){
   var s=sub();if(!s)return vIntro();
@@ -1845,6 +1999,18 @@ function vSet(){
     '<div class="card"><div class="card-h"><span class="card-t">내 화면</span></div>'+
       (p&&s?'<div class="industrybar" style="margin-bottom:10px;box-shadow:none"><span style="font-size:26px">'+s.em+'</span><div class="ib"><b>'+esc(s.name)+'</b><span>'+esc(g.name)+' · '+(p.stage==='new'?'개업 준비 중':'운영 중')+'</span></div></div>':'<p class="sub">아직 업종을 고르지 않았어요.</p>')+
       '<button type="button" class="btn full" data-act="reset">다시 설정하기 (1페이지부터)</button></div>'+
+    '<div class="card"><div class="card-h"><span class="card-t">🧾 부가세</span><span class="card-sub">계산 기준</span></div>'+
+      '<div class="field"><label>과세유형</label><div class="seg" id="vatTypeSeg">'+
+        [['normal','일반과세'],['simple','간이과세'],['unknown','모름']].map(function(x){
+          return '<button type="button" class="'+((vatType()===x[0])?'on':'')+'" data-act="vat-type" data-v="'+x[0]+'" style="font-size:14px">'+x[1]+'</button>'
+        }).join('')+'</div>'+
+        '<p class="sub" style="margin-top:6px">'+(vatType()==='unknown'?'모르면 그대로 두세요. 일반과세 10%로 계산합니다.':'부가세 신고서의 과세유형과 같게 골라 주세요.')+'</p></div>'+
+      (vatSimple?'<div class="field"><label>간이 업종 부가율</label><div class="chips">'+VAT_RATES.map(function(r){
+          return '<button type="button" class="chip mini'+((vatRate()===r)?' on':'')+'" data-act="vat-rate" data-v="'+r+'">'+r+'%</button>'
+        }).join('')+'</div><p class="sub" style="margin-top:6px">소매·음식점 15% · 제조·농림어업 20% · 숙박 25% · 건설·운수·창고·정보통신·기타서비스 30% · 금융·전문·부동산 40%</p></div>':'')+
+      '<div class="field"><label>개업일 <span style="color:var(--muted);font-weight:700">(선택)</span></label><input id="vatOpen" class="inp" type="date" value="'+esc(S.settings.vatOpen||'')+'">'+
+        '<p class="sub" style="margin-top:6px">4,800만 원 면제 여부를 연 환산으로 볼 때 씁니다.</p></div>'+
+      '<button type="button" class="btn full" data-act="go" data-view="vat">부가세 미리보기 보기</button></div>'+
     '<div class="card"><div class="card-h"><span class="card-t">잠금</span><span class="card-sub">'+(S.settings.pin?'켜짐':'꺼짐')+'</span></div>'+
       '<p class="sub" style="margin-bottom:10px">4자리 숫자로 앱을 잠급니다. 체험판은 처음에 잠금 없이 시작합니다.</p>'+
       '<div class="row">'+(S.settings.pin?
@@ -2045,7 +2211,7 @@ function confirmSheet(title,body,okLabel,danger,fn){
 function render(){
   var top=stack[stack.length-1]||{v:'intro'},view=top.v,arg=top.a;
   var head=$('appHead');
-  var showHead=['home','rec','people','items','dues','docs','tax','calc','cash','set'].indexOf(view)>=0;
+  var showHead=['home','rec','people','items','dues','docs','tax','calc','cash','vat','set'].indexOf(view)>=0;
   head.classList.toggle('hidden',!showHead);
   if(showHead){
     var st=$('headSub');
@@ -2054,7 +2220,7 @@ function render(){
   }
   var mb=$('btnMask');
   if(mb){mb.classList.toggle('on',!!S.settings.mask);mb.setAttribute('aria-label',S.settings.mask?'가림 끄기':'개인정보 가림 켜기')}
-  var fb=$('fbBar');if(fb)fb.classList.toggle('hidden',['home','rec','people','items','dues','docs','tax','calc','cash','set'].indexOf(view)<0);
+  var fb=$('fbBar');if(fb)fb.classList.toggle('hidden',['home','rec','people','items','dues','docs','tax','calc','cash','vat','set'].indexOf(view)<0);
   var html='';
   switch(view){
     case 'intro':html=vIntro();break;
@@ -2069,6 +2235,7 @@ function render(){
     case 'dues':html=vDues();break;
     case 'docs':html=vDocs();break;
     case 'tax':html=vTax();break;
+    case 'vat':html=vVat();break;
     case 'calc':html=vCalc();break;
     case 'set':html=vSet();break;
     default:html=vIntro();
@@ -2189,7 +2356,26 @@ function onClick(e){
     case 'rec-type':
       UI.recType=ds.t;UI.recKind=ds.k;
       document.querySelectorAll('[data-act="rec-type"]').forEach(function(b){b.classList.toggle('on',b===el)});
+      var rr=$('recRcpRow');
+      if(rr)rr.classList.toggle('hidden',ds.k!=='out');
+      if(ds.k==='out'&&!UI.recRcp){
+        UI.recRcp=S.settings.rcpLast||'none';
+        document.querySelectorAll('[data-act="rec-rcp"]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===UI.recRcp)});
+      }
       break;
+    case 'rec-rcp':
+      UI.recRcp=ds.v;
+      document.querySelectorAll('[data-act="rec-rcp"]').forEach(function(b){b.classList.toggle('on',b===el)});
+      break;
+    case 'vat-type':
+      S.settings.vatType=ds.v;save();render();toast(ds.v==='normal'?'일반과세 10%로 계산합니다':ds.v==='simple'?'간이과세로 계산합니다':'모름 — 일반과세 10%로 계산합니다');break;
+    case 'vat-rate':
+      S.settings.vatRate=Number(ds.v)||15;save();render();toast('부가율 '+S.settings.vatRate+'%로 계산합니다');break;
+    case 'vat-rcp':
+      var vrec=S.recs.filter(function(r){return r.id===ds.id})[0];
+      if(vrec){vrec.rcp=ds.v;save();render();}break;
+    case 'vat-more':
+      UI.vatMore=(UI.vatMore||0)+20;render();break;
     case 'qamt':
       var ai=$('recAmount');if(!ai)break;
       if(ds.v==='0')ai.value='';else ai.value=String((Number(ai.value)||0)+Number(ds.v));
@@ -2274,7 +2460,9 @@ function saveRec(){
   var who=($('recWho')&&$('recWho').value||'').trim().slice(0,60);
   var memo=($('recMemo')&&$('recMemo').value||'').trim().slice(0,200);
   if(!amt&&kind!=='note'){toast('금액을 먼저 적어 주세요');var a=$('recAmount');if(a)a.focus();return}
-  S.recs.unshift({id:uid(),t:Date.now(),type:cur,kind:kind,amount:amt,who:who,memo:memo,photo:UI.photo||''});
+  var rcp='';
+  if(kind==='out'){rcp=UI.recRcp||S.settings.rcpLast||'none';S.settings.rcpLast=rcp}
+  S.recs.unshift({id:uid(),t:Date.now(),type:cur,kind:kind,amount:amt,who:who,memo:memo,photo:UI.photo||'',rcp:rcp});
   if(S.recs.length>800)S.recs=S.recs.slice(0,800);
   if(UI.photo&&JSON.stringify(S).length>4200000){S.recs[0].photo='';toast('저장 공간이 부족해 사진은 빼고 저장했어요')}
   UI.recAmount='';UI.recWho='';UI.recMemo='';UI.photo='';
@@ -2355,6 +2543,7 @@ function onChange(e){
   var id=e.target&&e.target.id||'';
   if(id==='recPhoto'){readPhoto(e.target.files&&e.target.files[0]);e.target.value=''}
   else if(id==='restoreFile'){doRestore(e.target.files&&e.target.files[0]);e.target.value=''}
+  else if(id==='vatOpen'){S.settings.vatOpen=e.target.value||'';save();toast(S.settings.vatOpen?'개업일을 저장했어요':'개업일을 비웠어요')}
 }
 function onKey(e){
   if(e.key==='Escape'){if($('sheetWrap').classList.contains('open'))closeSheet();else if($('lockWrap').classList.contains('open')&&LOCK.action!=='unlock')closeLock()}
