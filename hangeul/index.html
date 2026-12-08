@@ -376,20 +376,36 @@
   @media(min-width:560px){.final-grid{grid-template-columns:repeat(3,1fr)}}
 
   /* ── 한국 문화·관광 ── */
-  .homecard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:2px 0 18px;padding:16px;border-radius:18px;background:linear-gradient(135deg,#0E8E6E,#0A6E55);color:#fff;box-shadow:0 12px 26px -16px rgba(10,110,85,.95)}
-  .homecard .hc-em{font-size:30px;line-height:1}
-  .homecard .hc-tx{flex:1;min-width:0}
-  .homecard b{font-size:18px;display:block;letter-spacing:-.02em}
-  .homecard small{font-size:12px;display:block;margin-top:3px;opacity:.92;line-height:1.4}
-  .homecard .hc-go{font-size:22px;opacity:.85}
-  .ccat{background:#fff;border:2px solid var(--line);border-radius:18px;margin-bottom:12px;overflow:hidden}
+  /* 메인(단계 지도) 아래 8개 문화 바로가기 */
+  .culsec{margin:26px 0 6px}
+  .culsec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:11px}
+  .culsec-h h2{font-size:17px;font-weight:900;letter-spacing:-.03em;line-height:1.3}
+  .culsec-h span{font-size:11.5px;color:var(--ink-3);font-weight:700;text-align:right;line-height:1.35;word-break:keep-all}
+  .culgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+  .culbtn{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;min-height:100px;padding:13px;border-radius:18px;background:#fff;border:1.5px solid var(--line);box-shadow:0 10px 22px -20px rgba(70,40,10,.75);text-align:left}
+  .culbtn:active{transform:translateY(1px);box-shadow:none}
+  .culbtn b{font-size:15.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;word-break:keep-all}
+  .culbtn .cib{position:relative;width:42px;height:42px;border-radius:13px;display:grid;place-items:center}
+  .culbtn .cib svg{width:23px;height:23px}
+  .culbtn .cnt{position:absolute;top:13px;right:13px;font-size:11px;font-weight:900;line-height:1.5;letter-spacing:0;color:var(--ink-3);background:#F6F1EA;border-radius:99px;padding:1px 7px;min-width:24px;text-align:center}
+  /* 갈래별 파스텔 색 */
+  .t-actor .cib{background:#FDEDF1;color:#C24A66}
+  .t-tour .cib{background:#E9F3FD;color:#2F6DB5}
+  .t-place .cib{background:#FEF1E3;color:#C2711B}
+  .t-heritage .cib{background:#EEF1F6;color:#4C5D75}
+  .t-drama .cib{background:#F1EDFD;color:#6A4BC4}
+  .t-kpop .cib{background:#FDEBF6;color:#B23B84}
+  .t-trad .cib{background:#E7F5EF;color:#0E8E6E}
+  .t-history .cib{background:#F7F0E2;color:#8A6832}
+  .ccat{background:#fff;border:1.5px solid var(--line);border-radius:16px;margin-bottom:9px;overflow:hidden;box-shadow:0 8px 20px -22px rgba(70,40,10,.7)}
   .ccat.open{border-color:#BFE6D9;box-shadow:var(--shadow)}
-  .cchead{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:14px;text-align:left}
-  .cchead .cem{font-size:26px;line-height:1}
+  .cchead{display:flex;align-items:center;gap:11px;width:100%;min-height:64px;padding:11px 12px;text-align:left}
+  .cchead .cib{position:relative;flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+  .cchead .cib svg{width:21px;height:21px}
   .cchead .ct{flex:1;min-width:0}
-  .cchead .ct b{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em}
-  .cchead .ct small{display:block;font-size:12.5px;color:var(--ink-3);margin-top:3px;line-height:1.45}
-  .ccount{font-size:12px;font-weight:800;color:var(--primary-d);background:var(--primary-l);border-radius:99px;padding:3px 9px}
+  .cchead .ct b{display:block;font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+  .cchead .ct small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;color:var(--ink-3);margin-top:1px;line-height:1.45;word-break:keep-all}
+  .ccount{flex:0 0 auto;font-size:11.5px;font-weight:900;color:var(--primary-d);background:var(--primary-l);border-radius:99px;padding:3px 8px;min-width:26px;text-align:center}
   .chev{font-size:13px;color:var(--ink-3);transition:transform .2s}
   .ccat.open .chev{transform:rotate(180deg)}
   .cbody{padding:2px 14px 14px;border-top:1px dashed var(--line-2)}
@@ -512,12 +528,8 @@
         <h1 data-i18n="mapTitle"></h1>
         <p data-i18n="mapSub"></p>
       </div>
-      <button class="homecard" data-go="culture">
-        <span class="hc-em" aria-hidden="true">🌏</span>
-        <span class="hc-tx"><b data-i18n="cHomeCard"></b><small data-i18n="cHomeSub"></small></span>
-        <span class="hc-go" aria-hidden="true">›</span>
-      </button>
       <div class="stages" id="stageList"></div>
+      <div id="mapCulture"></div>
       <footer class="site-footer">
         <b>주식회사 와이엘솔루션</b> · 사업자등록번호 743-86-03239<br>
         한글 공부방(Hangeul Study Room) — <span data-i18n="footerLine"></span>
@@ -4052,7 +4064,8 @@ const CUL_I18N = {
     cRegions:'지역 관광 공식 누리집', cChannels:'방송사·플랫폼 공식 채널',
     cScenes:'드라마처럼 말해 보기', cSceneNote:'작품 대사가 아니라, 드라마 장면 느낌만 살려 우리가 새로 쓴 짧은 회화입니다.',
     cEvents:'주요 사건', cKogl:'공공누리 제4유형', cPrep:'자료 준비 중',
-    cSource:'출처', cOpen:'펼치기', cHeriPortal:'국가유산포털', cOfficials:'공식 기관 링크 모음'
+    cSource:'출처', cOpen:'펼치기', cHeriPortal:'국가유산포털', cOfficials:'공식 기관 링크 모음',
+    cSecTitle:'한국 문화·관광', cSecSub:'8가지 주제 · 눌러서 바로 보기'
   },
   en: {
     tabCulture:'Culture', cultureTitle:'Korean culture & travel',
@@ -4063,7 +4076,8 @@ const CUL_I18N = {
     cRegions:'Official regional tourism sites', cChannels:'Official broadcaster and platform channels',
     cScenes:'Talk like a drama scene', cSceneNote:'These are not lines from any show — short dialogues we wrote to practise the feeling of a scene.',
     cEvents:'Key events', cKogl:'KOGL Type 4', cPrep:'Link coming',
-    cSource:'Source', cOpen:'Open', cHeriPortal:'National Heritage Portal', cOfficials:'Official institutions'
+    cSource:'Source', cOpen:'Open', cHeriPortal:'National Heritage Portal', cOfficials:'Official institutions',
+    cSecTitle:'Korean culture & travel', cSecSub:'8 topics · tap to open'
   },
   vi: {
     tabCulture:'Văn hóa', cultureTitle:'Văn hóa & du lịch Hàn Quốc',
@@ -4074,7 +4088,8 @@ const CUL_I18N = {
     cRegions:'Trang du lịch địa phương chính thức', cChannels:'Kênh chính thức của đài và nền tảng',
     cScenes:'Nói như trong phim', cSceneNote:'Đây không phải lời thoại của phim nào — là đoạn hội thoại ngắn chúng tôi tự viết.',
     cEvents:'Sự kiện chính', cKogl:'KOGL loại 4', cPrep:'Đang chuẩn bị',
-    cSource:'Nguồn', cOpen:'Mở', cHeriPortal:'Cổng di sản quốc gia', cOfficials:'Cơ quan chính thức'
+    cSource:'Nguồn', cOpen:'Mở', cHeriPortal:'Cổng di sản quốc gia', cOfficials:'Cơ quan chính thức',
+    cSecTitle:'Văn hóa & du lịch Hàn Quốc', cSecSub:'8 chủ đề · chạm để mở'
   },
   id: {
     tabCulture:'Budaya', cultureTitle:'Budaya & wisata Korea',
@@ -4085,7 +4100,8 @@ const CUL_I18N = {
     cRegions:'Situs wisata daerah resmi', cChannels:'Kanal resmi stasiun TV dan platform',
     cScenes:'Bicara seperti adegan drama', cSceneNote:'Ini bukan dialog dari drama mana pun — percakapan singkat yang kami tulis sendiri.',
     cEvents:'Peristiwa penting', cKogl:'KOGL Tipe 4', cPrep:'Tautan menyusul',
-    cSource:'Sumber', cOpen:'Buka', cHeriPortal:'Portal Warisan Nasional', cOfficials:'Lembaga resmi'
+    cSource:'Sumber', cOpen:'Buka', cHeriPortal:'Portal Warisan Nasional', cOfficials:'Lembaga resmi',
+    cSecTitle:'Budaya & wisata Korea', cSecSub:'8 topik · ketuk untuk membuka'
   },
   th: {
     tabCulture:'วัฒนธรรม', cultureTitle:'วัฒนธรรมและการท่องเที่ยวเกาหลี',
@@ -4096,7 +4112,8 @@ const CUL_I18N = {
     cRegions:'เว็บท่องเที่ยวท้องถิ่นทางการ', cChannels:'ช่องทางการของสถานีและแพลตฟอร์ม',
     cScenes:'พูดแบบฉากในซีรีส์', cSceneNote:'ไม่ใช่บทพูดจากเรื่องใด เป็นบทสนทนาสั้น ๆ ที่เราเขียนเอง',
     cEvents:'เหตุการณ์สำคัญ', cKogl:'KOGL ประเภท 4', cPrep:'กำลังเตรียมข้อมูล',
-    cSource:'แหล่งที่มา', cOpen:'เปิด', cHeriPortal:'พอร์ทัลมรดกแห่งชาติ', cOfficials:'หน่วยงานทางการ'
+    cSource:'แหล่งที่มา', cOpen:'เปิด', cHeriPortal:'พอร์ทัลมรดกแห่งชาติ', cOfficials:'หน่วยงานทางการ',
+    cSecTitle:'วัฒนธรรมและการท่องเที่ยวเกาหลี', cSecSub:'8 หัวข้อ · แตะเพื่อเปิด'
   },
   ne: {
     tabCulture:'संस्कृति', cultureTitle:'कोरियाली संस्कृति र पर्यटन',
@@ -4107,12 +4124,50 @@ const CUL_I18N = {
     cRegions:'क्षेत्रीय पर्यटनका आधिकारिक साइट', cChannels:'प्रसारण र प्लेटफर्मका आधिकारिक च्यानल',
     cScenes:'ड्रामा जस्तै बोल्नुहोस्', cSceneNote:'यी कुनै ड्रामाका संवाद होइनन् — हामीले लेखेका छोटा संवाद हुन्।',
     cEvents:'मुख्य घटना', cKogl:'KOGL प्रकार ४', cPrep:'लिंक तयार हुँदै',
-    cSource:'स्रोत', cOpen:'खोल्नुहोस्', cHeriPortal:'राष्ट्रिय सम्पदा पोर्टल', cOfficials:'आधिकारिक निकाय'
+    cSource:'स्रोत', cOpen:'खोल्नुहोस्', cHeriPortal:'राष्ट्रिय सम्पदा पोर्टल', cOfficials:'आधिकारिक निकाय',
+    cSecTitle:'कोरियाली संस्कृति र पर्यटन', cSecSub:'८ विषय · खोल्न थिच्नुहोस्'
   }
 };
 Object.keys(CUL_I18N).forEach(function (code) {
   if (I18N[code]) Object.assign(I18N[code], CUL_I18N[code]);
 });
+
+/* 8갈래 선 아이콘 — 메인 화면과 문화 화면이 같은 그림을 쓴다 */
+const CUL_ICONS = {
+  actor: '<path d="M4.2 9.2h15.6v8.4a2.2 2.2 0 0 1-2.2 2.2H6.4a2.2 2.2 0 0 1-2.2-2.2z"/><path d="M4.9 9.2 6.6 4.6h13.1a1.5 1.5 0 0 1 1.4 2l-.6 2.6"/><path d="m9.6 4.6 1.6 4.6M14.4 4.6l1.6 4.6"/>',
+  tour: '<rect x="3.4" y="7.6" width="17.2" height="11.8" rx="2.6"/><path d="M8.9 7.6V5.5a1.5 1.5 0 0 1 1.5-1.5h3.2a1.5 1.5 0 0 1 1.5 1.5v2.1"/><path d="M3.4 12.4h17.2"/>',
+  place: '<path d="M12 21.2c3.9-3.7 6-6.9 6-9.7a6 6 0 1 0-12 0c0 2.8 2.1 6 6 9.7z"/><circle cx="12" cy="11" r="2.3"/>',
+  heritage: '<path d="M3.6 20.4h16.8"/><path d="M5.6 20.4v-8.2h12.8v8.2"/><path d="M3.2 12.2 12 4.4l8.8 7.8"/><path d="M9.4 20.4v-4.6M14.6 20.4v-4.6"/>',
+  drama: '<rect x="3.2" y="6.8" width="17.6" height="12" rx="2.6"/><path d="m8.6 3.4 3.4 3.4 3.4-3.4"/>',
+  kpop: '<rect x="9.2" y="2.6" width="5.6" height="10.4" rx="2.8"/><path d="M6 11.2a6 6 0 0 0 12 0"/><path d="M12 17.2v3.6M9.4 20.8h5.2"/>',
+  trad: '<ellipse cx="12" cy="6.6" rx="7.4" ry="2.9"/><path d="M4.6 6.6v8.8c0 1.6 3.3 2.9 7.4 2.9s7.4-1.3 7.4-2.9V6.6"/><path d="M4.6 11.1c0 1.6 3.3 2.9 7.4 2.9s7.4-1.3 7.4-2.9"/>',
+  history: '<circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3.1 1.9"/>'
+};
+function catIcon(id) {
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+    (CUL_ICONS[id] || '') + '</svg>';
+}
+
+/* 메인 화면 버튼에 쓰는 짧은 이름 */
+const CUL_SHORT = {
+  actor: { ko:'배우', en:'Actors', vi:'Diễn viên', id:'Aktor', th:'นักแสดง', ne:'अभिनेता' },
+  tour: { ko:'관광', en:'Travel', vi:'Du lịch', id:'Wisata', th:'ท่องเที่ยว', ne:'पर्यटन' },
+  place: { ko:'명소', en:'Places', vi:'Điểm đến', id:'Tempat', th:'สถานที่', ne:'स्थल' },
+  heritage: { ko:'문화재', en:'Heritage', vi:'Di sản', id:'Warisan', th:'มรดก', ne:'सम्पदा' },
+  drama: { ko:'드라마', en:'Dramas', vi:'Phim', id:'Drama', th:'ซีรีส์', ne:'ड्रामा' },
+  kpop: { ko:'케이팝', en:'K-pop', vi:'K-pop', id:'K-pop', th:'เคป็อป', ne:'के-पप' },
+  trad: { ko:'전통문화', en:'Tradition', vi:'Truyền thống', id:'Tradisi', th:'ประเพณี', ne:'परम्परा' },
+  history: { ko:'한국사', en:'History', vi:'Lịch sử', id:'Sejarah', th:'ประวัติศาสตร์', ne:'इतिहास' }
+};
+const culShort = (id) => (CUL_SHORT[id] && (CUL_SHORT[id][state.lang] || CUL_SHORT[id].en)) || id;
+
+function catCount(cat) {
+  let n = 0;
+  if (cat.items) n += cat.items.length;
+  if (cat.fams) cat.fams.forEach(function (f) { n += f.items.length; });
+  if (cat.eras) n += cat.eras.length;
+  return n;
+}
 
 let cOpen = '';
 let cFam = 'string';
@@ -4229,15 +4284,25 @@ function culOfficials() {
     }).join('') + '</div>';
 }
 
+function renderMapCulture() {
+  const box = $('#mapCulture');
+  if (!box) return;
+  box.innerHTML = '<section class="culsec">' +
+    '<div class="culsec-h"><h2>' + escHtml(T('cSecTitle')) + '</h2><span>' + escHtml(T('cSecSub')) + '</span></div>' +
+    '<div class="culgrid">' + CULTURE.map(function (cat) {
+      return '<button type="button" class="culbtn t-' + cat.id + '" data-cgo="' + cat.id + '">' +
+        '<span class="cib">' + catIcon(cat.id) + '</span>' +
+        '<span class="cnt">' + catCount(cat) + '</span>' +
+        '<b>' + escHtml(culShort(cat.id)) + '</b></button>';
+    }).join('') + '</div></section>';
+}
+
 function renderCulture() {
   const box = $('#cultureBody');
   if (!box) return;
   box.innerHTML = CULTURE.map(function (cat) {
     const open = cOpen === cat.id;
-    let count = 0;
-    if (cat.items) count += cat.items.length;
-    if (cat.fams) cat.fams.forEach(function (f) { count += f.items.length; });
-    if (cat.eras) count += cat.eras.length;
+    const count = catCount(cat);
     let body = '';
     if (open) {
       if (cat.map) body += culMapBlock();
@@ -4248,9 +4313,9 @@ function renderCulture() {
       if (cat.fams) body += culFams(cat);
       if (cat.eras) body += culEras(cat);
     }
-    return '<div class="ccat' + (open ? ' open' : '') + '">' +
+    return '<div class="ccat t-' + cat.id + (open ? ' open' : '') + '">' +
       '<button type="button" class="cchead" data-ccat="' + cat.id + '" aria-expanded="' + open + '">' +
-      '<span class="cem" aria-hidden="true">' + cat.em + '</span>' +
+      '<span class="cib">' + catIcon(cat.id) + '</span>' +
       '<span class="ct"><b>' + escHtml(culT(cat.name)) + '</b><small>' + escHtml(culT(cat.sub)) + '</small></span>' +
       '<span class="ccount">' + count + '</span><span class="chev" aria-hidden="true">▾</span></button>' +
       (open ? '<div class="cbody">' + body + '</div>' : '') +
@@ -4258,14 +4323,34 @@ function renderCulture() {
   }).join('') + culOfficials();
 }
 
+/* 고정 상단 바에 가리지 않게 여유를 두고 그 갈래로 이동 */
+function culScrollTo(id) {
+  const el = document.querySelector('#cultureBody [data-ccat="' + id + '"]');
+  if (!el) return;
+  const bar = document.querySelector('.appbar');
+  const off = (bar ? bar.getBoundingClientRect().height : 64) + 8;
+  const top = el.getBoundingClientRect().top + window.scrollY - off;
+  window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+}
+
 document.addEventListener('click', function (e) {
+  /* 메인 화면의 8개 버튼 → 문화 화면에서 그 갈래를 펼친 채로 보여 준다 */
+  const go = e.target.closest('[data-cgo]');
+  if (go) {
+    const gid = go.getAttribute('data-cgo');
+    cOpen = gid; cFam = ''; cEra = '';
+    renderCulture();
+    show('culture');
+    requestAnimationFrame(function () { culScrollTo(gid); });
+    setTimeout(function () { culScrollTo(gid); }, 120);
+    return;
+  }
   const head = e.target.closest('[data-ccat]');
   if (head) {
     const id = head.getAttribute('data-ccat');
     cOpen = (cOpen === id) ? '' : id;
     renderCulture();
-    const el = document.querySelector('#cultureBody [data-ccat="' + id + '"]');
-    if (el && cOpen) el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    if (cOpen) requestAnimationFrame(function () { culScrollTo(id); });
     return;
   }
   const fam = e.target.closest('[data-cfam]');
@@ -4281,8 +4366,9 @@ document.addEventListener('click', function (e) {
 
 /* 언어가 바뀌면 이 화면도 다시 그린다 */
 const _applyI18nBase = applyI18n;
-applyI18n = function () { _applyI18nBase(); renderCulture(); };
+applyI18n = function () { _applyI18nBase(); renderMapCulture(); renderCulture(); };
 
+renderMapCulture();
 renderCulture();
 
   // 최초 방문 표시
