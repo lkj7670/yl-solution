@@ -3848,7 +3848,7 @@ const CUL_I18N = {
     cRegions:'지역 관광 공식 누리집', cChannels:'방송사·플랫폼 공식 채널',
     cScenes:'드라마처럼 말해 보기', cSceneNote:'작품 대사가 아니라, 드라마 장면 느낌만 살려 우리가 새로 쓴 짧은 회화입니다.',
     cEvents:'주요 사건', cKogl:'공공누리 제4유형', cPrep:'자료 준비 중',
-    cSource:'출처', cOpen:'펼치기'
+    cSource:'출처', cOpen:'펼치기', cHeriPortal:'국가유산포털'
   },
   en: {
     tabCulture:'Culture', cultureTitle:'Korean culture & travel',
@@ -3859,7 +3859,7 @@ const CUL_I18N = {
     cRegions:'Official regional tourism sites', cChannels:'Official broadcaster and platform channels',
     cScenes:'Talk like a drama scene', cSceneNote:'These are not lines from any show — short dialogues we wrote to practise the feeling of a scene.',
     cEvents:'Key events', cKogl:'KOGL Type 4', cPrep:'Link coming',
-    cSource:'Source', cOpen:'Open'
+    cSource:'Source', cOpen:'Open', cHeriPortal:'National Heritage Portal'
   },
   vi: {
     tabCulture:'Văn hóa', cultureTitle:'Văn hóa & du lịch Hàn Quốc',
@@ -3870,7 +3870,7 @@ const CUL_I18N = {
     cRegions:'Trang du lịch địa phương chính thức', cChannels:'Kênh chính thức của đài và nền tảng',
     cScenes:'Nói như trong phim', cSceneNote:'Đây không phải lời thoại của phim nào — là đoạn hội thoại ngắn chúng tôi tự viết.',
     cEvents:'Sự kiện chính', cKogl:'KOGL loại 4', cPrep:'Đang chuẩn bị',
-    cSource:'Nguồn', cOpen:'Mở'
+    cSource:'Nguồn', cOpen:'Mở', cHeriPortal:'Cổng di sản quốc gia'
   },
   id: {
     tabCulture:'Budaya', cultureTitle:'Budaya & wisata Korea',
@@ -3881,7 +3881,7 @@ const CUL_I18N = {
     cRegions:'Situs wisata daerah resmi', cChannels:'Kanal resmi stasiun TV dan platform',
     cScenes:'Bicara seperti adegan drama', cSceneNote:'Ini bukan dialog dari drama mana pun — percakapan singkat yang kami tulis sendiri.',
     cEvents:'Peristiwa penting', cKogl:'KOGL Tipe 4', cPrep:'Tautan menyusul',
-    cSource:'Sumber', cOpen:'Buka'
+    cSource:'Sumber', cOpen:'Buka', cHeriPortal:'Portal Warisan Nasional'
   },
   th: {
     tabCulture:'วัฒนธรรม', cultureTitle:'วัฒนธรรมและการท่องเที่ยวเกาหลี',
@@ -3892,7 +3892,7 @@ const CUL_I18N = {
     cRegions:'เว็บท่องเที่ยวท้องถิ่นทางการ', cChannels:'ช่องทางการของสถานีและแพลตฟอร์ม',
     cScenes:'พูดแบบฉากในซีรีส์', cSceneNote:'ไม่ใช่บทพูดจากเรื่องใด เป็นบทสนทนาสั้น ๆ ที่เราเขียนเอง',
     cEvents:'เหตุการณ์สำคัญ', cKogl:'KOGL ประเภท 4', cPrep:'กำลังเตรียมข้อมูล',
-    cSource:'แหล่งที่มา', cOpen:'เปิด'
+    cSource:'แหล่งที่มา', cOpen:'เปิด', cHeriPortal:'พอร์ทัลมรดกแห่งชาติ'
   },
   ne: {
     tabCulture:'संस्कृति', cultureTitle:'कोरियाली संस्कृति र पर्यटन',
@@ -3903,7 +3903,7 @@ const CUL_I18N = {
     cRegions:'क्षेत्रीय पर्यटनका आधिकारिक साइट', cChannels:'प्रसारण र प्लेटफर्मका आधिकारिक च्यानल',
     cScenes:'ड्रामा जस्तै बोल्नुहोस्', cSceneNote:'यी कुनै ड्रामाका संवाद होइनन् — हामीले लेखेका छोटा संवाद हुन्।',
     cEvents:'मुख्य घटना', cKogl:'KOGL प्रकार ४', cPrep:'लिंक तयार हुँदै',
-    cSource:'स्रोत', cOpen:'खोल्नुहोस्'
+    cSource:'स्रोत', cOpen:'खोल्नुहोस्', cHeriPortal:'राष्ट्रिय सम्पदा पोर्टल'
   }
 };
 Object.keys(CUL_I18N).forEach(function (code) {
@@ -3929,6 +3929,10 @@ function culLinks(it, withMap) {
       '<span class="cn">' + escHtml(l.n) + '</span>' +
       (l.s ? '<span class="cs">' + escHtml(l.s) + ' ↗</span>' : '') + '</a>';
   });
+  if (it.hq) {
+    out += '<a class="clink" href="' + heriUrl(it.hq) + '" target="_blank" rel="noopener noreferrer">' +
+      '<span class="cn">' + escHtml(T('cHeriPortal')) + '</span><span class="cs">heritage.go.kr ↗</span></a>';
+  }
   if (withMap && it.q) {
     out += '<a class="clink map" href="' + mapUrl(it.q) + '" target="_blank" rel="noopener noreferrer">' +
       '<span class="cn">📍 ' + escHtml(T('cMapOpen')) + '</span><span class="cs">Google Maps ↗</span></a>';
