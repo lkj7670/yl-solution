@@ -84,6 +84,8 @@ h1,h2,h3,p{margin:0}
 .sub{font-size:14px;color:var(--muted);font-weight:700;line-height:1.5}
 .note{font-size:13px;color:var(--ink2);background:#F7F9FC;border:1px dashed var(--line2);border-radius:12px;padding:11px 13px;line-height:1.6;font-weight:600}
 .note b{font-weight:900}
+.histsum{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--muted);margin:-2px 0 10px}
+.histsum b{color:var(--ink2);font-weight:900}
 .warnbox{background:var(--warnbg);border:1px solid var(--warnline);border-radius:12px;padding:11px 13px;font-size:13.5px;color:var(--warn);font-weight:700;line-height:1.6}
 .okbox{background:var(--okbg);border:1px solid var(--okline);border-radius:12px;padding:11px 13px;font-size:13.5px;color:var(--ok);font-weight:700;line-height:1.6}
 .btn{border:1px solid var(--line2);background:#fff;border-radius:14px;padding:12px 15px;font-weight:900;font-size:16px;min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
@@ -1123,7 +1125,7 @@ GROUPS.forEach(function(g){GROUP_BY[g.k]=g;g.subs.forEach(function(k){SUBS[k].ke
 /* 장사의 비서 — 앱 코어 (state · router · helpers) */
 'use strict';
 var KEY='yls_boss_v2', SEEN_KEY='yls_seen_ver', UNLOCK_KEY='yls_boss_unlocked';
-var APP_VERSION='2026-12-06a';
+var APP_VERSION='2026-12-08a';
 var GEM={shop:'🏪',field:'🚚',sales:'🤝',solo:'📄',office:'🏛'};
 var S=null, stack=[], UI={add:false,doc:null,tab:null}, SAVE_OK=true, HIDDEN_AT=0;
 var MONEY_KEYS={todayIn:1,monthIn:1,monthOut:1,net:1,avg:1,unpaid:1};
@@ -1182,6 +1184,12 @@ window.addEventListener('popstate',function(){
 
 /* ── metrics ── */
 function monthStart(){var d=new Date();return new Date(d.getFullYear(),d.getMonth(),1).getTime()}
+function histRange(v){
+  var d=new Date();
+  if(v==='prev')return [new Date(d.getFullYear(),d.getMonth()-1,1).getTime(),new Date(d.getFullYear(),d.getMonth(),1).getTime()];
+  if(v==='all')return [0,Infinity];
+  return [new Date(d.getFullYear(),d.getMonth(),1).getTime(),Infinity];
+}
 function sumRecs(kind,since){var t=0;S.recs.forEach(function(r){if(r.kind===kind&&r.t>=since)t+=Number(r.amount)||0});return t}
 function countRecs(kind,since){var n=0;S.recs.forEach(function(r){if((!kind||r.kind===kind)&&r.t>=since)n++});return n}
 function unpaidSum(){var t=0;S.recs.forEach(function(r){if(r.kind==='due'&&!r.paid)t+=Number(r.amount)||0});return t}
@@ -1400,7 +1408,7 @@ function vHome(){
       }).join(''):'<div class="empty">아직 기록이 없어요.<br>첫 기록을 남겨 보세요.</div>')+'</div>'+
     '<p class="footnote"><b>계산·기록 도구입니다.</b> 세무·법률 판단은 세무사·노무사·변호사에게 확인하세요.<br>'+
       '주식회사 와이엘솔루션 · 대표 임숙경 · 사업자등록번호 <span style="white-space:nowrap">743-86-03239</span> · 경기 평택시 고덕면<br>'+
-      '<a href="./legal/terms.html">이용약관</a> · <a href="./legal/privacy.html">개인정보처리방침</a> · 체험판</p>'+
+      '<a href="./legal/terms.html">이용약관</a> · <a href="./legal/privacy.html">개인정보처리방침</a> · 체험판<br>문의 <a href="tel:01082224086">010-8222-4086</a> · <a href="tel:01081195113">010-8119-5113</a></p>'+
   '</section>';
 }
 function btnSub(v){
@@ -1528,7 +1536,9 @@ function vCash(){
   var s=sub();if(!s)return vIntro();
   var d=cashDraft(),t=ymd(),cat=UI.cashCat||'식자재',m=cashMasked();
   var prevKey=cashPrevKey();
-  var recent=Object.keys(S.cash||{}).sort().reverse().slice(0,7);
+  var allKeys=Object.keys(S.cash||{}).sort().reverse();
+  var showAll=!!UI.cashAll;
+  var recent=(showAll?allKeys:allKeys.slice(0,7));
   var h=[];
   h.push('<section class="screen">');
   h.push(paneHead('오늘 시재 마감','금고 현금 맞추기 · '+cashDateLabel(t)+' '+cashWeekday(t)));
@@ -1564,12 +1574,13 @@ function vCash(){
   h.push('<button type="button" class="btn ghost full" data-act="cash-reset" style="min-height:44px;margin-top:4px">오늘 입력 비우기</button>');
   h.push('<p class="footnote" style="padding-top:10px">이 화면은 매장 관리를 돕는 <b>보조 메모</b>입니다. 세무 신고용 공식 장부가 아닙니다.<br>기록은 이 폰에만 저장되고 3년 동안 보관됩니다.</p>');
   if(recent.length){
-    h.push('<div class="card"><div class="card-h"><span class="card-t">최근 마감</span><span class="card-sub">'+recent.length+'건</span></div>');
+    h.push('<div class="card"><div class="card-h"><span class="card-t">'+(showAll?'지난 마감 전체':'최근 마감')+'</span><span class="card-sub">'+recent.length+'/'+allKeys.length+'건</span></div>');
     h.push(recent.map(function(k){
       var r=S.cash[k],info=cashDiffInfo(r),cls='cf',txt='—';
       if(info.known){cls+=info.diff===0?' ok':info.diff<0?' bad':' ok';txt=info.diff===0?'딱 맞음':(info.diff>0?'+':'-')+cashWon(Math.abs(info.diff));}
-      return '<div class="cashrecent"><span class="cd">'+(k===t?'오늘':cashDateLabel(k))+'</span><span class="cs">매출 '+cashWon(cashSales(r))+'</span><span class="'+cls+'">'+txt+'</span></div>';
+      return '<div class="cashrecent"><span class="cd">'+(k===t?'오늘':cashDateLabel(k)+' '+cashWeekday(k).charAt(0))+'</span><span class="cs">매출 '+cashWon(cashSales(r))+'</span><span class="'+cls+'">'+txt+'</span></div>';
     }).join(''));
+    if(allKeys.length>7)h.push('<button type="button" class="btn ghost full" data-act="cash-all" style="min-height:44px;margin-top:2px">'+(showAll?'최근 7건만 보기':'지난 마감 전체 보기 ('+allKeys.length+'건)')+'</button>');
     h.push('</div>');
   }
   h.push('</section>');
@@ -1605,14 +1616,25 @@ function vRec(){
       dues.map(function(r){return '<div class="listitem"><div class="li-h"><span class="li-n">'+esc(r.type)+' · '+esc(nm(r.who||'거래처'))+'</span><span class="li-v">'+money(r.amount)+'</span></div>'+
         '<div class="li-m">'+ymdKo(ymd(new Date(r.t)))+' 기록'+(r.memo?' · '+esc(r.memo):'')+'</div>'+
         '<div class="li-a"><button type="button" class="btn small soft" data-act="due-paid" data-id="'+r.id+'">입금 확인</button><button type="button" class="btn small" data-act="rec-del" data-id="'+r.id+'">지우기</button></div></div>'}).join('')+'</div>':'')+
-    '<div class="card"><div class="card-h"><span class="card-t">최근 기록</span><span class="card-sub">'+S.recs.length+'건</span></div>'+
-      (S.recs.length?S.recs.slice(0,20).map(function(r){
-        return '<div class="listitem"><div class="li-h"><span class="li-n">'+esc(r.type)+(r.who?' · '+esc(nm(r.who)):'')+'</span>'+
-          '<span class="li-v" style="color:'+(r.kind==='out'?'var(--bad)':r.kind==='due'?'var(--warn)':'var(--ok)')+'">'+(r.kind==='out'?'-':'')+(r.amount?money(r.amount):'')+'</span></div>'+
-          '<div class="li-m">'+ymdKo(ymd(new Date(r.t)))+' '+(r.memo?esc(r.memo):'')+(r.kind==='due'?(r.paid?' · 입금 확인':' · 받을 돈'):'')+'</div>'+
-          (r.photo?'<div class="thumb" style="width:64px;height:64px"><img src="'+r.photo+'" alt="첨부 사진"></div>':'')+
-          '<div class="li-a"><button type="button" class="btn small" data-act="rec-del" data-id="'+r.id+'">지우기</button></div></div>'
-      }).join(''):'<div class="empty">첫 기록을 남겨 보세요.<br>금액만 적어도 됩니다.</div>')+'</div>'+
+    (function(){
+      var f=UI.hist||'cur',rng=histRange(f);
+      var list=S.recs.filter(function(r){return r.t>=rng[0]&&r.t<rng[1]}).sort(function(a,b){return b.t-a.t});
+      var lim=Math.min(list.length,20+(UI.histMore||0)),sumIn=0,sumOut=0;
+      list.forEach(function(r){if(r.kind==='out')sumOut+=Number(r.amount)||0;else if(r.kind==='in')sumIn+=Number(r.amount)||0});
+      return '<div class="card"><div class="card-h"><span class="card-t">지난 기록</span><span class="card-sub">'+list.length+'건</span></div>'+
+        '<div class="chips" style="margin-bottom:10px">'+[['cur','이번 달'],['prev','지난달'],['all','전체']].map(function(x){
+          return '<button type="button" class="chip mini'+(f===x[0]?' on':'')+'" data-act="hist" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'+
+        (list.length?'<div class="histsum"><span>들어온 돈 <b>'+shortWon(sumIn)+'원</b></span><span>나간 돈 <b>'+shortWon(sumOut)+'원</b></span></div>':'')+
+        (list.length?list.slice(0,lim).map(function(r){
+          return '<div class="listitem"><div class="li-h"><span class="li-n">'+esc(r.type)+(r.who?' · '+esc(nm(r.who)):'')+'</span>'+
+            '<span class="li-v" style="color:'+(r.kind==='out'?'var(--bad)':r.kind==='due'?'var(--warn)':'var(--ok)')+'">'+(r.kind==='out'?'-':'')+(r.amount?money(r.amount):'')+'</span></div>'+
+            '<div class="li-m">'+ymdKo(ymd(new Date(r.t)))+' '+(r.memo?esc(r.memo):'')+(r.kind==='due'?(r.paid?' · 입금 확인':' · 받을 돈'):'')+'</div>'+
+            (r.photo?'<div class="thumb" style="width:64px;height:64px"><img src="'+r.photo+'" alt="첨부 사진"></div>':'')+
+            '<div class="li-a"><button type="button" class="btn small" data-act="rec-del" data-id="'+r.id+'">지우기</button></div></div>'
+        }).join(''):'<div class="empty">'+(f==='all'?'아직 기록이 없어요.':'이 기간에는 기록이 없어요.')+'<br>금액만 적어도 됩니다.</div>')+
+        (list.length>lim?'<button type="button" class="btn full" data-act="hist-more" style="margin-top:8px">'+(list.length-lim)+'건 더 보기</button>':'')+
+        '</div>';
+    })()+
   '</section>';
 }
 
@@ -1839,6 +1861,11 @@ function vSet(){
       '<div class="row"><button type="button" class="btn primary" style="flex:1" data-act="backup">백업 파일 만들기</button>'+
       '<label class="btn" style="flex:1;position:relative;overflow:hidden">불러오기<input type="file" accept="application/json,.json" id="restoreFile" style="position:absolute;inset:0;opacity:0"></label></div>'+
       '<p class="sub" style="margin-top:8px">백업 파일에는 잠금 비밀번호가 들어가지 않습니다.<br>마지막 백업: '+(S.lastBackup?ymdKo(ymd(new Date(S.lastBackup))):'없음')+' · 기록 '+S.recs.length+'건</p></div>'+
+    '<div class="card"><div class="card-h"><span class="card-t">문의·도움</span></div>'+
+      '<p class="sub" style="margin-bottom:10px">쓰다가 막히면 전화로 물어보세요. 앱 안의 기록·금액은 전화로 여쭙지 않고, 화면을 보면서 같이 확인합니다.</p>'+
+      '<div class="row" style="gap:8px"><a class="btn" style="flex:1;text-decoration:none" href="tel:01082224086">📞 010-8222-4086</a><a class="btn" style="flex:1;text-decoration:none" href="tel:01081195113">📞 010-8119-5113</a></div>'+
+      '<div class="row" style="gap:8px;margin-top:8px"><a class="btn small" style="flex:1;text-decoration:none" href="https://lkj7670.github.io/yl-solution/" target="_blank" rel="noopener">회사 홈페이지</a><button type="button" class="btn small soft" style="flex:1" data-act="fb-open">🎤 의견 보내기</button></div>'+
+      '<p class="note" style="margin-top:10px">주식회사 와이엘솔루션 · 대표 임숙경</p></div>'+
     '<div class="card"><div class="card-h"><span class="card-t">앱 정보</span></div>'+
       '<p class="sub">버전 '+APP_VERSION+' · 체험판<br>저장 위치: 이 기기 브라우저 저장소(서버 전송 없음)<br>웹앱은 스크린샷 차단이 불가능합니다. 민감한 화면은 주변을 확인하세요.</p>'+
       '<div class="row" style="margin-top:10px"><a class="btn small" href="./legal/terms.html" style="flex:1;text-decoration:none">이용약관</a><a class="btn small" href="./legal/privacy.html" style="flex:1;text-decoration:none">개인정보처리방침</a></div></div>'+
@@ -2137,6 +2164,9 @@ function onClick(e){
       confirmSheet('업종 다시 설정','지금까지 남긴 기록·고객·기한은 그대로 있습니다. 1페이지부터 업종만 다시 고릅니다.','다시 설정',false,function(){
         S.profile=null;save();closeSheet();resetTo('intro');
       });break;
+    case 'hist':UI.hist=ds.v;UI.histMore=0;render();break;
+    case 'hist-more':UI.histMore=(UI.histMore||0)+30;render();break;
+    case 'cash-all':UI.cashAll=!UI.cashAll;render();break;
     case 'cash-load':cashLoadPrev();break;
     case 'cash-cat':
       UI.cashCat=ds.c||'식자재';
@@ -2396,6 +2426,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     setTimeout(function(){try{fm.remove();}catch(e){}},6000);
   }
   function hit(v){
+    if(navigator.onLine===false)return;
+    if(/^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(location.hostname))return;
     try{
       var p=new URLSearchParams();p.append(Q,v);
       fetch(F,{method:"POST",mode:"no-cors",body:p,keepalive:true}).catch(function(){try{framePost(v);}catch(e){}});
