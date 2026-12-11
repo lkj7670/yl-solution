@@ -6,6 +6,13 @@
 <title>한글 공부방 · Hangeul Study Room</title>
 <meta name="description" content="외국인을 위한 한국어·한국문화·한국생활 안내. 6개 언어로 배우는 한글 1~6단계 전체 무료 — 글자 카드, 획순 따라쓰기, 발음 비교, 생활 회화, TOPIK I 문제와 오답노트. 주식회사 와이엘솔루션.">
 <meta name="theme-color" content="#0B7E60">
+<!-- P2 UX-09: 홈 화면에 앱처럼 추가 (manifest · 아이콘 · 설치 안내는 아래 스크립트) -->
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="한글 공부방">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="application-name" content="한글 공부방">
 <meta property="og:type" content="website">
 <meta property="og:title" content="한글 공부방 · Hangeul Study Room">
 <meta property="og:description" content="한국에 온 외국인을 위한 한글 첫걸음부터 TOPIK I까지. 6개 언어, 1~6단계 전체 무료 — 글자 카드·따라쓰기·발음 비교·생활 회화·문제와 오답노트.">
@@ -190,7 +197,7 @@
   .trace-wrap{position:relative;width:100%;max-width:420px;margin:14px auto 0;aspect-ratio:1;background:#fff;border:2px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
   .trace-wrap svg,.trace-wrap canvas{position:absolute;inset:0;width:100%;height:100%}
   #inkCanvas{touch-action:none;cursor:crosshair}
-  .trace-grid{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(180,150,120,.14) 1px,transparent 1px),linear-gradient(to bottom,rgba(180,150,120,.14) 1px,transparent 1px);background-size:25% 25%;pointer-events:none}
+  .trace-grid{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(180,150,120,.14) 1px,transparent 1px),linear-gradient(to bottom,rgba(180,150,120,.14) 1px,transparent 1px),linear-gradient(to right,rgba(180,150,120,.30) 1px,transparent 1px),linear-gradient(to bottom,rgba(180,150,120,.30) 1px,transparent 1px);background-size:25% 25%,25% 25%,100% 100%,100% 100%;background-position:0 0,0 0,50% 0,0 50%;background-repeat:repeat,repeat,no-repeat,no-repeat;pointer-events:none}
   .trace-controls{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
   .trace-controls button{flex:1;min-width:96px;min-height:48px;border-radius:14px;background:#fff;border:2px solid var(--line);font-weight:800;font-size:14.5px;box-shadow:0 4px 0 var(--line-2)}
   .trace-controls button.on{background:var(--primary-l);border-color:var(--primary);color:var(--primary-d)}
@@ -277,8 +284,8 @@
   }
   .tabbar.on{display:flex}
   .app .tabbar{left:50%;transform:translateX(-50%);max-width:760px;width:100%}
-  .tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;font-size:11px;font-weight:700;color:var(--ink-3);border-radius:12px}
-  .tabbar button .ic{font-size:18px;line-height:1}
+  .tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;font-size:12px;font-weight:700;color:var(--ink-3);border-radius:12px;line-height:1.15}
+  .tabbar button .ic{font-size:20px;line-height:1}
   .tabbar button.on{color:var(--primary-d);background:var(--primary-l)}
   /* ── 시트(모달) ── */
   .sheet{position:fixed;inset:0;z-index:80;display:none}
@@ -403,6 +410,7 @@
   .t-kpop .cib{background:#FDEBF6;color:#B23B84}
   .t-trad .cib{background:#E7F5EF;color:#0B7E60}
   .t-history .cib{background:#F7F0E2;color:#8A6832}
+  .t-life .cib{background:#E9F6F1;color:#0B6E57}
   .ccat{background:#fff;border:1.5px solid var(--line);border-radius:16px;margin-bottom:9px;overflow:hidden;box-shadow:0 8px 20px -22px rgba(70,40,10,.7)}
   .ccat.open{border-color:#BFE6D9;box-shadow:var(--shadow)}
   .cchead{display:flex;align-items:center;gap:11px;width:100%;min-height:64px;padding:11px 12px;text-align:left}
@@ -471,7 +479,7 @@
   .ttswarn button{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--primary-d);background:#fff;border:1.5px solid var(--line-2);border-radius:10px;padding:6px 9px;min-height:34px}
   .ttswarn .x{min-width:34px;padding:6px;color:var(--ink-3)}
   /* 로마자를 끄면 카드에서만 숨기고, 글자 상세 시트에서는 그대로 보여 준다 */
-  body.rom-off .jcard .jr,body.rom-off .wcard .wr,body.rom-off #comboRom,body.rom-off .phrase .tr.rom,body.rom-off #writeSub{display:none}
+  body.rom-off .jcard .jr,body.rom-off .wcard .wr,body.rom-off #comboRom,body.rom-off #bdRom,body.rom-off .phrase .tr.rom,body.rom-off #writeSub{display:none}
   .resume-card{background:linear-gradient(135deg,#E6F6F1,#FFFFFF 72%);border:2px solid #BFE6D9;border-radius:20px;padding:14px 15px;box-shadow:var(--shadow)}
   .resume-card .rc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
   .resume-card .rc-k{font-size:12px;font-weight:900;color:var(--primary-d)}
@@ -505,6 +513,74 @@
   .useacts{display:flex;gap:8px;margin-top:10px}
   .useacts button{flex:1;min-height:44px;border-radius:12px;background:#fff;border:2px solid var(--line);font-weight:800;font-size:12.5px;padding:6px 4px;line-height:1.3}
   .langfallback{font-size:11.5px;color:var(--ink-3);line-height:1.5;margin-top:10px;font-weight:600}
+
+  /* ══ P2(2026-12-12) 생존 6팩 · 자모 합치기 보드 · 홈 화면 설치 · 1줄 단계 목록 ══ */
+  /* 첫 화면 '시작하기'가 놀이 모드 줄을 덮던 문제 — 흐름 안에 두어 겹치지 않게 (UI-05) */
+  #scr-welcome .sticky-cta{position:static;bottom:auto;box-shadow:none;margin-top:22px;padding:0}
+
+  /* 지도: 입국 첫 주 생존 6팩 입구 */
+  .surv-entry{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:13px 14px;border-radius:18px;background:linear-gradient(135deg,#FFF3E2,#FFFFFF 72%);border:2px solid #F6D2B4;text-align:left;box-shadow:var(--shadow)}
+  .surv-entry:active{transform:translateY(1px)}
+  .surv-entry .se-em{flex:0 0 auto;width:42px;height:42px;border-radius:13px;background:#FFE7CC;display:grid;place-items:center;font-size:21px}
+  .surv-entry .se-tx{flex:1;min-width:0}
+  .surv-entry .se-tx b{display:block;font-size:15.5px;font-weight:900;letter-spacing:-.02em;line-height:1.3;word-break:keep-all}
+  .surv-entry .se-tx small{display:block;font-size:11.5px;color:#8A5A2B;font-weight:700;margin-top:3px;line-height:1.35;word-break:keep-all}
+  .surv-entry .se-go{flex:0 0 auto;font-size:22px;color:#B4743A;font-weight:800;line-height:1}
+
+  /* 단계 지도 1줄 목록 (UI-06) — 카드 6장을 1.5화면 안으로 */
+  .stages-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 2px 8px}
+  .stages{display:flex;flex-direction:column;gap:7px;margin-top:0}
+  .strow{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:15px;background:#fff;border:1.5px solid var(--line);text-align:left;box-shadow:0 6px 16px -22px rgba(70,40,10,.6)}
+  .strow:active{transform:translateY(1px)}
+  .strow .num{flex:0 0 auto;width:30px;height:30px;border-radius:10px;background:var(--primary-l);color:var(--primary-d);font-weight:900;font-size:14px;display:grid;place-items:center}
+  .strow .stmain{flex:1;min-width:0}
+  .strow .stmain b{display:block;font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .strow .stmain em{display:block;font-style:normal;font-size:11.5px;color:var(--ink-3);font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .strow .stpg{flex:0 0 auto;width:62px;text-align:right}
+  .strow .stpg b{display:block;font-size:11.5px;font-weight:900;color:var(--primary-d);line-height:1.2}
+  .strow .stpg .sbar{display:block;height:5px;border-radius:99px;background:#EDE7DF;margin-top:4px;overflow:hidden}
+  .strow .stpg .sbar>i{display:block;height:100%;background:var(--primary);border-radius:99px}
+  .strow .go{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--primary-d);background:var(--primary-l);border-radius:9px;padding:6px 8px;line-height:1.1}
+
+  /* 생존 6팩 화면 */
+  .survtabs{margin-top:12px}
+  .survtabs button{min-width:auto;padding:7px 10px;font-size:12.5px;font-weight:800;min-height:40px;background:#fff;border:2px solid var(--line);border-radius:12px;color:var(--ink-2)}
+  .survtabs button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+  .pack{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px;margin-top:12px;box-shadow:var(--shadow)}
+  .pack-h{display:flex;gap:10px;align-items:flex-start}
+  .pack-h .em{flex:0 0 auto;font-size:24px;line-height:1.15}
+  .pack-h b{display:block;font-size:17px;font-weight:900;letter-spacing:-.02em;line-height:1.3;word-break:keep-all}
+  .pack-h span{display:block;font-size:12.5px;color:var(--ink-3);font-weight:600;margin-top:2px;word-break:keep-all}
+  .pack-tip{margin-top:10px;padding:10px 11px;border-radius:12px;background:#FBF7F1;border:1px dashed var(--line-2);font-size:12.5px;color:var(--ink-2);font-weight:600;line-height:1.55;word-break:keep-all}
+  .numstrip{margin-top:12px}
+  .numstrip h4{font-size:11.5px;font-weight:800;color:var(--ink-3);margin-bottom:6px}
+  .numstrip .ns{display:flex;flex-wrap:wrap;gap:5px}
+  .numstrip .ns span{display:flex;flex-direction:column;align-items:center;min-width:44px;padding:6px 4px;border-radius:10px;background:#F7F3ED}
+  .numstrip .ns b{font-size:16px;font-weight:800;line-height:1.2}
+  .numstrip .ns i{font-style:normal;font-size:10px;color:var(--ink-3);font-weight:700;margin-top:1px}
+  .packsrc{margin-top:14px}
+
+  /* 자모 합치기 미니 보드 (UX-05) */
+  .board-stage{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;text-align:center;box-shadow:var(--shadow);margin-top:14px}
+  .board-eq{display:flex;align-items:center;justify-content:center;gap:5px;font-weight:900}
+  .board-eq .part{min-width:50px;height:54px;border-radius:14px;background:#F7F3ED;display:grid;place-items:center;font-size:26px;padding:0 6px}
+  .board-eq .op{font-size:16px;color:var(--ink-3)}
+  .board-eq .res{background:var(--primary-l);color:var(--primary-d);border:2px solid #BFE6D9;font-size:33px;min-width:70px}
+  .board-eq .res.pulse{animation:pop .35s ease}
+
+  /* 홈 화면 설치 안내 · 오프라인 안내 (UX-09) */
+  .addhome{display:none;align-items:center;gap:10px;margin:10px 16px 0;padding:10px 12px;border-radius:14px;background:var(--primary-l);border:1.5px solid #BFE6D9;color:var(--primary-d);font-size:12.5px;font-weight:700;line-height:1.45}
+  .addhome.on{display:flex}
+  .addhome p{flex:1;min-width:0;margin:0;word-break:keep-all}
+  .addhome p b{display:block;font-size:13px;font-weight:900}
+  .addhome p span{display:block;font-size:11.5px;font-weight:600;margin-top:1px}
+  .addhome button{flex:0 0 auto;font-size:12px;font-weight:800;background:var(--primary);color:#fff;border-radius:10px;padding:7px 10px;min-height:34px}
+  .addhome .x{background:transparent;color:var(--primary-d);min-width:32px;padding:6px;font-weight:800}
+  .offlinebar{display:none;margin:10px 16px 0;padding:8px 12px;border-radius:12px;background:#FFF6EC;border:1px dashed #F3D0AC;color:#8A4A0E;font-size:12px;font-weight:700;text-align:center}
+  .offlinebar.on{display:block}
+
+  /* 국악기 설명이 영어일 때 붙이는 표시 (LG-09) */
+  .enbadge{display:inline-block;font-size:9.5px;font-weight:900;color:#8A6832;background:#F7F0E2;border-radius:6px;padding:1px 5px;margin-left:5px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -532,6 +608,14 @@
     <button type="button" id="ttsWarnCopy" data-i18n="ttsWarnCopy"></button>
     <button type="button" class="x" id="ttsWarnClose" aria-label="닫기">✕</button>
   </div>
+
+  <!-- P2: 홈 화면 설치 안내 (UX-09) -->
+  <div class="addhome" id="addhome" role="region">
+    <p><b data-i18n="a2hsTitle"></b><span id="a2hsBody"></span></p>
+    <button type="button" id="a2hsGo" data-i18n="a2hsBtn"></button>
+    <button type="button" class="x" id="a2hsClose" aria-label="Close">✕</button>
+  </div>
+  <div class="offlinebar" id="offlineBar" role="status"><span data-i18n="offlineMsg"></span></div>
 
   <main id="main">
     <!-- ① 언어 선택 + ② 첫 질문 -->
@@ -586,6 +670,16 @@
         <div class="rc-name" id="rcName"></div>
         <div class="rc-bar"><i id="rcBar"></i></div>
         <div class="rc-act"><button class="btn-primary btn-sm" type="button" id="rcGo" data-i18n="resumeCardBtn"></button></div>
+      <div class="rc-act" id="rcReviewRow" style="display:none"><button class="btn-ghost btn-sm" type="button" id="rcReview" data-review="1"></button></div>
+      </div>
+      <!-- P2: 입국 첫 주 생존 6팩 입구 -->
+      <button type="button" class="surv-entry" data-go="surv" id="survEntry">
+        <span class="se-em" aria-hidden="true">🧳</span>
+        <span class="se-tx"><b data-i18n="survTitle"></b><small data-i18n="survCardSub"></small></span>
+        <span class="se-go" aria-hidden="true">›</span>
+      </button>
+      <div class="stages-head">
+        <span class="chip free" data-i18n="freeAllBadge"></span>
       </div>
       <div class="stages" id="stageList"></div>
       <div id="mapCulture"></div>
@@ -601,6 +695,28 @@
       </footer>
     </section>
 
+
+    <!-- P2: 입국 첫 주 생존 6팩 -->
+    <section class="screen" id="scr-surv">
+      <div class="lesson-head">
+        <span class="chip" data-i18n="survChip"></span>
+        <h1 data-i18n="survTitle"></h1>
+        <p data-i18n="survSub"></p>
+      </div>
+      <div class="chips small survtabs" id="survTabs" role="tablist"></div>
+      <div id="survBody"></div>
+      <p class="hint packsrc" data-i18n="survNotice"></p>
+      <footer class="site-footer">
+        <b>주식회사 와이엘솔루션</b> · 사업자등록번호 743-86-03239<br>
+        한글 공부방(Hangeul Study Room) — <span data-i18n="footerLine"></span>
+        <div class="fl">
+          <a href="../legal/terms.html" data-i18n="terms"></a>
+          <a href="../legal/privacy.html" data-i18n="privacy"></a>
+          <a href="../legal/privacy.html#contact" data-i18n="contact"></a>
+        </div>
+        <div style="margin-top:8px">© 2026 주식회사 와이엘솔루션. All rights reserved.</div>
+      </footer>
+    </section>
 
     <!-- 한국 문화·관광 -->
     <section class="screen" id="scr-culture">
@@ -676,6 +792,7 @@
           <h3 data-i18n="pickVow"></h3>
           <div class="chips" id="pickVow"></div>
         </div>
+        <button class="btn-ghost" type="button" data-go="board" data-i18n="boardOpen" style="width:100%;margin-top:10px"></button>
         <p class="hint" style="margin-top:12px" data-i18n="comboHint"></p>
       </div>
       <div id="l2words" style="display:none">
@@ -691,6 +808,41 @@
         <button class="btn-ghost btn-sm" id="l2Talk" style="flex:1" data-i18n="tryTalk"></button>
       </div>
       <div class="nextstep"><button class="btn-ghost" type="button" data-next="l3"></button></div>
+    </section>
+
+    <!-- P2: 자모 합치기 미니 보드 (UX-05) -->
+    <section class="screen" id="scr-board">
+      <div class="lesson-head">
+        <span class="chip" data-i18n="boardChip"></span>
+        <h1 data-i18n="boardTitle"></h1>
+        <p data-i18n="boardSub"></p>
+      </div>
+      <div class="board-stage">
+        <div class="board-eq" aria-live="polite">
+          <span class="part" id="bdCon">ㄱ</span><span class="op">+</span>
+          <span class="part" id="bdVow">ㅏ</span><span class="op" id="bdOp2">+</span>
+          <span class="part" id="bdFin">·</span><span class="op">=</span>
+          <span class="part res" id="bdRes">가</span>
+        </div>
+        <div class="combo-rom" id="bdRom">ga</div>
+        <div class="btn-pair">
+          <button class="acc" id="bdSay" type="button" data-i18n="boardListen"></button>
+          <button id="bdWrite" type="button" data-i18n="boardWrite"></button>
+        </div>
+      </div>
+      <div class="picker">
+        <h3 data-i18n="boardCon"></h3>
+        <div class="chips" id="bdConChips" role="group"></div>
+      </div>
+      <div class="picker">
+        <h3 data-i18n="boardVow"></h3>
+        <div class="chips" id="bdVowChips" role="group"></div>
+      </div>
+      <div class="picker">
+        <h3 data-i18n="boardFin"></h3>
+        <div class="chips" id="bdFinChips" role="group"></div>
+      </div>
+      <p class="hint" style="margin-top:12px" data-i18n="boardHint"></p>
     </section>
 
     <!-- 3단계: 받침과 생활 단어 -->
@@ -1063,6 +1215,12 @@
       <p class="hint" style="margin-top:8px" data-i18n="useDesc"></p>
     </div>
 
+    <!-- P2: 홈 화면에 추가 (설치) -->
+    <div class="block" id="installBlock">
+      <b data-i18n="a2hsTitle"></b>
+      <p class="hint" data-i18n="a2hsBody"></p>
+      <button class="btn-ghost" id="btnA2HS" type="button" data-i18n="a2hsBtn" style="width:100%;margin-top:8px"></button>
+    </div>
     <div class="block">
       <button class="btn-ghost" id="btnReload" type="button" data-i18n="navReload"></button>
     </div>
@@ -1109,7 +1267,7 @@ const I18N = {
     progressFmt:'따라쓰기 {a}/24 · 문제 {b}점', learnedFmt:'{p}% 배움',
     s1name:'한글 첫걸음', s1desc:'기본 자음 14자 · 기본 모음 10자 · 획순 · 인사와 이름 말하기',
     s2name:'글자 조합', s2desc:'자음+모음 조합기 · 생활 음절과 단어 · 자기소개와 직업',
-    s3name:'받침과 생활 단어', s3desc:'받침 7소리와 생활 단어 300개 · 편의점·식당 주문',
+    s3name:'받침과 생활 단어', s3desc:'받침 7소리와 생활 단어 140개 · 편의점·식당 주문',
     s4name:'문장과 조사', s4desc:'기본 문장 5형식 · 길 묻기 · 전화로 약속 잡기',
     s5name:'한국 생활 상황', s5desc:'병원·은행·집주인·근무지·긴급 전화',
     s6name:'TOPIK I 대비', s6desc:'1급·2급 대비 자체 모의고사',
@@ -1271,7 +1429,7 @@ const I18N = {
     progressFmt:'Tập viết {a}/24 · bài kiểm tra {b} điểm', learnedFmt:'Đã học {p}%',
     s1name:'Bước đầu với Hangeul', s1desc:'14 phụ âm cơ bản · 10 nguyên âm cơ bản · thứ tự nét · chào hỏi và tên',
     s2name:'Ghép chữ', s2desc:'Bộ ghép phụ âm + nguyên âm · âm tiết và từ thường ngày · tự giới thiệu và nghề nghiệp',
-    s3name:'Âm cuối và từ vựng', s3desc:'7 âm cuối và 300 từ thường ngày · gọi món ở cửa hàng, quán ăn',
+    s3name:'Âm cuối và từ vựng', s3desc:'7 âm cuối và 140 từ thường ngày · gọi món ở cửa hàng, quán ăn',
     s4name:'Câu và trợ từ', s4desc:'5 mẫu câu cơ bản · hỏi đường · hẹn qua điện thoại',
     s5name:'Tình huống đời sống', s5desc:'Bệnh viện, ngân hàng, chủ nhà, nơi làm việc, gọi khẩn cấp',
     s6name:'Luyện thi TOPIK I', s6desc:'Đề thi thử cấp 1 và cấp 2 do chúng tôi tự soạn',
@@ -1352,7 +1510,7 @@ const I18N = {
     progressFmt:'Menjiplak {a}/24 · kuis {b} poin', learnedFmt:'{p}% dipelajari',
     s1name:'Langkah pertama Hangeul', s1desc:'14 konsonan dasar · 10 vokal dasar · urutan goresan · sapaan dan nama',
     s2name:'Menyusun suku kata', s2desc:'Penyusun konsonan + vokal · suku kata dan kata sehari-hari · perkenalan dan pekerjaan',
-    s3name:'Batchim dan kosakata', s3desc:'7 bunyi akhir dan 300 kata sehari-hari · memesan di toko dan restoran',
+    s3name:'Batchim dan kosakata', s3desc:'7 bunyi akhir dan 140 kata sehari-hari · memesan di toko dan restoran',
     s4name:'Kalimat dan partikel', s4desc:'5 pola kalimat dasar · bertanya arah · membuat janji lewat telepon',
     s5name:'Situasi hidup di Korea', s5desc:'Rumah sakit, bank, pemilik rumah, tempat kerja, telepon darurat',
     s6name:'Persiapan TOPIK I', s6desc:'Tes simulasi level 1 dan 2 buatan kami sendiri',
@@ -1433,7 +1591,7 @@ const I18N = {
     progressFmt:'ลากตาม {a}/24 · แบบทดสอบ {b} คะแนน', learnedFmt:'เรียนแล้ว {p}%',
     s1name:'ก้าวแรกของฮันกึล', s1desc:'พยัญชนะพื้นฐาน 14 · สระพื้นฐาน 10 · ลำดับขีด · ทักทายและบอกชื่อ',
     s2name:'ประกอบตัวอักษร', s2desc:'เครื่องประกอบพยัญชนะ+สระ · พยางค์และคำในชีวิตประจำวัน · แนะนำตัวและอาชีพ',
-    s3name:'ตัวสะกดและคำศัพท์', s3desc:'เสียงตัวสะกด 7 แบบและคำ 300 คำ · สั่งอาหารในร้าน',
+    s3name:'ตัวสะกดและคำศัพท์', s3desc:'เสียงตัวสะกด 7 แบบและคำ 140 คำ · สั่งอาหารในร้าน',
     s4name:'ประโยคและคำช่วย', s4desc:'รูปประโยคพื้นฐาน 5 แบบ · ถามทาง · นัดหมายทางโทรศัพท์',
     s5name:'สถานการณ์ในชีวิต', s5desc:'โรงพยาบาล ธนาคาร เจ้าของบ้าน ที่ทำงาน โทรฉุกเฉิน',
     s6name:'เตรียมสอบ TOPIK I', s6desc:'ข้อสอบจำลองระดับ 1 และ 2 ที่เราสร้างเอง',
@@ -1514,7 +1672,7 @@ const I18N = {
     progressFmt:'लेखाइ {a}/२४ · प्रश्न {b} अंक', learnedFmt:'{p}% सिकियो',
     s1name:'हाङ्गुलको पहिलो कदम', s1desc:'१४ आधारभूत व्यञ्जन · १० आधारभूत स्वर · लेखाइ क्रम · अभिवादन र नाम',
     s2name:'अक्षर जोड्ने', s2desc:'व्यञ्जन + स्वर जोड्ने · दैनिक अक्षरांश र शब्द · आत्मपरिचय र पेसा',
-    s3name:'अन्त्य व्यञ्जन र शब्द', s3desc:'७ अन्त्य ध्वनि र ३०० दैनिक शब्द · पसल र रेस्टुराँमा अर्डर',
+    s3name:'अन्त्य व्यञ्जन र शब्द', s3desc:'७ अन्त्य ध्वनि र १४० दैनिक शब्द · पसल र रेस्टुराँमा अर्डर',
     s4name:'वाक्य र विभक्ति', s4desc:'५ आधारभूत वाक्य ढाँचा · बाटो सोध्ने · फोनमा भेटघाट',
     s5name:'कोरियाको दैनिक अवस्था', s5desc:'अस्पताल, बैंक, घरधनी, कार्यस्थल, आपतकालीन फोन',
     s6name:'TOPIK I तयारी', s6desc:'तह १ र २ का लागि हाम्रै नमुना परीक्षा',
@@ -1620,6 +1778,243 @@ const I18N_NAV = {
 };
 Object.keys(I18N_NAV).forEach(function (code) {
   if (I18N[code]) Object.assign(I18N[code], I18N_NAV[code]);
+});
+
+/* ══════════════════════════════════════════════════════════════
+   P2(2026-12-12) — 생존 6팩 · 자모 합치기 보드 · 홈 화면 설치 · 진도 표기 · 인쇄체 가이드 · 오늘의 복습
+   ══════════════════════════════════════════════════════════════ */
+const I18N_P2 = {
+ "ko": {
+  "survChip": "입국 첫 주",
+  "survTitle": "입국 첫 주 생존 6팩",
+  "survSub": "공항에서 집까지, 첫 일주일에 꼭 쓰는 말과 번호만 6팩으로 모았어요.",
+  "survNotice": "번호와 기관 정보는 2026년 12월에 확인했어요. 출처: 법무부 외국인종합안내센터(1345, 20개 언어) · 고용노동부(1350) · 한국관광공사(1330) · 소방청(119) · 경찰청(112).",
+  "survCardSub": "숫자 · 병원 · 편의점 · 교통카드 · 은행 · 긴급 번호",
+  "survOpen": "6팩 열기",
+  "survPhrase": "이렇게 말해요",
+  "survScale": "숫자 읽기",
+  "survNumbers": "전화번호",
+  "survTip": "알아 두세요",
+  "boardOpen": "자모 합치기 보드",
+  "boardChip": "2단계 · 직접 해 보기",
+  "boardTitle": "자모 합치기 미니 보드",
+  "boardSub": "자음·모음·받침을 눌러 글자와 소리가 어떻게 만들어지는지 직접 확인해 보세요.",
+  "boardCon": "자음",
+  "boardVow": "모음",
+  "boardFin": "받침",
+  "boardNoFin": "받침 없음",
+  "boardListen": "소리 듣기",
+  "boardWrite": "따라쓰기",
+  "boardHint": "같은 자음이라도 모음이 바뀌면 소리가 달라져요. 받침을 넣으면 끝소리가 붙어요.",
+  "a2hsTitle": "홈 화면에 추가",
+  "a2hsBody": "홈 화면에 추가하면 데이터 없이도 열려요.",
+  "a2hsBtn": "추가",
+  "a2hsIos": "공유 버튼을 누르고 \"홈 화면에 추가\"를 고르세요.",
+  "a2hsDone": "홈 화면에 추가했어요.",
+  "a2hsLater": "나중에",
+  "offlineMsg": "오프라인 상태예요. 저장해 둔 화면으로 열었어요.",
+  "freeAllBadge": "1~6단계 전체 무료",
+  "stageScoreFmt": "문제 최고점 {p}%",
+  "traceChipFmt": "따라쓰기 {a}/24",
+  "traceGuideHint": "가이드는 인쇄체 글자 모양이에요. 가운데 굵은 선을 따라 그어 보세요.",
+  "reviewTitle": "오늘의 복습",
+  "reviewBody": "틀린 문제 {n}개를 5문항으로 다시 풀어 볼 수 있어요.",
+  "reviewBtn": "5문항 복습",
+  "numSource": "출처: 외국인종합안내센터 1345 · 고용노동부 1350 · 한국관광공사 1330 · 소방청 119 · 경찰청 112 (2026년 12월 확인)"
+ },
+ "en": {
+  "survChip": "First week",
+  "survTitle": "Survival packs for your first week",
+  "survSub": "From the airport to your home — six packs of the words and numbers you need in your first week.",
+  "survNotice": "Numbers and agencies checked in December 2026. Sources: Korea Immigration Contact Center 1345 (20 languages) · Ministry of Employment and Labor 1350 · Korea Tourism Organization 1330 · Fire and rescue 119 · Police 112.",
+  "survCardSub": "Numbers · clinic · convenience store · transit card · bank · emergency",
+  "survOpen": "Open the 6 packs",
+  "survPhrase": "Say it like this",
+  "survScale": "Reading numbers",
+  "survNumbers": "Phone numbers",
+  "survTip": "Good to know",
+  "boardOpen": "Letter-building board",
+  "boardChip": "Stage 2 · Try it",
+  "boardTitle": "Build a letter",
+  "boardSub": "Tap a consonant, a vowel and a final to see and hear the letter they make.",
+  "boardCon": "Consonant",
+  "boardVow": "Vowel",
+  "boardFin": "Final",
+  "boardNoFin": "No final",
+  "boardListen": "Hear it",
+  "boardWrite": "Trace it",
+  "boardHint": "The same consonant sounds different with another vowel, and a final adds its sound at the end.",
+  "a2hsTitle": "Add to home screen",
+  "a2hsBody": "Add it to your home screen and it opens without data.",
+  "a2hsBtn": "Add",
+  "a2hsIos": "Tap the share button, then \"Add to Home Screen\".",
+  "a2hsDone": "Added to your home screen.",
+  "a2hsLater": "Later",
+  "offlineMsg": "You are offline. The saved screen is open.",
+  "freeAllBadge": "All 6 stages free",
+  "stageScoreFmt": "Best quiz {p}%",
+  "traceChipFmt": "Tracing {a}/24",
+  "traceGuideHint": "The guide is a printed letter shape. Trace along the thick middle line.",
+  "reviewTitle": "Today's review",
+  "reviewBody": "You can redo {n} wrong questions as a set of 5.",
+  "reviewBtn": "Review 5",
+  "numSource": "Sources: Immigration Contact Center 1345 · Ministry of Employment and Labor 1350 · Korea Tourism Organization 1330 · Fire and rescue 119 · Police 112 (checked December 2026)"
+ },
+ "vi": {
+  "survChip": "Tuần đầu",
+  "survTitle": "6 gói sinh tồn cho tuần đầu",
+  "survSub": "Từ sân bay về nhà — sáu gói từ và số cần dùng trong tuần đầu tiên.",
+  "survNotice": "Số điện thoại và cơ quan được kiểm tra tháng 12 năm 2026. Nguồn: Trung tâm tư vấn người nước ngoài 1345 (20 ngôn ngữ) · Bộ Việc làm 1350 · Tổng cục Du lịch Hàn Quốc 1330 · Cứu hỏa 119 · Cảnh sát 112.",
+  "survCardSub": "Số · bệnh viện · cửa hàng tiện lợi · thẻ giao thông · ngân hàng · số khẩn cấp",
+  "survOpen": "Mở 6 gói",
+  "survPhrase": "Nói như thế này",
+  "survScale": "Đọc số",
+  "survNumbers": "Số điện thoại",
+  "survTip": "Nên biết",
+  "boardOpen": "Bảng ghép chữ",
+  "boardChip": "Giai đoạn 2 · Thử ngay",
+  "boardTitle": "Ghép chữ",
+  "boardSub": "Chạm phụ âm, nguyên âm và âm cuối để xem và nghe chữ được tạo ra.",
+  "boardCon": "Phụ âm",
+  "boardVow": "Nguyên âm",
+  "boardFin": "Âm cuối",
+  "boardNoFin": "Không âm cuối",
+  "boardListen": "Nghe",
+  "boardWrite": "Tập viết",
+  "boardHint": "Cùng một phụ âm nhưng khác nguyên âm thì âm khác đi; thêm âm cuối thì có thêm âm ở cuối.",
+  "a2hsTitle": "Thêm vào màn hình chính",
+  "a2hsBody": "Thêm vào màn hình chính để mở được khi không có dữ liệu.",
+  "a2hsBtn": "Thêm",
+  "a2hsIos": "Nhấn nút chia sẻ rồi chọn \"Thêm vào MH chính\".",
+  "a2hsDone": "Đã thêm vào màn hình chính.",
+  "a2hsLater": "Để sau",
+  "offlineMsg": "Đang ngoại tuyến. Đã mở màn hình đã lưu.",
+  "freeAllBadge": "Cả 6 giai đoạn miễn phí",
+  "stageScoreFmt": "Điểm cao nhất {p}%",
+  "traceChipFmt": "Tập viết {a}/24",
+  "traceGuideHint": "Hình mẫu là chữ in. Hãy tô theo nét đậm ở giữa.",
+  "reviewTitle": "Ôn hôm nay",
+  "reviewBody": "Có thể làm lại {n} câu sai thành bộ 5 câu.",
+  "reviewBtn": "Ôn 5 câu",
+  "numSource": "Nguồn: Trung tâm tư vấn người nước ngoài 1345 · Bộ Việc làm 1350 · Tổng cục Du lịch 1330 · Cứu hỏa 119 · Cảnh sát 112 (kiểm tra tháng 12/2026)"
+ },
+ "id": {
+  "survChip": "Minggu pertama",
+  "survTitle": "6 paket bertahan minggu pertama",
+  "survSub": "Dari bandara sampai rumah — enam paket kata dan nomor yang Anda perlukan di minggu pertama.",
+  "survNotice": "Nomor dan lembaga diperiksa Desember 2026. Sumber: Pusat Layanan Imigrasi 1345 (20 bahasa) · Kementerian Ketenagakerjaan 1350 · KTO 1330 · Pemadam 119 · Polisi 112.",
+  "survCardSub": "Angka · klinik · minimarket · kartu transportasi · bank · nomor darurat",
+  "survOpen": "Buka 6 paket",
+  "survPhrase": "Bilang seperti ini",
+  "survScale": "Membaca angka",
+  "survNumbers": "Nomor telepon",
+  "survTip": "Perlu diketahui",
+  "boardOpen": "Papan gabung huruf",
+  "boardChip": "Tahap 2 · Coba",
+  "boardTitle": "Gabung huruf",
+  "boardSub": "Ketuk konsonan, vokal, dan akhiran untuk melihat dan mendengar huruf yang terbentuk.",
+  "boardCon": "Konsonan",
+  "boardVow": "Vokal",
+  "boardFin": "Akhiran",
+  "boardNoFin": "Tanpa akhiran",
+  "boardListen": "Dengar",
+  "boardWrite": "Tulis",
+  "boardHint": "Konsonan yang sama berbunyi lain dengan vokal berbeda; akhiran menambah bunyi di akhir.",
+  "a2hsTitle": "Tambah ke layar utama",
+  "a2hsBody": "Tambahkan ke layar utama agar bisa dibuka tanpa data.",
+  "a2hsBtn": "Tambah",
+  "a2hsIos": "Ketuk tombol bagikan lalu pilih \"Tambah ke Layar Utama\".",
+  "a2hsDone": "Ditambahkan ke layar utama.",
+  "a2hsLater": "Nanti",
+  "offlineMsg": "Anda sedang offline. Layar tersimpan dibuka.",
+  "freeAllBadge": "6 tahap gratis",
+  "stageScoreFmt": "Skor kuis tertinggi {p}%",
+  "traceChipFmt": "Menulis {a}/24",
+  "traceGuideHint": "Contoh huruf adalah bentuk cetak. Tebalkan mengikuti garis tebal di tengah.",
+  "reviewTitle": "Ulasan hari ini",
+  "reviewBody": "{n} soal yang salah bisa diulang jadi satu set 5 soal.",
+  "reviewBtn": "Ulas 5 soal",
+  "numSource": "Sumber: Pusat Layanan Imigrasi 1345 · Kementerian Ketenagakerjaan 1350 · KTO 1330 · Pemadam 119 · Polisi 112 (diperiksa Desember 2026)"
+ },
+ "th": {
+  "survChip": "สัปดาห์แรก",
+  "survTitle": "6 ชุดเอาตัวรอดสัปดาห์แรก",
+  "survSub": "จากสนามบินถึงบ้าน — รวมคำและเบอร์ที่ต้องใช้ในสัปดาห์แรกเป็น 6 ชุด",
+  "survNotice": "ตรวจสอบเบอร์และหน่วยงานเมื่อธันวาคม 2026 ที่มา: ศูนย์ให้คำปรึกษาคนต่างชาติ 1345 (20 ภาษา) · กระทรวงแรงงาน 1350 · ททท. 1330 · ดับเพลิง 119 · ตำรวจ 112",
+  "survCardSub": "ตัวเลข · โรงพยาบาล · ร้านสะดวกซื้อ · บัตรโดยสาร · ธนาคาร · เบอร์ฉุกเฉิน",
+  "survOpen": "เปิด 6 ชุด",
+  "survPhrase": "พูดแบบนี้",
+  "survScale": "อ่านตัวเลข",
+  "survNumbers": "เบอร์โทร",
+  "survTip": "ควรรู้",
+  "boardOpen": "บอร์ดประกอบตัวอักษร",
+  "boardChip": "ระดับ 2 · ลองเลย",
+  "boardTitle": "ประกอบตัวอักษร",
+  "boardSub": "แตะพยัญชนะ สระ และตัวสะกด เพื่อดูและฟังตัวอักษรที่ประกอบขึ้น",
+  "boardCon": "พยัญชนะ",
+  "boardVow": "สระ",
+  "boardFin": "ตัวสะกด",
+  "boardNoFin": "ไม่มีตัวสะกด",
+  "boardListen": "ฟังเสียง",
+  "boardWrite": "คัดลายมือ",
+  "boardHint": "พยัญชนะเดียวกันเปลี่ยนสระแล้วเสียงเปลี่ยน และตัวสะกดทำให้มีเสียงท้าย",
+  "a2hsTitle": "เพิ่มในหน้าจอหลัก",
+  "a2hsBody": "เพิ่มในหน้าจอหลักแล้วเปิดได้แม้ไม่มีอินเทอร์เน็ต",
+  "a2hsBtn": "เพิ่ม",
+  "a2hsIos": "กดปุ่มแชร์ แล้วเลือก \"เพิ่มไปยังหน้าจอโฮม\"",
+  "a2hsDone": "เพิ่มในหน้าจอหลักแล้ว",
+  "a2hsLater": "ไว้ก่อน",
+  "offlineMsg": "ตอนนี้ออฟไลน์ เปิดหน้าที่บันทึกไว้ให้แล้ว",
+  "freeAllBadge": "6 ระดับ ฟรีทั้งหมด",
+  "stageScoreFmt": "คะแนนสูงสุด {p}%",
+  "traceChipFmt": "คัดลายมือ {a}/24",
+  "traceGuideHint": "ตัวอักษรตัวอย่างเป็นแบบพิมพ์ ลากตามเส้นหนาตรงกลาง",
+  "reviewTitle": "ทบทวนวันนี้",
+  "reviewBody": "ทำข้อที่ผิด {n} ข้อซ้ำเป็นชุด 5 ข้อได้",
+  "reviewBtn": "ทบทวน 5 ข้อ",
+  "numSource": "ที่มา: ศูนย์ให้คำปรึกษาคนต่างชาติ 1345 · กระทรวงแรงงาน 1350 · ททท. 1330 · ดับเพลิง 119 · ตำรวจ 112 (ตรวจธันวาคม 2026)"
+ },
+ "ne": {
+  "survChip": "पहिलो हप्ता",
+  "survTitle": "पहिलो हप्ताका ६ जीवन-सहयोगी प्याक",
+  "survSub": "एयरपोर्टदेखि घरसम्म — पहिलो हप्तामा चाहिने शब्द र नम्बर छ प्याकमा।",
+  "survNotice": "नम्बर र निकाय २०२६ डिसेम्बरमा जाँचिएको। स्रोत: विदेशी सहयोग केन्द्र १३४५ (२० भाषा) · श्रम मन्त्रालय १३५० · पर्यटन संगठन १३३० · दमकल ११९ · प्रहरी ११२।",
+  "survCardSub": "अंक · अस्पताल · सुविधा पसल · यातायात कार्ड · बैंक · आपत्कालीन नम्बर",
+  "survOpen": "६ प्याक खोल्नुहोस्",
+  "survPhrase": "यसरी भन्नुहोस्",
+  "survScale": "अंक पढ्ने",
+  "survNumbers": "फोन नम्बर",
+  "survTip": "जान्नुपर्ने",
+  "boardOpen": "अक्षर जोड्ने बोर्ड",
+  "boardChip": "तह २ · प्रयास",
+  "boardTitle": "अक्षर जोड्नुहोस्",
+  "boardSub": "व्यञ्जन, स्वर र अन्त्य थिचेर बन्ने अक्षर हेर्नुहोस् र सुन्नुहोस्।",
+  "boardCon": "व्यञ्जन",
+  "boardVow": "स्वर",
+  "boardFin": "अन्त्य",
+  "boardNoFin": "अन्त्य छैन",
+  "boardListen": "सुन्नुहोस्",
+  "boardWrite": "लेख्नुहोस्",
+  "boardHint": "एउटै व्यञ्जन पनि स्वर फेरिए ध्वनि फेरिन्छ, अन्त्य थप्दा अन्तमा ध्वनि थपिन्छ।",
+  "a2hsTitle": "गृह स्क्रिनमा थप्नुहोस्",
+  "a2hsBody": "गृह स्क्रिनमा थप्नुभयो भने डेटा बिना पनि खुल्छ।",
+  "a2hsBtn": "थप्नुहोस्",
+  "a2hsIos": "सेयर बटन थिचेर \"गृह स्क्रिनमा थप्नुहोस्\" छान्नुहोस्।",
+  "a2hsDone": "गृह स्क्रिनमा थपियो।",
+  "a2hsLater": "पछि",
+  "offlineMsg": "अफलाइन छ। सुरक्षित पृष्ठ खोलियो।",
+  "freeAllBadge": "६ तह सबै निःशुल्क",
+  "stageScoreFmt": "उच्चतम अंक {p}%",
+  "traceChipFmt": "लेखाइ {a}/२४",
+  "traceGuideHint": "नमुना अक्षर छापा रूप हो। बीचको बाक्लो रेखामा पेन लगाउनुहोस्।",
+  "reviewTitle": "आजको दोहोरो",
+  "reviewBody": "गल्ती भएका {n} प्रश्न ५ प्रश्नको सेटमा फेरि गर्न सकिन्छ।",
+  "reviewBtn": "५ प्रश्न दोहोरो",
+  "numSource": "स्रोत: विदेशी सहयोग केन्द्र १३४५ · श्रम मन्त्रालय १३५० · पर्यटन संगठन १३३० · दमकल ११९ · प्रहरी ११२ (डिसेम्बर २०२६ मा जाँचिएको)"
+ }
+};
+Object.keys(I18N_P2).forEach(function (code) {
+  if (I18N[code]) Object.assign(I18N[code], I18N_P2[code]);
 });
 
 /* P0(2026-12-12) — 문제 탭을 눌러도 풀던 세트를 버리지 않고 '이어서 풀기'로 남긴다 */
@@ -1810,31 +2205,35 @@ function ring(cx, cy, r, start = -90, n = 40) {
   return p;
 }
 
+/* 자모 획 좌표 — 100×100 한 상자에 인쇄체 비율로 맞췄다 (2026-12-12 P2 UI-02·UI-07).
+   글자 카드·글자 상세·따라쓰기 가이드·획순 애니메이션이 모두 이 한 벌만 쓴다.
+   그래서 화면에 보이는 글자와 따라쓰는 글자가 어긋나지 않는다.
+   자음은 가로 20~80 · 세로 16~84, 모음은 세로 10~90을 기준선으로 삼았다. */
 const STROKES = {
-  'ㄱ': [[[18,20],[80,20],[80,84]]],
-  'ㄴ': [[[26,16],[26,84],[82,84]]],
-  'ㄷ': [[[82,20],[22,20],[22,84],[82,84]]],
-  'ㄹ': [[[20,18],[82,18],[82,52],[20,52],[20,86],[82,86]]],
-  'ㅁ': [[[24,18],[24,84]],[[24,18],[80,18],[80,84]],[[24,84],[80,84]]],
-  'ㅂ': [[[26,16],[26,84]],[[76,16],[76,84]],[[26,50],[76,50]],[[26,84],[76,84]]],
-  'ㅅ': [[[50,18],[24,84]],[[50,18],[76,84]]],
-  'ㅇ': [ring(50,52,31)],
-  'ㅈ': [[[20,22],[80,22]],[[52,22],[22,86]],[[52,22],[82,86]]],
-  'ㅊ': [[[50,8],[50,18]],[[20,26],[80,26]],[[52,26],[26,88]],[[52,26],[78,88]]],
-  'ㅋ': [[[18,20],[80,20],[80,84]],[[18,52],[62,52]]],
-  'ㅌ': [[[82,20],[22,20],[22,84],[82,84]],[[22,52],[72,52]]],
-  'ㅍ': [[[24,14],[24,86]],[[76,14],[76,86]],[[12,32],[88,32]],[[14,86],[86,86]]],
-  'ㅎ': [[[50,6],[50,16]],[[24,26],[76,26]],ring(50,62,24)],
-  'ㅏ': [[[48,12],[48,88]],[[48,46],[74,46]]],
-  'ㅑ': [[[38,12],[38,88]],[[38,36],[62,36]],[[38,58],[62,58]]],
-  'ㅓ': [[[26,46],[48,46]],[[48,12],[48,88]]],
-  'ㅕ': [[[24,36],[46,36]],[[24,58],[46,58]],[[46,12],[46,88]]],
-  'ㅗ': [[[50,36],[50,64]],[[20,64],[80,64]]],
-  'ㅛ': [[[36,26],[36,60]],[[62,26],[62,60]],[[20,60],[80,60]]],
-  'ㅜ': [[[20,42],[80,42]],[[50,42],[50,86]]],
-  'ㅠ': [[[20,36],[80,36]],[[36,36],[36,78]],[[64,36],[64,78]]],
-  'ㅡ': [[[20,52],[80,52]]],
-  'ㅣ': [[[50,12],[50,88]]]
+  'ㄱ': [[[20,18],[80,18],[80,84]]],
+  'ㄴ': [[[20,16],[20,84],[82,84]]],
+  'ㄷ': [[[82,18],[20,18],[20,84],[82,84]]],
+  'ㄹ': [[[20,18],[80,18],[80,51],[20,51],[20,84],[80,84]]],
+  'ㅁ': [[[22,16],[22,84]],[[22,16],[80,16],[80,84]],[[22,84],[80,84]]],
+  'ㅂ': [[[24,14],[24,84]],[[76,14],[76,84]],[[24,50],[76,50]],[[24,84],[76,84]]],
+  'ㅅ': [[[50,16],[24,84]],[[50,16],[76,84]]],
+  'ㅇ': [ring(50,50,32)],
+  'ㅈ': [[[18,20],[82,20]],[[52,20],[22,86]],[[52,20],[82,86]]],
+  'ㅊ': [[[50,6],[50,16]],[[18,24],[82,24]],[[52,24],[26,88]],[[52,24],[78,88]]],
+  'ㅋ': [[[20,18],[80,18],[80,84]],[[20,50],[62,50]]],
+  'ㅌ': [[[82,18],[20,18],[20,84],[82,84]],[[20,50],[72,50]]],
+  'ㅍ': [[[22,14],[22,84]],[[78,14],[78,84]],[[10,32],[90,32]],[[12,84],[88,84]]],
+  'ㅎ': [[[50,4],[50,14]],[[20,24],[80,24]],ring(50,62,25)],
+  'ㅏ': [[[46,10],[46,90]],[[46,46],[74,46]]],
+  'ㅑ': [[[36,10],[36,90]],[[36,36],[62,36]],[[36,58],[62,58]]],
+  'ㅓ': [[[26,46],[46,46]],[[46,10],[46,90]]],
+  'ㅕ': [[[24,36],[44,36]],[[24,58],[44,58]],[[44,10],[44,90]]],
+  'ㅗ': [[[50,34],[50,66]],[[18,66],[82,66]]],
+  'ㅛ': [[[34,24],[34,62]],[[64,24],[64,62]],[[18,62],[82,62]]],
+  'ㅜ': [[[18,40],[82,40]],[[50,40],[50,90]]],
+  'ㅠ': [[[18,34],[82,34]],[[34,34],[34,80]],[[64,34],[64,80]]],
+  'ㅡ': [[[16,50],[84,50]]],
+  'ㅣ': [[[50,10],[50,90]]]
 };
 
 /* 대표 단어 뜻: 6개 언어 */
@@ -2199,6 +2598,738 @@ CONV.push.apply(CONV, CONV_EXTRA);
 
 const SITS = [{"key": "hospital", "em": "🏥", "name": {"ko": "병원", "en": "Hospital", "vi": "Bệnh viện", "id": "Rumah sakit", "th": "โรงพยาบาล", "ne": "अस्पताल"}, "sub": {"ko": "접수 · 증상 말하기 · 약국", "en": "Reception · describing symptoms · pharmacy", "vi": "Tiếp nhận · mô tả triệu chứng · hiệu thuốc", "id": "Pendaftaran · menjelaskan gejala · apotek", "th": "รับบัตร · บอกอาการ · ร้านขายยา", "ne": "रिसेप्सन · लक्षण बताउने · औषधि पसल"}, "phrases": [{"ko": "어디가 아프세요?", "tr": {"en": "Where does it hurt?", "vi": "Anh/chị đau ở đâu?", "id": "Di bagian mana yang sakit?", "th": "ปวดตรงไหน", "ne": "कहाँ दुख्छ?"}}, {"ko": "머리가 아프고 열이 나요.", "tr": {"en": "I have a headache and a fever.", "vi": "Tôi đau đầu và bị sốt.", "id": "Kepala saya sakit dan demam.", "th": "ปวดหัวและมีไข้", "ne": "टाउको दुख्छ र ज्वरो छ।"}}, {"ko": "기침이 나고 목이 아파요.", "tr": {"en": "I have a cough and a sore throat.", "vi": "Tôi bị ho và đau họng.", "id": "Saya batuk dan sakit tenggorokan.", "th": "ไอและเจ็บคอ", "ne": "खोकी लाग्छ र घाँटी दुख्छ।"}}, {"ko": "진료 예약을 하고 싶어요.", "tr": {"en": "I would like to make an appointment.", "vi": "Tôi muốn đặt lịch khám.", "id": "Saya mau membuat janji periksa.", "th": "ต้องการนัดตรวจ", "ne": "जाँचको अपोइन्टमेन्ट लिन चाहन्छु।"}}, {"ko": "건강보험이 있어요.", "tr": {"en": "I have health insurance.", "vi": "Tôi có bảo hiểm y tế.", "id": "Saya punya asuransi kesehatan.", "th": "ฉันมีประกันสุขภาพ", "ne": "मेरो स्वास्थ्य बीमा छ।"}}, {"ko": "이 약을 하루 세 번 드세요.", "tr": {"en": "Take this medicine three times a day.", "vi": "Uống thuốc này ngày ba lần.", "id": "Minum obat ini tiga kali sehari.", "th": "กินยานี้วันละสามครั้ง", "ne": "यो औषधि दिनको तीन पटक खानुहोस्।"}}], "role": [{"who": "b", "name": "의사", "ko": "어디가 아프세요?", "tr": {"en": "Where does it hurt?", "vi": "Anh/chị đau ở đâu?", "id": "Di bagian mana yang sakit?", "th": "ปวดตรงไหน", "ne": "कहाँ दुख्छ?"}}, {"who": "a", "name": "나", "ko": "머리가 아프고 열이 나요.", "tr": {"en": "I have a headache and a fever.", "vi": "Tôi đau đầu và bị sốt.", "id": "Kepala saya sakit dan demam.", "th": "ปวดหัวและมีไข้", "ne": "टाउको दुख्छ र ज्वरो छ।"}}, {"who": "b", "name": "의사", "ko": "언제부터 아팠어요?", "tr": {"en": "Since when has it hurt?", "vi": "Đau từ khi nào?", "id": "Sejak kapan sakitnya?", "th": "ปวดมาตั้งแต่เมื่อไหร่", "ne": "कहिलेदेखि दुखेको हो?"}}, {"who": "a", "name": "나", "ko": "어제 저녁부터 아팠어요.", "tr": {"en": "It has hurt since yesterday evening.", "vi": "Đau từ tối hôm qua.", "id": "Sakit sejak kemarin malam.", "th": "ปวดมาตั้งแต่เมื่อวานตอนเย็น", "ne": "हिजो साँझदेखि दुखेको छ।"}}], "tip": {"ko": "접수할 때 외국인등록증이나 여권을 보여 주세요.", "en": "Show your alien registration card or passport at reception.", "vi": "Xuất trình thẻ đăng ký người nước ngoài hoặc hộ chiếu khi tiếp nhận.", "id": "Tunjukkan KITAS atau paspor saat mendaftar.", "th": "แสดงบัตรต่างชาติหรือหนังสือเดินทางที่จุดรับบัตร", "ne": "रिसेप्सनमा विदेशी परिचयपत्र वा राहदानी देखाउनुहोस्।"}}, {"key": "bank", "em": "🏦", "name": {"ko": "은행", "en": "Bank", "vi": "Ngân hàng", "id": "Bank", "th": "ธนาคาร", "ne": "बैंक"}, "sub": {"ko": "계좌 만들기 · 송금 · 카드", "en": "Opening an account · sending money · cards", "vi": "Mở tài khoản · chuyển tiền · thẻ", "id": "Membuka rekening · mengirim uang · kartu", "th": "เปิดบัญชี · โอนเงิน · บัตร", "ne": "खाता खोल्ने · पैसा पठाउने · कार्ड"}, "phrases": [{"ko": "계좌를 만들고 싶어요.", "tr": {"en": "I would like to open an account.", "vi": "Tôi muốn mở tài khoản.", "id": "Saya mau membuka rekening.", "th": "ต้องการเปิดบัญชี", "ne": "खाता खोल्न चाहन्छु।"}}, {"ko": "여권을 가져오셨어요?", "tr": {"en": "Did you bring your passport?", "vi": "Anh/chị có mang hộ chiếu không?", "id": "Apakah Anda membawa paspor?", "th": "นำหนังสือเดินทางมาไหม", "ne": "राहदानी ल्याउनुभयो?"}}, {"ko": "돈을 보내고 싶어요.", "tr": {"en": "I want to send money.", "vi": "Tôi muốn chuyển tiền.", "id": "Saya mau mengirim uang.", "th": "ต้องการโอนเงิน", "ne": "पैसा पठाउन चाहन्छु।"}}, {"ko": "송금 수수료는 얼마예요?", "tr": {"en": "How much is the transfer fee?", "vi": "Phí chuyển tiền là bao nhiêu?", "id": "Berapa biaya transfernya?", "th": "ค่าธรรมเนียมโอนเท่าไหร่", "ne": "रकम पठाउने शुल्क कति हो?"}}, {"ko": "카드가 안 돼요.", "tr": {"en": "My card does not work.", "vi": "Thẻ của tôi không dùng được.", "id": "Kartu saya tidak bisa dipakai.", "th": "บัตรใช้ไม่ได้", "ne": "कार्ड चल्दैन।"}}, {"ko": "ATM은 어디에 있어요?", "tr": {"en": "Where is the ATM?", "vi": "Máy ATM ở đâu?", "id": "Di mana ATM?", "th": "ตู้เอทีเอ็มอยู่ที่ไหน", "ne": "एटीएम कहाँ छ?"}}], "role": [{"who": "b", "name": "직원", "ko": "무엇을 도와드릴까요?", "tr": {"en": "How can I help you?", "vi": "Tôi có thể giúp gì ạ?", "id": "Ada yang bisa saya bantu?", "th": "ให้ช่วยอะไรคะ/ครับ", "ne": "के सहयोग गर्न सक्छु?"}}, {"who": "a", "name": "나", "ko": "계좌를 만들고 싶어요.", "tr": {"en": "I would like to open an account.", "vi": "Tôi muốn mở tài khoản.", "id": "Saya mau membuka rekening.", "th": "ต้องการเปิดบัญชี", "ne": "खाता खोल्न चाहन्छु।"}}, {"who": "b", "name": "직원", "ko": "여권을 보여 주세요.", "tr": {"en": "Please show me your passport.", "vi": "Cho tôi xem hộ chiếu.", "id": "Tolong tunjukkan paspor Anda.", "th": "ขอดูหนังสือเดินทางหน่อย", "ne": "राहदानी देखाउनुहोस्।"}}, {"who": "a", "name": "나", "ko": "네, 여기 있어요.", "tr": {"en": "Yes, here it is.", "vi": "Vâng, đây ạ.", "id": "Ya, ini.", "th": "นี่ครับ/ค่ะ", "ne": "हो, यहाँ छ।"}}], "tip": {"ko": "은행은 보통 평일 9시~4시에 열어요. 점심시간에는 사람이 많아요.", "en": "Banks are usually open weekdays 9 to 4. It is crowded at lunchtime.", "vi": "Ngân hàng thường mở 9 giờ–16 giờ ngày thường. Giờ trưa rất đông.", "id": "Bank biasanya buka hari kerja jam 9–16. Jam makan siang ramai.", "th": "ธนาคารเปิดวันจันทร์–ศุกร์ 9.00–16.00 ช่วงเที่ยงคนเยอะ", "ne": "बैंक सामान्यतया कार्यदिन ९–४ बजे खुल्छ। दिउँसो भीड हुन्छ।"}}, {"key": "home", "em": "🏠", "name": {"ko": "집 (계약·생활)", "en": "Home (contract · living)", "vi": "Nhà (hợp đồng · sinh hoạt)", "id": "Rumah (kontrak · kehidupan)", "th": "บ้าน (สัญญา · การอยู่)", "ne": "घर (सम्झौता · बसाइ)"}, "sub": {"ko": "방 보기 · 계약 · 수리 요청", "en": "Viewing a room · contract · repairs", "vi": "Xem phòng · hợp đồng · yêu cầu sửa chữa", "id": "Melihat kamar · kontrak · minta perbaikan", "th": "ดูห้อง · สัญญา · แจ้งซ่อม", "ne": "कोठा हेर्ने · सम्झौता · मर्मत अनुरोध"}, "phrases": [{"ko": "방을 보고 싶어요.", "tr": {"en": "I would like to see the room.", "vi": "Tôi muốn xem phòng.", "id": "Saya mau melihat kamarnya.", "th": "ขอดูห้องหน่อย", "ne": "कोठा हेर्न चाहन्छु।"}}, {"ko": "월세가 얼마예요?", "tr": {"en": "How much is the monthly rent?", "vi": "Tiền thuê mỗi tháng bao nhiêu?", "id": "Berapa sewa per bulannya?", "th": "ค่าเช่าเดือนละเท่าไหร่", "ne": "मासिक भाडा कति हो?"}}, {"ko": "보증금은 얼마예요?", "tr": {"en": "How much is the deposit?", "vi": "Tiền đặt cọc là bao nhiêu?", "id": "Berapa uang jaminannya?", "th": "เงินมัดจำเท่าไหร่", "ne": "धरौटी कति हो?"}}, {"ko": "계약서를 주세요.", "tr": {"en": "Please give me the contract.", "vi": "Cho tôi xem hợp đồng.", "id": "Tolong beri saya kontraknya.", "th": "ขอสัญญาให้ดูหน่อย", "ne": "सम्झौता दिनुहोस्।"}}, {"ko": "물이 안 나와요.", "tr": {"en": "The water is not running.", "vi": "Không có nước.", "id": "Airnya tidak keluar.", "th": "น้ำไม่ไหล", "ne": "पानी आउँदैन।"}}, {"ko": "집주인에게 전화해 주세요.", "tr": {"en": "Please call the landlord.", "vi": "Xin gọi cho chủ nhà.", "id": "Tolong telepon pemilik rumah.", "th": "ช่วยโทรหาเจ้าของบ้าน", "ne": "घरधनीलाई फोन गर्नुहोस्।"}}], "role": [{"who": "b", "name": "집주인", "ko": "방은 이쪽이에요.", "tr": {"en": "The room is this way.", "vi": "Phòng ở phía này.", "id": "Kamarnya di sebelah sini.", "th": "ห้องอยู่ทางนี้", "ne": "कोठा यता छ।"}}, {"who": "a", "name": "나", "ko": "월세가 얼마예요?", "tr": {"en": "How much is the monthly rent?", "vi": "Tiền thuê tháng bao nhiêu?", "id": "Berapa sewa bulanannya?", "th": "ค่าเช่าเดือนละเท่าไหร่", "ne": "मासिक भाडा कति हो?"}}, {"who": "b", "name": "집주인", "ko": "월세 40만 원, 보증금 500만 원이에요.", "tr": {"en": "The rent is 400,000 won and the deposit is 5,000,000 won.", "vi": "Thuê 400.000 won, đặt cọc 5.000.000 won.", "id": "Sewa 400.000 won, jaminan 5.000.000 won.", "th": "ค่าเช่า 400,000 วอน มัดจำ 5,000,000 วอน", "ne": "भाडा ४ लाख वोन, धरौटी ५० लाख वोन।"}}, {"who": "a", "name": "나", "ko": "계약서를 먼저 보고 싶어요.", "tr": {"en": "I would like to see the contract first.", "vi": "Tôi muốn xem hợp đồng trước.", "id": "Saya mau lihat kontraknya dulu.", "th": "ขอดูสัญญาก่อน", "ne": "पहिले सम्झौता हेर्न चाहन्छु।"}}], "tip": {"ko": "계약 전에 집 상태를 사진으로 남겨 두면 나중에 도움이 돼요.", "en": "Photograph the condition of the room before you sign — it helps later.", "vi": "Chụp ảnh tình trạng nhà trước khi ký sẽ có ích sau này.", "id": "Foto kondisi rumah sebelum tanda tangan — berguna nanti.", "th": "ถ่ายรูปสภาพห้องก่อนเซ็นสัญญา จะมีประโยชน์ภายหลัง", "ne": "सम्झौता अघि घरको अवस्था फोटोमा राख्नुहोस्, पछि काम लाग्छ।"}}, {"key": "work", "em": "🏭", "name": {"ko": "직장 (안전·급여)", "en": "Workplace (safety · pay)", "vi": "Nơi làm việc (an toàn · lương)", "id": "Tempat kerja (keselamatan · gaji)", "th": "ที่ทำงาน (ความปลอดภัย · ค่าจ้าง)", "ne": "कार्यस्थल (सुरक्षा · तलब)"}, "sub": {"ko": "지시 듣기 · 안전 · 급여명세서", "en": "Following instructions · safety · payslip", "vi": "Nghe chỉ dẫn · an toàn · phiếu lương", "id": "Mendengar instruksi · keselamatan · slip gaji", "th": "ฟังคำสั่ง · ความปลอดภัย · สลิปเงินเดือน", "ne": "निर्देशन सुन्ने · सुरक्षा · तलब पर्ची"}, "phrases": [{"ko": "무엇을 하면 돼요?", "tr": {"en": "What should I do?", "vi": "Tôi nên làm gì?", "id": "Saya harus melakukan apa?", "th": "ต้องทำอะไรบ้าง", "ne": "के गर्नुपर्छ?"}}, {"ko": "이 상자를 옮겨 주세요.", "tr": {"en": "Please move this box.", "vi": "Hãy chuyển cái thùng này.", "id": "Tolong pindahkan kotak ini.", "th": "ช่วยย้ายกล่องนี้", "ne": "यो बाकस सार्नुहोस्।"}}, {"ko": "안전모를 꼭 쓰세요.", "tr": {"en": "Always wear a safety helmet.", "vi": "Nhớ đội mũ bảo hộ.", "id": "Selalu pakai helm keselamatan.", "th": "สวมหมวกนิรภัยทุกครั้ง", "ne": "सुरक्षा हेल्मेट अनिवार्य लगाउनुहोस्।"}}, {"ko": "위험해요, 조심하세요.", "tr": {"en": "It is dangerous — be careful.", "vi": "Nguy hiểm đấy, cẩn thận.", "id": "Ini berbahaya, hati-hati.", "th": "อันตราย ระวังด้วย", "ne": "खतरनाक छ, ध्यान दिनुहोस्।"}}, {"ko": "급여명세서를 받고 싶어요.", "tr": {"en": "I would like to get my payslip.", "vi": "Tôi muốn nhận phiếu lương.", "id": "Saya mau menerima slip gaji.", "th": "ขอรับสลิปเงินเดือน", "ne": "तलब पर्ची लिन चाहन्छु।"}}, {"ko": "휴가를 신청하고 싶어요.", "tr": {"en": "I would like to request leave.", "vi": "Tôi muốn xin nghỉ phép.", "id": "Saya mau mengajukan cuti.", "th": "ขอลาหยุด", "ne": "बिदा माग्न चाहन्छु।"}}], "role": [{"who": "b", "name": "상사", "ko": "이 상자부터 옮겨 주세요.", "tr": {"en": "Please move these boxes first.", "vi": "Hãy chuyển các thùng này trước.", "id": "Tolong pindahkan kotak-kotak ini dulu.", "th": "ช่วยย้ายกล่องพวกนี้ก่อน", "ne": "पहिले यी बाकस सार्नुहोस्।"}}, {"who": "a", "name": "나", "ko": "네, 알겠습니다.", "tr": {"en": "Yes, understood.", "vi": "Vâng, tôi hiểu rồi.", "id": "Ya, mengerti.", "th": "ครับ/ค่ะ เข้าใจแล้ว", "ne": "हुन्छ, बुझें।"}}, {"who": "b", "name": "상사", "ko": "무거우면 두 명이 같이 하세요.", "tr": {"en": "If it is heavy, work in pairs.", "vi": "Nếu nặng thì hai người cùng làm.", "id": "Kalau berat, kerjakan berdua.", "th": "ถ้าหนักให้ทำสองคน", "ne": "गह्रौँ भए दुई जनाले सँगै गर्नुहोस्।"}}, {"who": "a", "name": "나", "ko": "네, 조심하겠습니다.", "tr": {"en": "Yes, I will be careful.", "vi": "Vâng, tôi sẽ cẩn thận.", "id": "Ya, saya akan hati-hati.", "th": "ครับ/ค่ะ จะระวัง", "ne": "हुन्छ, ध्यान दिन्छु।"}}], "tip": {"ko": "급여명세서는 받은 날부터 3년 동안 보관해 두세요. 임금을 못 받으면 1350에 상담하세요.", "en": "Keep payslips for three years. If you are not paid, call 1350 for help.", "vi": "Giữ phiếu lương 3 năm. Nếu không được trả lương, gọi 1350.", "id": "Simpan slip gaji tiga tahun. Kalau gaji tidak dibayar, telepon 1350.", "th": "เก็บสลิปเงินเดือนไว้ 3 ปี ถ้าไม่ได้รับค่าจ้างโทร 1350", "ne": "तलब पर्ची तीन वर्ष राख्नुहोस्। तलब नपाए १३५० मा फोन गर्नुहोस्।"}}, {"key": "emergency", "em": "🚨", "name": {"ko": "긴급", "en": "Emergency", "vi": "Khẩn cấp", "id": "Darurat", "th": "ฉุกเฉิน", "ne": "आपत्काल"}, "sub": {"ko": "119 · 112 · 1345 · 1350", "en": "119 · 112 · 1345 · 1350", "vi": "119 · 112 · 1345 · 1350", "id": "119 · 112 · 1345 · 1350", "th": "119 · 112 · 1345 · 1350", "ne": "119 · 112 · 1345 · 1350"}, "phrases": [{"ko": "불이에요! 119에 신고해 주세요.", "tr": {"en": "Fire! Please call 119.", "vi": "Cháy! Hãy gọi 119.", "id": "Kebakaran! Tolong telepon 119.", "th": "ไฟไหม้! ช่วยโทร 119", "ne": "आगो लाग्यो! ११९ मा फोन गर्नुहोस्।"}}, {"ko": "사람이 쓰러졌어요.", "tr": {"en": "Someone has collapsed.", "vi": "Có người bị ngất.", "id": "Ada orang pingsan.", "th": "มีคนล้มหมดสติ", "ne": "कोही बेहोस भयो।"}}, {"ko": "도와주세요!", "tr": {"en": "Help me!", "vi": "Cứu tôi với!", "id": "Tolong saya!", "th": "ช่วยด้วย!", "ne": "सहयोग गर्नुहोस्!"}}, {"ko": "경찰에 신고하고 싶어요.", "tr": {"en": "I want to report this to the police.", "vi": "Tôi muốn báo cảnh sát.", "id": "Saya mau lapor polisi.", "th": "ต้องการแจ้งความกับตำรวจ", "ne": "प्रहरीमा उजुरी गर्न चाहन्छु।"}}, {"ko": "여권을 잃어버렸어요.", "tr": {"en": "I lost my passport.", "vi": "Tôi bị mất hộ chiếu.", "id": "Paspor saya hilang.", "th": "หนังสือเดินทางหาย", "ne": "मेरो राहदानी हरायो।"}}, {"ko": "통역이 필요해요.", "tr": {"en": "I need an interpreter.", "vi": "Tôi cần phiên dịch.", "id": "Saya perlu penerjemah.", "th": "ต้องการล่าม", "ne": "मलाई दोभासे चाहिन्छ।"}}], "role": [{"who": "a", "name": "나", "ko": "여보세요, 119입니까? 불이에요.", "tr": {"en": "Hello, is this 119? There is a fire.", "vi": "A lô, có phải 119 không? Có cháy.", "id": "Halo, ini 119? Ada kebakaran.", "th": "ฮัลโหล 119 ใช่ไหม ไฟไหม้", "ne": "हेलो, ११९ हो? आगो लाग्यो।"}}, {"who": "b", "name": "상담원", "ko": "주소가 어디예요?", "tr": {"en": "What is the address?", "vi": "Địa chỉ ở đâu?", "id": "Alamatnya di mana?", "th": "ที่อยู่ที่ไหน", "ne": "ठेगाना कहाँ हो?"}}, {"who": "a", "name": "나", "ko": "서울시 마포구예요.", "tr": {"en": "It is Mapo-gu, Seoul.", "vi": "Ở Mapo-gu, Seoul.", "id": "Di Mapo-gu, Seoul.", "th": "เขตมาโพ โซล", "ne": "सियोलको मापो-गु हो।"}}, {"who": "b", "name": "상담원", "ko": "곧 출동합니다. 밖으로 나오세요.", "tr": {"en": "We are on our way. Please come outside.", "vi": "Chúng tôi đến ngay. Hãy ra ngoài.", "id": "Kami segera datang. Keluar ke luar.", "th": "กำลังไป เดินออกมาข้างนอก", "ne": "हामी आउँदैछौँ। बाहिर निस्कनुहोस्।"}}], "tip": {"ko": "119·112는 24시간 무료이고 외국어 통역도 연결할 수 있어요.", "en": "119 and 112 are free 24 hours a day, with foreign-language interpretation.", "vi": "119 và 112 miễn phí 24/24 và có phiên dịch tiếng nước ngoài.", "id": "119 dan 112 gratis 24 jam dan tersedia penerjemah asing.", "th": "119 และ 112 ฟรีตลอด 24 ชั่วโมง มีล่ามภาษาต่างประเทศ", "ne": "११९ र ११२ चौबीसै घण्टा निःशुल्क छन्, विदेशी भाषा दोभासे पनि जोडिन्छ।"}}];
 const EMERGENCY = [{"tel": "119", "name": {"ko": "화재·구급·구조", "en": "Fire · ambulance · rescue", "vi": "Cháy · cấp cứu · cứu hộ", "id": "Kebakaran · ambulans · penyelamatan", "th": "ไฟไหม้ · รถพยาบาล · กู้ภัย", "ne": "आगलागी · एम्बुलेन्स · उद्धार"}}, {"tel": "112", "name": {"ko": "경찰 (범죄·신고)", "en": "Police (crime, report)", "vi": "Cảnh sát (tội phạm, tố giác)", "id": "Polisi (kejahatan, laporan)", "th": "ตำรวจ (อาชญากรรม · แจ้งความ)", "ne": "प्रहरी (अपराध · उजुरी)"}}, {"tel": "1345", "name": {"ko": "체류·비자·생활 상담 (20개 언어)", "en": "Visa and living help (20 languages)", "vi": "Tư vấn visa và đời sống (20 ngôn ngữ)", "id": "Bantuan visa dan hidup (20 bahasa)", "th": "ปรึกษาวีซ่าและชีวิต (20 ภาษา)", "ne": "भिसा र बसाइ सहयोग (२० भाषा)"}}, {"tel": "1350", "name": {"ko": "임금·근로계약 상담 (고용노동부)", "en": "Wages and work contract help (Ministry of Employment)", "vi": "Tư vấn lương và hợp đồng lao động", "id": "Bantuan upah dan kontrak kerja", "th": "ปรึกษาค่าจ้างและสัญญาจ้าง", "ne": "तलब र रोजगार सम्झौता सहयोग"}}];
+/* ══════════════════════════════════════════════════════════════
+   P2(2026-12-12) CT-04 — 입국 첫 주 생존 6팩
+   숫자 · 병원·약국 · 편의점·식당 · 교통카드 · 은행·송금 · 긴급 번호.
+   팩 이름·안내·문장 뜻 모두 6개 언어. 번호는 2026-12 확인(1345는 평일 09:00-22:00·20개 언어,
+   18시 이후 한국어·중국어·영어 / 1330은 24시간·8개 언어, 베트남어·태국어·인도네시아어는 08:00-19:00).
+   ══════════════════════════════════════════════════════════════ */
+const SURVIVAL = [
+ {
+  "key": "numbers",
+  "em": "🔢",
+  "title": {
+   "ko": "숫자",
+   "en": "Numbers",
+   "vi": "Số",
+   "id": "Angka",
+   "th": "ตัวเลข",
+   "ne": "अंक"
+  },
+  "sub": {
+   "ko": "가격·나이·시간에 쓰는 숫자",
+   "en": "Numbers for prices, age and time",
+   "vi": "Số dùng cho giá, tuổi và giờ",
+   "id": "Angka untuk harga, usia, dan waktu",
+   "th": "ตัวเลขที่ใช้กับราคา อายุ เวลา",
+   "ne": "मूल्य, उमेर र समयका लागि अंक"
+  },
+  "tip": {
+   "ko": "세는 말은 고유어(하나·둘·셋), 돈·전화·날짜는 한자어(일·이·삼)를 써요. 1,000원은 ‘천 원’, 10,000원은 ‘만 원’으로 읽어요.",
+   "en": "Use native numbers (hana, dul, set) to count things, and Sino-Korean numbers (il, i, sam) for money, phone numbers and dates. 1,000 won is \"cheon won\" and 10,000 won is \"man won\".",
+   "vi": "Dùng số thuần Hàn (hana, dul, set) khi đếm, và số Hán-Hàn (il, i, sam) cho tiền, số điện thoại, ngày tháng. 1.000 won đọc là \"cheon won\", 10.000 won là \"man won\".",
+   "id": "Pakai angka asli Korea (hana, dul, set) untuk menghitung, dan angka Sino-Korea (il, i, sam) untuk uang, nomor telepon, dan tanggal. 1.000 won dibaca \"cheon won\", 10.000 won \"man won\".",
+   "th": "ใช้เลขเกาหลีแท้ (ฮานา ทุล เซ็ด) เมื่อนับสิ่งของ และเลขจีน-เกาหลี (อิล อี ซัม) กับเงิน เบอร์โทร และวันที่ 1,000 วอนอ่านว่า \"ชอน วอน\" 10,000 วอนอ่านว่า \"มัน วอน\"",
+   "ne": "गन्दा गर्दा कोरियन मूल अंक (हाना, दुल, सेत) र पैसा, फोन नम्बर, मितिमा चिनियाँ-कोरियन अंक (इल, इ, साम) प्रयोग गर्नुहोस्। १,००० वनलाई \"चोन वन\", १०,००० वनलाई \"मान वन\" भनिन्छ।"
+  },
+  "scales": [
+   {
+    "name": {
+     "ko": "고유어 — 세는 말",
+     "en": "Native — counting",
+     "vi": "Thuần Hàn — đếm",
+     "id": "Asli — menghitung",
+     "th": "เกาหลีแท้ — การนับ",
+     "ne": "मूल अंक — गन्दा"
+    },
+    "items": [
+     {
+      "k": "하나",
+      "r": "hana",
+      "v": "1"
+     },
+     {
+      "k": "둘",
+      "r": "dul",
+      "v": "2"
+     },
+     {
+      "k": "셋",
+      "r": "set",
+      "v": "3"
+     },
+     {
+      "k": "넷",
+      "r": "net",
+      "v": "4"
+     },
+     {
+      "k": "다섯",
+      "r": "daseot",
+      "v": "5"
+     },
+     {
+      "k": "여섯",
+      "r": "yeoseot",
+      "v": "6"
+     },
+     {
+      "k": "일곱",
+      "r": "ilgop",
+      "v": "7"
+     },
+     {
+      "k": "여덟",
+      "r": "yeodeol",
+      "v": "8"
+     },
+     {
+      "k": "아홉",
+      "r": "ahop",
+      "v": "9"
+     },
+     {
+      "k": "열",
+      "r": "yeol",
+      "v": "10"
+     }
+    ]
+   },
+   {
+    "name": {
+     "ko": "한자어 — 돈·전화·날짜",
+     "en": "Sino-Korean — money, phone, dates",
+     "vi": "Hán-Hàn — tiền, điện thoại, ngày",
+     "id": "Sino-Korea — uang, telepon, tanggal",
+     "th": "จีน-เกาหลี — เงิน โทร วันที่",
+     "ne": "चिनियाँ-कोरियन — पैसा, फोन, मिति"
+    },
+    "items": [
+     {
+      "k": "일",
+      "r": "il",
+      "v": "1"
+     },
+     {
+      "k": "이",
+      "r": "i",
+      "v": "2"
+     },
+     {
+      "k": "삼",
+      "r": "sam",
+      "v": "3"
+     },
+     {
+      "k": "사",
+      "r": "sa",
+      "v": "4"
+     },
+     {
+      "k": "오",
+      "r": "o",
+      "v": "5"
+     },
+     {
+      "k": "육",
+      "r": "yuk",
+      "v": "6"
+     },
+     {
+      "k": "칠",
+      "r": "chil",
+      "v": "7"
+     },
+     {
+      "k": "팔",
+      "r": "pal",
+      "v": "8"
+     },
+     {
+      "k": "구",
+      "r": "gu",
+      "v": "9"
+     },
+     {
+      "k": "십",
+      "r": "sip",
+      "v": "10"
+     }
+    ]
+   }
+  ],
+  "phrases": [
+   {
+    "ko": "얼마예요?",
+    "tr": {
+     "en": "How much is it?",
+     "vi": "Bao nhiêu tiền?",
+     "id": "Berapa harganya?",
+     "th": "เท่าไหร่ครับ/คะ",
+     "ne": "कति हो?"
+    }
+   },
+   {
+    "ko": "만 원이에요.",
+    "tr": {
+     "en": "It is 10,000 won.",
+     "vi": "Mười nghìn won.",
+     "id": "Sepuluh ribu won.",
+     "th": "หนึ่งหมื่นวอน",
+     "ne": "दस हजार वन हो।"
+    }
+   },
+   {
+    "ko": "두 개 주세요.",
+    "tr": {
+     "en": "Two, please.",
+     "vi": "Cho tôi hai cái.",
+     "id": "Minta dua.",
+     "th": "ขอสองชิ้น",
+     "ne": "दुईवटा दिनुहोस्।"
+    }
+   },
+   {
+    "ko": "지금 두 시예요.",
+    "tr": {
+     "en": "It's two o'clock now.",
+     "vi": "Bây giờ là hai giờ.",
+     "id": "Sekarang jam dua.",
+     "th": "ตอนนี้สองโมง",
+     "ne": "अहिले दुई बजे छ।"
+    }
+   },
+   {
+    "ko": "오늘은 12월 12일이에요.",
+    "tr": {
+     "en": "Today is December 12.",
+     "vi": "Hôm nay là ngày 12 tháng 12.",
+     "id": "Hari ini 12 Desember.",
+     "th": "วันนี้วันที่ 12 ธันวาคม",
+     "ne": "आज डिसेम्बर १२ हो।"
+    }
+   },
+   {
+    "ko": "제 번호는 010-1234-5678이에요.",
+    "tr": {
+     "en": "My number is 010-1234-5678.",
+     "vi": "Số của tôi là 010-1234-5678.",
+     "id": "Nomor saya 010-1234-5678.",
+     "th": "เบอร์ของฉัน 010-1234-5678",
+     "ne": "मेरो नम्बर ०१०-१२३४-५६७८ हो।"
+    }
+   }
+  ]
+ },
+ {
+  "key": "clinic",
+  "em": "🏥",
+  "title": {
+   "ko": "병원·약국",
+   "en": "Clinic & pharmacy",
+   "vi": "Bệnh viện & hiệu thuốc",
+   "id": "Klinik & apotek",
+   "th": "โรงพยาบาล & ร้านขายยา",
+   "ne": "अस्पताल र औषधि पसल"
+  },
+  "sub": {
+   "ko": "접수하고 증상 말하기",
+   "en": "Checking in and saying what hurts",
+   "vi": "Đăng ký khám và nói triệu chứng",
+   "id": "Mendaftar dan menjelaskan gejala",
+   "th": "ลงทะเบียนและบอกอาการ",
+   "ne": "दर्ता गरी लक्षण बताउने"
+  },
+  "tip": {
+   "ko": "큰 병원은 예약이 필요하고, 동네 의원은 바로 가도 돼요. 갑자기 위급하면 119에 전화해요. 보험증이나 외국인등록증을 챙기세요.",
+   "en": "Big hospitals need an appointment; neighbourhood clinics usually take walk-ins. In an emergency call 119. Bring your insurance card or alien registration card.",
+   "vi": "Bệnh viện lớn cần đặt lịch; phòng khám nhỏ thường nhận khám ngay. Trường hợp khẩn cấp gọi 119. Mang theo thẻ bảo hiểm hoặc thẻ người nước ngoài.",
+   "id": "Rumah sakit besar perlu janji; klinik kecil biasanya menerima tanpa janji. Dalam keadaan darurat telepon 119. Bawa kartu asuransi atau kartu izin tinggal.",
+   "th": "โรงพยาบาลใหญ่ต้องนัดล่วงหน้า คลินิกเล็กมักรับตรวจทันที กรณีฉุกเฉินโทร 119 พกบัตรประกันหรือบัตรคนต่างชาติมาด้วย",
+   "ne": "ठूला अस्पतालमा अपोइन्टमेन्ट चाहिन्छ, सानो क्लिनिकमा सिधै जान सकिन्छ। आपत्कालमा ११९ मा फोन गर्नुहोस्। बीमा कार्ड वा विदेशी दर्ता कार्ड लिएर जानुहोस्।"
+  },
+  "phrases": [
+   {
+    "ko": "어디가 아프세요?",
+    "tr": {
+     "en": "Where does it hurt?",
+     "vi": "Anh/chị đau ở đâu?",
+     "id": "Di bagian mana yang sakit?",
+     "th": "ปวดตรงไหน",
+     "ne": "कहाँ दुख्छ?"
+    }
+   },
+   {
+    "ko": "머리가 아프고 열이 나요.",
+    "tr": {
+     "en": "I have a headache and a fever.",
+     "vi": "Tôi đau đầu và bị sốt.",
+     "id": "Kepala saya sakit dan demam.",
+     "th": "ปวดหัวและมีไข้",
+     "ne": "टाउको दुख्छ र ज्वरो छ।"
+    }
+   },
+   {
+    "ko": "증상이 언제부터 있었어요?",
+    "tr": {
+     "en": "When did the symptoms start?",
+     "vi": "Triệu chứng bắt đầu từ khi nào?",
+     "id": "Gejalanya mulai kapan?",
+     "th": "มีอาการตั้งแต่เมื่อไหร่",
+     "ne": "लक्षण कहिलेबाट देखियो?"
+    }
+   },
+   {
+    "ko": "진료 예약을 하고 싶어요.",
+    "tr": {
+     "en": "I would like to book an appointment.",
+     "vi": "Tôi muốn đặt lịch khám.",
+     "id": "Saya mau membuat janji periksa.",
+     "th": "ต้องการนัดตรวจ",
+     "ne": "जाँचको अपोइन्टमेन्ट लिन चाहन्छु।"
+    }
+   },
+   {
+    "ko": "건강보험이 있어요.",
+    "tr": {
+     "en": "I have health insurance.",
+     "vi": "Tôi có bảo hiểm y tế.",
+     "id": "Saya punya asuransi kesehatan.",
+     "th": "ฉันมีประกันสุขภาพ",
+     "ne": "मेरो स्वास्थ्य बीमा छ।"
+    }
+   },
+   {
+    "ko": "약국이 어디예요?",
+    "tr": {
+     "en": "Where is the pharmacy?",
+     "vi": "Hiệu thuốc ở đâu?",
+     "id": "Apoteknya di mana?",
+     "th": "ร้านขายยาอยู่ที่ไหน",
+     "ne": "औषधि पसल कहाँ छ?"
+    }
+   }
+  ]
+ },
+ {
+  "key": "store",
+  "em": "🏪",
+  "title": {
+   "ko": "편의점·식당",
+   "en": "Convenience store & restaurant",
+   "vi": "Cửa hàng tiện lợi & quán ăn",
+   "id": "Minimarket & restoran",
+   "th": "ร้านสะดวกซื้อ & ร้านอาหาร",
+   "ne": "सुविधा पसल र रेस्टुरेन्ट"
+  },
+  "sub": {
+   "ko": "사고 먹고 계산하기",
+   "en": "Buying, eating and paying",
+   "vi": "Mua, ăn và thanh toán",
+   "id": "Membeli, makan, dan membayar",
+   "th": "ซื้อ กิน และจ่ายเงิน",
+   "ne": "किन्ने, खाने र तिर्ने"
+  },
+  "tip": {
+   "ko": "편의점은 24시간이고 카드 결제가 기본이에요. 봉투는 돈을 내야 하고, 식당에서는 물과 반찬이 무료예요.",
+   "en": "Convenience stores are open 24 hours and take cards. You pay for a bag; water and side dishes are free in restaurants.",
+   "vi": "Cửa hàng tiện lợi mở 24 giờ và nhận thẻ. Túi phải trả tiền; ở quán ăn, nước và món ăn kèm miễn phí.",
+   "id": "Minimarket buka 24 jam dan menerima kartu. Kantong plastik berbayar; di restoran, air dan lauk kecil gratis.",
+   "th": "ร้านสะดวกซื้อเปิด 24 ชั่วโมงและรับบัตร ถุงต้องจ่ายเงิน ร้านอาหารมีน้ำและเครื่องเคียงฟรี",
+   "ne": "सुविधा पसल २४ घण्टा खुला र कार्ड चल्छ। झोलाको पैसा तिर्नुपर्छ; रेस्टुरेन्टमा पानी र साइड डिस निःशुल्क हुन्छ।"
+  },
+  "phrases": [
+   {
+    "ko": "이거 데워 주세요.",
+    "tr": {
+     "en": "Please heat this up.",
+     "vi": "Làm nóng cái này giúp tôi.",
+     "id": "Tolong panaskan ini.",
+     "th": "ช่วยอุ่นอันนี้ให้หน่อย",
+     "ne": "यो तताइदिनुहोस्।"
+    }
+   },
+   {
+    "ko": "봉투 하나 주세요.",
+    "tr": {
+     "en": "One bag, please.",
+     "vi": "Cho tôi một cái túi.",
+     "id": "Minta satu kantong.",
+     "th": "ขอถุงหนึ่งใบ",
+     "ne": "एउटा झोला दिनुहोस्।"
+    }
+   },
+   {
+    "ko": "카드로 계산할게요.",
+    "tr": {
+     "en": "I will pay by card.",
+     "vi": "Tôi thanh toán bằng thẻ.",
+     "id": "Saya bayar dengan kartu.",
+     "th": "จ่ายด้วยบัตร",
+     "ne": "कार्डबाट तिर्छु।"
+    }
+   },
+   {
+    "ko": "물 한 잔 주세요.",
+    "tr": {
+     "en": "A glass of water, please.",
+     "vi": "Cho tôi một cốc nước.",
+     "id": "Minta satu gelas air.",
+     "th": "ขอน้ำหนึ่งแก้ว",
+     "ne": "एक गिलास पानी दिनुहोस्।"
+    }
+   },
+   {
+    "ko": "포장해 주세요.",
+    "tr": {
+     "en": "Please pack it to take away.",
+     "vi": "Cho tôi mang về.",
+     "id": "Tolong bungkus untuk dibawa.",
+     "th": "ขอห่อกลับบ้าน",
+     "ne": "प्याक गरेर दिनुहोस्।"
+    }
+   },
+   {
+    "ko": "영수증 주세요.",
+    "tr": {
+     "en": "A receipt, please.",
+     "vi": "Cho tôi hóa đơn.",
+     "id": "Minta struknya.",
+     "th": "ขอใบเสร็จ",
+     "ne": "रसिद दिनुहोस्।"
+    }
+   }
+  ]
+ },
+ {
+  "key": "card",
+  "em": "🚌",
+  "title": {
+   "ko": "교통카드",
+   "en": "Transit card",
+   "vi": "Thẻ giao thông",
+   "id": "Kartu transportasi",
+   "th": "บัตรโดยสาร",
+   "ne": "यातायात कार्ड"
+  },
+  "sub": {
+   "ko": "사고 충전하고 타기",
+   "en": "Buying, topping up and riding",
+   "vi": "Mua, nạp tiền và đi xe",
+   "id": "Membeli, mengisi, dan naik",
+   "th": "ซื้อ เติมเงิน และขึ้นรถ",
+   "ne": "किन्ने, रिचार्ज गर्ने र चढ्ने"
+  },
+  "tip": {
+   "ko": "편의점에서 교통카드를 사고 충전해요. 버스·지하철에서 탈 때와 내릴 때 모두 찍으면 환승 할인을 받아요.",
+   "en": "Buy and top up a transit card at any convenience store. Tap when you get on and when you get off to get the transfer discount.",
+   "vi": "Mua và nạp thẻ giao thông ở cửa hàng tiện lợi. Quẹt khi lên và khi xuống xe để được giảm giá chuyển tuyến.",
+   "id": "Beli dan isi kartu transportasi di minimarket. Tempelkan saat naik dan turun agar dapat potongan transfer.",
+   "th": "ซื้อและเติมบัตรโดยสารได้ที่ร้านสะดวกซื้อ แตะทั้งตอนขึ้นและลงรถเพื่อรับส่วนลดเปลี่ยนสาย",
+   "ne": "सुविधा पसलमा यातायात कार्ड किनेर रिचार्ज गर्नुहोस्। चढ्दा र ओर्लंदा दुवै पटक ट्याप गर्दा स्थानान्तरण छुट पाइन्छ।"
+  },
+  "phrases": [
+   {
+    "ko": "교통카드를 사고 싶어요.",
+    "tr": {
+     "en": "I would like to buy a transit card.",
+     "vi": "Tôi muốn mua thẻ giao thông.",
+     "id": "Saya mau beli kartu transportasi.",
+     "th": "ต้องการซื้อบัตรโดยสาร",
+     "ne": "यातायात कार्ड किन्न चाहन्छु।"
+    }
+   },
+   {
+    "ko": "충전해 주세요.",
+    "tr": {
+     "en": "Please top it up.",
+     "vi": "Nạp tiền giúp tôi.",
+     "id": "Tolong isi saldonya.",
+     "th": "ช่วยเติมเงินให้หน่อย",
+     "ne": "रिचार्ज गरिदिनुहोस्।"
+    }
+   },
+   {
+    "ko": "이 버스 시청에 가요?",
+    "tr": {
+     "en": "Does this bus go to City Hall?",
+     "vi": "Xe buýt này có đi Tòa thị chính không?",
+     "id": "Bus ini ke City Hall?",
+     "th": "รถเมล์คันนี้ไปศาลาว่าการไหม",
+     "ne": "यो बस सिटी हल जान्छ?"
+    }
+   },
+   {
+    "ko": "지하철 2호선이 어디예요?",
+    "tr": {
+     "en": "Where is subway line 2?",
+     "vi": "Tàu điện ngầm tuyến 2 ở đâu?",
+     "id": "Kereta bawah tanah jalur 2 di mana?",
+     "th": "รถไฟใต้ดินสาย 2 อยู่ที่ไหน",
+     "ne": "सबवे लाइन २ कहाँ छ?"
+    }
+   },
+   {
+    "ko": "내릴 때도 찍어야 해요?",
+    "tr": {
+     "en": "Do I need to tap when I get off too?",
+     "vi": "Khi xuống xe cũng phải quẹt à?",
+     "id": "Perlu tap juga saat turun?",
+     "th": "ตอนลงต้องแตะด้วยไหม",
+     "ne": "ओर्लंदा पनि ट्याप गर्नुपर्छ?"
+    }
+   },
+   {
+    "ko": "환승하면 요금이 할인돼요.",
+    "tr": {
+     "en": "The fare is cheaper when you transfer.",
+     "vi": "Chuyển tuyến được giảm giá vé.",
+     "id": "Tarif lebih murah kalau transfer.",
+     "th": "เปลี่ยนสายแล้วค่าโดยสารถูกลง",
+     "ne": "स्थानान्तरण गर्दा भाडा छुट हुन्छ।"
+    }
+   }
+  ]
+ },
+ {
+  "key": "bank",
+  "em": "🏦",
+  "title": {
+   "ko": "은행·송금",
+   "en": "Bank & remittance",
+   "vi": "Ngân hàng & chuyển tiền",
+   "id": "Bank & transfer",
+   "th": "ธนาคาร & โอนเงิน",
+   "ne": "बैंक र रेमिट्यान्स"
+  },
+  "sub": {
+   "ko": "계좌 만들고 돈 보내기",
+   "en": "Opening an account and sending money",
+   "vi": "Mở tài khoản và gửi tiền",
+   "id": "Membuka rekening dan mengirim uang",
+   "th": "เปิดบัญชีและส่งเงิน",
+   "ne": "खाता खोल्ने र पैसा पठाउने"
+  },
+  "tip": {
+   "ko": "은행은 평일 9시~16시에 열어요. 여권이나 외국인등록증이 필요하고, ATM은 늦은 밤에도 쓸 수 있어요. 수수료를 먼저 확인하세요.",
+   "en": "Banks are open on weekdays 9:00-16:00. Bring your passport or alien registration card. ATMs work late at night too - check the fee first.",
+   "vi": "Ngân hàng mở cửa ngày thường 9:00-16:00. Cần hộ chiếu hoặc thẻ người nước ngoài. ATM dùng được cả đêm - hãy xem phí trước.",
+   "id": "Bank buka Senin-Jumat 09.00-16.00. Bawa paspor atau kartu izin tinggal. ATM bisa dipakai malam - cek biayanya dulu.",
+   "th": "ธนาคารเปิดวันจันทร์-ศุกร์ 9:00-16:00 ใช้หนังสือเดินทางหรือบัตรคนต่างชาติ ATM ใช้ได้ถึงดึก - ดูค่าธรรมเนียมก่อน",
+   "ne": "बैंक कार्यदिन ९:००-१६:०० खुल्छ। राहदानी वा विदेशी दर्ता कार्ड चाहिन्छ। एटीएम रातिसम्म पनि चल्छ - शुल्क पहिले हेर्नुहोस्।"
+  },
+  "phrases": [
+   {
+    "ko": "계좌를 만들고 싶어요.",
+    "tr": {
+     "en": "I would like to open an account.",
+     "vi": "Tôi muốn mở tài khoản.",
+     "id": "Saya mau buka rekening.",
+     "th": "ต้องการเปิดบัญชี",
+     "ne": "खाता खोल्न चाहन्छु।"
+    }
+   },
+   {
+    "ko": "외국인등록증으로도 되나요?",
+    "tr": {
+     "en": "Can I use my alien registration card?",
+     "vi": "Dùng thẻ người nước ngoài được không?",
+     "id": "Bisa pakai kartu izin tinggal?",
+     "th": "ใช้บัตรคนต่างชาติได้ไหม",
+     "ne": "विदेशी दर्ता कार्डले हुन्छ?"
+    }
+   },
+   {
+    "ko": "송금 수수료가 얼마예요?",
+    "tr": {
+     "en": "How much is the transfer fee?",
+     "vi": "Phí chuyển tiền là bao nhiêu?",
+     "id": "Berapa biaya transfernya?",
+     "th": "ค่าธรรมเนียมโอนเท่าไหร่",
+     "ne": "पैसा पठाउने शुल्क कति हो?"
+    }
+   },
+   {
+    "ko": "ATM에서 현금을 찾을게요.",
+    "tr": {
+     "en": "I will take cash out from the ATM.",
+     "vi": "Tôi sẽ rút tiền ở ATM.",
+     "id": "Saya ambil uang tunai di ATM.",
+     "th": "จะกดเงินสดที่ตู้ ATM",
+     "ne": "एटीएमबाट नगद निकाल्छु।"
+    }
+   },
+   {
+    "ko": "비밀번호를 눌러 주세요.",
+    "tr": {
+     "en": "Please enter your PIN.",
+     "vi": "Vui lòng nhập mật khẩu.",
+     "id": "Silakan masukkan PIN.",
+     "th": "กรุณากดรหัสผ่าน",
+     "ne": "पिन हाल्नुहोस्।"
+    }
+   },
+   {
+    "ko": "영어로 도와주실 수 있나요?",
+    "tr": {
+     "en": "Could you help me in English?",
+     "vi": "Anh/chị giúp tôi bằng tiếng Anh được không?",
+     "id": "Bisa dibantu dalam bahasa Inggris?",
+     "th": "ช่วยเป็นภาษาอังกฤษได้ไหม",
+     "ne": "अंग्रेजीमा सहयोग गर्नुहुन्छ?"
+    }
+   }
+  ]
+ },
+ {
+  "key": "help",
+  "em": "🚨",
+  "title": {
+   "ko": "긴급 번호",
+   "en": "Emergency numbers",
+   "vi": "Số khẩn cấp",
+   "id": "Nomor darurat",
+   "th": "เบอร์ฉุกเฉิน",
+   "ne": "आपत्कालीन नम्बर"
+  },
+  "sub": {
+   "ko": "급할 때 거는 번호",
+   "en": "Who to call when it is urgent",
+   "vi": "Số cần gọi khi khẩn cấp",
+   "id": "Nomor yang dihubungi saat darurat",
+   "th": "เบอร์ที่ต้องโทรเมื่อเร่งด่วน",
+   "ne": "आपत्कालीन अवस्थामा फोन गर्ने नम्बर"
+  },
+  "tip": {
+   "ko": "생활·비자 상담은 1345(20개 언어), 임금 문제는 1350, 여행 통역은 1330이에요. 급하면 119·112에 전화하세요.",
+   "en": "For visa and daily-life help call 1345 (20 languages), for wage problems 1350, and for travel interpretation 1330. In an emergency call 119 or 112.",
+   "vi": "Tư vấn visa và đời sống: 1345 (20 ngôn ngữ); vấn đề tiền lương: 1350; phiên dịch du lịch: 1330. Khẩn cấp gọi 119 hoặc 112.",
+   "id": "Bantuan visa dan hidup sehari-hari: 1345 (20 bahasa); masalah upah: 1350; juru bahasa wisata: 1330. Darurat: 119 atau 112.",
+   "th": "ปรึกษาวีซ่าและชีวิตประจำวัน 1345 (20 ภาษา) ปัญหาค่าจ้าง 1350 ล่ามท่องเที่ยว 1330 ฉุกเฉินโทร 119 หรือ 112",
+   "ne": "भिसा र दैनिक जीवन सहयोग: १३४५ (२० भाषा); तलब समस्या: १३५०; पर्यटन दोभासे: १३३०। आपत्कालमा ११९ वा ११२।"
+  },
+  "nums": [
+   {
+    "tel": "119",
+    "name": {
+     "ko": "화재·구급·구조",
+     "en": "Fire · ambulance · rescue",
+     "vi": "Cháy · cấp cứu · cứu hộ",
+     "id": "Kebakaran · ambulans · penyelamatan",
+     "th": "ไฟไหม้ · รถพยาบาล · กู้ภัย",
+     "ne": "आगलागी · एम्बुलेन्स · उद्धार"
+    }
+   },
+   {
+    "tel": "112",
+    "name": {
+     "ko": "경찰 (범죄·신고)",
+     "en": "Police (crime, report)",
+     "vi": "Cảnh sát (tội phạm, tố giác)",
+     "id": "Polisi (kejahatan, laporan)",
+     "th": "ตำรวจ (อาชญากรรม · แจ้งความ)",
+     "ne": "प्रहरी (अपराध · उजुरी)"
+    }
+   },
+   {
+    "tel": "1345",
+    "name": {
+     "ko": "체류·비자·생활 상담 (20개 언어)",
+     "en": "Visa and living help (20 languages)",
+     "vi": "Tư vấn visa và đời sống (20 ngôn ngữ)",
+     "id": "Bantuan visa dan hidup (20 bahasa)",
+     "th": "ปรึกษาวีซ่าและชีวิต (20 ภาษา)",
+     "ne": "भिसा र बसाइ सहयोग (२० भाषा)"
+    }
+   },
+   {
+    "tel": "1350",
+    "name": {
+     "ko": "임금·근로계약 상담 (고용노동부)",
+     "en": "Wages and work contract help (Ministry of Employment)",
+     "vi": "Tư vấn lương và hợp đồng lao động",
+     "id": "Bantuan upah dan kontrak kerja",
+     "th": "ปรึกษาค่าจ้างและสัญญาจ้าง",
+     "ne": "तलब र रोजगार सम्झौता सहयोग"
+    }
+   },
+   {
+    "tel": "1330",
+    "name": {
+     "ko": "관광·통역 안내 (8개 언어)",
+     "en": "Travel help and interpretation (8 languages)",
+     "vi": "Hướng dẫn du lịch và phiên dịch (8 ngôn ngữ)",
+     "id": "Bantuan wisata dan juru bahasa (8 bahasa)",
+     "th": "ข้อมูลท่องเที่ยวและล่าม (8 ภาษา)",
+     "ne": "पर्यटन सहयोग र दोभासे (८ भाषा)"
+    }
+   }
+  ],
+  "phrases": [
+   {
+    "ko": "도와주세요!",
+    "tr": {
+     "en": "Help me, please!",
+     "vi": "Xin giúp tôi!",
+     "id": "Tolong saya!",
+     "th": "ช่วยด้วย",
+     "ne": "कृपया सहयोग गर्नुहोस्!"
+    }
+   },
+   {
+    "ko": "불이 났어요.",
+    "tr": {
+     "en": "There is a fire.",
+     "vi": "Có cháy!",
+     "id": "Ada kebakaran.",
+     "th": "ไฟไหม้",
+     "ne": "आगो लाग्यो!"
+    }
+   },
+   {
+    "ko": "사람이 다쳤어요.",
+    "tr": {
+     "en": "Someone is hurt.",
+     "vi": "Có người bị thương.",
+     "id": "Ada orang terluka.",
+     "th": "มีคนบาดเจ็บ",
+     "ne": "कोही घाइते भयो।"
+    }
+   },
+   {
+    "ko": "경찰을 불러 주세요.",
+    "tr": {
+     "en": "Please call the police.",
+     "vi": "Xin gọi cảnh sát.",
+     "id": "Tolong panggil polisi.",
+     "th": "ช่วยเรียกตำรวจ",
+     "ne": "प्रहरी बोलाउनुहोस्।"
+    }
+   },
+   {
+    "ko": "한국어를 잘 못해요.",
+    "tr": {
+     "en": "I do not speak Korean well.",
+     "vi": "Tôi không nói giỏi tiếng Hàn.",
+     "id": "Bahasa Korea saya belum lancar.",
+     "th": "ฉันพูดภาษาเกาหลีไม่เก่ง",
+     "ne": "मलाई कोरियन भाषा राम्रो आउँदैन।"
+    }
+   },
+   {
+    "ko": "여기가 어디예요?",
+    "tr": {
+     "en": "Where am I?",
+     "vi": "Tôi đang ở đâu?",
+     "id": "Saya di mana sekarang?",
+     "th": "ฉันอยู่ที่ไหน",
+     "ne": "म कहाँ छु?"
+    }
+   }
+  ]
+ }
+];
+
 const T_GRAMMAR = [{"form": "-입니다 / -이에요·예요", "mean": {"ko": "공손하게 '이다'", "en": "polite 'to be'", "vi": "'là' lịch sự", "id": "'adalah' yang sopan", "th": "'คือ' แบบสุภาพ", "ne": "विनम्र 'हो'"}, "ex": "저는 회사원입니다.", "exTr": {"en": "I am an office worker.", "vi": "Tôi là nhân viên công ty.", "id": "Saya karyawan perusahaan.", "th": "ผม/ฉันเป็นพนักงานบริษัท", "ne": "म कम्पनी कर्मचारी हुँ।"}}, {"form": "은/는 · 이/가", "mean": {"ko": "화제와 주어 구별", "en": "topic vs subject", "vi": "phân biệt chủ đề và chủ ngữ", "id": "topik vs subjek", "th": "หัวข้อกับประธาน", "ne": "विषय र कर्ता"}, "ex": "저는 학생이에요. 제가 할게요.", "exTr": {"en": "I am a student. I will do it.", "vi": "Tôi là học sinh. Để tôi làm.", "id": "Saya siswa. Saya yang akan melakukannya.", "th": "ฉันเป็นนักเรียน ให้ฉันทำเอง", "ne": "म विद्यार्थी हुँ। मैं गर्छु।"}}, {"form": "을/를", "mean": {"ko": "동작의 대상", "en": "object of an action", "vi": "tân ngữ", "id": "objek tindakan", "th": "กรรมของกริยา", "ne": "क्रियाको कर्म"}, "ex": "커피를 마셔요.", "exTr": {"en": "I drink coffee.", "vi": "Tôi uống cà phê.", "id": "Saya minum kopi.", "th": "ฉันดื่มกาแฟ", "ne": "म कफी पिउँछु।"}}, {"form": "에 / 에서", "mean": {"ko": "장소와 방향", "en": "place and direction", "vi": "nơi chốn và hướng", "id": "tempat dan arah", "th": "สถานที่และทิศทาง", "ne": "स्थान र दिशा"}, "ex": "도서관에서 공부해요.", "exTr": {"en": "I study at the library.", "vi": "Tôi học ở thư viện.", "id": "Saya belajar di perpustakaan.", "th": "ฉันเรียนที่ห้องสมุด", "ne": "म पुस्तकालयमा पढ्छु।"}}, {"form": "-아요 / -어요", "mean": {"ko": "지금 하는 일, 공손한 말투", "en": "present polite ending", "vi": "đuôi câu lịch sự hiện tại", "id": "akhiran sopan saat ini", "th": "รูปสุภาพปัจจุบัน", "ne": "वर्तमान विनम्र अन्त्य"}, "ex": "매일 한국어를 공부해요.", "exTr": {"en": "I study Korean every day.", "vi": "Tôi học tiếng Hàn mỗi ngày.", "id": "Saya belajar bahasa Korea setiap hari.", "th": "ฉันเรียนภาษาเกาหลีทุกวัน", "ne": "म दिनहुँ कोरियन पढ्छु।"}}, {"form": "-고 싶어요", "mean": {"ko": "하고 싶은 것", "en": "wanting to do", "vi": "muốn làm", "id": "ingin melakukan", "th": "อยากทำ", "ne": "गर्न चाहनु"}, "ex": "한국에서 공부하고 싶어요.", "exTr": {"en": "I want to study in Korea.", "vi": "Tôi muốn học ở Hàn Quốc.", "id": "Saya ingin belajar di Korea.", "th": "ฉันอยากเรียนที่เกาหลี", "ne": "म कोरियामा पढ्न चाहन्छु।"}}, {"form": "안 / -지 않아요", "mean": {"ko": "부정하기", "en": "negation", "vi": "phủ định", "id": "penyangkalan", "th": "การปฏิเสธ", "ne": "नकार"}, "ex": "오늘은 안 바빠요.", "exTr": {"en": "I am not busy today.", "vi": "Hôm nay tôi không bận.", "id": "Hari ini saya tidak sibuk.", "th": "วันนี้ฉันไม่ยุ่ง", "ne": "आज म व्यस्त छैन।"}}, {"form": "-(으)ㄹ 수 있어요", "mean": {"ko": "할 수 있음", "en": "being able to", "vi": "có thể", "id": "bisa", "th": "สามารถ", "ne": "सक्नु"}, "ex": "한국어를 조금 할 수 있어요.", "exTr": {"en": "I can speak a little Korean.", "vi": "Tôi nói được một chút tiếng Hàn.", "id": "Saya bisa sedikit bahasa Korea.", "th": "ฉันพูดภาษาเกาหลีได้นิดหน่อย", "ne": "म अलिअलि कोरियन बोल्न सक्छु।"}}, {"form": "-지만", "mean": {"ko": "반대되는 말 잇기", "en": "but, although", "vi": "nhưng", "id": "tetapi", "th": "แต่", "ne": "तर"}, "ex": "비싸지만 좋아요.", "exTr": {"en": "It is expensive but good.", "vi": "Đắt nhưng tốt.", "id": "Mahal tetapi bagus.", "th": "แพงแต่ดี", "ne": "महँगो छ तर राम्रो छ।"}}, {"form": "-아서 / -어서", "mean": {"ko": "이유 말하기", "en": "giving a reason", "vi": "nêu lý do", "id": "menyebut alasan", "th": "บอกเหตุผล", "ne": "कारण बताउने"}, "ex": "비가 와서 집에 있었어요.", "exTr": {"en": "It rained, so I stayed home.", "vi": "Vì trời mưa nên tôi ở nhà.", "id": "Karena hujan, saya di rumah.", "th": "ฝนตก เลยอยู่บ้าน", "ne": "पानी परेकोले घरमै बसें।"}}];
 const T_WORDS = [{"ko": "시험", "rom": "siheom", "mean": {"ko": "시험", "en": "exam", "vi": "kỳ thi", "id": "ujian", "th": "สอบ", "ne": "परीक्षा"}}, {"ko": "공부", "rom": "gongbu", "mean": {"ko": "공부", "en": "study", "vi": "học tập", "id": "belajar", "th": "การเรียน", "ne": "पढाइ"}}, {"ko": "시간", "rom": "sigan", "mean": {"ko": "시간", "en": "time", "vi": "thời gian", "id": "waktu", "th": "เวลา", "ne": "समय"}}, {"ko": "회사", "rom": "hoesa", "mean": {"ko": "회사", "en": "company", "vi": "công ty", "id": "perusahaan", "th": "บริษัท", "ne": "कम्पनी"}}, {"ko": "가족", "rom": "gajok", "mean": {"ko": "가족", "en": "family", "vi": "gia đình", "id": "keluarga", "th": "ครอบครัว", "ne": "परिवार"}}, {"ko": "날씨", "rom": "nalssi", "mean": {"ko": "날씨", "en": "weather", "vi": "thời tiết", "id": "cuaca", "th": "อากาศ", "ne": "मौसम"}}, {"ko": "아침", "rom": "achim", "mean": {"ko": "아침", "en": "morning", "vi": "buổi sáng", "id": "pagi", "th": "เช้า", "ne": "बिहान"}}, {"ko": "저녁", "rom": "jeonyeok", "mean": {"ko": "저녁", "en": "evening", "vi": "buổi tối", "id": "malam", "th": "ตอนเย็น", "ne": "साँझ"}}, {"ko": "주말", "rom": "jumal", "mean": {"ko": "주말", "en": "weekend", "vi": "cuối tuần", "id": "akhir pekan", "th": "สุดสัปดาห์", "ne": "सप्ताहन्त"}}, {"ko": "돈", "rom": "don", "mean": {"ko": "돈", "en": "money", "vi": "tiền", "id": "uang", "th": "เงิน", "ne": "पैसा"}}, {"ko": "사람", "rom": "saram", "mean": {"ko": "사람", "en": "person", "vi": "người", "id": "orang", "th": "คน", "ne": "मान्छे"}}, {"ko": "음식", "rom": "eumsik", "mean": {"ko": "음식", "en": "food", "vi": "món ăn", "id": "makanan", "th": "อาหาร", "ne": "खाना"}}, {"ko": "사다", "rom": "sada", "mean": {"ko": "사다", "en": "to buy", "vi": "mua", "id": "membeli", "th": "ซื้อ", "ne": "किन्नु"}}, {"ko": "팔다", "rom": "palda", "mean": {"ko": "팔다", "en": "to sell", "vi": "bán", "id": "menjual", "th": "ขาย", "ne": "बेच्नु"}}, {"ko": "만나다", "rom": "mannada", "mean": {"ko": "만나다", "en": "to meet", "vi": "gặp", "id": "bertemu", "th": "พบ", "ne": "भेट्नु"}}, {"ko": "기다리다", "rom": "gidarida", "mean": {"ko": "기다리다", "en": "to wait", "vi": "chờ", "id": "menunggu", "th": "รอ", "ne": "पर्खनु"}}, {"ko": "배우다", "rom": "baeuda", "mean": {"ko": "배우다", "en": "to learn", "vi": "học", "id": "belajar", "th": "เรียน", "ne": "सिक्नु"}}, {"ko": "일하다", "rom": "ilhada", "mean": {"ko": "일하다", "en": "to work", "vi": "làm việc", "id": "bekerja", "th": "ทำงาน", "ne": "काम गर्नु"}}, {"ko": "쉽다", "rom": "swipda", "mean": {"ko": "쉽다", "en": "to be easy", "vi": "dễ", "id": "mudah", "th": "ง่าย", "ne": "सजिलो"}}, {"ko": "어렵다", "rom": "eoryeopda", "mean": {"ko": "어렵다", "en": "to be difficult", "vi": "khó", "id": "sulit", "th": "ยาก", "ne": "गाह्रो"}}, {"ko": "많다", "rom": "manta", "mean": {"ko": "많다", "en": "to be many", "vi": "nhiều", "id": "banyak", "th": "มาก", "ne": "धेरै"}}, {"ko": "적다", "rom": "jeokda", "mean": {"ko": "적다", "en": "to be few", "vi": "ít", "id": "sedikit", "th": "น้อย", "ne": "थोरै"}}, {"ko": "빠르다", "rom": "ppareuda", "mean": {"ko": "빠르다", "en": "to be fast", "vi": "nhanh", "id": "cepat", "th": "เร็ว", "ne": "छिटो"}}, {"ko": "천천히", "rom": "cheoncheonhi", "mean": {"ko": "천천히", "en": "slowly", "vi": "chậm rãi", "id": "pelan-pelan", "th": "ช้า ๆ", "ne": "बिस्तारै"}}];
 const T_INTERVIEW = [{"ko": "안녕하세요, 저는 ○○입니다.", "tr": {"en": "Hello, I am ○○.", "vi": "Xin chào, tôi là ○○.", "id": "Halo, saya ○○.", "th": "สวัสดีครับ/ค่ะ ผม/ฉันชื่อ ○○", "ne": "नमस्ते, म ○○ हुँ।"}}, {"ko": "잘 부탁드립니다.", "tr": {"en": "Thank you for your time.", "vi": "Rất mong được giúp đỡ.", "id": "Terima kasih atas waktunya.", "th": "ฝากตัวด้วยครับ/ค่ะ", "ne": "कृपया सहयोग गर्नुहोस्।"}}, {"ko": "저는 ○○에서 왔습니다.", "tr": {"en": "I come from ○○. (say your country)", "vi": "Tôi đến từ ○○. (nói tên nước bạn)", "id": "Saya berasal dari ○○. (sebut negara Anda)", "th": "ผม/ฉันมาจาก ○○ (บอกชื่อประเทศของคุณ)", "ne": "म ○○बाट आएको हुँ। (आफ्नो देश भन्नुहोस्)"}}, {"ko": "3년 동안 회사에서 일한 경험이 있습니다.", "tr": {"en": "I have three years of experience working at a company.", "vi": "Tôi có ba năm kinh nghiệm làm việc ở công ty.", "id": "Saya punya pengalaman bekerja di perusahaan selama tiga tahun.", "th": "ฉันมีประสบการณ์ทำงานในบริษัทมา 3 ปี", "ne": "मसँग कम्पनीमा तीन वर्ष काम गरेको अनुभव छ।"}}, {"ko": "저는 성실하고 책임감이 있습니다.", "tr": {"en": "I am diligent and responsible.", "vi": "Tôi siêng năng và có trách nhiệm.", "id": "Saya rajin dan bertanggung jawab.", "th": "ผม/ฉันขยันและมีความรับผิดชอบ", "ne": "म मिहिनेती र जिम्मेवार छु।"}}, {"ko": "열심히 배우겠습니다.", "tr": {"en": "I will learn hard.", "vi": "Tôi sẽ học hỏi chăm chỉ.", "id": "Saya akan belajar dengan giat.", "th": "ผม/ฉันจะตั้งใจเรียนรู้", "ne": "म मिहिनेतसाथ सिक्नेछु।"}}];
@@ -2673,7 +3804,7 @@ const STAGES = [
   const curLangTag = () => (LANGS.find(l => l.code === state.lang) || LANGS[0]).tag;
 
   /* ── 화면 전환 ── */
-  const SCREENS = ['welcome', 'map', 'l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'write', 'quiz', 'talk'];
+  const SCREENS = ['welcome', 'map', 'l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'write', 'quiz', 'talk', 'surv', 'board'];
   const TAB_OF = { map: 'map', l1: 'learn', l2: 'learn', l3: 'learn', l4: 'learn', l5: 'learn', l6: 'learn', quiz: 'quiz', talk: 'talk' };
   let lastLesson = 'l1';
   /* 상단 '이전' 버튼이 되돌아갈 화면 순서 — 마지막 항목이 지금 보는 화면 */
@@ -2870,8 +4001,9 @@ const STAGES = [
     return strokes.map((s, i) => '<path class="' + (cls || '') + '" data-i="' + i + '" d="' + ptsToD(s) + '"/>').join('');
   }
   function letterSVG(ch, extra) {
+    /* 인쇄체처럼 끝을 평평하게(butt) 긋고 굵기를 9로 낮췄다. 따라쓰기 가이드와 같은 좌표·같은 굵기 결이다. */
     return '<svg viewBox="0 0 100 100" role="img" aria-label="' + ch + '"' + (extra ? ' ' + extra : '') + '>' +
-      '<g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">' +
+      '<g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="butt" stroke-linejoin="miter">' +
       letterPaths(ch) + '</g></svg>';
   }
 
@@ -2895,6 +4027,7 @@ const STAGES = [
       u.searchParams.set('lang', code);
       history.replaceState(null, '', u.pathname + u.search + u.hash);
     } catch (e) { /* 주소를 바꿀 수 없는 곳(옛 브라우저·일부 인앱)에서는 화면만 바뀐다 */ }
+    try { document.dispatchEvent(new CustomEvent('hangeul:lang')); } catch (e) {}
     toast(T('langChanged'));
   }
 
@@ -2927,19 +4060,94 @@ const STAGES = [
     $('#stageList').innerHTML = STAGES.map(st => {
       const name = T(st.key + 'name'), desc = T(st.key + 'desc');
       const sb = (state.stageBest && state.stageBest[st.n]) || 0;
-      /* 방문 기록(seenStages)은 진도에서 빼고, 실제로 푼 문제 점수만 보여 준다 (P0) */
-      let pct = st.n === 1 ? Math.max(p.pct, sb) : (sb || 0);
-      const label = st.n === 1 ? tf('progressFmt', { a: p.trace, b: sb }) : tf('learnedFmt', { p: pct });
-      return '<article class="stage open">' +
-        '<div class="st-top"><span class="num">' + st.n + '</span><div><h3>' + escHtml(name) + '</h3>' +
-        '<div class="st-sub">' + escHtml(desc) + '</div></div>' +
-        '<span class="chip free" style="margin-left:auto">' + escHtml(T('chipFree')) + '</span></div>' +
-        '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
-        '<div class="bar-txt"><span>' + label + '</span><span>' + pct + '%</span></div>' +
-        '<div class="st-act"><button class="btn-primary" data-stage="' + st.screen + '">' + T(pct > 0 ? 'cont' : 'open') + '</button>' +
-        '<button class="btn-ghost" data-quiz="' + st.n + '">' + T('tryQuiz') + '</button></div>' +
-        '</article>';
+      /* P2 UX-06·UX-08 — 카드 한 장을 1줄로 줄이고,
+         막대의 뜻을 하나로 맞춘다. 문제 점수는 '문제 최고점', 1단계는 '따라쓰기 n/24'. */
+      const isTrace = st.n === 1;
+      const width = isTrace ? Math.round(p.trace / 24 * 100) : (sb || 0);
+      const big = isTrace ? tf('traceChipFmt', { a: p.trace }) : (sb ? sb + '%' : '—');
+      const goKey = (isTrace ? p.trace > 0 : sb > 0) ? 'cont' : 'open';
+      return '<button type="button" class="strow" data-stage="' + st.screen + '">' +
+        '<span class="num">' + st.n + '</span>' +
+        '<span class="stmain"><b>' + escHtml(name) + '</b><em>' + escHtml(desc) + '</em></span>' +
+        '<span class="stpg"><b>' + escHtml(big) + '</b><span class="sbar"><i style="width:' + width + '%"></i></span></span>' +
+        '<span class="go">' + escHtml(T(goKey)) + '</span>' +
+        '</button>';
     }).join('');
+  }
+
+  /* ══════════════ P2: 입국 첫 주 생존 6팩 (CT-04) ══════════════ */
+  const pkL = (o) => (o && (o[state.lang] || o.en)) || '';
+  let survIdx = 0;
+  function renderSurvTabs() {
+    const el = $('#survTabs');
+    if (!el) return;
+    el.innerHTML = SURVIVAL.map((pk, i) =>
+      '<button type="button" data-surv="' + i + '" role="tab" aria-selected="' + (i === survIdx) + '" class="' + (i === survIdx ? 'on' : '') + '">' +
+      pk.em + ' ' + escHtml(pkL(pk.title)) + '</button>').join('');
+  }
+  function renderSurv() {
+    const box = $('#survBody');
+    if (!box) return;
+    renderSurvTabs();
+    const pk = SURVIVAL[survIdx] || SURVIVAL[0];
+    let h = '<article class="pack">' +
+      '<div class="pack-h"><span class="em" aria-hidden="true">' + pk.em + '</span>' +
+      '<div><b>' + escHtml(pkL(pk.title)) + '</b><span>' + escHtml(pkL(pk.sub)) + '</span></div></div>';
+    if (pk.tip) {
+      h += '<p class="pack-tip"><b style="display:block;font-size:11px;color:var(--ink-3);margin-bottom:3px">' +
+        escHtml(T('survTip')) + '</b>' + escHtml(pkL(pk.tip)) + '</p>';
+    }
+    if (pk.nums) {
+      h += '<h4 class="numstrip" style="font-size:11.5px;font-weight:800;color:var(--ink-3);margin:14px 0 6px">' + escHtml(T('survNumbers')) + '</h4>' +
+        '<div class="numbers">' + pk.nums.map(n =>
+          '<div class="num-card"><span class="tel">' + n.tel + '</span><span class="nd">' + escHtml(pkL(n.name)) + '</span>' +
+          '<a class="call" href="tel:' + n.tel + '">' + escHtml(T('numberCall')) + '</a></div>').join('') + '</div>';
+    }
+    if (pk.scales) {
+      h += '<div class="numstrip"><h4>' + escHtml(T('survScale')) + '</h4>' +
+        pk.scales.map(sc => '<div style="font-size:11.5px;font-weight:800;color:var(--ink-2);margin:8px 0 5px">' + escHtml(pkL(sc.name)) + '</div>' +
+          '<div class="ns">' + sc.items.map(it => '<span><b>' + escHtml(it.k) + '</b><i>' + escHtml(it.r) + '</i></span>').join('') + '</div>').join('') +
+        '</div>';
+    }
+    h += '<h4 style="font-size:11.5px;font-weight:800;color:var(--ink-3);margin:14px 0 6px">' + escHtml(T('survPhrase')) + '</h4>' +
+      '<div class="phrase-list" style="margin-top:0">' + pk.phrases.map(ph => phraseRow({ ko: ph.ko, tr: ph.tr })).join('') + '</div></article>';
+    box.innerHTML = h;
+  }
+
+  /* ══════════════ P2: 자모 합치기 미니 보드 (UX-05) ══════════════ */
+  /* 7대표 받침 → 유니코드 종성 인덱스 */
+  const BOARD_FINALS = [{ ch: '', jong: 0 }, { ch: 'ㄱ', jong: 1 }, { ch: 'ㄴ', jong: 4 }, { ch: 'ㄷ', jong: 7 },
+    { ch: 'ㄹ', jong: 8 }, { ch: 'ㅁ', jong: 16 }, { ch: 'ㅂ', jong: 17 }, { ch: 'ㅇ', jong: 21 }];
+  const FIN_ROM = { 1: 'k', 4: 'n', 7: 't', 8: 'l', 16: 'm', 17: 'p', 21: 'ng' };
+  let bdCon = 0, bdVow = 0, bdFin = 0;
+  function bdSyllable() {
+    const f = bdFin ? BOARD_FINALS[bdFin].jong : 0;
+    return String.fromCharCode(0xAC00 + (CHO[bdCon].i * 21 + JUNG[bdVow].i) * 28 + f);
+  }
+  function bdRomOf() {
+    const f = bdFin ? BOARD_FINALS[bdFin].jong : 0;
+    return (CHO[bdCon].rom === '-' ? '' : CHO[bdCon].rom) + JUNG[bdVow].rom + (f ? FIN_ROM[f] : '');
+  }
+  function renderBoard() {
+    if (!$('#bdConChips')) return;
+    $('#bdConChips').innerHTML = CHO.map((c, i) =>
+      '<button type="button" data-bd-con="' + i + '" aria-pressed="' + (i === bdCon) + '" class="' + (i === bdCon ? 'on' : '') + '">' + c.ch + '</button>').join('');
+    $('#bdVowChips').innerHTML = JUNG.map((v, i) =>
+      '<button type="button" data-bd-vow="' + i + '" aria-pressed="' + (i === bdVow) + '" class="' + (i === bdVow ? 'on' : '') + '">' + v.ch + '</button>').join('');
+    $('#bdFinChips').innerHTML = BOARD_FINALS.map((f, i) =>
+      '<button type="button" data-bd-fin="' + i + '" aria-pressed="' + (i === bdFin) + '" class="' + (i === bdFin ? 'on' : '') + '">' +
+      (i ? f.ch : escHtml(T('boardNoFin'))) + '</button>').join('');
+    const syl = bdSyllable();
+    $('#bdCon').textContent = CHO[bdCon].ch;
+    $('#bdVow').textContent = JUNG[bdVow].ch;
+    $('#bdFin').textContent = bdFin ? BOARD_FINALS[bdFin].ch : '·';
+    $('#bdFin').style.opacity = bdFin ? '1' : '.4';
+    $('#bdRes').textContent = syl;
+    $('#bdRes').classList.remove('pulse');
+    void $('#bdRes').offsetWidth;
+    $('#bdRes').classList.add('pulse');
+    $('#bdRom').textContent = '/' + bdRomOf() + '/';
+    if ($('#bdWrite')) $('#bdWrite').setAttribute('data-bd-syl', syl);
   }
 
   /* ══════════════ P1: 오늘 이어하기 · 다음 단계 · 문제 수 · 소리 속도 · 사용 기록 ══════════════ */
@@ -2958,7 +4166,7 @@ const STAGES = [
     const n = Math.min(6, Math.max(1, Number(state.lastStage) || 1));
     const has = anyProgress();
     const pct = has ? stagePctOf(n) : 0;
-    $('#rcPct').textContent = has ? tf('learnedFmt', { p: pct }) : '';
+    $('#rcPct').textContent = !has ? '' : (n === 1 ? tf('traceChipFmt', { a: tracedCount() }) : tf('stageScoreFmt', { p: pct }));
     $('#rcName').textContent = has ? (tf('stageChip', { n: n }) + ' · ' + T('s' + n + 'name')) : T('resumeNone');
     const bar = $('#rcBar');
     if (bar && bar.parentNode) bar.parentNode.style.display = has ? 'block' : 'none';
@@ -2967,6 +4175,15 @@ const STAGES = [
     if (btn) {
       btn.textContent = T(has ? 'resumeCardBtn' : 'resumeStartBtn');
       btn.setAttribute('data-resume-stage', String(has ? n : 1));
+    }
+    /* P2: 오답이 있으면 '오늘의 복습' 5문항 입구를 같이 보여 준다 */
+    const rr = $('#rcReviewRow'), rb = $('#rcReview');
+    const nn = notes().length;
+    if (rr) rr.style.display = nn ? 'flex' : 'none';
+    if (rb) {
+      rb.textContent = T('reviewBtn') + ' (' + Math.min(5, nn) + ')';
+      rb.setAttribute('aria-label', tf('reviewBody', { n: nn }));
+      rb.title = tf('reviewBody', { n: nn });
     }
   }
   function renderNextSteps() {
@@ -3153,8 +4370,9 @@ const STAGES = [
     $('#writeSub').textContent = tf('writeSub', { ch: ch, name: j ? j.name : (ROM_INDEX[ch] ? '/' + ROM_INDEX[ch] + '/' : '/' + romOf(ch) + '/') });
     const svg = guideSvg();
     if (STROKES[ch]) {
-      svg.innerHTML = '<g class="guideG" fill="none" stroke="#EADFD2" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">' +
-        letterPaths(ch) + '</g><g class="animG" fill="none" stroke="#0B7E60" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"></g>' +
+      /* 가이드·애니메이션 모두 카드와 같은 좌표·평평한 끝(butt)을 쓴다 (P2 UI-02·UI-07) */
+      svg.innerHTML = '<g class="guideG" fill="none" stroke="#EADFD2" stroke-width="12" stroke-linecap="butt" stroke-linejoin="miter">' +
+        letterPaths(ch) + '</g><g class="animG" fill="none" stroke="#0B7E60" stroke-width="8.5" stroke-linecap="butt" stroke-linejoin="miter"></g>' +
         '<g class="numG"></g>';
     } else {
       svg.innerHTML = '<text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-size="80" font-weight="700" fill="#EADFD2" font-family="Pretendard,\'Noto Sans KR\',sans-serif">' + ch + '</text>' +
@@ -3323,10 +4541,23 @@ const STAGES = [
         } catch (e) {
           path.style.strokeDasharray = 'none';
         }
+        /* 시작점 점 + 가는 방향 화살표 — 획순을 눈으로 익히게 (UI-07 ②) */
         const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        dot.setAttribute('cx', s[0][0]); dot.setAttribute('cy', s[0][1]); dot.setAttribute('r', '3.4');
+        dot.setAttribute('cx', s[0][0]); dot.setAttribute('cy', s[0][1]); dot.setAttribute('r', '3.2');
         dot.setAttribute('fill', '#EF8234');
         ng.appendChild(dot);
+        const p0 = s[Math.max(0, s.length - 2)], p1 = s[s.length - 1];
+        if (Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) > 1.5) {
+          const ang = Math.atan2(p1[1] - p0[1], p1[0] - p0[0]);
+          const sz = 5, sp = Math.PI / 6;
+          const tri = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+          tri.setAttribute('points',
+            p1[0] + ',' + p1[1] + ' ' +
+            (p1[0] - sz * Math.cos(ang - sp)) + ',' + (p1[1] - sz * Math.sin(ang - sp)) + ' ' +
+            (p1[0] - sz * Math.cos(ang + sp)) + ',' + (p1[1] - sz * Math.sin(ang + sp)));
+          tri.setAttribute('fill', '#A44C0D'); tri.setAttribute('opacity', '0.9');
+          ng.appendChild(tri);
+        }
         const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
         label.setAttribute('x', s[0][0] + 4.5); label.setAttribute('y', Math.max(6, s[0][1] - 5));
         label.setAttribute('font-size', '5.2'); label.setAttribute('fill', '#A44C0D');
@@ -3438,7 +4669,8 @@ const STAGES = [
     $('#talkSelfList').innerHTML = TALK.self.map(line).join('');
     $('#numList').innerHTML = NUMBERS.map(n =>
       '<div class="num-card"><span class="tel">' + n.tel + '</span><span class="nd">' + T(n.key) + '</span>' +
-      '<a class="call" href="tel:' + n.tel + '">' + T('numberCall') + '</a></div>').join('');
+      '<a class="call" href="tel:' + n.tel + '">' + T('numberCall') + '</a></div>').join('') +
+      '<p class="hint" style="margin-top:8px;font-size:11.5px">' + escHtml(T('numSource')) + '</p>';
   }
 
   /* ══════════════ 문제 · 오답노트 ══════════════ */
@@ -3741,6 +4973,8 @@ const STAGES = [
     renderTtsSeg();
     renderNextSteps();
     renderResumeCard();
+    renderSurv();
+    renderBoard();
     renderStats();
     if (dlChar && $('#sheetLetter').classList.contains('on')) refreshDetail();
     if ($('#scr-write').classList.contains('on')) renderWrite();
@@ -3868,7 +5102,8 @@ const STAGES = [
       (s.tip ? '<p class="notice">' + escHtml(trOf(s.tip)) + '</p>' : '');
     $('#sitNumbers').innerHTML = EMERGENCY.map(n =>
       '<div class="num-card"><span class="tel">' + n.tel + '</span><span class="nd">' + escHtml(trOf(n.name)) + '</span>' +
-      '<a class="call" href="tel:' + n.tel + '">' + escHtml(T('numberCall')) + '</a></div>').join('');
+      '<a class="call" href="tel:' + n.tel + '">' + escHtml(T('numberCall')) + '</a></div>').join('') +
+      '<p class="hint" style="margin-top:8px;font-size:11.5px">' + escHtml(T('numSource')) + '</p>';
   }
 
   function renderL6() {
@@ -4013,6 +5248,26 @@ const STAGES = [
 
       const st = e.target.closest('[data-stage]');
       if (st) { show(st.dataset.stage); return; }
+
+      /* P2: 생존 6팩 탭 */
+      const sv = e.target.closest('[data-surv]');
+      if (sv) { survIdx = Number(sv.getAttribute('data-surv')) || 0; renderSurv(); track('surv'); return; }
+
+      /* P2: 자모 합치기 보드 — 누르면 바로 소리가 난다 */
+      const bdc = e.target.closest('[data-bd-con]');
+      if (bdc) { bdCon = Number(bdc.getAttribute('data-bd-con')) || 0; renderBoard(); sayWord(bdSyllable()); track('board'); return; }
+      const bdv = e.target.closest('[data-bd-vow]');
+      if (bdv) { bdVow = Number(bdv.getAttribute('data-bd-vow')) || 0; renderBoard(); sayWord(bdSyllable()); track('board'); return; }
+      const bdf = e.target.closest('[data-bd-fin]');
+      if (bdf) { bdFin = Number(bdf.getAttribute('data-bd-fin')) || 0; renderBoard(); sayWord(bdSyllable()); track('board'); return; }
+
+      /* P2: 지도 '오늘의 복습' — 틀린 문제 5개 */
+      const rv = e.target.closest('[data-review]');
+      if (rv) {
+        const l = notes().slice(0, 5);
+        if (l.length) { track('review'); startQuiz(l); show('quiz'); }
+        return;
+      }
 
       /* P1: 오늘 이어하기 카드 → 마지막 단계로 */
       const rc = e.target.closest('[data-resume-stage]');
@@ -4226,7 +5481,13 @@ const STAGES = [
     $('#resAgain').addEventListener('click', () => { track('quiz'); startQuiz(quiz ? quiz.ids.slice() : QUIZ.map(q => q.id), quiz ? null : { limit: state.quizLen }); });
     $('#resNotes').addEventListener('click', () => { track('notes'); renderNotes(); });
     $('#resHome').addEventListener('click', () => { show('map'); });
-    $('#noteStart').addEventListener('click', () => {
+    /* P2: 자모 합치기 보드 — 소리 · 따라쓰기 */
+    if ($('#bdSay')) $('#bdSay').addEventListener('click', () => sayWord(bdSyllable()));
+    if ($('#bdWrite')) $('#bdWrite').addEventListener('click', () => {
+      const syl = bdSyllable();
+      openWrite(syl, 'l2', [syl], 0);
+    });
+    if ($('#noteStart')) $('#noteStart').addEventListener('click', () => {
       const l = filteredNotes();
       if (l.length) { track('notes_start'); startQuiz(l.map(q => q.id)); }
     });
@@ -4927,12 +6188,12 @@ const CULTURE = [
     id: 'trad', em: '🥁',
     name: { ko:'전통문화', en:'Tradition', vi:'Văn hóa truyền thống', id:'Tradisi', th:'วัฒนธรรมดั้งเดิม', ne:'परम्परागत संस्कृति' },
     sub: {
-      ko:'판소리·민요·명절·한복·전통놀이·애국가와 국악기 55종. 우리가 쓴 설명과 공공기관 공식 링크만 올립니다.',
-      en:'Pansori, folk song, holidays, hanbok, folk games, the national anthem and 55 instruments — our own notes and official links only.',
-      vi:'Pansori, dân ca, ngày lễ, hanbok, trò chơi dân gian, quốc ca và 55 nhạc cụ — chỉ lời giới thiệu của chúng tôi và link chính thức.',
-      id:'Pansori, lagu rakyat, hari raya, hanbok, permainan rakyat, lagu kebangsaan, dan 55 alat musik — hanya catatan kami dan tautan resmi.',
-      th:'พันโซรี เพลงพื้นบ้าน เทศกาล ฮันบก การเล่นพื้นบ้าน เพลงชาติ และเครื่องดนตรี 55 ชนิด — คำอธิบายของเราและลิงก์ทางการเท่านั้น',
-      ne:'पान्सोरी, लोकगीत, चाडपर्व, हानबोक, लोक खेल, राष्ट्रगान र ५५ वाद्यवादन — हाम्रै विवरण र आधिकारिक लिंक मात्र।'
+      ko:'판소리·민요·명절·한복·전통놀이·애국가와 국악기 57종. 우리가 쓴 설명과 공공기관 공식 링크만 올립니다.',
+      en:'Pansori, folk song, holidays, hanbok, folk games, the national anthem and 57 instruments — our own notes and official links only.',
+      vi:'Pansori, dân ca, ngày lễ, hanbok, trò chơi dân gian, quốc ca và 57 nhạc cụ — chỉ lời giới thiệu của chúng tôi và link chính thức.',
+      id:'Pansori, lagu rakyat, hari raya, hanbok, permainan rakyat, lagu kebangsaan, dan 57 alat musik — hanya catatan kami dan tautan resmi.',
+      th:'พันโซรี เพลงพื้นบ้าน เทศกาล ฮันบก การเล่นพื้นบ้าน เพลงชาติ และเครื่องดนตรี 57 ชนิด — คำอธิบายของเราและลิงก์ทางการเท่านั้น',
+      ne:'पान्सोरी, लोकगीत, चाडपर्व, हानबोक, लोक खेल, राष्ट्रगान र ५७ वाद्यवादन — हाम्रै विवरण र आधिकारिक लिंक मात्र।'
     },
     items: [
       { ko:'판소리', rom:'Pansori', q:'판소리',
@@ -4991,7 +6252,7 @@ const CULTURE = [
         L:[] }
     ],
     /* 국악기 — 국립국악원 국악사전 3D악기 (공공누리 제4유형) */
-    famTitle: { ko:'국악기 55종', en:'55 Korean instruments', vi:'55 nhạc cụ Hàn Quốc', id:'55 alat musik Korea', th:'เครื่องดนตรีเกาหลี 55 ชนิด', ne:'५५ कोरियन वाद्यवादन' },
+    famTitle: { ko:'국악기 57종', en:'57 Korean instruments', vi:'57 nhạc cụ Hàn Quốc', id:'57 alat musik Korea', th:'เครื่องดนตรีเกาหลี 57 ชนิด', ne:'५७ कोरियन वाद्यवादन' },
     famNote: {
       ko:'국립국악원 국악사전의 분류대로 현악기·관악기·타악기로 나눴습니다. 설명은 우리가 쓴 것이고, 링크는 공공누리 제4유형(출처표시·상업적 이용금지·변경금지) 자료입니다. 악기 설명은 한국어·영어로 먼저 올렸고 다른 언어는 준비 중입니다.',
       en:'Grouped as the National Gugak Center does: strings, winds, percussion. Our own notes; links are KOGL Type 4 (credit, no commercial use, no changes). Instrument notes are in Korean and English for now.',
@@ -5262,6 +6523,194 @@ const CULTURE = [
 /* ══════════════════════════════════════════════════════════════
    공식 기관 링크 모음 — 문화·관광 화면 맨 아래
    ══════════════════════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════════════════
+   P2(2026-12-12) CT-07 — 문화에 생활 밀착 8항목 추가 (9번째 갈래 '생활 문화')
+   정착 첫해에 부딪히는 생활 규칙을 우리가 쓴 2문장 설명 + 공식 링크 1개 이상으로 올린다.
+   링크는 2026-12-12에 응답(HTTP 200)을 확인했다. 사진·영상은 넣지 않는 원칙 그대로.
+   ══════════════════════════════════════════════════════════════ */
+CULTURE.push({
+ "id": "life",
+ "em": "🏠",
+ "name": {
+  "ko": "생활 문화",
+  "en": "Daily life",
+  "vi": "Đời sống hằng ngày",
+  "id": "Kehidupan sehari-hari",
+  "th": "ชีวิตประจำวัน",
+  "ne": "दैनिक जीवन"
+ },
+ "sub": {
+  "ko": "이사·병원·은행·학교·쓰레기 — 정착 첫해에 부딪히는 생활 규칙을 우리가 쓴 설명과 공식 링크로 정리했습니다.",
+  "en": "Moving in, hospitals, banks, schools, waste — the everyday rules of your first year, in our own words with official links.",
+  "vi": "Chuyển nhà, bệnh viện, ngân hàng, trường học, rác — những quy tắc thường ngày của năm đầu, do chúng tôi viết kèm liên kết chính thức.",
+  "id": "Pindah rumah, rumah sakit, bank, sekolah, sampah — aturan sehari-hari tahun pertama, ditulis sendiri dengan tautan resmi.",
+  "th": "ย้ายบ้าน โรงพยาบาล ธนาคาร โรงเรียน ขยะ — กฎในชีวิตจริงปีแรก เขียนโดยเรา พร้อมลิงก์ทางการ",
+  "ne": "बसाइँसराइ, अस्पताल, बैंक, विद्यालय, फोहोर — पहिलो वर्षका दैनिक नियम, हाम्रै विवरण र आधिकारिक लिंकसहित।"
+ },
+ "items": [
+  {
+   "ko": "지하철·버스 예절",
+   "rom": "Subway and bus manners",
+   "q": "서울교통공사",
+   "d": {
+    "ko": "내리는 사람이 먼저 내리고 타요. 임산부·노약자 자리는 비워 두고, 통화는 작게 해요. 버스는 앞문으로 타고 뒷문으로 내리는 경우가 많아요.",
+    "en": "Let people get off before you get on. Leave the seats for pregnant and older passengers free, and keep phone calls quiet. On many buses you board at the front and leave by the rear door.",
+    "vi": "Để người xuống trước rồi mới lên. Chừa ghế cho phụ nữ mang thai và người lớn tuổi, nói chuyện điện thoại nhỏ. Nhiều xe buýt lên cửa trước, xuống cửa sau.",
+    "id": "Dahulukan yang turun. Sisakan kursi untuk ibu hamil dan lansia, dan bicara telepon dengan pelan. Di banyak bus naik dari pintu depan, turun dari pintu belakang.",
+    "th": "ให้คนลงก่อนแล้วค่อยขึ้น เว้นที่นั่งสำหรับคนท้องและผู้สูงอายุ พูดโทรศัพท์เบา ๆ รถเมล์หลายสายขึ้นประตูหน้าและลงประตูหลัง",
+    "ne": "ओर्लनेहरूलाई पहिले ओर्लन दिनुहोस्। गर्भवती र वृद्धका लागि छुट्याइएको सिट खाली राख्नुहोस्, फोनमा हल्ला नगर्नुहोस्। धेरै बसमा अगाडिको ढोकाबाट चढेर पछाडिको ढोकाबाट ओर्लिन्छ।"
+   },
+   "L": [
+    {
+     "n": "서울교통공사",
+     "u": "https://www.seoulmetro.co.kr/kr/",
+     "s": "seoulmetro.co.kr"
+    }
+   ]
+  },
+  {
+   "ko": "병원 접수와 진료 순서",
+   "rom": "Hospital check-in",
+   "q": "건강보험심사평가원",
+   "d": {
+    "ko": "처음 가면 접수처에서 이름과 증상을 말하고 진찰료를 내요. 진료 뒤 수납하고 처방전을 약국에 가져가요. 국민건강보험이 있으면 진찰료가 크게 줄어요.",
+    "en": "At a first visit, give your name and symptoms at the desk and pay the consultation fee. After the examination pay at the counter and take the prescription to a pharmacy. National health insurance cuts the cost a lot.",
+    "vi": "Lần đầu đến, nói tên và triệu chứng ở quầy tiếp nhận rồi trả phí khám. Sau khi khám, thanh toán ở quầy và mang đơn thuốc ra hiệu thuốc. Có bảo hiểm y tế quốc gia thì phí giảm nhiều.",
+    "id": "Saat pertama datang, sebutkan nama dan gejala di loket lalu bayar biaya periksa. Setelah diperiksa, bayar di kasir dan bawa resep ke apotek. Dengan asuransi kesehatan nasional biayanya jauh lebih murah.",
+    "th": "ครั้งแรกที่ไป แจ้งชื่อและอาการที่เคาน์เตอร์แล้วจ่ายค่าตรวจ หลังตรวจให้จ่ายเงินที่เคาน์เตอร์และนำใบสั่งยาไปที่ร้านขายยา ถ้ามีประกันสุขภาพแห่งชาติ ค่าใช้จ่ายจะลดลงมาก",
+    "ne": "पहिलो पटक जाँदा काउन्टरमा नाम र लक्षण भनेर जाँच शुल्क तिर्नुहोस्। जाँचपछि काउन्टरमा तिरेर पुर्जा लिएर औषधि पसल जानुहोस्। राष्ट्रिय स्वास्थ्य बीमा छ भने खर्च धेरै घट्छ।"
+   },
+   "L": [
+    {
+     "n": "건강보험심사평가원 병원·약국 찾기",
+     "u": "https://www.hira.or.kr/",
+     "s": "hira.or.kr"
+    }
+   ]
+  },
+  {
+   "ko": "은행 창구와 ATM",
+   "rom": "Bank counter and ATM",
+   "q": "금융감독원 파인",
+   "d": {
+    "ko": "계좌를 만들려면 여권이나 외국인등록증이 필요해요. ATM은 한국어·영어를 고를 수 있고, 밤에는 이용이 막히는 곳도 있어요. 다른 은행 ATM은 수수료가 붙어요.",
+    "en": "You need a passport or alien registration card to open an account. ATMs offer Korean or English, and some are closed late at night. Using another bank ATM adds a fee.",
+    "vi": "Cần hộ chiếu hoặc thẻ người nước ngoài để mở tài khoản. ATM có tiếng Hàn hoặc tiếng Anh, ban đêm một số nơi đóng cửa. Dùng ATM ngân hàng khác sẽ mất thêm phí.",
+    "id": "Perlu paspor atau kartu izin tinggal untuk membuka rekening. ATM menyediakan bahasa Korea atau Inggris, dan sebagian tutup larut malam. Memakai ATM bank lain dikenakan biaya tambahan.",
+    "th": "เปิดบัญชีต้องใช้หนังสือเดินทางหรือบัตรคนต่างชาติ ตู้ ATM เลือกภาษาเกาหลีหรืออังกฤษได้ ช่วงดึกบางตู้อาจปิด และใช้ตู้ของธนาคารอื่นมีค่าธรรมเนียมเพิ่ม",
+    "ne": "खाता खोल्न राहदानी वा विदेशी दर्ता कार्ड चाहिन्छ। एटिएममा कोरियन वा अंग्रेजी छान्न सकिन्छ, राति केही बन्द हुन्छन्। अर्को बैंकको एटिएम प्रयोग गर्दा थप शुल्क लाग्छ।"
+   },
+   "L": [
+    {
+     "n": "금융감독원 파인 (금융정보)",
+     "u": "https://fine.fss.or.kr/",
+     "s": "fine.fss.or.kr"
+    }
+   ]
+  },
+  {
+   "ko": "전세·월세 계약",
+   "rom": "Deposit and monthly rent",
+   "q": "주택도시보증공사",
+   "d": {
+    "ko": "한국은 보증금을 먼저 내고 월세를 내는 방식이 흔해요. 계약서에 보증금·월세·관리비·기간을 적고, 입주 전 집 상태를 사진으로 남기세요. 보증금을 지키는 보증 제도도 있어요.",
+    "en": "In Korea you usually pay a deposit first and then monthly rent. Write the deposit, rent, maintenance fee and period into the contract, and photograph the home before moving in. A deposit guarantee scheme also exists.",
+    "vi": "Ở Hàn Quốc thường đặt cọc trước rồi trả tiền thuê hằng tháng. Ghi rõ tiền cọc, tiền thuê, phí quản lý và thời hạn trong hợp đồng; chụp ảnh nhà trước khi vào ở. Còn có chế độ bảo lãnh tiền cọc.",
+    "id": "Di Korea biasanya bayar uang jaminan dulu lalu sewa bulanan. Tulis jaminan, sewa, biaya pengelolaan, dan jangka waktu di kontrak, dan foto kondisi rumah sebelum masuk. Ada juga skema penjaminan uang jaminan.",
+    "th": "ในเกาหลีมักจ่ายเงินมัดจำก่อนแล้วจ่ายค่าเช่ารายเดือน เขียนเงินมัดจำ ค่าเช่า ค่าส่วนกลาง และระยะเวลาในสัญญาให้ชัด และถ่ายรูปสภาพบ้านก่อนเข้าอยู่ มีระบบค้ำประกันเงินมัดจำด้วย",
+    "ne": "कोरियामा पहिले धरौटी तिरेर मासिक भाडा तिर्ने चलन छ। सम्झौतामा धरौटी, भाडा, व्यवस्थापन शुल्क र अवधि लेख्नुहोस्, र सर्नुअघि घरको अवस्था फोटो खिच्नुहोस्। धरौटी सुरक्षित गर्ने बीमा योजना पनि छ।"
+   },
+   "L": [
+    {
+     "n": "주택도시보증공사 (HUG)",
+     "u": "https://www.khug.or.kr/",
+     "s": "khug.or.kr"
+    }
+   ]
+  },
+  {
+   "ko": "쓰레기 분리배출",
+   "rom": "Recycling and waste",
+   "q": "한국환경공단 분리배출",
+   "d": {
+    "ko": "종이·플라스틱·유리·캔·일반 쓰레기를 나눠 버려요. 음식물 쓰레기는 따로 모으고, 지역마다 버리는 요일과 종량제 봉투가 정해져 있어요. 헷갈리면 주민센터에 물어보세요.",
+    "en": "Separate paper, plastic, glass, cans and general waste. Food waste goes in its own bin, and each district sets collection days and paid bags. If unsure, ask your community service center.",
+    "vi": "Phân loại giấy, nhựa, thủy tinh, lon và rác thường. Rác thực phẩm để riêng; mỗi khu vực có ngày thu gom và túi trả tiền riêng. Không rõ thì hỏi trung tâm hành chính.",
+    "id": "Pisahkan kertas, plastik, kaca, kaleng, dan sampah umum. Sampah makanan dikumpulkan terpisah; tiap wilayah punya hari pengambilan dan kantong berbayar. Kalau bingung, tanya kantor kelurahan.",
+    "th": "แยกกระดาษ พลาสติก แก้ว กระป๋อง และขยะทั่วไป ขยะอาหารแยกถังต่างหาก แต่ละพื้นที่กำหนดวันเก็บและถุงแบบเสียเงิน หากไม่แน่ใจถามศูนย์บริการชุมชน",
+    "ne": "कागज, प्लास्टिक, सिसा, क्यान र सामान्य फोहोर छुट्याउनुहोस्। खानाको फोहोर अलग राखिन्छ; हरेक क्षेत्रमा उठाउने दिन र शुल्क लाग्ने झोला तोकिएको हुन्छ। अन्योल भए नागरिक सेवा केन्द्रमा सोध्नुहोस्।"
+   },
+   "L": [
+    {
+     "n": "한국환경공단 분리배출 정보",
+     "u": "https://www.recycling-info.or.kr/",
+     "s": "recycling-info.or.kr"
+    }
+   ]
+  },
+  {
+   "ko": "식당 주문과 계산",
+   "rom": "Ordering and paying",
+   "q": "VISITKOREA 음식",
+   "d": {
+    "ko": "자리에 앉으면 물과 반찬이 먼저 나오고, 값은 시킨 음식만 냅니다. 계산은 보통 카운터에서 해요. 남은 음식은 포장해 달라고 하면 되고, 팁은 주지 않아요.",
+    "en": "Water and side dishes come first, and you pay only for what you ordered. Pay at the counter. You can ask to pack leftovers, and tipping is not expected.",
+    "vi": "Nước và món ăn kèm được dọn trước, bạn chỉ trả tiền món đã gọi. Thanh toán ở quầy. Có thể xin gói đồ ăn còn lại, và không cần tip.",
+    "id": "Air dan lauk kecil disajikan lebih dulu, dan Anda hanya membayar yang dipesan. Bayar di kasir. Sisa makanan bisa diminta dibungkus, dan tidak perlu memberi tip.",
+    "th": "น้ำและเครื่องเคียงมาเสิร์ฟก่อน จ่ายเฉพาะที่สั่ง ชำระเงินที่เคาน์เตอร์ ขอห่ออาหารที่เหลือได้ และไม่ต้องให้ทิป",
+    "ne": "पानी र साइड डिस पहिले आउँछ, र अर्डर गरेको मात्र तिर्नुपर्छ। भुक्तानी काउन्टरमा गरिन्छ। बाँकी खाना प्याक गर्न भन्न सकिन्छ, र टिप दिनु पर्दैन।"
+   },
+   "L": [
+    {
+     "n": "VISITKOREA 음식",
+     "u": "__VK__",
+     "s": "visitkorea.or.kr"
+    }
+   ]
+  },
+  {
+   "ko": "아이 학교와 학부모",
+   "rom": "School and parents",
+   "q": "학부모On누리",
+   "d": {
+    "ko": "담임 선생님과 학교 앱이나 문자로 소통해요. 결석·지각은 미리 알리고, 상담은 학교에 날짜를 잡아 달라고 해요. 급식·방과후 안내는 학교 홈페이지에 올라와요.",
+    "en": "You keep in touch with the homeroom teacher through the school app or messages. Tell the school in advance about absence or lateness, and ask the school for a meeting date. Meal and after-school notices are posted on the school website.",
+    "vi": "Trao đổi với giáo viên chủ nhiệm qua ứng dụng hoặc tin nhắn của trường. Báo trước khi con nghỉ hoặc đi muộn, và xin trường hẹn ngày gặp. Thông báo bữa ăn và lớp sau giờ học đăng trên trang trường.",
+    "id": "Anda berkomunikasi dengan wali kelas lewat aplikasi atau pesan sekolah. Beri tahu sekolah lebih dulu jika anak absen atau terlambat, dan minta jadwal pertemuan. Info makan siang dan kegiatan setelah sekolah ada di situs sekolah.",
+    "th": "ติดต่อครูประจำชั้นผ่านแอปหรือข้อความของโรงเรียน แจ้งล่วงหน้าเมื่อเด็กขาดเรียนหรือมาสาย และขอนัดวันพบกับโรงเรียน ข้อมูลอาหารกลางวันและกิจกรรมหลังเลิกเรียนอยู่ในเว็บไซต์โรงเรียน",
+    "ne": "कक्षा शिक्षकसँग विद्यालयको एप वा सन्देशमार्फत सम्पर्क राखिन्छ। बिदा वा ढिलो हुने कुरा विद्यालयलाई अग्रिम जानकारी दिनुहोस्, र भेट्ने मिति माग्नुहोस्। खाजा र पाठपछिको कार्यक्रमको सूचना विद्यालयको वेबसाइटमा हुन्छ।"
+   },
+   "L": [
+    {
+     "n": "학부모On누리 (교육부)",
+     "u": "https://www.parents.go.kr/",
+     "s": "parents.go.kr"
+    }
+   ]
+  },
+  {
+   "ko": "명절(설·추석) 예절",
+   "rom": "Holiday manners",
+   "q": "문화체육관광부",
+   "d": {
+    "ko": "설과 추석에는 가족이 모여 조상을 기억하고 음식을 나눠요. 어른께 물건을 두 손으로 드리고, 새해에는 “새해 복 많이 받으세요”라고 인사해요. 멀리 있으면 영상통화로 인사해도 좋아요.",
+    "en": "At Seollal and Chuseok families gather, remember their ancestors and share food. Give things to elders with both hands, and greet the new year with \"Saehae bok mani badeuseyo\" (may you receive much luck). A video call is fine if you live far away.",
+    "vi": "Vào Seollal và Chuseok, gia đình sum họp, tưởng nhớ tổ tiên và chia sẻ món ăn. Trao đồ cho người lớn bằng hai tay, và chúc năm mới \"Saehae bok mani badeuseyo\". Ở xa có thể chúc qua gọi video.",
+    "id": "Saat Seollal dan Chuseok keluarga berkumpul, mengenang leluhur, dan berbagi makanan. Berikan sesuatu kepada orang tua dengan dua tangan, dan ucapkan \"Saehae bok mani badeuseyo\" untuk tahun baru. Panggilan video juga baik jika tinggal jauh.",
+    "th": "ช่วงซอลลัลและชูซอก ครอบครัวจะรวมตัวกัน รำลึกถึงบรรพบุรุษ และแบ่งปันอาหาร ยื่นของให้ผู้ใหญ่ด้วยสองมือ และอวยพรปีใหม่ด้วยคำว่า \"Saehae bok mani badeuseyo\" ถ้าอยู่ไกล วิดีโอคอลก็ได้",
+    "ne": "सोल्लाल र चुसोकमा परिवार भेला भई पुर्खालाई सम्झन्छ र खाना बाँड्छ। ठूलाबडालाई दुवै हातले सामान दिनुहोस्, र नयाँ वर्षमा \"सेहे बोक मानी बादुसेयो\" भन्नुहोस्। टाढा भए भिडियो कल पनि ठीक छ।"
+   },
+   "L": [
+    {
+     "n": "문화체육관광부",
+     "u": "https://www.mcst.go.kr/",
+     "s": "mcst.go.kr"
+    }
+   ]
+  }
+ ]
+});
+
 const OFFICIAL = [
   { n:'한국관광공사 (KTO)', u:'https://knto.or.kr/index', s:'knto.or.kr',
     d:{ ko:'한국 관광을 알리는 공공기관입니다.', en:'The public agency that promotes travel to Korea.',
@@ -5320,6 +6769,7 @@ const OFFICIAL = [
 /* 화면 목록에 추가 */
 SCREENS.push('culture');
 TAB_OF.culture = 'culture';
+TAB_OF.board = 'learn';  /* P2: 자모 합치기 보드는 2단계 도구라 '배우기' 탭에 표시 */
 
 const CUL_I18N = {
   ko: {
@@ -5332,7 +6782,7 @@ const CUL_I18N = {
     cScenes:'드라마처럼 말해 보기', cSceneNote:'작품 대사가 아니라, 드라마 장면 느낌만 살려 우리가 새로 쓴 짧은 회화입니다.',
     cEvents:'주요 사건', cKogl:'공공누리 제4유형', cPrep:'자료 준비 중',
     cSource:'출처', cOpen:'펼치기', cHeriPortal:'국가유산포털', cOfficials:'공식 기관 링크 모음',
-    cSecTitle:'한국 문화·관광', cSecSub:'8가지 주제 · 눌러서 바로 보기'
+    cSecTitle:'한국 문화·관광', cSecSub:'9가지 주제 · 눌러서 바로 보기'
   },
   en: {
     tabCulture:'Culture', cultureTitle:'Korean culture & travel',
@@ -5344,7 +6794,7 @@ const CUL_I18N = {
     cScenes:'Talk like a drama scene', cSceneNote:'These are not lines from any show — short dialogues we wrote to practise the feeling of a scene.',
     cEvents:'Key events', cKogl:'KOGL Type 4', cPrep:'Link coming',
     cSource:'Source', cOpen:'Open', cHeriPortal:'National Heritage Portal', cOfficials:'Official institutions',
-    cSecTitle:'Korean culture & travel', cSecSub:'8 topics · tap to open'
+    cSecTitle:'Korean culture & travel', cSecSub:'9 topics · tap to open'
   },
   vi: {
     tabCulture:'Văn hóa', cultureTitle:'Văn hóa & du lịch Hàn Quốc',
@@ -5356,7 +6806,7 @@ const CUL_I18N = {
     cScenes:'Nói như trong phim', cSceneNote:'Đây không phải lời thoại của phim nào — là đoạn hội thoại ngắn chúng tôi tự viết.',
     cEvents:'Sự kiện chính', cKogl:'KOGL loại 4', cPrep:'Đang chuẩn bị',
     cSource:'Nguồn', cOpen:'Mở', cHeriPortal:'Cổng di sản quốc gia', cOfficials:'Cơ quan chính thức',
-    cSecTitle:'Văn hóa & du lịch Hàn Quốc', cSecSub:'8 chủ đề · chạm để mở'
+    cSecTitle:'Văn hóa & du lịch Hàn Quốc', cSecSub:'9 chủ đề · chạm để mở'
   },
   id: {
     tabCulture:'Budaya', cultureTitle:'Budaya & wisata Korea',
@@ -5368,7 +6818,7 @@ const CUL_I18N = {
     cScenes:'Bicara seperti adegan drama', cSceneNote:'Ini bukan dialog dari drama mana pun — percakapan singkat yang kami tulis sendiri.',
     cEvents:'Peristiwa penting', cKogl:'KOGL Tipe 4', cPrep:'Tautan menyusul',
     cSource:'Sumber', cOpen:'Buka', cHeriPortal:'Portal Warisan Nasional', cOfficials:'Lembaga resmi',
-    cSecTitle:'Budaya & wisata Korea', cSecSub:'8 topik · ketuk untuk membuka'
+    cSecTitle:'Budaya & wisata Korea', cSecSub:'9 topik · ketuk untuk membuka'
   },
   th: {
     tabCulture:'วัฒนธรรม', cultureTitle:'วัฒนธรรมและการท่องเที่ยวเกาหลี',
@@ -5380,7 +6830,7 @@ const CUL_I18N = {
     cScenes:'พูดแบบฉากในซีรีส์', cSceneNote:'ไม่ใช่บทพูดจากเรื่องใด เป็นบทสนทนาสั้น ๆ ที่เราเขียนเอง',
     cEvents:'เหตุการณ์สำคัญ', cKogl:'KOGL ประเภท 4', cPrep:'กำลังเตรียมข้อมูล',
     cSource:'แหล่งที่มา', cOpen:'เปิด', cHeriPortal:'พอร์ทัลมรดกแห่งชาติ', cOfficials:'หน่วยงานทางการ',
-    cSecTitle:'วัฒนธรรมและการท่องเที่ยวเกาหลี', cSecSub:'8 หัวข้อ · แตะเพื่อเปิด'
+    cSecTitle:'วัฒนธรรมและการท่องเที่ยวเกาหลี', cSecSub:'9 หัวข้อ · แตะเพื่อเปิด'
   },
   ne: {
     tabCulture:'संस्कृति', cultureTitle:'कोरियाली संस्कृति र पर्यटन',
@@ -5392,7 +6842,7 @@ const CUL_I18N = {
     cScenes:'ड्रामा जस्तै बोल्नुहोस्', cSceneNote:'यी कुनै ड्रामाका संवाद होइनन् — हामीले लेखेका छोटा संवाद हुन्।',
     cEvents:'मुख्य घटना', cKogl:'KOGL प्रकार ४', cPrep:'लिंक तयार हुँदै',
     cSource:'स्रोत', cOpen:'खोल्नुहोस्', cHeriPortal:'राष्ट्रिय सम्पदा पोर्टल', cOfficials:'आधिकारिक निकाय',
-    cSecTitle:'कोरियाली संस्कृति र पर्यटन', cSecSub:'८ विषय · खोल्न थिच्नुहोस्'
+    cSecTitle:'कोरियाली संस्कृति र पर्यटन', cSecSub:'९ विषय · खोल्न थिच्नुहोस्'
   }
 };
 Object.keys(CUL_I18N).forEach(function (code) {
@@ -5423,7 +6873,8 @@ const CUL_ICONS = {
   drama: '<rect x="3.2" y="6.8" width="17.6" height="12" rx="2.6"/><path d="m8.6 3.4 3.4 3.4 3.4-3.4"/>',
   kpop: '<rect x="9.2" y="2.6" width="5.6" height="10.4" rx="2.8"/><path d="M6 11.2a6 6 0 0 0 12 0"/><path d="M12 17.2v3.6M9.4 20.8h5.2"/>',
   trad: '<ellipse cx="12" cy="6.6" rx="7.4" ry="2.9"/><path d="M4.6 6.6v8.8c0 1.6 3.3 2.9 7.4 2.9s7.4-1.3 7.4-2.9V6.6"/><path d="M4.6 11.1c0 1.6 3.3 2.9 7.4 2.9s7.4-1.3 7.4-2.9"/>',
-  history: '<circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3.1 1.9"/>'
+  history: '<circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3.1 1.9"/>',
+  life: '<path d="M4 10.4 12 4l8 6.4"/><path d="M6.6 9.6V20h10.8V9.6"/><path d="M10.4 20v-5.4h3.2V20"/>'
 };
 function catIcon(id) {
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
@@ -5439,7 +6890,8 @@ const CUL_SHORT = {
   drama: { ko:'드라마', en:'Dramas', vi:'Phim', id:'Drama', th:'ซีรีส์', ne:'ड्रामा' },
   kpop: { ko:'케이팝', en:'K-pop', vi:'K-pop', id:'K-pop', th:'เคป็อป', ne:'के-पप' },
   trad: { ko:'전통문화', en:'Tradition', vi:'Truyền thống', id:'Tradisi', th:'ประเพณี', ne:'परम्परा' },
-  history: { ko:'한국사', en:'History', vi:'Lịch sử', id:'Sejarah', th:'ประวัติศาสตร์', ne:'इतिहास' }
+  history: { ko:'한국사', en:'History', vi:'Lịch sử', id:'Sejarah', th:'ประวัติศาสตร์', ne:'इतिहास' },
+  life: { ko:'생활 문화', en:'Daily life', vi:'Đời sống', id:'Keseharian', th:'ชีวิตจริง', ne:'दैनिक जीवन' }
 };
 const culShort = (id) => (CUL_SHORT[id] && (CUL_SHORT[id][state.lang] || CUL_SHORT[id].en)) || id;
 
@@ -5531,10 +6983,13 @@ function culFams(cat) {
     return '<button type="button" class="famtab' + (f.id === fam.id ? ' on' : '') + '" data-cfam="' + f.id + '">' +
       escHtml(culT(f.n)) + ' <b>' + f.items.length + '</b></button>';
   }).join('');
+  const enOnly = state.lang !== 'ko' && state.lang !== 'en';
   const list = fam.items.map(function (it) {
     /* P1(CT): 소개 링크가 아직 없는 악기도 '자료 준비 중' 배지 대신 국악사전으로 연결한다 */
     const u = it.u ? 'https://www.gugak.go.kr/ency/theme/3d/view/' + it.u : 'https://www.gugak.go.kr/ency';
-    return '<div class="inst"><div class="iname"><b>' + escHtml(it.ko) + '</b><span>' + escHtml(it.en) + '</span></div>' +
+    /* P2 LG-09: 설명이 아직 한국어·영어뿐이라 영어 설명이 나오는 자리에는 EN 표시를 붙인다 */
+    return '<div class="inst"><div class="iname"><b>' + escHtml(it.ko) + '</b><span>' + escHtml(it.en) + '</span>' +
+      (enOnly ? '<span class="enbadge">EN</span>' : '') + '</div>' +
       '<p class="idesc">' + escHtml(state.lang === 'ko' ? it.d : it.de) + '</p>' +
       '<a class="ilink" href="' + u + '" target="_blank" rel="noopener noreferrer">국립국악원 국악사전 ↗ <span class="kogl">' +
         escHtml(T('cKogl')) + '</span></a></div>';
@@ -5658,6 +7113,8 @@ applyI18n();
 
 renderMapCulture();
 renderCulture();
+renderSurv();
+renderBoard();
 
   // 최초 방문 표시
   state.visits = (state.visits || 0) + 1;
@@ -5675,6 +7132,93 @@ renderCulture();
       navigator.serviceWorker.register('../sw.js');
     }
   } catch (e) {}
+})();
+</script>
+<script>
+/* P2(2026-12-12) UX-09 — 홈 화면에 추가 안내 + 오프라인 안내
+   · 두 번째 방문부터, '나중에'로 닫으면 다시 띄우지 않는다(localStorage 'hangeul.a2hs.v1').
+   · 이미 홈 화면에서 열린 상태(standalone)면 띄우지 않는다.
+   · 안드로이드 Chrome은 beforeinstallprompt의 설치 창을 그대로 쓰고,
+     iOS Safari는 그 창이 없으므로 공유 버튼 안내 문구로 바꾼다.
+   · 문구는 I18N(6개 언어)에서 가져오고, 언어를 바꾸면 다시 맞춘다. */
+(function () {
+  var KEY = 'hangeul.a2hs.v1';
+  var box = document.getElementById('addhome');
+  var bodyEl = document.getElementById('a2hsBody');
+  var goBtn = document.getElementById('a2hsGo');
+  var closeBtn = document.getElementById('a2hsClose');
+  var setBtn = document.getElementById('btnA2HS');
+  var installBlock = document.getElementById('installBlock');
+  var offBar = document.getElementById('offlineBar');
+  var deferred = null, iosShown = false;
+  var standalone = false;
+  try {
+    standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  } catch (e) {}
+  var isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+  function t(k) {
+    var dic = (typeof I18N !== 'undefined' ? I18N : {});
+    var L = dic[document.documentElement.lang] || dic.en || {};
+    return L[k] || (dic.en && dic.en[k]) || '';
+  }
+  function dismissed() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+  function setDismissed() { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
+  function visits() {
+    try { var st = JSON.parse(localStorage.getItem('hangeul.v1') || '{}'); return Number(st.visits) || 0; } catch (e) { return 0; }
+  }
+  function canPrompt() { return !!deferred; }
+  function paint() {
+    if (!bodyEl) return;
+    bodyEl.textContent = canPrompt() ? t('a2hsBody') : (isIos ? t('a2hsIos') : t('a2hsBody'));
+    if (goBtn) goBtn.style.display = canPrompt() ? '' : 'none';
+  }
+  function show() {
+    if (!box || standalone || dismissed()) return;
+    if (visits() < 2) return;
+    paint();
+    box.classList.add('on');
+  }
+  function hide() { if (box) box.classList.remove('on'); }
+  function install() {
+    if (!deferred) { paint(); if (box) box.classList.add('on'); return; }
+    deferred.prompt();
+    deferred.userChoice.then(function () {
+      deferred = null;
+      hide();
+      setDismissed();
+    }).catch(function () {});
+  }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    paint();
+    show();
+  });
+  window.addEventListener('appinstalled', function () {
+    deferred = null;
+    hide();
+    setDismissed();
+  });
+  if (goBtn) goBtn.addEventListener('click', install);
+  if (closeBtn) closeBtn.addEventListener('click', function () { setDismissed(); hide(); });
+  if (setBtn) setBtn.addEventListener('click', install);
+  if (installBlock && standalone) installBlock.style.display = 'none';
+  /* 언어를 바꾸면 안내 문구도 새 언어로 */
+  document.addEventListener('hangeul:lang', paint);
+  /* 두 번째 방문 안내 — 설치 창 이벤트가 없는 브라우저(iOS 등)에서도 */
+  setTimeout(function () {
+    if (deferred) return;
+    if (isIos) { iosShown = true; show(); }
+  }, 1200);
+  /* 오프라인 안내 */
+  function net() {
+    if (!offBar) return;
+    offBar.classList.toggle('on', navigator.onLine === false);
+  }
+  window.addEventListener('online', net);
+  window.addEventListener('offline', net);
+  net();
 })();
 </script>
 </body>

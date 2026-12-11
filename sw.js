@@ -1,4 +1,12 @@
-/* YL솔루션 — 오프라인 캐시 (v40)
+/* YL솔루션 — 오프라인 캐시 (v41)
+ *
+ * v41에서 바뀐 것 (2026-12-12)
+ *  한글 공부방 1차 업그레이드 P2 묶음을 반영했다. ① 입국 첫 주 생존 6팩(숫자·병원·편의점·교통카드·
+ *  은행·긴급 번호, 6개 언어) ② 자모 합치기 미니 보드(자음·모음·7대표 받침) ③ 자모 글리프와 따라쓰기
+ *  가이드를 인쇄체 비율·평평한 끝으로 통일(획순 시작점·방향 화살표, 중심선) ④ 홈 화면 설치 지원
+ *  (hangeul/manifest.json·아이콘 3종·설치 안내·오프라인 안내) ⑤ 단계 지도 1줄 목록과 진도 표기
+ *  통일 ⑥ 문화에 '생활 문화' 8항목 추가·국악기 57종 표기 정정·영어 설명 EN 표시 ⑦ 정부 번호 출처 표기.
+ *  홈 화면 아이콘과 manifest도 저장되도록 사전 캐시에 넣고, 캐시 이름을 v41로 올렸다.
  *
  * v40에서 바뀐 것 (2026-12-12)
  *  한글 공부방 1차 업그레이드 P1 8묶음을 반영했다. ① 소리 속도 0.65x/0.9x/1.1x 설정과
@@ -98,12 +106,17 @@
  *  3) 캐시 청소는 이 서비스워커 이름표(yl-site-)로 시작하는 것만.
  *  4) 오프라인 화면 폴백: 정확히 일치 → 쿼리 무시 → '/hangeul' ↔ 'hangeul/index.html' → 루트 index.
  */
-var CACHE = 'yl-site-v40';
+var CACHE = 'yl-site-v41';
 var FILES = [
   './',
   'index.html',
   'company.html',
   'hangeul/index.html',
+  'hangeul/manifest.json',
+  'hangeul/icon-192.png',
+  'hangeul/icon-512.png',
+  'hangeul/icon-maskable-512.png',
+  'hangeul/apple-touch-icon-180.png',
   'studio.html',
   'studio-data.js',
   'studio-manifest.json',

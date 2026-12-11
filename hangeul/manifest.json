@@ -1,0 +1,20 @@
+{
+  "id": "/yl-solution/hangeul/",
+  "name": "한글 공부방 · Hangeul Study Room",
+  "short_name": "한글 공부방",
+  "description": "외국인을 위한 한국어·한국문화·한국생활 안내. 6개 언어로 배우는 한글 1~6단계 전체 무료.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./?source=homescreen",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF7EF",
+  "theme_color": "#0B7E60",
+  "categories": ["education", "lifestyle"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
