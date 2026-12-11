@@ -245,6 +245,12 @@
   .opts button.no{border-color:var(--red);background:#FDEDED;color:#9B2C2C}
   .opts button.audio{background:var(--primary);border-color:var(--primary);color:#fff;justify-content:center;font-size:16px;box-shadow:0 4px 0 var(--primary-d)}
   .opts button.audio:active{transform:translateY(2px);box-shadow:none}
+  /* P1(UI-03): 자모 보기는 30px·가운데 정렬로 키우고, '다시 듣기'는 테두리형 보조 버튼으로 낮춘다 */
+  .opts button.opt-jamo{position:relative;justify-content:center;min-height:62px;padding:10px 14px}
+  .opts button.opt-jamo .jk-big{font-size:30px;font-weight:800;line-height:1.1;letter-spacing:0}
+  .opts button.opt-jamo .k{position:absolute;left:7px;top:6px;width:20px;height:20px;border-radius:6px;font-size:11px}
+  .opts button.audio.shadow{background:#fff;border-color:var(--line-2);color:var(--primary-d);box-shadow:0 3px 0 var(--line-2);font-weight:800}
+  .opts button.audio.shadow:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line-2)}
   .qfeed{margin-top:12px;font-weight:800;font-size:15px;min-height:22px}
   .qfeed.ok{color:#146C3B}
   .qfeed.no{color:#9B2C2C}
@@ -3527,11 +3533,12 @@ const STAGES = [
     } else {
       let optsHtml = '';
       if (q.type === 'listen') {
-        optsHtml = '<button type="button" id="qAudio" class="audio" style="grid-column:1/-1;width:100%">' + T('qListenBtn') + '</button>';
+        optsHtml = '<button type="button" id="qAudio" class="audio shadow" style="grid-column:1/-1;width:100%">' + T('qListenBtn') + '</button>';
       }
       const opts = q.opts.map((o, i) => {
-        const label = (q.type === 'word') ? meanOf(o.mean, o.ko) + ' <small style="color:var(--ink-3);font-weight:600">(' + o.ko + ')</small>' : o;
-        return '<button type="button" data-opt="' + i + '"><span class="k">' + (i + 1) + '</span><span>' + label + '</span></button>';
+        const isJ = isJamo(o);
+        const label = (q.type === 'word') ? meanOf(o.mean, o.ko) + ' <small style="color:var(--ink-3);font-weight:600">(' + o.ko + ')</small>' : (isJ ? '<span class="jk-big">' + o + '</span>' : o);
+        return '<button type="button" data-opt="' + i + '"' + (isJ ? ' class="opt-jamo"' : '') + '><span class="k">' + (i + 1) + '</span><span>' + label + '</span></button>';
       }).join('');
       $('#qOpts').innerHTML = optsHtml + opts;
       if (q.type === 'listen') {
