@@ -1,4 +1,11 @@
-/* YL솔루션 — 오프라인 캐시 (v41)
+/* YL솔루션 — 오프라인 캐시 (v42)
+ *
+ * v42에서 바뀐 것 (2026-12-12)
+ *  사내 자료 공개를 막았다. 작업장 자료(studio-data.js)와 내부 기획문서(docs/ 7종)를
+ *  공개 저장소에서 내리고, 작업장 주소(studio.html)는 '내부 전용으로 이전됨' 안내 화면으로
+ *  바꿨다. 사전 캐시에서 studio.html·studio-data.js·작업장 아이콘·매니페스트를 빼고,
+ *  오프라인 안내에서 작업장 링크를 지웠다. 이미 각 기기에 저장돼 있던 작업장 자료도 지워지도록
+ *  캐시 이름을 v42로 올렸다.
  *
  * v41에서 바뀐 것 (2026-12-12)
  *  한글 공부방 1차 업그레이드 P2 묶음을 반영했다. ① 입국 첫 주 생존 6팩(숫자·병원·편의점·교통카드·
@@ -106,7 +113,7 @@
  *  3) 캐시 청소는 이 서비스워커 이름표(yl-site-)로 시작하는 것만.
  *  4) 오프라인 화면 폴백: 정확히 일치 → 쿼리 무시 → '/hangeul' ↔ 'hangeul/index.html' → 루트 index.
  */
-var CACHE = 'yl-site-v41';
+var CACHE = 'yl-site-v42';
 var FILES = [
   './',
   'index.html',
@@ -117,12 +124,6 @@ var FILES = [
   'hangeul/icon-512.png',
   'hangeul/icon-maskable-512.png',
   'hangeul/apple-touch-icon-180.png',
-  'studio.html',
-  'studio-data.js',
-  'studio-manifest.json',
-  'studio-icon-180.png',
-  'studio-icon-192.png',
-  'studio-icon-512.png',
   'legal/terms.html',
   'legal/privacy.html'
 ];
@@ -143,7 +144,6 @@ var OFFLINE_HTML = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">'
   + '<p>이 화면은 아직 폰에 저장되지 않았습니다. 아래 저장된 화면은 그대로 열립니다.</p>'
   + '<a href="' + BASE + 'company.html">💼 장사의 비서</a>'
   + '<a href="' + BASE + 'hangeul/">ㄱ 한글 공부방</a>'
-  + '<a href="' + BASE + 'studio.html">🛠 YL 작업장</a>'
   + '<a href="' + BASE + '">🏢 YL솔루션 홈</a>'
   + '</body></html>';
 
@@ -212,8 +212,8 @@ self.addEventListener('fetch', function (e) {
   try {
     var u = new URL(req.url);
     same = u.origin === self.location.origin;
-    /* 작업장 현황은 배포하자마자 반영돼야 하므로 캐시를 끼우지 않는다. */
-    isLive = /\/studio-data\.js$/.test(u.pathname) || /\/company-(version|notices)\.json$/.test(u.pathname);
+    /* 장사의 비서 공지·버전은 배포하자마자 반영돼야 하므로 캐시를 끼우지 않는다. */
+    isLive = /\/company-(version|notices)\.json$/.test(u.pathname);
   } catch (err) { same = false; }
   if (!same) return;
 
