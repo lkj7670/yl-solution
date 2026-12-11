@@ -559,6 +559,9 @@
   .numstrip .ns b{font-size:16px;font-weight:800;line-height:1.2}
   .numstrip .ns i{font-style:normal;font-size:10px;color:var(--ink-3);font-weight:700;margin-top:1px}
   .packsrc{margin-top:14px}
+  .pack .phrase{align-items:center;padding:12px}
+  .pack .phrase .gbtn{flex-direction:row;align-items:center;gap:6px}
+  .pack .phrase .gbtn .mini{width:40px;height:40px;border-radius:11px}
 
   /* 자모 합치기 미니 보드 (UX-05) */
   .board-stage{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;text-align:center;box-shadow:var(--shadow);margin-top:14px}
@@ -6774,7 +6777,7 @@ TAB_OF.board = 'learn';  /* P2: 자모 합치기 보드는 2단계 도구라 '�
 const CUL_I18N = {
   ko: {
     tabCulture:'문화', cultureTitle:'한국 문화·관광', 
-    cultureSub:'배우·관광·명소·문화재·드라마·케이팝·전통문화·한국사를 한 화면에서 골라 봅니다.',
+    cultureSub:'배우·관광·명소·문화재·드라마·케이팝·전통문화·한국사·생활 문화를 한 화면에서 골라 봅니다.',
     cultureNotice:'모든 소개 글은 우리가 새로 썼습니다. 사진·영상·음원은 올리지 않고 공식 페이지로 연결합니다.',
     cHomeCard:'한국 문화·관광 둘러보기', cHomeSub:'배우 · 관광 · 명소 · 문화재 · 드라마 · 케이팝 · 전통문화 · 한국사',
     cMapTitle:'대한민국 지도', cMapFallback:'지도가 안 보이면 여기서 열기', cMapOpen:'지도에서 보기',
@@ -6786,7 +6789,7 @@ const CUL_I18N = {
   },
   en: {
     tabCulture:'Culture', cultureTitle:'Korean culture & travel',
-    cultureSub:'Actors, travel, places, heritage, dramas, K-pop, traditions and history — all on one screen.',
+    cultureSub:'Actors, travel, places, heritage, dramas, K-pop, traditions, history and daily life — all on one screen.',
     cultureNotice:'Every note here is written by us. No photos, video or audio: each item links to an official page.',
     cHomeCard:'Explore Korean culture', cHomeSub:'Actors · Travel · Places · Heritage · Dramas · K-pop · Tradition · History',
     cMapTitle:'Map of Korea', cMapFallback:'If the map does not show, open it here', cMapOpen:'Open in maps',
@@ -6798,7 +6801,7 @@ const CUL_I18N = {
   },
   vi: {
     tabCulture:'Văn hóa', cultureTitle:'Văn hóa & du lịch Hàn Quốc',
-    cultureSub:'Diễn viên, du lịch, điểm đến, di sản, phim, K-pop, truyền thống và lịch sử trong một màn hình.',
+    cultureSub:'Diễn viên, du lịch, điểm đến, di sản, phim, K-pop, truyền thống, lịch sử và đời sống trong một màn hình.',
     cultureNotice:'Mọi lời giới thiệu do chúng tôi viết. Không có ảnh, video hay âm thanh: mỗi mục dẫn tới trang chính thức.',
     cHomeCard:'Khám phá văn hóa Hàn Quốc', cHomeSub:'Diễn viên · Du lịch · Điểm đến · Di sản · Phim · K-pop · Truyền thống · Lịch sử',
     cMapTitle:'Bản đồ Hàn Quốc', cMapFallback:'Nếu không thấy bản đồ, mở tại đây', cMapOpen:'Xem trên bản đồ',
@@ -6810,7 +6813,7 @@ const CUL_I18N = {
   },
   id: {
     tabCulture:'Budaya', cultureTitle:'Budaya & wisata Korea',
-    cultureSub:'Aktor, wisata, tempat, warisan, drama, K-pop, tradisi, dan sejarah dalam satu layar.',
+    cultureSub:'Aktor, wisata, tempat, warisan, drama, K-pop, tradisi, sejarah, dan kehidupan sehari-hari dalam satu layar.',
     cultureNotice:'Semua keterangan ditulis kami sendiri. Tanpa foto, video, atau audio: setiap item menuju halaman resmi.',
     cHomeCard:'Jelajahi budaya Korea', cHomeSub:'Aktor · Wisata · Tempat · Warisan · Drama · K-pop · Tradisi · Sejarah',
     cMapTitle:'Peta Korea', cMapFallback:'Jika peta tidak muncul, buka di sini', cMapOpen:'Lihat di peta',
@@ -6822,7 +6825,7 @@ const CUL_I18N = {
   },
   th: {
     tabCulture:'วัฒนธรรม', cultureTitle:'วัฒนธรรมและการท่องเที่ยวเกาหลี',
-    cultureSub:'นักแสดง ท่องเที่ยว สถานที่ มรดก ซีรีส์ เคป็อป ประเพณี และประวัติศาสตร์ ในหน้าจอเดียว',
+    cultureSub:'นักแสดง ท่องเที่ยว สถานที่ มรดก ซีรีส์ เคป็อป ประเพณี ประวัติศาสตร์ และชีวิตประจำวัน ในหน้าจอเดียว',
     cultureNotice:'คำอธิบายทั้งหมดเราเขียนเอง ไม่มีรูป วิดีโอ หรือเสียง แต่ละรายการลิงก์ไปหน้าทางการ',
     cHomeCard:'ชมวัฒนธรรมเกาหลี', cHomeSub:'นักแสดง · ท่องเที่ยว · สถานที่ · มรดก · ซีรีส์ · เคป็อป · ประเพณี · ประวัติศาสตร์',
     cMapTitle:'แผนที่เกาหลี', cMapFallback:'ถ้าแผนที่ไม่แสดง เปิดที่นี่', cMapOpen:'ดูบนแผนที่',
@@ -6834,7 +6837,7 @@ const CUL_I18N = {
   },
   ne: {
     tabCulture:'संस्कृति', cultureTitle:'कोरियाली संस्कृति र पर्यटन',
-    cultureSub:'कलाकार, पर्यटन, दर्शनीय स्थल, सम्पदा, ड्रामा, के-पप, परम्परा र इतिहास एकै स्क्रिनमा।',
+    cultureSub:'कलाकार, पर्यटन, दर्शनीय स्थल, सम्पदा, ड्रामा, के-पप, परम्परा, इतिहास र दैनिक जीवन एउटै स्क्रिनमा।',
     cultureNotice:'सबै परिचय हामीले लेखेका हौँ। फोटो, भिडियो वा अडियो छैनन्; हरेक लिंक आधिकारिक पृष्ठमा जान्छ।',
     cHomeCard:'कोरियाली संस्कृति हेर्नुहोस्', cHomeSub:'कलाकार · पर्यटन · दर्शनीय स्थल · सम्पदा · ड्रामा · के-पप · परम्परा · इतिहास',
     cMapTitle:'कोरियाको नक्सा', cMapFallback:'नक्सा नदेखिए यहाँ खोल्नुहोस्', cMapOpen:'नक्सामा हेर्नुहोस्',
