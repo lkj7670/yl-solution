@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>급여 계산기 · Pay calculator</title>
+<meta name="description" content="시급·일급으로 이번 주 급여와 예상 실수령을 계산하는 참고용 도구. 주휴수당·연장·야간·휴일수당·4대보험·일용·3.3% 공제. 최저임금 2026·2027년 값 반영. 6개 언어. 주식회사 와이엘솔루션.">
+<meta name="theme-color" content="#0B7E60">
+<link rel="apple-touch-icon" href="../apple-touch-icon-180.png">
+<meta name="format-detection" content="telephone=no">
+<style>
+  :root{
+    --bg:#FFF7EF; --card:#FFFFFF; --ink:#1F2733; --ink-2:#4A5568; --ink-3:#66707F;
+    --line:#F0E1D2; --line-2:#E6D5C3; --primary:#0B7E60; --primary-d:#0A6E55; --primary-l:#E6F6F1;
+    --accent:#EF8234; --accent-l:#FFF0E2; --red:#C43D3D; --red-l:#FDECEC; --amber:#8A5A0B; --amber-l:#FFF6DF;
+    --radius:18px; --shadow:0 14px 34px -22px rgba(70,40,10,.42);
+    --font:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans Thai","Noto Sans Devanagari","Noto Sans",system-ui,sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;letter-spacing:-.01em;
+    background-image:radial-gradient(circle at 12% 0%,rgba(247,201,72,.16),transparent 42%),radial-gradient(circle at 92% 6%,rgba(14,142,110,.09),transparent 40%);
+    background-attachment:fixed;
+  }
+  a{color:var(--primary-d)}
+  .wrap{max-width:560px;margin:0 auto;padding:14px 14px 40px}
+  .top{padding:6px 2px 12px}
+  .back{display:inline-block;font-size:13px;font-weight:800;color:var(--primary-d);text-decoration:none;padding:6px 2px}
+  .langs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+  .langs button{
+    font-family:inherit;font-size:12.5px;font-weight:800;color:var(--ink-2);background:#fff;
+    border:2px solid var(--line);border-radius:99px;padding:7px 11px;min-height:36px;cursor:pointer;
+  }
+  .langs button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+  h1{font-size:24px;line-height:1.28;margin:2px 0 6px;letter-spacing:-.03em;word-break:keep-all}
+  .top p{margin:0;color:var(--ink-2);font-size:14.5px;word-break:keep-all}
+  .basis{margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--primary-l);border:1px solid #CDEADF;color:var(--primary-d);font-size:12.5px;font-weight:800;line-height:1.5}
+  .basis small{display:block;font-weight:700;color:#6B4A16;margin-top:3px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px 14px;box-shadow:var(--shadow);margin-top:12px}
+  .card h2{font-size:16px;margin:0 0 10px;letter-spacing:-.02em}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+  .yr{display:flex;align-items:center;gap:6px;margin:0 0 12px;flex-wrap:wrap}
+  .yr > span{font-size:13px;font-weight:800;color:var(--ink-2);margin-right:2px}
+  .yr button{font-family:inherit;font-size:13px;font-weight:800;padding:7px 12px;border-radius:99px;border:2px solid var(--line);background:#fff;color:var(--ink-2);cursor:pointer;min-height:36px}
+  .yr button.on{background:var(--primary-l);border-color:var(--primary);color:var(--primary-d)}
+  .seg button{font-family:inherit;font-size:13.5px;font-weight:800;padding:10px 6px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink-2);cursor:pointer;min-height:44px}
+  .seg button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+  .f{display:block;margin:0 0 10px}
+  .f > span{display:block;font-size:13px;font-weight:800;color:var(--ink-2);margin-bottom:5px}
+  .iw{display:flex;align-items:center;gap:8px;border:2px solid var(--line-2);border-radius:12px;background:#FFFCF8;padding:0 12px;min-height:48px}
+  .iw:focus-within{border-color:var(--primary);background:#fff}
+  .iw input{flex:1;min-width:0;border:0;background:transparent;font-family:inherit;font-size:19px;font-weight:800;color:var(--ink);padding:11px 0;outline:none;text-align:right}
+  .iw em{font-style:normal;font-size:12px;font-weight:800;color:var(--ink-3);white-space:nowrap}
+  .two,.three{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
+  .three{grid-template-columns:1fr 1fr 1fr}
+  .two > *, .three > *{min-width:0}
+  .iw.sm input{font-size:17px}
+  select{width:100%;font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);background:#FFFCF8;border:2px solid var(--line-2);border-radius:12px;padding:12px 10px;min-height:48px}
+  .weekh{margin:2px 0 10px;font-size:13.5px;color:var(--ink-2)}
+  .weekh b{font-size:16px;color:var(--primary-d)}
+  .chk{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;font-weight:800;color:var(--ink);cursor:pointer;margin-top:4px}
+  .chk input{width:22px;height:22px;margin:0;flex:0 0 auto;accent-color:var(--primary)}
+  .hint{font-size:12px;color:var(--ink-3);line-height:1.55;margin:5px 0 0;word-break:keep-all}
+  details.adv{margin:12px 0 10px;border:1px dashed var(--line-2);border-radius:12px;padding:0 12px}
+  details.adv[open]{background:#FFFCF8}
+  details.adv summary{font-size:13.5px;font-weight:800;color:var(--ink-2);padding:11px 0;cursor:pointer;list-style:none}
+  details.adv summary::-webkit-details-marker{display:none}
+  details.adv summary::after{content:'＋';float:right;color:var(--primary);font-weight:900}
+  details.adv[open] summary::after{content:'－'}
+  details.adv .body{padding-bottom:12px}
+  .conv{margin:-2px 0 8px;font-size:12px;font-weight:700;color:var(--ink-3)}
+  .useMin{display:inline-block;margin:-2px 0 10px;padding:7px 10px;border-radius:10px;border:1px solid #CDEADF;background:var(--primary-l);color:var(--primary-d);font-family:inherit;font-size:12px;font-weight:800;cursor:pointer}
+  .result .big{background:linear-gradient(135deg,#0B7E60,#0E9370);color:#fff;border-radius:14px;padding:14px 14px 13px;margin:2px 0 10px}
+  .result .big span{display:block;font-size:12.5px;font-weight:800;opacity:.92}
+  .result .big b{display:block;font-size:28px;line-height:1.2;letter-spacing:-.03em;margin-top:2px;word-break:break-all}
+  .row{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:7px 2px;border-bottom:1px dashed var(--line)}
+  .row:last-child{border-bottom:0}
+  .row span{color:var(--ink-2);font-weight:700}
+  .row b{font-weight:900;text-align:right;word-break:break-all}
+  .result details{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+  .result details summary{font-size:13px;font-weight:800;color:var(--primary-d);cursor:pointer;padding:6px 0;list-style:none}
+  .result details summary::-webkit-details-marker{display:none}
+  .result details summary::after{content:'▾';float:right}
+  .result details[open] summary::after{content:'▴'}
+  .warn{display:flex;gap:8px;font-size:12.5px;font-weight:800;line-height:1.5;border-radius:12px;padding:10px 12px;margin:0 0 8px;word-break:keep-all}
+  .warn.red{background:var(--red-l);color:var(--red);border:1px solid #F3C9C9}
+  .warn.amber{background:var(--amber-l);color:var(--amber);border:1px solid #F2E0B0}
+  .warn b{font-weight:900}
+  .notices ol{margin:0;padding-left:18px;font-size:12.5px;color:var(--ink-2);line-height:1.62}
+  .notices li{margin:0 0 7px;word-break:keep-all}
+  .privacy{margin:10px 0 6px;padding:10px 12px;border-radius:12px;background:var(--primary-l);color:var(--primary-d);font-size:12px;font-weight:800;line-height:1.5}
+  .src{font-size:11.5px;color:var(--ink-3);line-height:1.6;margin:6px 0 0;word-break:keep-all}
+  .calls{display:flex;gap:8px;margin-top:10px}
+  .calls a{flex:1;text-align:center;text-decoration:none;background:#fff;border:2px solid var(--primary);color:var(--primary-d);border-radius:12px;padding:11px 6px;font-size:13.5px;font-weight:900;min-height:46px;display:flex;align-items:center;justify-content:center}
+  .site-footer{margin-top:22px;padding:16px 2px 6px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12px;line-height:1.7}
+  .site-footer b{color:var(--ink-2)}
+  .site-footer .fl{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .site-footer .fl a{text-decoration:underline;text-underline-offset:2px}
+  :lang(th) body, :lang(ne) body{line-height:1.72}
+  @media (max-width:360px){
+    .three{grid-template-columns:1fr 1fr}
+    .result .big b{font-size:25px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="back" id="backLink" href="../">← <span data-t="appName"></span></a>
+    <div class="langs" id="langs" role="group" aria-label="Language"></div>
+    <h1 data-t="pageTitle"></h1>
+    <p data-t="pageSub"></p>
+    <div class="basis"><span id="basisLine"></span><small id="nextYearNote"></small></div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 data-t="inputTitle"></h2>
+
+      <div class="yr" id="yearSeg" role="group">
+        <span data-t="yearLabel"></span>
+        <button type="button" data-year="2026">2026</button>
+        <button type="button" data-year="2027">2027</button>
+      </div>
+
+      <div class="seg" id="modeSeg" role="group">
+        <button type="button" data-mode="hourly" class="on" data-t="typeWage"></button>
+        <button type="button" data-mode="daily" data-t="typeDaily"></button>
+      </div>
+
+      <label class="f"><span id="wageLabel"></span>
+        <div class="iw"><input id="wage" type="text" inputmode="numeric" autocomplete="off"><em id="wageUnit"></em></div>
+      </label>
+      <p class="conv" id="convLine"></p>
+      <button type="button" class="useMin" id="useMin"></button>
+
+      <div class="two">
+        <label class="f"><span data-t="hoursDay"></span>
+          <div class="iw sm"><input id="hoursDay" type="number" inputmode="decimal" min="0" max="24" step="0.5" autocomplete="off"><em data-t="hoursUnit"></em></div>
+        </label>
+        <label class="f"><span data-t="daysWeek"></span>
+          <div class="iw sm"><input id="daysWeek" type="number" inputmode="numeric" min="0" max="7" step="1" autocomplete="off"><em data-t="daysUnit"></em></div>
+        </label>
+      </div>
+
+      <p class="weekh"><span data-t="weeklyHours"></span> <b id="weekHOut">–</b> <span data-t="hoursUnit"></span></p>
+
+      <label class="chk"><input type="checkbox" id="attend" checked><span data-t="attend"></span></label>
+      <p class="hint" data-t="attendHint"></p>
+
+      <label class="chk" style="margin-top:12px"><input type="checkbox" id="five"><span data-t="five"></span></label>
+      <p class="hint" data-t="fiveHint"></p>
+
+      <details class="adv">
+        <summary data-t="advTitle"></summary>
+        <div class="body">
+          <div class="three">
+            <label class="f"><span data-t="ot"></span>
+              <div class="iw sm"><input id="ot" type="number" inputmode="decimal" min="0" max="80" step="0.5" autocomplete="off"><em data-t="hoursUnit"></em></div>
+            </label>
+            <label class="f"><span data-t="night"></span>
+              <div class="iw sm"><input id="night" type="number" inputmode="decimal" min="0" max="80" step="0.5" autocomplete="off"><em data-t="hoursUnit"></em></div>
+            </label>
+            <label class="f"><span data-t="hol"></span>
+              <div class="iw sm"><input id="hol" type="number" inputmode="decimal" min="0" max="80" step="0.5" autocomplete="off"><em data-t="hoursUnit"></em></div>
+            </label>
+          </div>
+          <p class="hint" data-t="otHint"></p>
+          <p class="hint" data-t="nightHint"></p>
+          <p class="hint" data-t="holHint"></p>
+        </div>
+      </details>
+
+      <label class="f"><span data-t="dedTitle"></span>
+        <select id="ded"></select>
+      </label>
+      <p class="hint" id="dedHint"></p>
+    </section>
+
+    <section class="card result">
+      <h2 data-t="resultTitle"></h2>
+      <div id="warns"></div>
+      <div class="big"><span data-t="rNet"></span><b id="netM">–</b></div>
+      <div class="row"><span data-t="rGrossMonth"></span><b id="grossM">–</b></div>
+      <div class="row"><span data-t="rDed"></span><b id="dedM">–</b></div>
+
+      <details>
+        <summary data-t="detail"></summary>
+        <div class="row"><span data-t="rGrossDay"></span><b id="grossD">–</b></div>
+        <div class="row"><span data-t="rBase"></span><b id="rBaseOut">–</b></div>
+        <div class="row"><span data-t="rHoliday"></span><b id="rHolOut">–</b></div>
+        <div class="row"><span data-t="rOt"></span><b id="rOtOut">–</b></div>
+        <div class="row"><span data-t="rNight"></span><b id="rNightOut">–</b></div>
+        <div class="row"><span data-t="rHolWork"></span><b id="rHolWorkOut">–</b></div>
+        <div class="row"><span data-t="rGrossWeek"></span><b id="grossW">–</b></div>
+        <div class="row"><span data-t="rNetWeek"></span><b id="netW">–</b></div>
+        <p class="hint" id="formula"></p>
+        <p class="hint" data-t="monthNote"></p>
+      </details>
+    </section>
+
+    <section class="card notices">
+      <h2 data-t="noticeTitle"></h2>
+      <ol id="noticeList"></ol>
+      <p class="privacy" data-t="privacyNote"></p>
+      <p class="src" id="sourceLine"></p>
+      <div class="calls">
+        <a href="tel:1350" id="call1350"></a>
+        <a href="tel:1345" id="call1345"></a>
+      </div>
+      <p class="hint" id="yearNote"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <b>주식회사 와이엘솔루션</b> · 사업자등록번호 743-86-03239<br>
+    <span data-t="appName"></span> — <span data-t="footerLine"></span>
+    <div class="fl">
+      <a href="../../legal/terms.html" data-t="terms"></a>
+      <a href="../../legal/privacy.html" data-t="privacy"></a>
+      <a href="../../legal/privacy.html#contact" data-t="contact"></a>
+    </div>
+    <div style="margin-top:8px">© 2026 주식회사 와이엘솔루션. All rights reserved.</div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ───────── 최저임금 (고용노동부 고시) ───────── */
+  var MW = {
+    2026: { h: 10320, notice: '제2025-47호' },
+    2027: { h: 10700, notice: '제2026-60호' }
+  };
+  var WEEKS_PER_MONTH = 4.345;   /* 52주 ÷ 12 */
+  var INS_WORKER_RATE = 0.097174; /* 국민연금 4.75 + 건강 3.595 + 요양 0.4724 + 고용 0.9 */
+  var STORE_KEY = 'hangeul.pay.v1';
+
+  var T = {
+  ko: {
+    appName: '한글 공부방',
+    pageTitle: '급여(시급) 계산기',
+    pageSub: '일한 시간으로 이번 주 급여와 예상 실수령을 계산해 보세요. 참고용이에요.',
+    basisLine: '기준일 {date} · {year}년 최저임금 시간 {wage}',
+    nextYearNote: '2027년 1월 1일부터 최저임금은 시간 10,700원이에요.',
+    inputTitle: '내 근무 조건',
+    yearLabel: '적용 연도',
+    typeWage: '시급으로 입력', typeDaily: '일급으로 입력',
+    wageH: '시급', wageD: '일급', unitHour: '원 / 시간', unitDay: '원 / 일',
+    hoursDay: '하루 근무시간', daysWeek: '주 근무일수',
+    hoursUnit: '시간', daysUnit: '일',
+    weeklyHours: '주 소정근로시간',
+    attend: '그 주의 소정근로일을 모두 일했어요',
+    attendHint: '주휴수당은 4주 평균 주 15시간 이상이고, 그 주의 일하기로 한 날을 모두 일했을 때 생겨요. 계약서에 적힌 시간이 기준이에요.',
+    five: '상시 5명 이상 사업장',
+    fiveHint: '연장·야간·휴일 가산수당과 연차휴가는 5명 이상 사업장에 적용돼요. 주휴수당은 5명 미만도 해당돼요.',
+    advTitle: '가산수당 시간 (선택)',
+    ot: '연장근로', night: '야간근로', hol: '휴일근로',
+    otHint: '일하기로 한 시간을 넘겨 일한 시간이에요.',
+    nightHint: '밤 10시~아침 6시에 일한 시간이에요.',
+    holHint: '주휴일·공휴일에 일한 시간이에요.',
+    dedTitle: '공제 방식',
+    dedIns: '4대보험 (근로자 약 9.72%)', dedInsSub: '근로자 부담 약 9.72% (2026년)',
+    dedDaily: '일용 (일급제)', dedDailySub: '일급 15만 원 초과분의 2.7%',
+    dedFree: '프리랜서 3.3%', dedFreeSub: '사업소득 원천징수',
+    dedNone: '공제 없음', dedNoneSub: '세전 금액만 볼 때',
+    warnFree: '3.3%는 근로자가 아니라 프리랜서(사업소득)일 때 적용해요. 근로계약인데 3.3%만 떼면 문제가 될 수 있어요.',
+    warnDaily: '일용은 일급 15만 원을 넘는 부분의 2.7%를 떼고, 일급 18만 7천 원 이하면 0원이에요.',
+    resultTitle: '계산 결과',
+    detail: '공제 항목·주급 자세히 보기',
+    rBase: '기본급 (주)', rHoliday: '주휴수당 (주)', rOt: '연장수당 (주)', rNight: '야간수당 (주)', rHolWork: '휴일수당 (주)',
+    rGrossDay: '세전 일급', rGrossWeek: '세전 주급 합계', rNetWeek: '예상 실수령 (주)',
+    rGrossMonth: '세전 월 환산', rDed: '공제 (월)', rNet: '예상 실수령 (월)',
+    monthNote: '월 환산은 주급 × 4.345(52주 ÷ 12) 기준이에요.',
+    formulaHoliday: '주휴 {h}시간 = {w}시간 ÷ 40 × 8',
+    grossFormula: '세전 주급 = 기본급 + 주휴 + 가산수당',
+    minWarn: '최저임금(시간 {w})보다 낮아요. 최저임금 미만 임금은 신고 대상이에요 — 1350.',
+    under15: '주 15시간 미만이면 주휴수당이 없어요.',
+    over40: '주 40시간을 넘는 시간은 위의 “연장근로”에 넣어 주세요.',
+    over52: '주 52시간을 넘어요. 근로기준법 위반 소지가 있으니 1350에 상담하세요.',
+    dailyNoHol: '일용(일급제)은 주휴수당을 넣지 않았어요. 실제 적용은 회사와 계약에 따라 달라요.',
+    hourlyFromDaily: '일급 {d} = 시급 {h}',
+    useMin: '최저임금 {w} 넣기',
+    noticeTitle: '꼭 알아 두세요',
+    notices: [
+      '이 계산기는 참고용 추정이에요. 법적 효력이 없고 실제 지급액과 다를 수 있어요.',
+      '실제 임금은 근로계약서·회사 규칙·급여명세서를 따릅니다. 계약서와 다르면 계약서가 우선이고, 4대보험료는 보수월액·비과세·상·하한에 따라 달라질 수 있어요.',
+      '주휴수당은 4주 평균 주 15시간 이상이고 그 주의 일하기로 한 날을 모두 일했을 때 생겨요. 계약서에 적힌 시간이 기준이에요.',
+      '연장·야간·휴일 가산수당과 연차휴가는 상시 5명 이상 사업장에 적용돼요. 사업장 규모를 모르면 1350에 확인하세요.',
+      '최저임금과 보험료율은 해마다 바뀝니다. 이 화면은 {year}년 기준이에요.',
+      '이 계산기는 특정 회사나 구인 정보와 무관해요. 채용이나 비자 업무를 대신하지 않아요.',
+      '체류자격(비자)에 따라 일할 수 있는 시간·업종은 이 계산기에서 판단하지 않아요. 1345(외국인종합안내센터) 또는 하이코리아에 확인하세요.',
+      '외국인은 국적·체류자격에 따라 국민연금·고용보험 가입이 다를 수 있어요. 정확한 적용은 1345·1355(국민연금공단)에 확인하세요.',
+      '받지 못한 임금은 1350(고용노동부)에 상담하세요.'
+    ],
+    privacyNote: '입력한 숫자는 이 기기에만 저장되고 서버로 보내지 않아요.',
+    sourceLine: '최저임금: 고용노동부 고시 제2025-47호(2026년 10,320원)·제2026-60호(2027년 10,700원). 4대보험 요율은 2026년 값(국민연금 4.75%·건강보험 3.595%·장기요양 0.4724%·고용보험 0.9%)이에요.',
+    yearNote: '최저임금은 매년 8월에 고시되고 다음 해 1월 1일부터 적용돼요.',
+    call1350: '☎ 1350 노동 상담', call1345: '☎ 1345 외국인 안내',
+    footerLine: '일하는 사람을 위한 급여 계산 도구',
+    terms: '이용약관', privacy: '개인정보 처리방침', contact: '문의'
+  },
+  en: {
+    appName: 'Hangeul Study Room',
+    pageTitle: 'Pay calculator (hourly)',
+    pageSub: 'Estimate this week’s pay and your take-home amount. For reference only.',
+    basisLine: 'As of {date} · {year} minimum wage {wage}/hour',
+    nextYearNote: 'From 1 January 2027 the minimum wage is 10,700 KRW/hour.',
+    inputTitle: 'My work conditions',
+    yearLabel: 'Wage year',
+    typeWage: 'Enter hourly wage', typeDaily: 'Enter daily wage',
+    wageH: 'Hourly wage', wageD: 'Daily wage', unitHour: 'KRW / hour', unitDay: 'KRW / day',
+    hoursDay: 'Hours per day', daysWeek: 'Days per week',
+    hoursUnit: 'hrs', daysUnit: 'days',
+    weeklyHours: 'Contracted hours per week',
+    attend: 'I worked every contracted day that week',
+    attendHint: 'Weekly holiday pay applies when contracted hours average 15 or more a week over 4 weeks and you worked every agreed day that week. The hours on your contract are the basis.',
+    five: 'Workplace with 5 or more employees',
+    fiveHint: 'Overtime, night and holiday premiums and annual leave apply to workplaces with 5 or more employees. Weekly holiday pay also applies to smaller workplaces.',
+    advTitle: 'Premium hours (optional)',
+    ot: 'Overtime', night: 'Night work', hol: 'Holiday work',
+    otHint: 'Hours worked beyond your agreed hours.',
+    nightHint: 'Hours worked between 10 pm and 6 am.',
+    holHint: 'Hours worked on your weekly holiday or a public holiday.',
+    dedTitle: 'Deductions',
+    dedIns: 'Four social insurances (about 9.72%)', dedInsSub: 'Worker share about 9.72% (2026)',
+    dedDaily: 'Day labour (daily wage)', dedDailySub: '2.7% of the part above 150,000 KRW a day',
+    dedFree: 'Freelancer 3.3%', dedFreeSub: 'Business income withholding',
+    dedNone: 'No deduction', dedNoneSub: 'Gross pay only',
+    warnFree: '3.3% is for freelancers (business income), not employees. Withholding only 3.3% from an employee can be a problem.',
+    warnDaily: 'For day labour, 2.7% is withheld from the part above 150,000 KRW a day; nothing is withheld at 187,000 KRW a day or less.',
+    resultTitle: 'Result',
+    detail: 'See the breakdown',
+    rBase: 'Base pay (week)', rHoliday: 'Weekly holiday pay (week)', rOt: 'Overtime pay (week)', rNight: 'Night pay (week)', rHolWork: 'Holiday work pay (week)',
+    rGrossDay: 'Gross per day', rGrossWeek: 'Gross per week', rNetWeek: 'Estimated take-home (week)',
+    rGrossMonth: 'Gross per month', rDed: 'Deductions (month)', rNet: 'Estimated take-home (month)',
+    monthNote: 'Monthly figures are weekly pay × 4.345 (52 weeks ÷ 12).',
+    formulaHoliday: 'Holiday hours {h} = {w} hrs ÷ 40 × 8',
+    grossFormula: 'Gross per week = base + holiday pay + premiums',
+    minWarn: 'This is below the minimum wage ({w}/hour). Pay below the minimum wage can be reported — call 1350.',
+    under15: 'Under 15 hours a week there is no weekly holiday pay.',
+    over40: 'Hours above 40 a week should go in “Overtime” above.',
+    over52: 'That is over 52 hours a week. This may break the Labour Standards Act — ask 1350.',
+    dailyNoHol: 'Weekly holiday pay is not included for day labour. The actual rules depend on the company and contract.',
+    hourlyFromDaily: 'Daily {d} = hourly {h}',
+    useMin: 'Use minimum wage {w}',
+    noticeTitle: 'Please note',
+    notices: [
+      'This calculator is an estimate for reference only. It has no legal effect and the actual amount may differ.',
+      'Your real pay follows your employment contract, company rules and payslip. If they differ, the contract comes first; social insurance can vary with your monthly base pay, non-taxable pay and the upper and lower limits.',
+      'Weekly holiday pay applies when contracted hours average 15 or more a week over 4 weeks and you worked all agreed days that week. The hours on your contract are the basis.',
+      'Overtime, night and holiday premiums and annual leave apply to workplaces with 5 or more employees. If you are unsure, ask 1350.',
+      'The minimum wage and insurance rates change every year. This screen uses {year} figures.',
+      'This calculator is not linked to any company or job listing, and we do not handle hiring or visa work.',
+      'Hours and job types allowed by your visa are not judged here. Check with 1345 (Korea Immigration Contact Center) or Hi Korea.',
+      'For foreign workers, pension and employment insurance can differ by nationality and visa status. Check the exact rules with 1345 or 1355 (National Pension Service).',
+      'If you are not paid, call 1350 (Ministry of Employment and Labour).'
+    ],
+    privacyNote: 'The numbers you type stay in this browser and are never sent to a server.',
+    sourceLine: 'Minimum wage: Ministry of Employment and Labour Notice 2025-47 (10,320 KRW for 2026) and 2026-60 (10,700 KRW for 2027). Insurance rates are 2026 figures (pension 4.75%, health 3.595%, long-term care 0.4724%, employment 0.9%).',
+    yearNote: 'The minimum wage is announced each August and applies from 1 January of the next year.',
+    call1350: '☎ 1350 labour help', call1345: '☎ 1345 immigrant help',
+    footerLine: 'A pay tool for people who work',
+    terms: 'Terms', privacy: 'Privacy', contact: 'Contact'
+  },
+  vi: {
+    appName: 'Phòng học Hangeul',
+    pageTitle: 'Máy tính tiền lương (theo giờ)',
+    pageSub: 'Ước tính tiền lương tuần này và số tiền thực nhận. Chỉ để tham khảo.',
+    basisLine: 'Cập nhật {date} · lương tối thiểu năm {year}: {wage}/giờ',
+    nextYearNote: 'Từ 01/01/2027 lương tối thiểu là 10.700 won/giờ.',
+    inputTitle: 'Điều kiện làm việc của tôi',
+    yearLabel: 'Năm áp dụng',
+    typeWage: 'Nhập theo giờ', typeDaily: 'Nhập theo ngày',
+    wageH: 'Lương giờ', wageD: 'Lương ngày', unitHour: 'won / giờ', unitDay: 'won / ngày',
+    hoursDay: 'Số giờ mỗi ngày', daysWeek: 'Số ngày mỗi tuần',
+    hoursUnit: 'giờ', daysUnit: 'ngày',
+    weeklyHours: 'Giờ làm theo hợp đồng mỗi tuần',
+    attend: 'Tuần đó tôi đi làm đủ các ngày đã thỏa thuận',
+    attendHint: 'Phụ cấp ngày nghỉ tuần có khi giờ theo hợp đồng bình quân từ 15 giờ/tuần trở lên trong 4 tuần và bạn đi làm đủ các ngày đã thỏa thuận trong tuần đó. Căn cứ là giờ ghi trong hợp đồng.',
+    five: 'Nơi làm có từ 5 người thường xuyên trở lên',
+    fiveHint: 'Tiền làm thêm giờ, làm đêm, ngày lễ và phép năm áp dụng cho nơi có từ 5 lao động thường xuyên. Phụ cấp ngày nghỉ tuần vẫn áp dụng cả nơi ít người.',
+    advTitle: 'Giờ có phụ cấp (không bắt buộc)',
+    ot: 'Làm thêm giờ', night: 'Làm đêm', hol: 'Làm ngày nghỉ',
+    otHint: 'Giờ làm vượt quá giờ đã thỏa thuận.',
+    nightHint: 'Giờ làm từ 22 giờ đến 6 giờ sáng.',
+    holHint: 'Giờ làm vào ngày nghỉ tuần hoặc ngày lễ.',
+    dedTitle: 'Cách khấu trừ',
+    dedIns: 'Bốn loại bảo hiểm (khoảng 9,72%)', dedInsSub: 'Phần người lao động khoảng 9,72% (2026)',
+    dedDaily: 'Lao động theo ngày', dedDailySub: '2,7% phần trên 150.000 won/ngày',
+    dedFree: 'Freelancer 3,3%', dedFreeSub: 'Khấu trừ thu nhập kinh doanh',
+    dedNone: 'Không khấu trừ', dedNoneSub: 'Chỉ xem tiền trước thuế',
+    warnFree: '3,3% dành cho freelancer (thu nhập kinh doanh), không phải người làm công. Chỉ khấu trừ 3,3% với người làm công có thể là vấn đề.',
+    warnDaily: 'Lao động theo ngày bị khấu trừ 2,7% phần trên 150.000 won/ngày; từ 187.000 won/ngày trở xuống thì không khấu trừ.',
+    resultTitle: 'Kết quả',
+    detail: 'Xem chi tiết khoản khấu trừ và lương tuần',
+    rBase: 'Lương cơ bản (tuần)', rHoliday: 'Phụ cấp ngày nghỉ tuần', rOt: 'Tiền làm thêm (tuần)', rNight: 'Tiền làm đêm (tuần)', rHolWork: 'Tiền ngày nghỉ (tuần)',
+    rGrossDay: 'Lương ngày trước thuế', rGrossWeek: 'Tổng tuần trước thuế', rNetWeek: 'Thực nhận ước tính (tuần)',
+    rGrossMonth: 'Tổng tháng trước thuế', rDed: 'Khấu trừ (tháng)', rNet: 'Thực nhận ước tính (tháng)',
+    monthNote: 'Số tháng = lương tuần × 4,345 (52 tuần ÷ 12).',
+    formulaHoliday: 'Giờ nghỉ tuần {h} = {w} giờ ÷ 40 × 8',
+    grossFormula: 'Tổng tuần = lương cơ bản + ngày nghỉ tuần + phụ cấp',
+    minWarn: 'Thấp hơn lương tối thiểu ({w}/giờ). Trả dưới lương tối thiểu có thể bị báo cáo — gọi 1350.',
+    under15: 'Dưới 15 giờ/tuần thì không có phụ cấp ngày nghỉ tuần.',
+    over40: 'Giờ vượt 40/tuần nên nhập vào “Làm thêm giờ” ở trên.',
+    over52: 'Vượt 52 giờ/tuần. Có thể vi phạm Luật Tiêu chuẩn Lao động — hãy hỏi 1350.',
+    dailyNoHol: 'Không tính phụ cấp ngày nghỉ tuần cho lao động theo ngày. Thực tế tùy công ty và hợp đồng.',
+    hourlyFromDaily: 'Ngày {d} = giờ {h}',
+    useMin: 'Dùng lương tối thiểu {w}',
+    noticeTitle: 'Cần biết',
+    notices: [
+      'Máy tính này chỉ là con số ước tính để tham khảo. Không có hiệu lực pháp lý và có thể khác số tiền thực nhận.',
+      'Tiền lương thực tế theo hợp đồng lao động, nội quy công ty và phiếu lương. Nếu khác hợp đồng thì hợp đồng được ưu tiên; bảo hiểm có thể khác theo mức lương tháng, khoản không chịu thuế và mức trần/sàn.',
+      'Phụ cấp ngày nghỉ tuần có khi giờ theo hợp đồng bình quân từ 15 giờ/tuần trở lên trong 4 tuần và bạn đi làm đủ các ngày đã thỏa thuận trong tuần đó. Căn cứ là giờ ghi trong hợp đồng.',
+      'Tiền làm thêm giờ, làm đêm, ngày lễ và phép năm áp dụng cho nơi có từ 5 lao động thường xuyên trở lên. Nếu không rõ, hãy hỏi 1350.',
+      'Lương tối thiểu và tỷ lệ bảo hiểm thay đổi hằng năm. Màn hình này dùng số liệu năm {year}.',
+      'Máy tính này không liên quan đến công ty hay tin tuyển dụng cụ thể, và chúng tôi không làm việc tuyển dụng hay visa.',
+      'Thời gian và ngành nghề được phép làm theo visa không được xét ở đây. Hãy kiểm tra với 1345 hoặc Hi Korea.',
+      'Người nước ngoài có thể khác nhau về bảo hiểm hưu trí và bảo hiểm việc làm tùy quốc tịch và tình trạng visa. Hãy kiểm tra với 1345 hoặc 1355 (Cơ quan Hưu trí Quốc gia).',
+      'Nếu không được trả lương, hãy gọi 1350.'
+    ],
+    privacyNote: 'Những con số bạn nhập chỉ lưu trên trình duyệt này và không gửi đi đâu.',
+    sourceLine: 'Lương tối thiểu: Thông báo của Bộ Việc làm và Lao động số 2025-47 (10.320 won năm 2026) và 2026-60 (10.700 won năm 2027). Tỷ lệ bảo hiểm là số liệu năm 2026 (hưu trí 4,75%, y tế 3,595%, chăm sóc dài hạn 0,4724%, việc làm 0,9%).',
+    yearNote: 'Lương tối thiểu được công bố vào tháng 8 hằng năm và áp dụng từ ngày 1 tháng 1 năm sau.',
+    call1350: '☎ 1350 tư vấn lao động', call1345: '☎ 1345 hỗ trợ người nước ngoài',
+    footerLine: 'Công cụ tính lương cho người đi làm',
+    terms: 'Điều khoản', privacy: 'Quyền riêng tư', contact: 'Liên hệ'
+  },
+  id: {
+    appName: 'Ruang Belajar Hangeul',
+    pageTitle: 'Kalkulator gaji (per jam)',
+    pageSub: 'Perkirakan gaji minggu ini dan take-home pay. Hanya untuk referensi.',
+    basisLine: 'Per {date} · upah minimum {year}: {wage}/jam',
+    nextYearNote: 'Mulai 1 Januari 2027 upah minimum 10.700 won/jam.',
+    inputTitle: 'Kondisi kerja saya',
+    yearLabel: 'Tahun upah',
+    typeWage: 'Isi per jam', typeDaily: 'Isi per hari',
+    wageH: 'Upah per jam', wageD: 'Upah per hari', unitHour: 'won / jam', unitDay: 'won / hari',
+    hoursDay: 'Jam per hari', daysWeek: 'Hari per minggu',
+    hoursUnit: 'jam', daysUnit: 'hari',
+    weeklyHours: 'Jam kerja sesuai kontrak per minggu',
+    attend: 'Minggu itu saya masuk semua hari yang disepakati',
+    attendHint: 'Tunjangan hari libur mingguan muncul bila jam sesuai kontrak rata-rata 15 jam/minggu atau lebih dalam 4 minggu dan Anda masuk semua hari yang disepakati minggu itu. Dasar hitungan adalah jam di kontrak.',
+    five: 'Tempat kerja dengan 5 karyawan tetap atau lebih',
+    fiveHint: 'Lembur, kerja malam, hari libur, dan cuti tahunan berlaku di tempat kerja dengan 5 karyawan tetap atau lebih. Tunjangan hari libur mingguan juga berlaku di tempat lebih kecil.',
+    advTitle: 'Jam dengan tambahan (opsional)',
+    ot: 'Lembur', night: 'Kerja malam', hol: 'Kerja hari libur',
+    otHint: 'Jam kerja melebihi jam yang disepakati.',
+    nightHint: 'Jam kerja antara pukul 22.00 dan 06.00.',
+    holHint: 'Jam kerja pada hari libur mingguan atau hari libur nasional.',
+    dedTitle: 'Jenis potongan',
+    dedIns: 'Empat asuransi sosial (sekitar 9,72%)', dedInsSub: 'Bagian pekerja sekitar 9,72% (2026)',
+    dedDaily: 'Buruh harian', dedDailySub: '2,7% dari bagian di atas 150.000 won/hari',
+    dedFree: 'Freelancer 3,3%', dedFreeSub: 'Potongan penghasilan usaha',
+    dedNone: 'Tanpa potongan', dedNoneSub: 'Hanya lihat jumlah bruto',
+    warnFree: '3,3% berlaku untuk freelancer (penghasilan usaha), bukan pekerja. Memotong hanya 3,3% dari pekerja bisa menjadi masalah.',
+    warnDaily: 'Buruh harian dipotong 2,7% dari bagian di atas 150.000 won/hari; tidak ada potongan bila 187.000 won/hari atau kurang.',
+    resultTitle: 'Hasil',
+    detail: 'Lihat rincian potongan dan gaji mingguan',
+    rBase: 'Upah dasar (minggu)', rHoliday: 'Tunjangan hari libur mingguan', rOt: 'Upah lembur (minggu)', rNight: 'Upah malam (minggu)', rHolWork: 'Upah hari libur (minggu)',
+    rGrossDay: 'Bruto per hari', rGrossWeek: 'Bruto per minggu', rNetWeek: 'Perkiraan take-home (minggu)',
+    rGrossMonth: 'Bruto per bulan', rDed: 'Potongan (bulan)', rNet: 'Perkiraan take-home (bulan)',
+    monthNote: 'Angka bulanan = gaji mingguan × 4,345 (52 minggu ÷ 12).',
+    formulaHoliday: 'Jam libur {h} = {w} jam ÷ 40 × 8',
+    grossFormula: 'Bruto mingguan = upah dasar + hari libur + tambahan',
+    minWarn: 'Di bawah upah minimum ({w}/jam). Upah di bawah minimum bisa dilaporkan — telepon 1350.',
+    under15: 'Di bawah 15 jam/minggu tidak ada tunjangan hari libur mingguan.',
+    over40: 'Jam di atas 40/minggu sebaiknya diisi di “Lembur” di atas.',
+    over52: 'Lebih dari 52 jam/minggu. Bisa melanggar Undang-Undang Standar Kerja — tanya 1350.',
+    dailyNoHol: 'Tunjangan hari libur mingguan tidak dihitung untuk buruh harian. Tergantung perusahaan dan kontrak.',
+    hourlyFromDaily: 'Per hari {d} = per jam {h}',
+    useMin: 'Pakai upah minimum {w}',
+    noticeTitle: 'Perlu diketahui',
+    notices: [
+      'Kalkulator ini hanya perkiraan untuk referensi. Tidak punya kekuatan hukum dan jumlah sebenarnya bisa berbeda.',
+      'Gaji sebenarnya mengikuti kontrak kerja, aturan perusahaan, dan slip gaji. Bila berbeda, kontrak yang berlaku; iuran asuransi bisa berbeda menurut upah bulanan, penghasilan bebas pajak, dan batas atas/bawah.',
+      'Tunjangan hari libur mingguan muncul bila jam sesuai kontrak rata-rata 15 jam/minggu atau lebih dalam 4 minggu dan Anda masuk semua hari yang disepakati. Dasar hitungan adalah jam di kontrak.',
+      'Lembur, kerja malam, hari libur, dan cuti tahunan berlaku di tempat kerja dengan 5 karyawan tetap atau lebih. Bila tidak tahu, tanya 1350.',
+      'Upah minimum dan tarif asuransi berubah setiap tahun. Layar ini memakai angka {year}.',
+      'Kalkulator ini tidak terkait perusahaan atau iklan lowongan tertentu, dan kami tidak menangani perekrutan atau visa.',
+      'Jam dan jenis pekerjaan yang diizinkan visa tidak dinilai di sini. Cek dengan 1345 atau Hi Korea.',
+      'Bagi pekerja asing, iuran pensiun dan asuransi ketenagakerjaan bisa berbeda menurut kewarganegaraan dan status visa. Cek dengan 1345 atau 1355 (Badan Pensiun Nasional).',
+      'Bila gaji tidak dibayar, telepon 1350.'
+    ],
+    privacyNote: 'Angka yang Anda isi hanya tersimpan di peramban ini dan tidak dikirim ke mana pun.',
+    sourceLine: 'Upah minimum: Pengumuman Kementerian Ketenagakerjaan 2025-47 (10.320 won untuk 2026) dan 2026-60 (10.700 won untuk 2027). Tarif asuransi adalah angka 2026 (pensiun 4,75%, kesehatan 3,595%, perawatan jangka panjang 0,4724%, ketenagakerjaan 0,9%).',
+    yearNote: 'Upah minimum diumumkan setiap Agustus dan berlaku mulai 1 Januari tahun berikutnya.',
+    call1350: '☎ 1350 bantuan kerja', call1345: '☎ 1345 bantuan imigran',
+    footerLine: 'Alat hitung gaji untuk orang yang bekerja',
+    terms: 'Ketentuan', privacy: 'Privasi', contact: 'Kontak'
+  },
+  th: {
+    appName: 'ห้องเรียนอักษรฮันกึล',
+    pageTitle: 'เครื่องคิดค่าจ้าง (รายชั่วโมง)',
+    pageSub: 'ประมาณค่าจ้างสัปดาห์นี้และเงินรับจริง เป็นเพียงการอ้างอิง',
+    basisLine: 'ข้อมูล ณ {date} · ค่าจ้างขั้นต่ำปี {year} {wage}/ชั่วโมง',
+    nextYearNote: 'ตั้งแต่ 1 มกราคม 2027 ค่าจ้างขั้นต่ำคือ 10,700 วอน/ชั่วโมง',
+    inputTitle: 'เงื่อนไขการทำงานของฉัน',
+    yearLabel: 'ปีที่ใช้',
+    typeWage: 'กรอกเป็นรายชั่วโมง', typeDaily: 'กรอกเป็นรายวัน',
+    wageH: 'ค่าจ้างรายชั่วโมง', wageD: 'ค่าจ้างรายวัน', unitHour: 'วอน / ชั่วโมง', unitDay: 'วอน / วัน',
+    hoursDay: 'ชั่วโมงต่อวัน', daysWeek: 'วันต่อสัปดาห์',
+    hoursUnit: 'ชั่วโมง', daysUnit: 'วัน',
+    weeklyHours: 'ชั่วโมงตามสัญญาต่อสัปดาห์',
+    attend: 'สัปดาห์นั้นทำงานครบวันที่ตกลงไว้',
+    attendHint: 'ค่าจ้างวันหยุดประจำสัปดาห์เกิดเมื่อชั่วโมงตามสัญญาเฉลี่ย 15 ชั่วโมง/สัปดาห์ขึ้นไปใน 4 สัปดาห์ และทำงานครบวันที่ตกลงในสัปดาห์นั้น ใช้ชั่วโมงในสัญญาเป็นฐาน',
+    five: 'ที่ทำงานมีลูกจ้างประจำ 5 คนขึ้นไป',
+    fiveHint: 'ค่าล่วงเวลา ค่ากะกลางคืน ค่าวันหยุด และวันลาพักร้อน ใช้กับที่ทำงานที่มีลูกจ้างประจำ 5 คนขึ้นไป ส่วนค่าจ้างวันหยุดประจำสัปดาห์ใช้กับที่เล็กกว่าด้วย',
+    advTitle: 'ชั่วโมงที่ได้ค่าพิเศษ (ไม่บังคับ)',
+    ot: 'ทำงานล่วงเวลา', night: 'ทำงานกลางคืน', hol: 'ทำงานวันหยุด',
+    otHint: 'ชั่วโมงที่ทำเกินเวลาที่ตกลง',
+    nightHint: 'ชั่วโมงที่ทำระหว่าง 22.00–06.00 น.',
+    holHint: 'ชั่วโมงที่ทำในวันหยุดประจำสัปดาห์หรือวันหยุดนักขัตฤกษ์',
+    dedTitle: 'วิธีหัก',
+    dedIns: 'ประกันสังคม 4 ประเภท (ราว 9.72%)', dedInsSub: 'ส่วนของลูกจ้างประมาณ 9.72% (2026)',
+    dedDaily: 'แรงงานรายวัน', dedDailySub: '2.7% ของส่วนที่เกิน 150,000 วอน/วัน',
+    dedFree: 'ฟรีแลนซ์ 3.3%', dedFreeSub: 'หักภาษีจากรายได้ธุรกิจ',
+    dedNone: 'ไม่หัก', dedNoneSub: 'ดูเฉพาะยอดก่อนหัก',
+    warnFree: '3.3% ใช้กับฟรีแลนซ์ (รายได้ธุรกิจ) ไม่ใช่ลูกจ้าง การหักเพียง 3.3% จากลูกจ้างอาจเป็นปัญหา',
+    warnDaily: 'แรงงานรายวันหัก 2.7% ของส่วนที่เกิน 150,000 วอน/วัน และไม่หักเลยถ้า 187,000 วอน/วันหรือต่ำกว่า',
+    resultTitle: 'ผลคำนวณ',
+    detail: 'ดูรายละเอียดการหักและค่าจ้างรายสัปดาห์',
+    rBase: 'ค่าจ้างพื้นฐาน (สัปดาห์)', rHoliday: 'ค่าจ้างวันหยุดประจำสัปดาห์', rOt: 'ค่าล่วงเวลา (สัปดาห์)', rNight: 'ค่ากลางคืน (สัปดาห์)', rHolWork: 'ค่าวันหยุด (สัปดาห์)',
+    rGrossDay: 'ค่าจ้างวันก่อนหัก', rGrossWeek: 'รวมต่อสัปดาห์ก่อนหัก', rNetWeek: 'เงินรับจริงโดยประมาณ (สัปดาห์)',
+    rGrossMonth: 'รวมต่อเดือนก่อนหัก', rDed: 'หัก (เดือน)', rNet: 'เงินรับจริงโดยประมาณ (เดือน)',
+    monthNote: 'ยอดต่อเดือน = ค่าจ้างสัปดาห์ × 4.345 (52 สัปดาห์ ÷ 12)',
+    formulaHoliday: 'ชั่วโมงวันหยุด {h} = {w} ชั่วโมง ÷ 40 × 8',
+    grossFormula: 'รวมสัปดาห์ = ค่าจ้างพื้นฐาน + วันหยุดประจำสัปดาห์ + ค่าพิเศษ',
+    minWarn: 'ต่ำกว่าค่าจ้างขั้นต่ำ ({w}/ชั่วโมง) การจ่ายต่ำกว่าขั้นต่ำอาจถูกแจ้งได้ — โทร 1350',
+    under15: 'ต่ำกว่า 15 ชั่วโมง/สัปดาห์ ไม่มีค่าจ้างวันหยุดประจำสัปดาห์',
+    over40: 'ชั่วโมงที่เกิน 40/สัปดาห์ ควรกรอกใน “ทำงานล่วงเวลา” ด้านบน',
+    over52: 'เกิน 52 ชั่วโมง/สัปดาห์ อาจผิดกฎหมายมาตรฐานแรงงาน — สอบถาม 1350',
+    dailyNoHol: 'ไม่ได้คำนวณค่าจ้างวันหยุดประจำสัปดาห์สำหรับแรงงานรายวัน ขึ้นกับบริษัทและสัญญา',
+    hourlyFromDaily: 'รายวัน {d} = รายชั่วโมง {h}',
+    useMin: 'ใช้ค่าจ้างขั้นต่ำ {w}',
+    noticeTitle: 'โปรดทราบ',
+    notices: [
+      'เครื่องคิดนี้เป็นเพียงการประมาณเพื่ออ้างอิง ไม่มีผลทางกฎหมาย และจำนวนจริงอาจต่างกัน',
+      'ค่าจ้างจริงเป็นไปตามสัญญาจ้าง ข้อบังคับของที่ทำงาน และสลิปเงินเดือน หากต่างกันให้ยึดสัญญา และเบี้ยประกันอาจต่างตามค่าจ้างรายเดือน รายได้ที่ไม่ต้องเสียภาษี และเพดานบน–ล่าง',
+      'ค่าจ้างวันหยุดประจำสัปดาห์เกิดเมื่อชั่วโมงตามสัญญาเฉลี่ย 15 ชั่วโมง/สัปดาห์ขึ้นไปใน 4 สัปดาห์ และทำงานครบวันที่ตกลงในสัปดาห์นั้น ใช้ชั่วโมงในสัญญาเป็นฐาน',
+      'ค่าล่วงเวลา ค่ากะกลางคืน ค่าวันหยุด และวันลาพักร้อน ใช้กับที่ทำงานที่มีลูกจ้างประจำ 5 คนขึ้นไป หากไม่ทราบ ให้สอบถาม 1350',
+      'ค่าจ้างขั้นต่ำและอัตราประกันเปลี่ยนทุกปี หน้านี้ใช้ข้อมูลปี {year}',
+      'เครื่องคิดนี้ไม่เกี่ยวข้องกับบริษัทหรือประกาศรับสมัครงานใด ๆ และเราไม่ได้ดำเนินการรับสมัครงานหรือวีซ่า',
+      'เวลาและประเภทงานที่ทำได้ตามวีซ่าไม่ได้ตัดสินในเครื่องนี้ โปรดตรวจสอบกับ 1345 หรือ Hi Korea',
+      'แรงงานต่างชาติอาจมีประกันบำนาญและประกันการจ้างงานต่างกันตามสัญชาติและสถานะวีซ่า โปรดตรวจสอบกับ 1345 หรือ 1355 (สำนักงานประกันสังคมแห่งชาติ)',
+      'หากไม่ได้รับค่าจ้าง ให้โทร 1350'
+    ],
+    privacyNote: 'ตัวเลขที่กรอกเก็บไว้ในเบราว์เซอร์นี้เท่านั้น ไม่ส่งไปที่ใด',
+    sourceLine: 'ค่าจ้างขั้นต่ำ: ประกาศกระทรวงการจ้างงานและแรงงาน ฉบับที่ 2025-47 (10,320 วอน ปี 2026) และ 2026-60 (10,700 วอน ปี 2027) อัตราประกันเป็นข้อมูลปี 2026 (บำนาญ 4.75% สุขภาพ 3.595% ดูแลระยะยาว 0.4724% การจ้างงาน 0.9%)',
+    yearNote: 'ค่าจ้างขั้นต่ำประกาศทุกเดือนสิงหาคม และใช้ตั้งแต่ 1 มกราคมของปีถัดไป',
+    call1350: '☎ 1350 ปรึกษาแรงงาน', call1345: '☎ 1345 ช่วยเหลือชาวต่างชาติ',
+    footerLine: 'เครื่องมือคำนวณค่าจ้างสำหรับคนทำงาน',
+    terms: 'ข้อกำหนด', privacy: 'ความเป็นส่วนตัว', contact: 'ติดต่อ'
+  },
+  ne: {
+    appName: 'हङ्गुल अध्ययन कक्ष',
+    pageTitle: 'तलब क्याल्कुलेटर (घण्टाको)',
+    pageSub: 'यो हप्ताको तलब र हातमा आउने रकम अनुमान गर्नुहोस्। सन्दर्भका लागि मात्र।',
+    basisLine: 'आधार मिति {date} · {year} को न्यूनतम ज्याला {wage}/घण्टा',
+    nextYearNote: '२०२७ जनवरी १ देखि न्यूनतम ज्याला प्रति घण्टा १०,७०० वोन हुन्छ।',
+    inputTitle: 'मेरो कामको अवस्था',
+    yearLabel: 'लागू वर्ष',
+    typeWage: 'घण्टाको हिसाबले', typeDaily: 'दिनको हिसाबले',
+    wageH: 'प्रति घण्टा ज्याला', wageD: 'प्रति दिन ज्याला', unitHour: 'वोन / घण्टा', unitDay: 'वोन / दिन',
+    hoursDay: 'दिनको काम घण्टा', daysWeek: 'हप्ताको काम दिन',
+    hoursUnit: 'घण्टा', daysUnit: 'दिन',
+    weeklyHours: 'सम्झौता अनुसार हप्ताको घण्टा',
+    attend: 'त्यो हप्ता तोकिएका सबै दिन काम गरें',
+    attendHint: 'साप्ताहिक बिदा भत्ता ४ हप्तामा औसत हप्ताको १५ घण्टा वा बढी सम्झौता घण्टा भए र त्यो हप्ताका तोकिएका सबै दिन काम गरेमा पाइन्छ। सम्झौतामा लेखिएको घण्टा आधार हो।',
+    five: '५ जना वा बढी स्थायी कर्मचारी भएको कार्यस्थल',
+    fiveHint: 'ओभरटाइम, रातको काम, बिदाको काम र वार्षिक बिदा ५ जना वा बढी स्थायी कर्मचारी भएको ठाउँमा लागू हुन्छ। साप्ताहिक बिदा भत्ता सानो ठाउँमा पनि लागू हुन्छ।',
+    advTitle: 'थप दर पाउने घण्टा (वैकल्पिक)',
+    ot: 'ओभरटाइम', night: 'रातको काम', hol: 'बिदाको काम',
+    otHint: 'सम्झौता गरेभन्दा बढी काम गरेको घण्टा।',
+    nightHint: 'राति १० बजेदेखि बिहान ६ बजेसम्म काम गरेको घण्टा।',
+    holHint: 'साप्ताहिक बिदा वा सार्वजनिक बिदामा काम गरेको घण्टा।',
+    dedTitle: 'कटौतीको तरिका',
+    dedIns: 'चार सामाजिक बीमा (करिब ९.७२%)', dedInsSub: 'कामदारको भाग करिब ९.७२% (२०२६)',
+    dedDaily: 'दैनिक ज्यालादार', dedDailySub: 'दिनको १,५०,००० वोनभन्दा माथिको २.७%',
+    dedFree: 'फ्रिल्यान्सर ३.३%', dedFreeSub: 'व्यवसाय आय कर कटौती',
+    dedNone: 'कटौती छैन', dedNoneSub: 'करअघि रकम मात्र हेर्न',
+    warnFree: '३.३% फ्रिल्यान्सर (व्यवसाय आय) का लागि हो, कामदारका लागि होइन। कामदारबाट ३.३% मात्र कटाउनु समस्या हुन सक्छ।',
+    warnDaily: 'दैनिक ज्यालादारको दिनको १,५०,००० वोनभन्दा माथिको भागबाट २.७% कटाइन्छ; दिनको १,८७,००० वोन वा कम भए कटौती हुँदैन।',
+    resultTitle: 'नतिजा',
+    detail: 'कटौती र हप्ताको ज्यालाको विवरण हेर्नुहोस्',
+    rBase: 'आधार ज्याला (हप्ता)', rHoliday: 'साप्ताहिक बिदा भत्ता', rOt: 'ओभरटाइम ज्याला (हप्ता)', rNight: 'रातको ज्याला (हप्ता)', rHolWork: 'बिदाको ज्याला (हप्ता)',
+    rGrossDay: 'दिनको कुल (करअघि)', rGrossWeek: 'हप्ताको कुल (करअघि)', rNetWeek: 'अनुमानित हातमा (हप्ता)',
+    rGrossMonth: 'महिनाको कुल (करअघि)', rDed: 'कटौती (महिना)', rNet: 'अनुमानित हातमा (महिना)',
+    monthNote: 'महिनाको रकम = हप्ताको ज्याला × ४.३४५ (५२ हप्ता ÷ १२)।',
+    formulaHoliday: 'बिदा घण्टा {h} = {w} घण्टा ÷ ४० × ८',
+    grossFormula: 'हप्ताको कुल = आधार ज्याला + बिदा भत्ता + थप दर',
+    minWarn: 'न्यूनतम ज्याला ({w}/घण्टा) भन्दा कम छ। न्यूनतमभन्दा कम ज्याला उजुरी गर्न सकिन्छ — १३५० मा फोन गर्नुहोस्।',
+    under15: 'हप्ताको १५ घण्टाभन्दा कम भए साप्ताहिक बिदा भत्ता हुँदैन।',
+    over40: 'हप्ताको ४० घण्टाभन्दा बढी घण्टा माथिको “ओभरटाइम” मा राख्नुहोस्।',
+    over52: 'हप्ताको ५२ घण्टाभन्दा बढी भयो। श्रम मापदण्ड ऐन उल्लङ्घन हुन सक्छ — १३५० मा सोध्नुहोस्।',
+    dailyNoHol: 'दैनिक ज्यालादारका लागि साप्ताहिक बिदा भत्ता गणना गरिएको छैन। वास्तविक नियम कम्पनी र सम्झौतामा निर्भर छ।',
+    hourlyFromDaily: 'दिनको {d} = प्रति घण्टा {h}',
+    useMin: 'न्यूनतम ज्याला {w} राख्नुहोस्',
+    noticeTitle: 'ध्यान दिनुहोस्',
+    notices: [
+      'यो क्याल्कुलेटर सन्दर्भका लागि अनुमान मात्र हो। कानुनी प्रभाव छैन र वास्तविक रकम फरक हुन सक्छ।',
+      'वास्तविक तलब रोजगार सम्झौता, कम्पनीको नियम र तलब पर्ची अनुसार हुन्छ। फरक परे सम्झौता नै लागू हुन्छ; बीमा शुल्क मासिक आधार ज्याला, करमुक्त आय र माथिल्लो–तल्लो सीमा अनुसार फरक हुन सक्छ।',
+      'साप्ताहिक बिदा भत्ता ४ हप्तामा औसत हप्ताको १५ घण्टा वा बढी सम्झौता घण्टा भए र त्यो हप्ताका तोकिएका सबै दिन काम गरेमा पाइन्छ। सम्झौतामा लेखिएको घण्टा आधार हो।',
+      'ओभरटाइम, रातको काम, बिदाको काम र वार्षिक बिदा ५ जना वा बढी स्थायी कर्मचारी भएको ठाउँमा लागू हुन्छ। थाहा नभए १३५० मा सोध्नुहोस्।',
+      'न्यूनतम ज्याला र बीमा दर हरेक वर्ष बदलिन्छ। यो पर्दामा {year} को अङ्क छ।',
+      'यो क्याल्कुलेटर कुनै कम्पनी वा रोजगार विज्ञापनसँग सम्बन्धित छैन, र हामी भर्ती वा भिसाको काम गर्दैनौँ।',
+      'भिसा अनुसार काम गर्न पाइने समय र क्षेत्र यहाँ ठहर गरिँदैन। १३४५ वा हाइ कोरियामा जाँच्नुहोस्।',
+      'विदेशी कामदारको पेन्सन र रोजगार बीमा राष्ट्रियता र भिसा अवस्था अनुसार फरक हुन सक्छ। यकिन जानकारी १३४५ वा १३५५ (राष्ट्रिय पेन्सन सेवा) मा सोध्नुहोस्।',
+      'तलब नपाए १३५० मा फोन गर्नुहोस्।'
+    ],
+    privacyNote: 'तपाईंले भर्नुभएको अङ्क यही ब्राउजरमा मात्र रहन्छ, कतै पठाइँदैन।',
+    sourceLine: 'न्यूनतम ज्याला: रोजगार तथा श्रम मन्त्रालयको सूचना २०२५-४७ (२०२६ का लागि १०,३२० वोन) र २०२६-६० (२०२७ का लागि १०,७०० वोन)। बीमा दर २०२६ को हो (पेन्सन ४.७५%, स्वास्थ्य ३.५९५%, दीर्घकालीन हेरचाह ०.४७२४%, रोजगार ०.९%)।',
+    yearNote: 'न्यूनतम ज्याला हरेक वर्ष अगस्टमा घोषणा हुन्छ र अर्को वर्ष जनवरी १ देखि लागू हुन्छ।',
+    call1350: '☎ १३५० श्रम परामर्श', call1345: '☎ १३४५ विदेशी सहयोग',
+    footerLine: 'काम गर्ने मानिसका लागि तलब गणना उपकरण',
+    terms: 'सेवाका सर्तहरू', privacy: 'गोपनीयता', contact: 'सम्पर्क'
+  }
+  };
+
+  var LANGS = [
+    { code: 'ko', label: '한국어', tag: 'KO' },
+    { code: 'en', label: 'English', tag: 'EN' },
+    { code: 'vi', label: 'Tiếng Việt', tag: 'VI' },
+    { code: 'id', label: 'Bahasa Indonesia', tag: 'ID' },
+    { code: 'th', label: 'ภาษาไทย', tag: 'TH' },
+    { code: 'ne', label: 'नेपाली', tag: 'NE' }
+  ];
+  var LANG_ALIAS = { fil: 'en', tl: 'en', ph: 'en', hi: 'en' };
+  var LOCALE = { ko: 'ko-KR', en: 'en-US', vi: 'vi-VN', id: 'id-ID', th: 'th-TH', ne: 'ne-NP' };
+  var MONEY = { ko: '원', en: 'KRW', vi: 'won', id: 'won', th: 'วอน', ne: 'वोन' };
+
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  function normLang(v) {
+    if (!v) return '';
+    var b = String(v).toLowerCase().split(/[-_]/)[0];
+    if (LANG_ALIAS[b]) b = LANG_ALIAS[b];
+    return T[b] ? b : '';
+  }
+  function pickLang() {
+    var q = new URLSearchParams(location.search);
+    var fromUrl = normLang(q.get('lang'));
+    if (fromUrl) return fromUrl;
+    try {
+      var saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+      var s = normLang(saved.lang);
+      if (s) return s;
+    } catch (e) {}
+    var nav = navigator.languages || [navigator.language || ''];
+    for (var i = 0; i < nav.length; i++) {
+      var n = normLang(nav[i]);
+      if (n) return n;
+    }
+    return 'en';
+  }
+
+  var state = {
+    lang: 'ko', mode: 'hourly', year: 2026,
+    wage: 10320, dailyWage: 82560,
+    hoursDay: 8, daysWeek: 5,
+    attend: true, five: false,
+    ot: 0, night: 0, hol: 0,
+    ded: 'ins'
+  };
+
+  function todayStr() {
+    var d = new Date();
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+  function defaultYear() { return new Date().getFullYear() >= 2027 ? 2027 : 2026; }
+
+  function save() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        lang: state.lang, mode: state.mode, year: state.year, wage: state.wage, dailyWage: state.dailyWage,
+        hoursDay: state.hoursDay, daysWeek: state.daysWeek, attend: state.attend, five: state.five,
+        ot: state.ot, night: state.night, hol: state.hol, ded: state.ded
+      }));
+    } catch (e) {}
+  }
+  function load() {
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) {}
+    if (raw && typeof raw === 'object') {
+      if (raw.mode === 'daily' || raw.mode === 'hourly') state.mode = raw.mode;
+      if (MW[raw.year]) state.year = raw.year;
+      ['wage', 'dailyWage', 'hoursDay', 'daysWeek', 'ot', 'night', 'hol'].forEach(function (k) {
+        if (typeof raw[k] === 'number' && isFinite(raw[k]) && raw[k] >= 0) state[k] = raw[k];
+      });
+      if (typeof raw.attend === 'boolean') state.attend = raw.attend;
+      if (typeof raw.five === 'boolean') state.five = raw.five;
+      if (['ins', 'daily', 'free', 'none'].indexOf(raw.ded) >= 0) state.ded = raw.ded;
+      /* 해가 바뀌면 적용 연도를 자동으로 올리고, 최저임금을 그대로 넣어 둔 경우만 같이 올린다 */
+      var cy = defaultYear();
+      if (state.year < cy && MW[state.year] && MW[cy]) {
+        var oldMin = MW[state.year].h;
+        if (state.wage === oldMin) state.wage = MW[cy].h;
+        if (Math.abs(state.dailyWage - oldMin * state.hoursDay) < 0.5) state.dailyWage = MW[cy].h * state.hoursDay;
+        state.year = cy;
+      }
+    } else {
+      state.year = defaultYear();
+      state.wage = MW[state.year].h;
+      state.dailyWage = MW[state.year].h * 8;
+    }
+  }
+
+  function tr(key) {
+    var d = T[state.lang] || T.en;
+    var v = d[key];
+    if (v == null) v = T.en[key];
+    return v == null ? key : v;
+  }
+  function fmtVars(s, vars) {
+    return String(s).replace(/\{(\w+)\}/g, function (m, k) { return vars && vars[k] != null ? vars[k] : m; });
+  }
+  function money(n) {
+    var v = Math.max(0, Math.round(n));
+    return groupNum(v) + MONEY[state.lang];
+  }
+  function groupNum(v) {
+    try { return new Intl.NumberFormat(LOCALE[state.lang] || 'en-US').format(v); }
+    catch (e) { return String(v); }
+  }
+  function wageText(v) {
+    /* 입력칸에는 천단위 쉼표를 붙여 자릿수를 읽기 쉽게 (값은 숫자만 저장) */
+    v = Math.max(0, Math.round(v));
+    return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function parseWage(s) {
+    var v = parseFloat(String(s).replace(/[^\d.]/g, ''));
+    return isFinite(v) && v >= 0 ? v : 0;
+  }
+  function clamp(v, lo, hi) {
+    v = Number(v);
+    if (!isFinite(v) || v < lo) return lo;
+    if (v > hi) return hi;
+    return v;
+  }
+  function hoursLabel(n) {
+    /* 4 → 4, 4.5 → 4.5 */
+    return (Math.round(n * 10) / 10).toString();
+  }
+
+  /* ───────── 계산 ───────── */
+  function calc() {
+    var mw = MW[state.year] || MW[2026];
+    var hoursDay = clamp(state.hoursDay, 0, 24);
+    var days = clamp(state.daysWeek, 0, 7);
+    var weekH = Math.round(hoursDay * days * 100) / 100;
+    var hourly = state.mode === 'daily' ? (hoursDay > 0 ? state.dailyWage / hoursDay : 0) : state.wage;
+    var dailyPay = hourly * hoursDay;
+
+    var base = hourly * weekH;
+    var holHours = (state.attend && state.ded !== 'daily' && weekH >= 15) ? Math.min(weekH, 40) / 40 * 8 : 0;
+    var holPay = hourly * holHours;
+
+    var mult = state.five ? 1.5 : 1;
+    var otPay = hourly * clamp(state.ot, 0, 80) * mult;
+    var nightPay = hourly * clamp(state.night, 0, 80) * mult;
+    var holH = clamp(state.hol, 0, 80);
+    var holWorkPay;
+    if (holH <= 0) holWorkPay = 0;
+    else if (!state.five) holWorkPay = hourly * holH;
+    else {
+      var h8 = Math.min(holH, 8);
+      holWorkPay = hourly * h8 * 1.5 + hourly * (holH - h8) * 2;
+    }
+
+    var grossW = base + holPay + otPay + nightPay + holWorkPay;
+    var dedW = 0;
+    if (state.ded === 'ins') dedW = grossW * INS_WORKER_RATE;
+    else if (state.ded === 'free') dedW = grossW * 0.033;
+    else if (state.ded === 'daily') {
+      /* 일용: (일급 − 15만 원) × 6% × 45% = 2.7%, 소득세 1,000원 미만은 징수하지 않음, 지방소득세 10% 별도 */
+      var dIncomeTax = Math.floor((dailyPay - 150000) * 0.06 * 0.45);
+      var dTotal = dIncomeTax < 1000 ? 0 : dIncomeTax * 1.1;
+      dedW = dTotal * days;
+    }
+    var netW = grossW - dedW;
+
+    return {
+      mw: mw, hoursDay: hoursDay, days: days, weekH: weekH, hourly: hourly, dailyPay: dailyPay,
+      base: base, holHours: holHours, holPay: holPay, otPay: otPay, nightPay: nightPay, holWorkPay: holWorkPay,
+      grossW: grossW, dedW: dedW, netW: netW,
+      grossM: grossW * WEEKS_PER_MONTH, dedM: dedW * WEEKS_PER_MONTH, netM: netW * WEEKS_PER_MONTH
+    };
+  }
+
+  /* ───────── 화면 그리기 ───────── */
+  function renderStatic() {
+    document.documentElement.lang = state.lang;
+    if (document.body) document.body.setAttribute('lang', state.lang);
+    document.title = tr('pageTitle') + ' · ' + tr('appName');
+
+    $$('[data-t]').forEach(function (el) {
+      var k = el.getAttribute('data-t');
+      var txt = tr(k);
+      if (el.tagName === 'SUMMARY' || el.tagName === 'BUTTON' || el.tagName === 'SPAN' || el.tagName === 'EM' || el.tagName === 'A' || el.tagName === 'P' || el.tagName === 'OPTION') {
+        el.textContent = txt;
+      } else {
+        el.textContent = txt;
+      }
+    });
+
+    /* 언어 버튼 */
+    $('#langs').innerHTML = LANGS.map(function (l) {
+      return '<button type="button" data-lang="' + l.code + '" class="' + (l.code === state.lang ? 'on' : '') + '" aria-pressed="' + (l.code === state.lang) + '">' + l.label + '</button>';
+    }).join('');
+
+    /* 적용 연도 */
+    $$('#yearSeg button').forEach(function (b) {
+      var on = Number(b.getAttribute('data-year')) === state.year;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    /* 입력 모드 */
+    $$('#modeSeg button').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-mode') === state.mode);
+    });
+    $('#wageLabel').textContent = tr(state.mode === 'daily' ? 'wageD' : 'wageH');
+    $('#wageUnit').textContent = tr(state.mode === 'daily' ? 'unitDay' : 'unitHour');
+
+    /* 공제 선택 */
+    var dedOpts = [
+      ['ins', 'dedIns'], ['daily', 'dedDaily'], ['free', 'dedFree'], ['none', 'dedNone']
+    ];
+    $('#ded').innerHTML = dedOpts.map(function (o) {
+      return '<option value="' + o[0] + '"' + (state.ded === o[0] ? ' selected' : '') + '>' + tr(o[1]) + '</option>';
+    }).join('');
+
+    /* 고지 문구 */
+    $('#noticeList').innerHTML = tr('notices').map(function (n) {
+      return '<li>' + fmtVars(n, { year: state.year }) + '</li>';
+    }).join('');
+    $('#call1350').textContent = tr('call1350');
+    $('#call1345').textContent = tr('call1345');
+    $('#sourceLine').textContent = tr('sourceLine');
+
+    /* 값 채우기 */
+    $('#wage').value = wageText(state.mode === 'daily' ? state.dailyWage : state.wage);
+    $('#hoursDay').value = state.hoursDay;
+    $('#daysWeek').value = state.daysWeek;
+    $('#ot').value = state.ot;
+    $('#night').value = state.night;
+    $('#hol').value = state.hol;
+    $('#attend').checked = !!state.attend;
+    $('#five').checked = !!state.five;
+  }
+
+  function renderCalc() {
+    var c = calc();
+
+    /* 기준일 배너 */
+    $('#basisLine').textContent = fmtVars(tr('basisLine'), {
+      date: todayStr(), year: state.year, wage: money(c.mw.h)
+    });
+    /* 2027 안내: 2027년 1월 전에는 항상 보여 주고, 2027년 이후에는 숨긴다 */
+    var showNext = (new Date().getFullYear() < 2027);
+    $('#nextYearNote').textContent = showNext ? tr('nextYearNote') : '';
+    $('#nextYearNote').style.display = showNext ? 'block' : 'none';
+
+    $('#useMin').textContent = fmtVars(tr('useMin'), { w: money(c.mw.h) });
+    $('#weekHOut').textContent = hoursLabel(c.weekH);
+
+    /* 일급 → 시급 환산 */
+    if (state.mode === 'daily') {
+      $('#convLine').textContent = (c.hoursDay > 0)
+        ? fmtVars(tr('hourlyFromDaily'), { d: money(state.dailyWage), h: money(c.hourly) })
+        : '';
+    } else {
+      $('#convLine').textContent = '';
+    }
+
+    /* 공제 설명 */
+    var dh = '';
+    if (state.ded === 'free') dh = tr('warnFree');
+    else if (state.ded === 'daily') dh = tr('warnDaily');
+    else if (state.ded === 'ins') dh = tr('dedInsSub');
+    else dh = tr('dedNoneSub');
+    $('#dedHint').textContent = dh;
+
+    /* 결과 */
+    $('#netM').textContent = money(c.netM);
+    $('#grossM').textContent = money(c.grossM);
+    $('#dedM').textContent = money(c.dedM);
+    $('#grossD').textContent = money(c.dailyPay);
+    $('#rBaseOut').textContent = money(c.base);
+    $('#rHolOut').textContent = money(c.holPay) + (c.holHours > 0 ? ' (' + hoursLabel(c.holHours) + 'h)' : '');
+    $('#rOtOut').textContent = money(c.otPay);
+    $('#rNightOut').textContent = money(c.nightPay);
+    $('#rHolWorkOut').textContent = money(c.holWorkPay);
+    $('#grossW').textContent = money(c.grossW);
+    $('#netW').textContent = money(c.netW);
+
+    var f = '';
+    if (c.holHours > 0) f = fmtVars(tr('formulaHoliday'), { h: hoursLabel(c.holHours), w: hoursLabel(c.weekH) }) + ' · ';
+    f += tr('grossFormula');
+    $('#formula').textContent = f;
+
+    /* 경고 */
+    var warns = [];
+    if (c.hourly > 0 && c.hourly < c.mw.h - 0.5) {
+      warns.push(['red', fmtVars(tr('minWarn'), { w: money(c.mw.h) })]);
+    }
+    if (state.ded === 'free') warns.push(['amber', tr('warnFree')]);
+    if (state.ded === 'daily') warns.push(['amber', tr('dailyNoHol')]);
+    if (c.weekH > 0 && c.weekH < 15 && state.ded !== 'daily') warns.push(['amber', tr('under15')]);
+    if (c.weekH > 40 && clamp(state.ot, 0, 80) === 0) warns.push(['amber', tr('over40')]);
+    if (c.weekH + clamp(state.ot, 0, 80) > 52) warns.push(['red', tr('over52')]);
+    $('#warns').innerHTML = warns.map(function (w) {
+      return '<p class="warn ' + w[0] + '">' + w[1] + '</p>';
+    }).join('');
+  }
+
+  function renderAll() { renderStatic(); renderCalc(); }
+
+  /* ───────── 입력 처리 ───────── */
+  function bindNumber(id, key, max) {
+    var el = $('#' + id);
+    /* 입력 중에는 값만 담고(계산에서 범위를 제한), 칸을 벗어날 때 범위에 맞춰 보여 준다 */
+    el.addEventListener('input', function () {
+      var v = parseFloat(el.value.replace(/,/g, ''));
+      if (!isFinite(v) || v < 0) v = 0;
+      state[key] = v;
+      save();
+      renderCalc();
+    });
+    el.addEventListener('change', function () {
+      var v = parseFloat(el.value.replace(/,/g, ''));
+      if (!isFinite(v) || v < 0) v = 0;
+      if (v > max) v = max;
+      state[key] = v;
+      el.value = v;
+      save();
+      renderCalc();
+    });
+  }
+
+  function init() {
+    state.lang = pickLang();
+    load();
+
+    /* 언어가 바뀌면 주소에도 남긴다 */
+    try {
+      if (new URLSearchParams(location.search).get('lang') !== null) {
+        if (normLang(new URLSearchParams(location.search).get('lang')) !== state.lang) {
+          var q = new URLSearchParams(location.search);
+          q.set('lang', state.lang);
+          history.replaceState(null, '', location.pathname + '?' + q.toString());
+        }
+      }
+    } catch (e) {}
+
+    bindNumber('hoursDay', 'hoursDay', 24);
+    bindNumber('daysWeek', 'daysWeek', 7);
+    bindNumber('ot', 'ot', 80);
+    bindNumber('night', 'night', 80);
+    bindNumber('hol', 'hol', 80);
+
+    $('#attend').addEventListener('change', function () {
+      state.attend = $('#attend').checked; save(); renderCalc();
+    });
+    $('#five').addEventListener('change', function () {
+      state.five = $('#five').checked; save(); renderCalc();
+    });
+    $('#ded').addEventListener('change', function () {
+      state.ded = $('#ded').value; save(); renderCalc();
+    });
+
+    $('#yearSeg').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-year]');
+      if (!b) return;
+      var y = Number(b.getAttribute('data-year'));
+      if (!MW[y] || y === state.year) return;
+      var prev = state.year;
+      state.year = y;
+      /* 최저임금을 그대로 넣어 둔 경우에만 새 해 최저임금으로 따라가게 한다 */
+      if (state.mode !== 'daily' && state.wage === MW[prev].h) state.wage = MW[y].h;
+      if (state.mode === 'daily' && Math.abs(state.dailyWage - MW[prev].h * clamp(state.hoursDay, 0, 24)) < 0.5) {
+        state.dailyWage = MW[y].h * clamp(state.hoursDay, 0, 24);
+      }
+      save();
+      renderAll();
+      bindWageInput();
+    });
+
+    $('#modeSeg').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-mode]');
+      if (!b) return;
+      var next = b.getAttribute('data-mode');
+      if (next === state.mode) return;
+      state.mode = next;
+      /* 모드를 바꾸면 그 모드의 기존 값을 다시 붙인다 */
+      save();
+      renderAll();
+      bindWageInput();
+    });
+
+    $('#useMin').addEventListener('click', function () {
+      var mw = MW[state.year] || MW[2026];
+      if (state.mode === 'daily') state.dailyWage = mw.h * clamp(state.hoursDay, 0, 24);
+      else state.wage = mw.h;
+      save();
+      renderStatic();
+      renderCalc();
+    });
+
+    $('#langs').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-lang]');
+      if (!b) return;
+      state.lang = b.getAttribute('data-lang');
+      try {
+        var q = new URLSearchParams(location.search);
+        q.set('lang', state.lang);
+        history.replaceState(null, '', location.pathname + '?' + q.toString());
+      } catch (err) {}
+      save();
+      renderAll();
+      bindWageInput();
+    });
+
+    $('#attend').checked = state.attend;
+    $('#five').checked = state.five;
+    renderAll();
+    bindWageInput();
+  }
+
+  /* 시급/일급 입력 필드는 모드에 따라 저장 위치가 달라진다 */
+  function bindWageInput() {
+    var el = $('#wage');
+    var key = state.mode === 'daily' ? 'dailyWage' : 'wage';
+    el.oninput = function () {
+      var v = parseWage(el.value);
+      if (v > 1000000) v = 1000000;
+      state[key] = v;
+      save();
+      renderCalc();
+    };
+    el.onchange = function () {
+      var v = parseWage(el.value);
+      if (v > 1000000) v = 1000000;
+      state[key] = v;
+      el.value = wageText(v);
+      save();
+      renderCalc();
+    };
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>

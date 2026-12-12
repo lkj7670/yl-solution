@@ -536,6 +536,12 @@
   .surv-entry .se-tx b{display:block;font-size:15.5px;font-weight:900;letter-spacing:-.02em;line-height:1.3;word-break:keep-all}
   .surv-entry .se-tx small{display:block;font-size:11.5px;color:#8A5A2B;font-weight:700;margin-top:3px;line-height:1.35;word-break:keep-all}
   .surv-entry .se-go{flex:0 0 auto;font-size:22px;color:#B4743A;font-weight:800;line-height:1}
+  /* 2026-12-13: 급여 계산기(독립 페이지 /pay/) 입구 */
+  a.pay-entry{text-decoration:none;color:inherit;margin-top:8px;background:linear-gradient(135deg,#E6F6F1,#FFFFFF 72%);border-color:#BFE6D8}
+  a.pay-entry .se-em{background:#D2EFE4}
+  a.pay-entry .se-tx small{color:#0A6E55}
+  .pay-link{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:13px 14px;border-radius:14px;background:var(--primary);color:#fff;font-size:14.5px;font-weight:900;text-decoration:none;letter-spacing:-.02em;box-shadow:var(--shadow)}
+  .pay-link:active{transform:translateY(1px)}
 
   /* 단계 지도 1줄 목록 (UI-06) — 카드 6장을 1.5화면 안으로 */
   .stages-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 2px 8px}
@@ -691,6 +697,12 @@
         <span class="se-tx"><b data-i18n="survTitle"></b><small data-i18n="survCardSub"></small></span>
         <span class="se-go" aria-hidden="true">›</span>
       </button>
+      <!-- 2026-12-13: 급여 계산기(독립 페이지 /pay/) 입구 — 학습 흐름은 그대로, 도구만 분리 -->
+      <a class="surv-entry pay-entry" data-pay-link href="pay/" id="payEntry">
+        <span class="se-em" aria-hidden="true">💰</span>
+        <span class="se-tx"><b data-i18n="payEntryTitle"></b><small data-i18n="payEntrySub"></small></span>
+        <span class="se-go" aria-hidden="true">›</span>
+      </a>
       <div class="stages-head">
         <span class="chip free" data-i18n="freeAllBadge"></span>
       </div>
@@ -2201,6 +2213,45 @@ const I18N_P1 = {
 };
 Object.keys(I18N_P1).forEach(function (code) {
   if (I18N[code]) Object.assign(I18N[code], I18N_P1[code]);
+});
+
+/* ══════════════════════════════════════════════════════════════
+   2026-12-13 — 급여 계산기(/pay/) 입구 문구 6개 언어
+   ══════════════════════════════════════════════════════════════ */
+const I18N_PAY = {
+  ko: {
+    payEntryTitle: '급여 계산기',
+    payEntrySub: '시급·일급으로 주급·주휴수당·예상 실수령 계산 (참고용)',
+    payGoWork: '💰 급여 계산해 보기'
+  },
+  en: {
+    payEntryTitle: 'Pay calculator',
+    payEntrySub: 'Weekly pay, holiday pay and take-home from an hourly or daily wage (estimate)',
+    payGoWork: '💰 Estimate my pay'
+  },
+  vi: {
+    payEntryTitle: 'Máy tính tiền lương',
+    payEntrySub: 'Tính lương tuần, phụ cấp ngày nghỉ tuần và thực nhận từ lương giờ hoặc ngày (ước tính)',
+    payGoWork: '💰 Tính thử tiền lương'
+  },
+  id: {
+    payEntryTitle: 'Kalkulator gaji',
+    payEntrySub: 'Hitung gaji mingguan, tunjangan hari libur dan take-home dari upah per jam atau hari (perkiraan)',
+    payGoWork: '💰 Hitung gaji saya'
+  },
+  th: {
+    payEntryTitle: 'เครื่องคิดค่าจ้าง',
+    payEntrySub: 'คำนวณค่าจ้างรายสัปดาห์ ค่าจ้างวันหยุด และเงินรับจริงจากค่าจ้างรายชั่วโมงหรือรายวัน (ประมาณการ)',
+    payGoWork: '💰 ลองคำนวณค่าจ้าง'
+  },
+  ne: {
+    payEntryTitle: 'तलब क्याल्कुलेटर',
+    payEntrySub: 'घण्टा वा दिनको ज्यालाबाट हप्ताको तलब, बिदा भत्ता र हातमा आउने रकम (अनुमान)',
+    payGoWork: '💰 तलब अनुमान गर्नुहोस्'
+  }
+};
+Object.keys(I18N_PAY).forEach(function (code) {
+  if (I18N[code]) Object.assign(I18N[code], I18N_PAY[code]);
 });
 
 /* ══════════════════════════════════════════════════════════════
@@ -4943,6 +4994,10 @@ const STAGES = [
   /* ══════════════ 언어 적용 ══════════════ */
   function applyI18n() {
     document.documentElement.lang = state.lang;
+    /* 2026-12-13: 급여 계산기 입구 링크에 지금 언어를 붙인다 */
+    $$('a[data-pay-link]').forEach(function (a) {
+      a.setAttribute('href', 'pay/?lang=' + encodeURIComponent(state.lang));
+    });
     document.body.classList.toggle('play', !!state.play);
     /* P1: 로마자 표기 토글 — 카드에서만 숨기고 상세 시트에는 그대로 둔다 */
     document.body.classList.toggle('rom-off', !state.roman);
@@ -5112,7 +5167,8 @@ const STAGES = [
       '<div class="btn-pair" style="margin-top:8px"><button type="button" data-blank-toggle class="' + (blankMode ? 'acc' : '') + '">' +
       escHtml(blankMode ? T('blankOff') : T('blankOn')) + '</button></div>' +
       s.role.map(l => roleRow(l)).join('') +
-      (s.tip ? '<p class="notice">' + escHtml(trOf(s.tip)) + '</p>' : '');
+      (s.tip ? '<p class="notice">' + escHtml(trOf(s.tip)) + '</p>' : '') +
+      (s.key === 'work' ? '<a class="pay-link" data-pay-link href="pay/?lang=' + encodeURIComponent(state.lang) + '">' + escHtml(T('payGoWork')) + '</a>' : '');
     $('#sitNumbers').innerHTML = EMERGENCY.map(n =>
       '<div class="num-card"><span class="tel">' + n.tel + '</span><span class="nd">' + escHtml(trOf(n.name)) + '</span>' +
       '<a class="call" href="tel:' + n.tel + '">' + escHtml(T('numberCall')) + '</a></div>').join('') +

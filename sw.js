@@ -1,6 +1,13 @@
-/* YL솔루션 — 오프라인 캐시 (v43)
+/* YL솔루션 — 오프라인 캐시 (v44)
  *
- * v43에서 바뀐 것 (2026-12-12)
+ * v44에서 바뀐 것 (2026-12-13)
+ *  한글 공부방에 '급여(시급) 계산기' 독립 페이지(hangeul/pay/index.html)를 붙였다.
+ *  ① 단계 지도와 5단계 '직장(안전·급여)'에서 계산기로 들어가는 입구를 두었다(학습 흐름은 그대로).
+ *  ② 계산기는 시급·일급, 주휴수당(4주 평균 15시간·개근), 연장·야간·휴일 가산(5인 이상),
+ *     4대보험·일용·프리랜서 3.3%·공제 없음, 2026·2027년 최저임금과 미달 경고, 6개 언어 고지를 담았다.
+ *  ③ 개인정보 0건 — 입력값은 기기 저장(hangeul.pay.v1)만 하고 서버로 보내지 않는다.
+ *  계산기 화면도 오프라인에서 열리도록 사전 캐시에 넣고, 캐시 이름을 v44로 올렸다.
+ *
  *  홈 화면을 기업(B2B) 방문자 기준으로 정돈했다. ① 업무 앱을 '기업·현장 업무 솔루션' 5종과
  *  '시니어·생활 서비스' 3종으로 나뀔 탭을 두고 기본 화면은 기업·현장 5종만 보이게 했다.
  *  ② 허어로와 소개 문구를 '인력 도급 · 현장·매장 업무 솔루션 전문'으로 정돈했다.
@@ -122,12 +129,13 @@
  *  3) 캐시 청소는 이 서비스워커 이름표(yl-site-)로 시작하는 것만.
  *  4) 오프라인 화면 폴백: 정확히 일치 → 쿼리 무시 → '/hangeul' ↔ 'hangeul/index.html' → 루트 index.
  */
-var CACHE = 'yl-site-v43';
+var CACHE = 'yl-site-v44';
 var FILES = [
   './',
   'index.html',
   'company.html',
   'hangeul/index.html',
+  'hangeul/pay/index.html',
   'hangeul/manifest.json',
   'hangeul/icon-192.png',
   'hangeul/icon-512.png',
@@ -153,6 +161,7 @@ var OFFLINE_HTML = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">'
   + '<p>이 화면은 아직 폰에 저장되지 않았습니다. 아래 저장된 화면은 그대로 열립니다.</p>'
   + '<a href="' + BASE + 'company.html">💼 장사의 비서</a>'
   + '<a href="' + BASE + 'hangeul/">ㄱ 한글 공부방</a>'
+  + '<a href="' + BASE + 'hangeul/pay/">💰 급여 계산기</a>'
   + '<a href="' + BASE + '">🏢 YL솔루션 홈</a>'
   + '</body></html>';
 
