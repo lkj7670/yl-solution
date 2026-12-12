@@ -1056,6 +1056,11 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+
+  /* 오프라인에서도 열리도록 사이트 서비스워커를 등록한다(한글 공부방과 같은 워커) */
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
+    try { navigator.serviceWorker.register('../../sw.js'); } catch (e) {}
+  }
 })();
 </script>
 </body>
