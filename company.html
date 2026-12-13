@@ -1701,8 +1701,14 @@ VIEWS.staff=function(a){
       return '<button type="button" class="chip'+(tab===t[0]?' on':'')+'" data-act="staff-tab" data-arg="'+t[0]+'" data-t="staff-tab-'+t[0]+'">'+t[1]+'</button>';
     }).join('')+'</div>';
   if(!list.length){
+    /* 직원이 없어도 '계산기'(3.3% vs 4대보험·퇴직금·일용세·신고일)는 열려야 한다. */
+    if(tab==='calc'){
+      return head+staffCalc()
+        +'<div class="warnbox" style="margin-top:10px">직원을 등록하면 이 계산 그대로 급여·명세서까지 이어집니다. <button class="btn sm line" data-act="staff-add" data-t="staff-add" style="min-height:32px">직원 등록</button></div>'
+        +'</div>';
+    }
     return head+'<div class="card"><b>직원이 아직 없어요</b><p class="small muted" style="margin:6px 0 12px">직원 1명을 3분이면 등록할 수 있어요. 시급·근무 요일만 넣으면 주휴와 급여를 자동으로 계산합니다.</p><button class="btn brand big" data-act="staff-add" data-t="staff-add">직원 등록</button></div>'
-      +'<div class="warnbox">직원 앱을 설치하지 않아도 됩니다. 사장님 폰에서 10초 기록 → 1분 정산 → 명세서 교부까지 끝납니다.</div></div>';
+      +'<div class="warnbox">직원 앱을 설치하지 않아도 됩니다. 사장님 폰에서 10초 기록 → 1분 정산 → 명세서 교부까지 끝납니다. 3.3% vs 4대보험·퇴직금 계산은 위 [계산기]에서 직원 없이도 됩니다.</div></div>';
   }
   var body='';
   if(tab==='today') body=staffToday(list);
