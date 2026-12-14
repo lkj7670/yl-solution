@@ -305,6 +305,14 @@ body.has-undo #toast{bottom:calc(142px + env(safe-area-inset-bottom))}
 :focus-visible{outline:3px solid var(--brandline);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.app-head,.tabbar,.savebar,#toast,#undobar,#sheetWrap{display:none!important}#main{padding:0}}
+/* 임금명세서 인쇄: 창(시트) 내용만 종이에 나오게 */
+@media print{
+  body.print-slip #app{display:none!important}
+  body.print-slip #sheetWrap{display:block!important;position:static;background:none}
+  body.print-slip #sheetBox{max-height:none;overflow:visible;box-shadow:none;border-radius:0;padding:6mm 10mm;max-width:none;animation:none}
+  body.print-slip{background:#fff}
+  body.print-slip #sheetBox .btn,body.print-slip #sheetBox .sheet-x{display:none!important}
+}
 
 </style>
 </head>
@@ -919,7 +927,11 @@ function exportCSV(){
   liveEntries().slice().sort(function(a,b){return a.bizDate<b.bizDate?-1:1}).forEach(function(e){
     rows.push([e.bizDate,e.kind==='in'?'매출':(e.kind==='out'?'지출':'미수'),e.type,e.amount,e.method||'',e.channel||'',e.counterparty||'',e.evidenceType||'',e.memo||'']);
   });
-  return '\ufeff'+rows.map(function(r){return r.map(csvCell).join(',')}).join('\r\n');
+  return '\ufeff'+rows.map(function(r){return r.map(csvCell).join(',')}).join('\r\n')
+    +'\r\n'
+    +[['※ 이 파일은 「장사의 비서」가 입력한 기록을 정리한 참고자료입니다(기준일 '+ymd(new Date())+').']].map(function(r){return r.map(csvCell).join(',')}).join('\r\n')
+    +'\r\n'
+    +[['※ 세무 신고는 세무사·홈택스에서, 임금명세서 교부 의무는 사업주에게 있습니다. 이 파일은 신고서가 아닙니다.']].map(function(r){return r.map(csvCell).join(',')}).join('\r\n');
 }
 function cleanStr(v,n){ return clampStr(String(v==null?'':v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,''),n||200) }
 function cleanEntry(x){
@@ -2318,7 +2330,13 @@ function openSlip(sl,ps){
   if(ps){ ps.viewedAt=Date.now(); put('payslips',ps,'view').catch(function(){}); }
   openSheet(slipHTML(sl,ps));
 }
-ACTIONS['slip-print']=function(){ closeSheet(); setTimeout(function(){ window.print() },200) };
+ACTIONS['slip-print']=function(){
+  document.body.classList.add('print-slip');
+  setTimeout(function(){
+    try{ window.print() }catch(e){ toast('인쇄 창을 열지 못했어요') }
+    setTimeout(function(){ document.body.classList.remove('print-slip') },400);
+  },150);
+};
 
 /* ── 계산기 액션 ── */
 ACTIONS['calc-compare']=function(){
