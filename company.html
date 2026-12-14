@@ -1197,7 +1197,7 @@ VIEWS.ledger=function(a){
       +dueEntries.map(function(e){
         var dd=e.settleDue||e.tradeDate||e.bizDate;
         var label=(e.counterparty||'받을 돈');
-        var meta=[dd, (e.method==='외상'?'외상 판매':(e.memo||'미수'))].filter(Boolean).join(' · ');
+        var meta=[dd, (e.method==='외상'?'외상':(e.memo||'미수'))].filter(Boolean).join(' · ');
         return '<div class="row"><span class="ic">💰</span><span class="tx"><b>'+esc(label)+'</b><span>'+esc(meta)+'</span></span>'
           +'<span class="amt due">'+money(e.amount)+'</span><button class="btn sm line" data-act="due-pay" data-id="'+esc(e.id)+'" data-t="due-pay">입금 확인</button></div>';
       }).join(''):'');
@@ -1213,7 +1213,7 @@ VIEWS.ledger=function(a){
       +'<div class="home-cards" style="margin:0">'
         +'<div class="hcard"><span class="lbl">판 돈</span><span class="val num" data-t="ledger-total-sales">'+shortWon(sales)+'</span><span class="sub">'+entriesMonth(m).filter(function(e){return e.kind==='in'}).length+'건</span></div>'
         +'<div class="hcard"><span class="lbl">나간 돈</span><span class="val num">'+shortWon(exp)+'</span><span class="sub">'+entriesMonth(m).filter(function(e){return e.kind==='out'}).length+'건</span></div>'
-        +'<div class="hcard"><span class="lbl">남는 돈</span><span class="val num" style="font-size:1rem">'+money(sales-exp)+'</span><span class="sub">판 돈−나간 돈</span></div>'
+        +'<div class="hcard"><span class="lbl">남는 돈</span><span class="val num" style="font-size:0.9375rem;white-space:normal;line-height:1.25">'+money(sales-exp)+'</span><span class="sub">판 돈−나간 돈</span></div>'
       +'</div>'
       +(creditOut?'<p class="tiny" style="margin:8px 0 0">외상으로 산 '+money(creditOut)+'은 아직 안 갚았어요. 나간 돈에는 들어 있고, 갚으면 거래처 잔액에서 줄어듭니다.</p>':'')+'</div>'
     +'<div class="chips" style="margin:12px 0 4px">'+tabs.map(function(x){ return '<button type="button" class="chip'+(filter===x?' on':'')+'" data-act="ledger-filter" data-arg="'+x+'">'+x+'</button>' }).join('')+'</div>'
