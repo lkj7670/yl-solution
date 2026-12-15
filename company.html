@@ -333,6 +333,37 @@ body.demo .demo-bar{display:flex}
 }
 
 </style>
+<style id="ugCss">
+/* ── 사용법 팝업 (2026-12-15) ── */
+.ug-ovl{position:fixed;inset:0;z-index:12000;display:flex;align-items:flex-end;justify-content:center;background:rgba(16,24,40,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.ug-ovl[hidden]{display:none!important}
+@media(min-width:560px){.ug-ovl{align-items:center;padding:20px}}
+.ug-box{width:100%;max-width:520px;max-height:93dvh;display:flex;flex-direction:column;background:#fff;color:var(--ink);border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(15,23,42,.32);overflow:hidden;font-family:inherit;line-height:1.55}
+@media(min-width:560px){.ug-box{border-radius:22px;max-height:88dvh}}
+.ug-box *{box-sizing:border-box}
+.ug-hd{display:flex;align-items:center;gap:8px;padding:14px 16px 8px;flex:0 0 auto;background:#fff}
+.ug-tag{font-size:.8125rem;font-weight:900;color:var(--brand);background:var(--soft);border:1px solid var(--brandline);border-radius:999px;padding:4px 10px;letter-spacing:-.01em}
+.ug-x{margin-left:auto;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:1.0625rem;font-weight:900;color:var(--ink2);padding:0;display:flex;align-items:center;justify-content:center}
+.ug-body{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:2px 16px 6px;flex:1 1 auto}
+.ug-body h2{font-size:1.3125rem;line-height:1.35;font-weight:900;letter-spacing:-.03em;margin:3px 0 5px;color:var(--ink)}
+.ug-lede{font-size:.9375rem;color:var(--muted);margin:0 0 9px;line-height:1.5}
+.ug-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ug-list li{display:flex;gap:10px;align-items:flex-start;background:#F7F9FC;border:1px solid var(--line);border-radius:14px;padding:9px 11px}
+.ug-em{font-size:1.25rem;line-height:1.15;flex:0 0 auto}
+.ug-list .tx{min-width:0}
+.ug-list b{font-size:1.0625rem;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.ug-list p{font-size:.9375rem;line-height:1.55;color:var(--ink2);margin:2px 0 0;word-break:keep-all}
+.ug-list p b{font-size:inherit;color:var(--brand-deep);font-weight:900}
+.ug-note{margin:10px 0 0;font-size:.8125rem;line-height:1.55;color:var(--warn);background:var(--warnbg);border:1px solid var(--warnline);border-radius:12px;padding:8px 10px}
+.ug-note b{color:var(--warn)}
+.ug-more{display:block;width:100%;margin:8px 0 3px;min-height:46px;border-radius:12px;border:1px dashed var(--brandline);background:#fff;color:var(--brand);font-size:.9375rem;font-weight:900;text-align:center;padding:0 8px}
+.ug-ft{display:flex;gap:8px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff;flex:0 0 auto}
+.ug-btn{flex:1 1 0;min-height:52px;border-radius:14px;font-size:1rem;font-weight:900;border:1px solid var(--line);background:#F2F4F6;color:var(--ink2);display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8px;letter-spacing:-.02em}
+.ug-btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.ug-btn:active{transform:translateY(1px)}
+html.ug-lock,html.ug-lock body{overflow:hidden!important}
+.uglink{display:block;width:100%;margin-top:10px;min-height:46px;border-radius:13px;border:1px dashed var(--brandline);background:#fff;color:var(--brand);font-size:.9375rem;font-weight:900;text-align:center;padding:0 8px}
+</style>
 </head>
 <body>
 <div id="app">
@@ -349,6 +380,27 @@ body.demo .demo-bar{display:flex}
   </main>
   <nav class="tabbar" id="tabbar" aria-label="주요 메뉴"></nav>
 </div>
+<div class="ug-ovl" id="ugOvl" hidden>
+  <div class="ug-box" role="dialog" aria-modal="true" aria-labelledby="ugTitle">
+    <div class="ug-hd"><span class="ug-tag">❓ 처음 쓰는 분께</span><button type="button" class="ug-x" data-ug="close" aria-label="사용법 닫기">✕</button></div>
+    <div class="ug-body">
+      <h2 id="ugTitle">장사의 비서, 이렇게 쓰면 돼요</h2>
+      <p class="ug-lede">외우지 않아도 됩니다. 아래 네 가지만 알아 두세요.</p>
+      <ol class="ug-list">
+        <li><span class="ug-em" aria-hidden="true">🧾</span><span class="tx"><b>오늘 판 돈은 [매출·지출 기록]에</b><p>손님이 낸 돈, 나간 돈을 한 줄로 적어요. 숫자만 넣어도 되고 나머지 칸은 앱이 채워 둡니다.</p></span></li>
+        <li><span class="ug-em" aria-hidden="true">🤖</span><span class="tx"><b>종이 영수증은 사진으로</b><p>사진을 찍고 <b>[🤖 사진에서 읽기]</b>를 누르면 금액·거래처를 대신 채워요. 보내기 전에 이름·카드번호는 손가락으로 덮어 주세요.</p></span></li>
+        <li><span class="ug-em" aria-hidden="true">🧮</span><span class="tx"><b>마감은 [시재·마감]에서 세 숫자만</b><p>카드·현금·배달만 확인하면 끝이에요. 매일 세기 싫으면 <b>[안 셈]</b>을 고르면 됩니다.</p></span></li>
+        <li><span class="ug-em" aria-hidden="true">🌐</span><span class="tx"><b>어려운 세금 질문은 [세무 체크]</b><p><b>[🌐 모두의 AI에 묻기 · 무료]</b>를 누르면 정부·통신사 AI로 이어 드려요. AI 답은 틀릴 수 있으니 중요한 건 한 번 더 확인하세요.</p></span></li>
+      </ol>
+      <p class="ug-note">기록은 <b>이 폰에만</b> 저장됩니다. 회원가입 없이 쓰고 광고도 없습니다.</p>
+      <button type="button" class="ug-more" data-ug="more">도움말에서 더 자세히 보기 →</button>
+    </div>
+    <div class="ug-ft">
+      <button type="button" class="ug-btn" data-ug="hide">오늘 하루 보지 않기</button>
+      <button type="button" class="ug-btn pri" data-ug="close">닫기</button>
+    </div>
+  </div>
+</div>
 <div id="sheetWrap" role="dialog" aria-modal="true" aria-label="창"><div id="sheetBox"></div></div>
 <div id="undobar" role="status" aria-live="polite"><span class="ub-t" id="ubTx">저장했어요</span><button type="button" class="ub-b" data-act="undo">되돌리기</button><button type="button" class="ub-x" data-act="undo-close" aria-label="닫기">✕</button></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -360,7 +412,7 @@ body.demo .demo-bar{display:flex}
    장사의 비서 v3 — 공통 헬퍼 / 상수
    ============================================================ */
 'use strict';
-var APP_VERSION = '2026-12-15b';
+var APP_VERSION = '2026-12-15c';
 /* 예시 가게(?demo=1)는 저장소·설정·임시저장을 모두 '_demo'로 따로 쓴다 — 실제 장부와 절대 섞이지 않는다 */
 var DEMO = /(?:^|[?&])demo=1(?:&|$)/.test(location.search||'');
 var SUF = DEMO ? '_demo' : '';
@@ -1362,7 +1414,10 @@ VIEWS.rec=function(a){
     +'<div class="field"><label>영수증 사진 <span class="muted small">(선택)</span></label>'
       +'<label class="btn line" style="cursor:pointer">📷 사진 고르기<input type="file" accept="image/*" capture="environment" data-act-in="photo" style="display:none"></label>'
       +(editing&&cur.photoId&&DB.photos[cur.photoId]?'<img src="'+esc(DB.photos[cur.photoId].data)+'" alt="첨부한 영수증" style="width:100%;max-height:220px;object-fit:contain;border-radius:12px;margin-top:8px">':'')
-      +'<div id="photoPick">'+photoThumb(UI.pendingPhoto,'첨부한 사진')+'</div></div>'
+      +'<div id="photoPick">'+photoThumb(UI.pendingPhoto,'첨부한 사진')+'</div>'
+      +'<button type="button" class="btn line" id="recAiBtn" style="margin-top:8px">🤖 사진에서 금액·거래처 읽기</button>'
+      +'<p class="tiny" id="recAiTip" style="margin-top:4px">보내기 전에 이름·카드번호가 보이면 손가락으로 덮어 주세요. 읽은 값은 저장 전에 꼭 확인하세요.</p>'
+      +'<div id="recAiBox"></div></div>'
     +(editing?'<div class="field"><label for="recEditWhy">고친 이유 <span class="muted small">(이력에 남아요)</span></label><input class="input" id="recEditWhy" data-d="editWhy" placeholder="예: 금액을 잘못 넣었어요"></div>':'')
     +(editing?'<div class="sec-h"><h2>수정 이력</h2></div><div class="card">'+((cur.history||[]).length?cur.history.slice().reverse().map(function(h){
       return '<div class="kv"><span class="k">'+esc(h.reason||h.op)+'</span><span class="v small">'+esc(new Date(h.at).toLocaleString('ko-KR'))+'</span></div>';
@@ -1524,6 +1579,8 @@ VIEWS.cash=function(a){
       +'<p class="tiny">찍어 두면 나중에 원본을 찾을 때 도움이 돼요. 사진은 이 폰에만 저장됩니다. 원본 서류도 함께 보관해 주세요.</p>'
       +'<label class="btn line" style="margin-top:8px;cursor:pointer">📷 마감 영수증 찍기<input type="file" accept="image/*" capture="environment" data-act-in="photo" style="display:none"></label>'
       +'<div id="cashPhoto">'+photoThumb(UI.pendingPhoto||c.photoId,'마감 영수증')+'</div>'
+      +'<button type="button" class="btn line" id="cashAiBtn" style="margin-top:8px">🤖 영수증 금액 읽기</button>'
+      +'<div id="cashAiBox"></div>'
       +(c.legacy?'<div class="warnbox" style="margin-top:8px">옛 화면 숫자도 함께 보관했어요 — 현금 '+money(c.legacy.cash)+' · 카드 '+money(c.legacy.card)+' · 센 돈 '+(c.legacy.count==null?'안 셈':money(c.legacy.count))+'</div>':'')
     +'</div>'
     +'<div class="foot-cta"><button class="btn brand big" data-act="cash-save" data-t="cash-save">'+(saved?'고쳐서 다시 저장':'오늘 마감 저장')+'</button></div>'
@@ -1646,6 +1703,8 @@ VIEWS.pos=function(){
       +'<div class="field"><label for="posUnit">단가 메모 <span class="muted small">(선택 · 1줄)</span></label><input class="input" id="posUnit" data-d="unit" placeholder="예: 배추 망 12kg 18,400" autocomplete="off"></div>'
       +'<label class="btn line" style="cursor:pointer">📷 명세서 사진<input type="file" accept="image/*" capture="environment" data-act-in="photo" style="display:none"></label>'
       +'<div id="posPhoto">'+photoThumb(UI.pendingPhoto,'거래명세서')+'</div>'
+      +'<button type="button" class="btn line" id="posAiBtn" style="margin-top:8px">🤖 명세서 합계 읽기</button>'
+      +'<div id="posAiBox"></div>'
       +'<div class="savebar"><div class="in"><button class="btn brand" data-act="pos-save" data-t="pos-save">명세서 저장</button></div></div>'
     +'</div>'
     +'<div class="sec-h"><h2>거래처 잔액</h2><span class="sp"></span><span class="mini">외상−입금−반품</span></div>'
@@ -2477,7 +2536,8 @@ VIEWS.more=function(){
     {v:'help', ic:'❓', t:'도움말', s:'쓰는 법'}
   ];
   return '<div class="sec">'
-    +'<div class="card" style="background:#F8FAFE"><b>전체메뉴</b><p class="small muted" style="margin:4px 0 0">매일 쓰는 4가지는 아래 탭에 있고, 나머지는 여기 모아 뒀어요. 어떤 화면에서든 ← 두 번이면 홈입니다.</p></div>'
+    +'<div class="card" style="background:#F8FAFE"><b>전체메뉴</b><p class="small muted" style="margin:4px 0 0">매일 쓰는 4가지는 아래 탭에 있고, 나머지는 여기 모아 뒀어요. 어떤 화면에서든 ← 두 번이면 홈입니다.</p>'
+      +'<button class="uglink" style="margin-top:10px" data-ug="open">❓ 사용법 다시 보기</button></div>'
     +'<div class="sec-h"><h2>도구</h2></div>'
     +'<div class="tools">'+tools.map(function(x){
       return '<button type="button" class="tool" data-act="nav" data-arg="'+x.v+'" data-t="tool-'+x.v+'"><span class="ic" aria-hidden="true">'+x.ic+'</span>'+esc(x.t)+'<small>'+esc(x.s)+'</small></button>';
@@ -2702,6 +2762,8 @@ VIEWS.tax=function(){
       +'<button class="btn line" data-act="doc-copy" data-arg="evid">증빙 요청 문구 복사</button></div>'
     +'<div class="card"><b>세무사 전달용 파일</b><p class="small muted" style="margin:4px 0">장부를 CSV로 내보내면 세무사에게 그대로 보낼 수 있어요. 내보내기는 무료입니다.</p>'
       +'<button class="btn line" data-act="export-csv" data-t="export-csv">CSV 내보내기</button></div>'
+    +'<div class="card"><b>일반 세무·노무 질문</b><p class="small muted" style="margin:4px 0">제도·기한·서식처럼 일반적인 설명은 정부·통신사 AI가 더 잘 답해요. 이 앱은 숫자 계산과 기록만 합니다.</p>'
+      +'<button class="btn line" id="taxAllAiBtn">🌐 모두의 AI에 묻기 (무료)</button></div>'
     +'<div class="card"><b>신고 일정</b><div class="kv"><span class="k">부가세</span><span class="v">'+esc(taxDeadlineText())+'</span></div>'
       +'<div class="kv"><span class="k">원천세</span><span class="v">다음 달 10일</span></div><div class="kv"><span class="k">지급명세서</span><span class="v">다음 달 말일</span></div></div>'
     +'</div>';
@@ -2806,12 +2868,17 @@ VIEWS.settings=function(){
       +'<div class="kv"><span class="k">기록 수</span><span class="v">'+counts().entries+'건 · 마감 '+counts().closes+'건</span></div>'
       +'<div id="storeInfo" class="tiny">저장 공간을 확인하고 있어요…</div>'
       +'<div class="chips" style="margin-top:8px"><button class="chip" data-act="nav" data-arg="trash">휴지통</button><button class="chip" data-act="nav" data-arg="archive">보존함</button></div></div>'
+    +'<div class="card" id="setAiCard"><div class="sec-h" style="margin:0 0 6px"><h2>AI 안내</h2></div>'
+      +'<div class="kv"><span class="k">지금 상태</span><span class="v" id="setAiState">확인 중</span></div>'
+      +'<p class="small muted">사진에서 금액·거래처를 읽을 때 AI(미국 Cloudflare·Google)를 씁니다. 질문·답·사진은 서버에 저장하지 않습니다.</p>'
+      +'<button class="btn line" id="setAiBtn">무엇이 나가고 남는지 보기 · 끄기</button></div>'
     +'<div class="card"><div class="sec-h" style="margin:0 0 6px"><h2>고지</h2></div>'
       +'<p class="small" style="line-height:1.7">이 앱은 장부와 급여 기록을 정리해 주는 수첩입니다. 세금 신고를 대신 하거나 세무·노무 상담을 해 드리는 앱이 아닙니다.</p>'
       +'<p class="small" style="line-height:1.7;margin-top:6px"><b>책임 범위</b> — 회사는 고의 또는 중대한 과실로 생긴 손해를 배상합니다. 가벼운 과실로 생긴 손해는 직접적·통상적 손해 범위에서 배상하고, 특별·간접 손해와 기대이익 상실은 책임지지 않습니다.</p>'
       +'<details style="margin:8px 0"><summary class="small" style="font-weight:900;cursor:pointer">법령 근거 보기</summary><p class="tiny" style="margin-top:6px">세무사법 제20조 제3항에 따라 세무대리로 오인될 표현을 쓰지 않습니다. 임금명세서 교부 의무(근로기준법 제48조)는 앱이 대신하지 않고, 사장님이 보내실 수 있게 도와드립니다.</p></details>'
       +'<button class="btn line" data-act="nav" data-arg="plans">요금·약속 보기</button>'
-      +'<div style="height:8px"></div><button class="btn line" data-act="legal-open" data-t="legal-open">약관·개인정보 처리방침 보기</button></div>'
+      +'<div style="height:8px"></div><button class="btn line" data-act="legal-open" data-t="legal-open">약관·개인정보 처리방침 보기</button>'
+      +'<div style="height:8px"></div><button class="uglink" style="margin-top:0" data-ug="open">❓ 사용법 다시 보기</button></div>'
     +'<p class="tiny" style="text-align:center;margin:16px 0">버전 '+esc(APP_VERSION)+' · YL 솔루션</p>'
     +'</div>';
 };
@@ -2864,6 +2931,7 @@ VIEWS.plans=function(){
 /* ── 도움말 ── */
 VIEWS.help=function(){
   return '<div class="sec">'
+    +'<button type="button" class="uglink" style="margin:0 0 10px" data-ug="open">❓ 1분 사용법 보기</button>'
     +'<div class="card"><h2 style="font-size:1.125rem;font-weight:900">처음 3일</h2>'
       +'<p class="small" style="line-height:1.9;margin-top:6px"><b>1일차</b> — 오늘 판 돈 한 건, 나간 돈 한 건만 넣어 보세요.<br><b>2일차</b> — 마감에서 카드·현금·배달 3숫자를 확인하고 저장하세요.<br><b>3일차</b> — 직원을 등록하고 [오늘 그대로]를 눌러 보세요.</p></div>'
     +'<div class="card"><b>자주 묻는 것</b><p class="small" style="line-height:1.8;margin-top:6px">· <b>새로고침</b>은 화면만 다시 그립니다. 기록은 지워지지 않아요. 작성 중이던 입력은 그대로 돌아옵니다.<br>· <b>← 이전</b>을 두 번 누르면 홈입니다.<br>· 마감에서 <b>안 셈</b>을 고르면 차액을 계산하지 않아요. 매일 세지 않아도 됩니다.<br>· 지운 기록은 <b>휴지통</b>에서 되돌릴 수 있어요(30일).<br>· 폰을 바꾸기 전에 <b>JSON 내보내기</b>를 해 두세요.</p></div>'
@@ -3156,12 +3224,13 @@ VIEWS.intro=function(){
     +'<div class="logo" aria-hidden="true">🧾</div>'
     +'<h1>사장님 장부,<br>폰 하나로</h1>'
     +'<p class="lead">오늘 판 돈 · 줄 월급 · 마감까지<br>한 화면에서 정리합니다</p>'
+    +'<button type="button" class="uglink" data-ug="open" style="margin:0 0 12px">❓ 사용법 한눈에 보기</button>'
     +'<div class="glist" role="group" aria-label="우리 가게 업종을 누르면 바로 시작합니다">'+PRESETS.map(function(p){
       return '<button type="button" class="gbtn" data-act="preset-start" data-arg="'+p.k+'" data-t="preset-start-'+p.k+'">'
         +'<span class="ic" aria-hidden="true">'+p.ic+'</span><span class="tx"><b>'+esc(p.name)+'</b><span>'+esc(p.hint)+'</span></span><span class="go" aria-hidden="true">›</span></button>';
     }).join('')+'</div>'
     +'<button type="button" class="linkish" data-act="nav" data-arg="start" data-t="start">우리 가게가 없어요 → 직접 고르기</button>'
-    +'<a class="btn line big" href="?demo=1" data-act="demo-go" data-t="demo-go">예시 가게부터 둘러볼게요</a>'
+    +'<a class="btn line big" href="?demo=1" data-act="demo-go" data-t="demo-go">예시 가게부터 둘러볼게요</a>' 
     +'<p class="tiny" style="margin:12px 0 0">회원가입 없음 · 기록은 이 폰에만 저장됩니다. 광고 없음 · 매일 쓰는 핵심은 계속 무료.<br>세금 신고를 대신 하거나 세무·노무 상담을 해 드리는 앱이 아닙니다.</p>'
     +'</div>';
 };
@@ -3469,6 +3538,714 @@ if('serviceWorker' in navigator && (location.protocol==='https:'||/^(localhost|1
   window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})});
 }
 try{window.__ylsWarn||(window.__ylsWarn=1,console.log("%cⓒ 2026 YL 솔루션 (주식회사 와이엘솔루션)","font-size:1rem;font-weight:bold;color:#b91c1c"),console.log("이 앱의 코드는 YL 솔루션의 저작물입니다. 무단 복제·배포·재판매는 저작권법에 따라 처벌받을 수 있습니다."))}catch(e){}
+</script>
+
+<script>window.DEALERI_AI_CONF = { app: 'company' };</script>
+<script id="dealeriAiBridge">
+/* =============================================================================
+   딜러리 AI 다리 (ai-bridge) v1 · 2026-12-15
+   — 쉬운비서 하루 · 장사의 비서 · 쉬운표가 같이 씁니다.
+   — 하는 일: ① 기기 출입증 자동 발급 ② 처음 한 번 AI 동의 ③ 무료 AI에 묻기
+              ④ 사진 가림 → 사진 읽기 ⑤ [모두의 AI에 묻기] 3종 ⑥ 'AI가 만든 답' 표시
+   — 사용자가 하는 일은 '동의 한 번'과 '사진에 이름이 보이면 가리기'뿐입니다.
+   — 열쇠(API 키)는 이 파일에 없습니다. 열쇠는 우리 중계 서버 안에만 있습니다.
+   ============================================================================= */
+(function () {
+  'use strict';
+  if (window.DEALERI_AI) { return; }
+
+  var CONF = window.DEALERI_AI_CONF || {};
+  var RELAY = CONF.relay || 'https://dealeri-ai.dealeri.workers.dev';
+  var APP = CONF.app || 'app';
+  var K_DEV = 'dealeri.ai.device.v1';
+  var K_CONSENT = 'dealeri.ai.consent.v1';
+  var K_OFF = 'dealeri.ai.off.v1';
+
+  /* ---------------- 저장 ---------------- */
+  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lss(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsd(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+  function rand32() {
+    var hex = '';
+    try {
+      var arr = new Uint8Array(16);
+      (window.crypto || window.msCrypto).getRandomValues(arr);
+      for (var i = 0; i < 16; i++) { hex += ('0' + arr[i].toString(16)).slice(-2); }
+      return hex;
+    } catch (e) {
+      for (var j = 0; j < 32; j++) { hex += '0123456789abcdef'.charAt(Math.floor(Math.random() * 16)); }
+      return hex;
+    }
+  }
+  function device() {
+    var d = ls(K_DEV);
+    if (!/^[a-f0-9]{32}$/i.test(d || '')) { d = rand32(); lss(K_DEV, d); }
+    return d;
+  }
+  function consent() { return !!ls(K_CONSENT); }
+  function off() { return ls(K_OFF) === '1'; }
+  function on() { return consent() && !off(); }
+
+  /* ---------------- 모양(스타일) ---------------- */
+  function style() {
+    if (document.getElementById('daiStyle')) { return; }
+    var css = ''
+      + '.dai-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(20,26,34,.62);display:flex;align-items:flex-end;justify-content:center;padding:0}'
+      + '.dai-lock{overflow:hidden}'
+      + '.dai-card{background:#fff;color:#16202b;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:22px 20px 26px;font-size:1.06rem;line-height:1.6;box-shadow:0 -8px 30px rgba(0,0,0,.25)}'
+      + '.dai-t{font-size:1.35rem;font-weight:800;margin:0 0 10px;line-height:1.35}'
+      + '.dai-p{margin:0 0 12px}'
+      + '.dai-list{margin:0 0 14px;padding-left:1.1em}.dai-list li{margin:6px 0}'
+      + '.dai-small{font-size:.92rem;color:#57626f;margin:6px 0 0}'
+      + '.dai-btn{display:block;width:100%;border:0;border-radius:14px;padding:16px 14px;font-size:1.1rem;font-weight:700;background:#eef1f5;color:#16202b;margin:10px 0 0;text-align:center;text-decoration:none;cursor:pointer}'
+      + '.dai-btn.primary{background:#1f6b4d;color:#fff}'
+      + '.dai-btn.warn{background:#8a3b12;color:#fff}'
+      + '.dai-btn.ghost{background:#f5f6f8;color:#3c4855}'
+      + '.dai-row{display:flex;gap:10px}.dai-row>.dai-btn{flex:1}'
+      + '.dai-svc{border:1px solid #dde2e8;border-radius:14px;padding:14px;margin:10px 0}'
+      + '.dai-svc b{font-size:1.08rem}.dai-svc p{margin:4px 0 10px;font-size:.95rem;color:#57626f}'
+      + '.dai-chip{display:inline-flex;align-items:center;justify-content:center;border:1px solid #cfd6de;background:#fff;color:#16202b;border-radius:999px;padding:12px 16px;margin:4px 6px 4px 0;font-size:1rem;font-weight:700;text-decoration:none;cursor:pointer}'
+      + '.dai-label{display:block;margin-top:8px;font-size:.88rem;color:#6a4a12;background:#fdf6e3;border:1px solid #f0dfae;border-radius:10px;padding:6px 9px;line-height:1.45}'
+      + '.dai-tag{display:inline-block;font-size:.86rem;font-weight:700;color:#0f5f43;background:#eaf6f0;border-radius:999px;padding:4px 10px;margin-bottom:8px}'
+      + '.dai-photo{width:100%;border-radius:14px;border:1px solid #dde2e8;background:#0f1620;touch-action:none;display:block}'
+      + '.dai-hint{font-size:1rem;font-weight:700;color:#8a3b12;margin:6px 0 10px}'
+      + '.dai-out{border:1px solid #dde2e8;border-radius:14px;padding:14px;margin-top:12px;background:#fbfcfd}'
+      + '.dai-out h4{margin:0 0 8px;font-size:1.08rem}'
+      + '.dai-out table{width:100%;border-collapse:collapse;font-size:1rem}'
+      + '.dai-out td{border-top:1px solid #e7ebef;padding:8px 4px;vertical-align:top}.dai-out td:first-child{color:#57626f;width:38%}'
+      + '.dai-pre{white-space:pre-wrap;word-break:break-word;font-size:1.02rem}';
+    var s = document.createElement('style');
+    s.id = 'daiStyle';
+    s.textContent = css;
+    document.head.appendChild(s);
+  }
+
+  /* ---------------- 시트(팝업) ---------------- */
+  function sheet(html, opts) {
+    style();
+    opts = opts || {};
+    var ov = document.createElement('div');
+    ov.className = 'dai-ov';
+    var card = document.createElement('div');
+    card.className = 'dai-card';
+    card.setAttribute('role', 'dialog');
+    card.setAttribute('aria-modal', 'true');
+    card.innerHTML = html;
+    ov.appendChild(card);
+    document.body.appendChild(ov);
+    document.documentElement.classList.add('dai-lock');
+    function close() {
+      if (ov.parentNode) { ov.parentNode.removeChild(ov); }
+      if (!document.querySelector('.dai-ov')) { document.documentElement.classList.remove('dai-lock'); }
+      if (opts.onClose) { try { opts.onClose(); } catch (e) {} }
+    }
+    ov.addEventListener('click', function (e) { if (e.target === ov && opts.backdropClose !== false) { close(); } });
+    return { card: card, ov: ov, close: close };
+  }
+
+  function aiLabelText() { return '🤖 AI가 만든 답이에요 · 틀릴 수 있어요 · 중요할 땐 사람에게 확인하세요'; }
+  function label(text) {
+    var el = document.createElement('span');
+    el.className = 'dai-label';
+    el.textContent = text || aiLabelText();
+    return el;
+  }
+
+  /* ---------------- 동의 ---------------- */
+  function noticeHtml() {
+    return ''
+      + '<h3 class="dai-t">AI 안내 — 무엇이 나가고 무엇이 남나요</h3>'
+      + '<p class="dai-p"><b>보내는 것</b>: 내가 직접 누르거나 쓴 질문 글, 사진을 찍었을 때 가린 사진. 이름·주민번호·전화번호는 보내기 전에 덮습니다.</p>'
+      + '<p class="dai-p"><b>받는 곳</b>: ① Cloudflare, Inc.(미국) — 글과 민감한 내용 ② Google LLC(미국) — 사진과 어려운 질문. 말로 넣기는 휴대폰의 음성인식을 씁니다.</p>'
+      + '<p class="dai-p"><b>남는 것</b>: 이 앱은 질문과 답을 서버에 저장하지 않습니다. 사진도 서버에 저장하지 않습니다. 기록은 이 폰 안에만 남습니다.</p>'
+      + '<p class="dai-p"><b>AI가 틀릴 수 있습니다</b>: 약·병원·돈처럼 중요한 일은 약사님·의사 선생님·전문가에게 한 번 더 확인하세요.</p>'
+      + '<button type="button" class="dai-btn ghost" data-dai="off" id="daiOffBtn">AI 끄기 (나머지 기능은 그대로)</button>'
+      + '<button type="button" class="dai-btn primary" data-dai="close">닫기</button>';
+  }
+  function noticeSheet(onClose) {
+    var s = sheet(noticeHtml(), { backdropClose: true, onClose: onClose });
+    var btn = s.card.querySelector('#daiOffBtn');
+    if (btn) {
+      btn.textContent = off() ? 'AI 다시 켜기' : 'AI 끄기 (나머지 기능은 그대로)';
+      btn.addEventListener('click', function () {
+        if (off()) { lsd(K_OFF); } else { lss(K_OFF, '1'); }
+        s.close();
+      });
+    }
+    s.card.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t && t.getAttribute && t.getAttribute('data-dai') === 'close') { s.close(); }
+    });
+  }
+
+  function askConsent(cb) {
+    if (consent()) { cb(true); return; }
+    var s = sheet(''
+      + '<h3 class="dai-t">이 앱은 인공지능(AI)을 씁니다</h3>'
+      + '<p class="dai-p">글과 사진을 알아볼 때 AI의 도움을 받습니다. AI가 만든 답은 <b>틀릴 수 있어요.</b> 약·돈·병원처럼 중요한 일은 꼭 사람에게 확인하세요.</p>'
+      + '<p class="dai-p">보내는 것은 <b>내가 쓴 질문 글</b>과 <b>가린 사진</b>뿐이고, 질문과 답은 서버에 저장하지 않습니다.</p>'
+      + '<button type="button" class="dai-btn ghost" data-dai="detail">자세히 보기</button>'
+      + '<button type="button" class="dai-btn primary" data-dai="ok">동의하고 시작</button>'
+      + '<button type="button" class="dai-btn ghost" data-dai="no">나중에 (지금은 안 씀)</button>',
+      { backdropClose: false });
+    s.card.addEventListener('click', function (e) {
+      var t = e.target;
+      var act = t && t.getAttribute ? t.getAttribute('data-dai') : null;
+      if (act === 'detail') { noticeSheet(); return; }
+      if (act === 'ok') {
+        lss(K_CONSENT, new Date().toISOString());
+        s.close();
+        cb(true);
+        return;
+      }
+      if (act === 'no') { s.close(); cb(false); }
+    });
+  }
+
+  /* ---------------- 통신 ---------------- */
+  function postRaw(path, body, tries) {
+    tries = tries || 0;
+    return new Promise(function (resolve, reject) {
+      var ctrl = null, timer = null;
+      try {
+        ctrl = new AbortController();
+        timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 24000);
+      } catch (e) {}
+      fetch(RELAY + path, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-device-id': device() },
+        body: JSON.stringify(body),
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (r) {
+        if (timer) { clearTimeout(timer); }
+        if (r.status === 401 && tries < 1) {
+          lsd(K_DEV);
+          return postRaw(path, body, tries + 1).then(resolve, reject);
+        }
+        return r.json().then(function (d) {
+          d = d || {};
+          d._status = r.status;
+          resolve(d);
+        }, function () { resolve({ _status: r.status, ok: false }); });
+      }).catch(function (e) {
+        if (timer) { clearTimeout(timer); }
+        reject(e);
+      });
+    });
+  }
+
+  function ask(text) {
+    return new Promise(function (resolve, reject) {
+      if (off()) { reject(new Error('ai-off')); return; }
+      askConsent(function (ok) {
+        if (!ok) { reject(new Error('no-consent')); return; }
+        var q = String(text || '').trim();
+        if (!q) { reject(new Error('empty')); return; }
+        postRaw('/v1/text', { q: q.slice(0, 600), app: APP }).then(function (d) {
+          if (d && d.ok && d.text) { resolve(d); }
+          else { reject(new Error((d && (d.error || d.text)) || 'ai-fail')); }
+        }, reject);
+      });
+    });
+  }
+
+  /* ---------------- 사진: 줄이기 · 가리기 · 읽기 ---------------- */
+  function loadImage(file) {
+    return new Promise(function (resolve, reject) {
+      var url;
+      try { url = URL.createObjectURL(file); } catch (e) { reject(e); return; }
+      var img = new Image();
+      img.onload = function () { resolve({ img: img, url: url }); };
+      img.onerror = function () { try { URL.revokeObjectURL(url); } catch (e) {} reject(new Error('image')); };
+      img.src = url;
+    });
+  }
+
+  function shrink(file, maxSide, maxBytes) {
+    maxSide = maxSide || 1024;
+    maxBytes = maxBytes || 300 * 1024;
+    return loadImage(file).then(function (o) {
+      var img = o.img;
+      var w = img.naturalWidth || img.width;
+      var h = img.naturalHeight || img.height;
+      var scale = Math.min(1, maxSide / Math.max(w, h));
+      var cw = Math.max(1, Math.round(w * scale));
+      var ch = Math.max(1, Math.round(h * scale));
+      var cv = document.createElement('canvas');
+      cv.width = cw; cv.height = ch;
+      var ctx = cv.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.drawImage(img, 0, 0, cw, ch);
+      try { URL.revokeObjectURL(o.url); } catch (e) {}
+      var q = 0.82;
+      var data = cv.toDataURL('image/jpeg', q);
+      while (data.length * 0.75 > maxBytes && q > 0.4) {
+        q -= 0.12;
+        data = cv.toDataURL('image/jpeg', q);
+      }
+      return data;
+    });
+  }
+
+  /** 손가락으로 문질러 가리는 화면. resolve(dataUrl | null) */
+  function maskFlow(dataUrl, title) {
+    return new Promise(function (resolve) {
+      var settled = false;
+      var s = sheet(''
+        + '<h3 class="dai-t">' + (title || '보내기 전에 가려 주세요') + '</h3>'
+        + '<p class="dai-hint">이름·주민번호·전화번호가 보이면 손가락으로 문질러 덮어 주세요.</p>'
+        + '<canvas class="dai-photo" id="daiMaskCv"></canvas>'
+        + '<p class="dai-small" id="daiMaskCnt">덮은 곳: 0군데</p>'
+        + '<button type="button" class="dai-btn primary" data-dai="send">가린 뒤 보내기</button>'
+        + '<button type="button" class="dai-btn ghost" data-dai="raw">가릴 것이 없어요 (그대로 보내기)</button>'
+        + '<button type="button" class="dai-btn ghost" data-dai="cancel">취소</button>',
+        { backdropClose: false, onClose: function () { if (!settled) { settled = true; resolve(null); } } });
+
+      var cv = s.card.querySelector('#daiMaskCv');
+      var cntEl = s.card.querySelector('#daiMaskCnt');
+      var img = new Image();
+      var painted = 0;
+      var done = false;
+      img.onload = function () {
+        var maxW = Math.min(520, window.innerWidth - 60);
+        var scale = Math.min(1, maxW / img.width);
+        cv.width = Math.round(img.width * scale);
+        cv.height = Math.round(img.height * scale);
+        var ctx = cv.getContext('2d');
+        ctx.drawImage(img, 0, 0, cv.width, cv.height);
+        cv._ctx = ctx;
+      };
+      img.src = dataUrl;
+
+      var drawing = false, lastX = 0, lastY = 0;
+      function pos(ev) {
+        var r = cv.getBoundingClientRect();
+        var t = (ev.touches && ev.touches[0]) || ev;
+        return {
+          x: (t.clientX - r.left) * (cv.width / r.width),
+          y: (t.clientY - r.top) * (cv.height / r.height)
+        };
+      }
+      function dot(p) {
+        var ctx = cv._ctx;
+        if (!ctx) { return; }
+        ctx.fillStyle = '#111';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, Math.max(9, cv.width * 0.045), 0, Math.PI * 2);
+        ctx.fill();
+      }
+      function line(a, b) {
+        var ctx = cv._ctx;
+        if (!ctx) { return; }
+        ctx.strokeStyle = '#111';
+        ctx.lineWidth = Math.max(18, cv.width * 0.09);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+      function start(ev) { ev.preventDefault(); drawing = true; var p = pos(ev); lastX = p.x; lastY = p.y; dot(p); painted++; cntEl.textContent = '덮은 곳: ' + painted + '군데'; }
+      function move(ev) { if (!drawing) { return; } ev.preventDefault(); var p = pos(ev); line({ x: lastX, y: lastY }, p); lastX = p.x; lastY = p.y; }
+      function end() { drawing = false; }
+      cv.addEventListener('mousedown', start);
+      cv.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      cv.addEventListener('touchstart', start, { passive: false });
+      cv.addEventListener('touchmove', move, { passive: false });
+      cv.addEventListener('touchend', end);
+
+      s.card.addEventListener('click', function (e) {
+        var act = e.target && e.target.getAttribute ? e.target.getAttribute('data-dai') : null;
+        if (!act || done) { return; }
+        if (act === 'send') {
+          done = true;
+          var out = cv.toDataURL('image/jpeg', 0.82);
+          settled = true;
+          s.close();
+          resolve(out);
+          return;
+        }
+        if (act === 'raw') {
+          var warn = sheet(''
+            + '<h3 class="dai-t">정말 그대로 보낼까요?</h3>'
+            + '<p class="dai-p">사진에 이름·주민번호가 보이면 <b>AI 회사로 함께 갑니다.</b> 가리는 것을 권해요.</p>'
+            + '<button type="button" class="dai-btn primary" data-dai="back">돌아가서 가리기</button>'
+            + '<button type="button" class="dai-btn warn" data-dai="rawok">그대로 보내기</button>', { backdropClose: false });
+          warn.card.addEventListener('click', function (e2) {
+            var a2 = e2.target && e2.target.getAttribute ? e2.target.getAttribute('data-dai') : null;
+            if (a2 === 'back') { warn.close(); return; }
+            if (a2 === 'rawok') { done = true; settled = true; warn.close(); s.close(); resolve(dataUrl); }
+          });
+          return;
+        }
+        if (act === 'cancel') { s.close(); }
+      });
+    });
+  }
+
+  function renderVision(out, data) {
+    var f = data.fields || null;
+    var box = document.createElement('div');
+    box.className = 'dai-out';
+    var h = '<div class="dai-tag">사진에서 읽은 내용이에요</div>';
+    if (f && (f.항목 || f.요약 || f.종류)) {
+      h += '<h4>' + (f.종류 ? String(f.종류) : '읽은 내용') + '</h4>';
+      if (f.항목 && f.항목.length) {
+        h += '<table>';
+        for (var i = 0; i < f.항목.length && i < 20; i++) {
+          var row = f.항목[i] || [];
+          h += '<tr><td>' + esc(row[0]) + '</td><td>' + esc(row[1]) + '</td></tr>';
+        }
+        h += '</table>';
+      }
+      if (f.요약) { h += '<p class="dai-pre">' + esc(f.요약) + '</p>'; }
+    } else {
+      h += '<p class="dai-pre">' + esc(String(data.text || '').slice(0, 2500)) + '</p>';
+    }
+    h += '<p class="dai-small">약·병원·돈에 관한 내용은 약사님·의사 선생님·전문가에게 한 번 더 확인하세요.</p>';
+    var raw = String(data.text || '') + ' ' + JSON.stringify(f || {});
+    if (/01[016789][-\s]?\d{3,4}[-\s]?\d{4}|\d{6}[-\s]?[1-4]\d{6}/.test(raw)) {
+      h += '<p class="dai-hint">사진에 이름이나 전화번호로 보이는 글자가 있었어요. 다음에는 손가락으로 가리고 보내 주세요.</p>';
+    }
+    box.innerHTML = h;
+    box.appendChild(label('🤖 AI가 사진에서 읽었어요 · 틀릴 수 있어요'));
+    if (out) { out.appendChild(box); }
+    return box;
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /** 이미 있는 사진(dataURL)을 줄인다 */
+  function shrinkData(dataUrl, maxSide, maxBytes) {
+    maxSide = maxSide || 1024;
+    maxBytes = maxBytes || 300 * 1024;
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () {
+        var w = img.naturalWidth || img.width;
+        var h = img.naturalHeight || img.height;
+        var scale = Math.min(1, maxSide / Math.max(w, h));
+        var cv = document.createElement('canvas');
+        cv.width = Math.max(1, Math.round(w * scale));
+        cv.height = Math.max(1, Math.round(h * scale));
+        var ctx = cv.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, cv.width, cv.height);
+        ctx.drawImage(img, 0, 0, cv.width, cv.height);
+        var q = 0.82;
+        var data = cv.toDataURL('image/jpeg', q);
+        while (data.length * 0.75 > maxBytes && q > 0.4) {
+          q -= 0.12;
+          data = cv.toDataURL('image/jpeg', q);
+        }
+        resolve(data);
+      };
+      img.onerror = function () { reject(new Error('image')); };
+      img.src = dataUrl;
+    });
+  }
+
+  /**
+   * 사진 고르기 → 줄이기 → 가리기 → 읽기
+   * opts = { mode:'medicine'|'transcribe'|'receipt', out:HTMLElement|string, src:이미 고른 사진 dataURL, onDone }
+   */
+  function photoFlow(opts) {
+    opts = opts || {};
+    if (off()) { return Promise.reject(new Error('ai-off')); }
+    return new Promise(function (resolve, reject) {
+      askConsent(function (ok) {
+        if (!ok) { reject(new Error('no-consent')); return; }
+        var out = typeof opts.out === 'string' ? document.querySelector(opts.out) : opts.out;
+        function run(srcPromise) {
+          if (out) { out.innerHTML = '<p class="dai-small">사진을 줄이고 있어요…</p>'; }
+          srcPromise.then(function (small) {
+            return maskFlow(small, opts.maskTitle).then(function (masked) {
+              if (!masked) { if (out) { out.innerHTML = ''; } reject(new Error('cancel')); return null; }
+              if (out) { out.innerHTML = '<p class="dai-small">사진을 읽는 중이에요… (10초 안팎)</p>'; }
+              return postRaw('/v1/vision', { image: masked.replace(/^data:[^,]+,/, ''), mode: opts.mode || 'transcribe', mime: 'image/jpeg' }).then(function (d) {
+                if (d && d.ok && (d.text || d.fields)) {
+                  if (out) { out.innerHTML = ''; renderVision(out, d); }
+                  if (opts.onDone) { opts.onDone(d); }
+                  resolve(d);
+                } else {
+                  var msg = (d && (d.error || d.text)) || '사진을 읽지 못했어요.';
+                  if (out) { out.innerHTML = '<p class="dai-small">' + esc(msg) + '</p>'; }
+                  reject(new Error(msg));
+                }
+              });
+            });
+          }).catch(function (e) {
+            if (out && String(e && e.message) !== 'cancel') { out.innerHTML = '<p class="dai-small">사진을 준비하지 못했어요. 다시 찍어 주세요.</p>'; }
+            reject(e);
+          });
+        }
+        if (opts.src) { run(shrinkData(opts.src)); return; }
+        var input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'image/*';
+        input.setAttribute('capture', 'environment');
+        input.style.display = 'none';
+        input.addEventListener('change', function () {
+          var file = input.files && input.files[0];
+          if (input.parentNode) { input.parentNode.removeChild(input); }
+          if (!file) { reject(new Error('no-file')); return; }
+          run(shrink(file));
+        });
+        document.body.appendChild(input);
+        input.click();
+      });
+    });
+  }
+
+  /* ---------------- 모두의 AI 3종 ---------------- */
+  var ALL_AI = [
+    { name: 'SKT 에이닷올', tel: '15321000', telText: '📞 1532-1000', web: 'https://all.adot.ai', webText: '웹으로 열기' },
+    { name: '카카오 톡톡박사', tel: '', telText: '', web: 'https://ai4all.kakao.com', webText: '웹으로 열기' },
+    { name: 'KT 이음큐브', tel: '', telText: '', web: 'https://ai.daum.net/moai?w=ai', webText: '웹으로 열기' }
+  ];
+
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { resolve(true); }, function () { resolve(fallbackCopy(text)); });
+          return;
+        }
+      } catch (e) {}
+      resolve(fallbackCopy(text));
+    });
+    function fallbackCopy(t) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = t;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+  }
+
+  function allAISheet(question) {
+    var html = '<h3 class="dai-t">모두의 AI에 묻기</h3>'
+      + '<p class="dai-p">일반 상식·공공 안내·날씨·뉴스는 정부·통신사 AI가 더 잘 답해요. <b>여기서 물으면 대화는 그 서비스에 남습니다.</b> 급여·장부처럼 남겨야 하는 일은 이 앱에서 하세요.</p>';
+    for (var i = 0; i < ALL_AI.length; i++) {
+      var s = ALL_AI[i];
+      html += '<div class="dai-svc"><b>' + s.name + '</b><p>' + (s.tel ? '전화로 묻기 · 웹으로 열기' : '웹으로 열기 (로그인이 필요할 수 있어요)') + '</p><div>';
+      if (s.tel) { html += '<a class="dai-chip" href="tel:' + s.tel + '">' + s.telText + '</a>'; }
+      html += '<a class="dai-chip" href="' + s.web + '" target="_blank" rel="noopener">' + s.webText + '</a></div></div>';
+    }
+    if (question) {
+      html += '<button type="button" class="dai-btn" data-dai="copy">지금 질문 복사하기</button>';
+    }
+    html += '<p class="dai-small">정부 안내: ai4all.go.kr · 모두의 AI는 지금 무료예요(바뀔 수 있어요).</p>'
+      + '<button type="button" class="dai-btn primary" data-dai="close">닫기</button>';
+    var s2 = sheet(html);
+    s2.card.addEventListener('click', function (e) {
+      var act = e.target && e.target.getAttribute ? e.target.getAttribute('data-dai') : null;
+      if (act === 'close') { s2.close(); }
+      if (act === 'copy') {
+        copyText(String(question).slice(0, 600)).then(function (ok) {
+          var b = s2.card.querySelector('[data-dai="copy"]');
+          if (b) { b.textContent = ok ? '복사했어요 — 모두의 AI에 붙여넣으세요' : '복사하지 못했어요. 길게 눌러 복사해 주세요'; }
+        });
+      }
+    });
+  }
+
+  function allAIButton(questionOrFn, text) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dai-btn ghost';
+    b.textContent = text || '🌐 모두의 AI에 묻기 (무료)';
+    b.addEventListener('click', function () {
+      var q = typeof questionOrFn === 'function' ? questionOrFn() : questionOrFn;
+      allAISheet(q);
+    });
+    return b;
+  }
+
+  window.DEALERI_AI = {
+    relay: RELAY,
+    device: device,
+    on: on,
+    consent: consent,
+    off: off,
+    turnOff: function () { lss(K_OFF, '1'); },
+    turnOn: function () { lsd(K_OFF); },
+    ask: ask,
+    photoFlow: photoFlow,
+    shrink: shrink,
+    shrinkData: shrinkData,
+    maskFlow: maskFlow,
+    label: label,
+    renderVision: renderVision,
+    notice: noticeSheet,
+    allAISheet: allAISheet,
+    allAIButton: allAIButton,
+    sheet: sheet,
+    copy: copyText,
+    resetConsent: function () { lsd(K_CONSENT); }
+  };
+})();
+
+</script>
+<script>
+/* 장사의 비서 ↔ AI 다리 연결 (2026-12-15) */
+(function () {
+  'use strict';
+  var AI = window.DEALERI_AI;
+  if (!AI) { return; }
+
+  function $(id) { return document.getElementById(id); }
+  function setVal(id, v) { var e = $(id); if (e && v !== '' && v !== null && v !== undefined) { e.value = v; } }
+  function digits(s) { var m = String(s || '').replace(/[^0-9]/g, ''); return m ? Number(m) : 0; }
+  function normDate(v) {
+    var m = /(20\d{2})[-.\/년\s]*(\d{1,2})[-.\/월\s]*(\d{1,2})/.exec(String(v || ''));
+    if (!m) { return ''; }
+    return m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2);
+  }
+  function pick(fields) {
+    var out = { amount: 0, date: '', who: '', memo: '' };
+    var rows = (fields && fields.항목) || [];
+    for (var i = 0; i < rows.length; i++) {
+      var k = String(rows[i][0] || ''), v = String(rows[i][1] || '');
+      if (!out.amount && /합계|총액|금액|청구/.test(k)) { out.amount = digits(v); }
+      if (!out.date && /날짜|일자|거래일/.test(k)) { out.date = normDate(v); }
+      if (!out.who && /거래처|상호|가게|업체|판매자|병원/.test(k)) { out.who = v.replace(/\s*\([^)]*\)\s*/g, '').trim().slice(0, 30); }
+      if (!out.memo && /품목|내역/.test(k)) { out.memo = v.slice(0, 40); }
+    }
+    return out;
+  }
+  function pendingSrc() {
+    var ui = window.UI || {};
+    var pid = ui.pendingPhoto;
+    var photos = (window.DB && window.DB.photos) || {};
+    return pid && photos[pid] && photos[pid].data ? photos[pid].data : '';
+  }
+  function toast2(msg) {
+    if (typeof window.toast === 'function') { window.toast(msg); }
+  }
+
+  function start(kind) {
+    var src = pendingSrc();
+    var opts = { mode: 'receipt', maskTitle: '보내기 전에 이름·카드번호를 가려 주세요' };
+    if (src) { opts.src = src; }
+    if (kind === 'rec') { opts.out = '#recAiBox'; }
+    if (kind === 'cash') { opts.out = '#cashAiBox'; }
+    if (kind === 'pos') { opts.out = '#posAiBox'; }
+    opts.onDone = function (d) {
+      var f = pick(d.fields);
+      if (kind === 'rec') {
+        if (f.amount) { setVal('recAmount', String(f.amount)); }
+        if (f.date) { setVal('recDate', f.date); }
+        if (f.who) { setVal('recWho', f.who); }
+        if (f.memo) { setVal('recMemo', f.memo); }
+        toast2(f.amount ? '읽은 값을 채웠어요. 저장 전에 확인해 주세요' : '글자는 읽었어요. 금액은 직접 확인해 주세요');
+      }
+      if (kind === 'pos') {
+        if (f.amount) { setVal('posTotal', String(f.amount)); }
+        if (f.who) { setVal('posVendor', f.who); }
+        toast2(f.amount ? '합계를 채웠어요. 저장 전에 확인해 주세요' : '글자는 읽었어요. 합계는 직접 확인해 주세요');
+      }
+      if (kind === 'cash') { toast2('읽은 내용을 아래에 보여 드려요. 숫자가 다르면 직접 고쳐 주세요'); }
+    };
+    AI.photoFlow(opts).catch(function () {});
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('#recAiBtn,#cashAiBtn,#posAiBtn,#setAiBtn,#taxAllAiBtn') : null;
+    if (!t) { return; }
+    e.preventDefault();
+    if (t.id === 'recAiBtn') { start('rec'); }
+    else if (t.id === 'cashAiBtn') { start('cash'); }
+    else if (t.id === 'posAiBtn') { start('pos'); }
+    else if (t.id === 'setAiBtn') { AI.notice(syncState); }
+    else if (t.id === 'taxAllAiBtn') { AI.allAISheet(''); }
+  }, true);
+
+  function syncState() {
+    var el = $('setAiState');
+    if (!el) { return; }
+    if (AI.off()) { el.textContent = 'AI 꺼짐 (사진 읽기·AI 답변 안 함)'; }
+    else if (!AI.consent()) { el.textContent = '아직 동의 전 — 처음 쓸 때 한 번 여쭙니다'; }
+    else { el.textContent = 'AI 켜짐 (무료)'; }
+  }
+  setInterval(syncState, 1500);
+  syncState();
+})();
+</script>
+<script id="ugJs">
+/* ── 사용법 팝업 (2026-12-15) — 첫 화면에 하루 한 번, [오늘 하루 보지 않기] 저장, [닫기], 언제든 다시 보기 ── */
+(function () {
+  'use strict';
+  var KEY = 'dealeri.usage.company.v1';        /* 값: 오늘 날짜 'YYYY-MM-DD' */
+  var ov = document.getElementById('ugOvl');
+  if (!ov) { return; }
+  var lastFocus = null;
+  function pad(n) { return ('0' + n).slice(-2); }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function isDemo() { return /(?:^|[?&])demo=1(?:&|$)/.test(location.search || ''); }
+  function canAuto() { return lsGet(KEY) !== today(); }
+
+  function openPop() {
+    if (lastFocus === null) { lastFocus = document.activeElement; }
+    ov.hidden = false;
+    document.documentElement.classList.add('ug-lock');
+    var x = ov.querySelector('.ug-x');
+    if (x) { try { x.focus(); } catch (e) {} }
+  }
+  function closePop() {
+    ov.hidden = true;
+    document.documentElement.classList.remove('ug-lock');
+    try { if (lastFocus && lastFocus.focus) { lastFocus.focus(); } } catch (e) {}
+    lastFocus = null;
+  }
+  function hideToday() { lsSet(KEY, today()); closePop(); }
+
+  document.addEventListener('click', function (e) {
+    var el = e.target;
+    while (el && el !== document && !(el.getAttribute && el.getAttribute('data-ug') !== null)) { el = el.parentNode; }
+    if (!el || el === document) { return; }
+    var act = el.getAttribute('data-ug');
+    if (act === 'open') { e.preventDefault(); openPop(); return; }
+    if (act === 'close') { e.preventDefault(); closePop(); return; }
+    if (act === 'hide') { e.preventDefault(); hideToday(); return; }
+    if (act === 'more') {
+      e.preventDefault();
+      closePop();
+      try { if (window.YL && window.YL.nav) { window.YL.nav('help'); } } catch (e2) {}
+      return;
+    }
+  }, true);
+  ov.addEventListener('click', function (e) { if (e.target === ov) { closePop(); } });
+  document.addEventListener('keydown', function (e) { if ((e.key === 'Escape' || e.keyCode === 27) && !ov.hidden) { closePop(); } });
+
+  /* 첫 화면이 그려진 뒤 한 번 — 예시 가게(?demo=1)·잠금 화면에서는 띄우지 않는다 */
+  var tries = 0;
+  function autoTry() {
+    if (isDemo() || !canAuto()) { return; }
+    if (document.body.classList.contains('locked')) { return; }
+    if (!document.body.getAttribute('data-view')) { if (++tries < 60) { setTimeout(autoTry, 150); } return; }
+    setTimeout(function () { if (canAuto() && ov.hidden && !document.body.classList.contains('locked')) { openPop(); } }, 450);
+  }
+  function boot() { setTimeout(autoTry, 250); }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); } else { boot(); }
+
+  window.YL_USAGE = { open: openPop, close: closePop, hideToday: hideToday, key: KEY };
+})();
 </script>
 </body>
 </html>
