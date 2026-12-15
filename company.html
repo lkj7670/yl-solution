@@ -10,6 +10,12 @@
 <meta name="yls-canary" content="YLS-CANARY-CO-5d1a63">
 <title>장사의 비서 — 혼자 일하는 사장님의 앱</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjEwNCIgZmlsbD0iIzFCNjREQSIvPjxyZWN0IHg9IjEwNiIgeT0iMTcwIiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIyNiIgcng9IjE4IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTUwIiB5PSIyMTQiIHdpZHRoPSIzNCIgaGVpZ2h0PSIzNCIgZmlsbD0iIzFCNjREQSIvPjxyZWN0IHg9IjIwNCIgeT0iMjE0IiB3aWR0aD0iMzQiIGhlaWdodD0iMzQiIGZpbGw9IiMxQjY0REEiLz48cmVjdCB4PSIyNTgiIHk9IjIxNCIgd2lkdGg9IjM0IiBoZWlnaHQ9IjM0IiBmaWxsPSIjMUI2NERBIi8+PHJlY3QgeD0iMzEyIiB5PSIyMTQiIHdpZHRoPSIzNCIgaGVpZ2h0PSIzNCIgZmlsbD0iIzFCNjREQSIvPjxyZWN0IHg9IjE1MCIgeT0iMjY2IiB3aWR0aD0iMzQiIGhlaWdodD0iMzQiIGZpbGw9IiMxQjY0REEiLz48cmVjdCB4PSIyNTgiIHk9IjI2NiIgd2lkdGg9IjM0IiBoZWlnaHQ9IjM0IiBmaWxsPSIjMUI2NERBIi8+PHJlY3QgeD0iMzEyIiB5PSIyNjYiIHdpZHRoPSIzNCIgaGVpZ2h0PSIzNCIgZmlsbD0iIzFCNjREQSIvPjxyZWN0IHg9IjIyNiIgeT0iMzI0IiB3aWR0aD0iNjAiIGhlaWdodD0iNzIiIGZpbGw9IiMxQjY0REEiLz48L3N2Zz4=">
+<meta property="og:title" content="장사의 비서 — 사장님 장부·급여·마감을 폰 하나로">
+<meta property="og:description" content="오늘 판 돈, 줄 월급, 마감까지 한 화면. 예시 가게로 30초면 둘러볼 수 있습니다. 회원가입 없이, 기록은 폰에만.">
+<meta property="og:image" content="https://lkj7670.github.io/yl-solution/og-image.png">
+<meta property="og:url" content="https://lkj7670.github.io/yl-solution/company.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="장사의 비서">
 <meta name="application-name" content="장사의 비서">
 <meta name="apple-mobile-web-app-title" content="장사의 비서">
 <meta name="mobile-web-app-capable" content="yes">
@@ -255,18 +261,30 @@ body.has-undo #toast{bottom:calc(142px + env(safe-area-inset-bottom))}
 
 /* 도입 */
 .intro{min-height:100dvh;display:flex;flex-direction:column;max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 30px) 18px 26px}
-.logo{width:64px;height:64px;border-radius:20px;background:linear-gradient(160deg,#3182F6,#1B64DA);color:#fff;display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:0 8px 22px rgba(27,100,218,.3)}
-.intro h1{font-size:1.75rem;font-weight:900;letter-spacing:-1px;line-height:1.25;margin:16px 0 8px}
-.intro p.lead{font-size:1rem;color:var(--ink2);font-weight:700;line-height:1.55;margin:0 0 14px}
+.logo{width:56px;height:56px;border-radius:18px;background:linear-gradient(160deg,#3182F6,#1B64DA);color:#fff;display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:0 8px 22px rgba(27,100,218,.3)}
+.intro h1{font-size:1.75rem;font-weight:900;letter-spacing:-1px;line-height:1.25;margin:12px 0 6px}
+.intro p.lead{font-size:1rem;color:var(--ink2);font-weight:700;line-height:1.55;margin:0 0 10px}
 .promise{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin:0 0 14px;font-size:0.9375rem;font-weight:800;line-height:1.55}
 .promise b{color:var(--brand-deep)}
 .spacer{flex:1}
-.glist{display:grid;gap:9px;margin:4px 0 14px}
-.gbtn{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;min-height:64px;font-weight:900}
+.glist{display:grid;gap:8px;margin:2px 0 12px}
+.gbtn{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;min-height:60px;font-weight:900}
 .gbtn .ic{font-size:1.5rem}
 .gbtn .tx{flex:1;min-width:0}
 .gbtn .tx b{display:block;font-size:1.0625rem}
 .gbtn .tx span{display:block;font-size:0.8125rem;color:var(--muted);font-weight:700}
+.gbtn .go{color:var(--line2);font-size:1.25rem;font-weight:900;flex:none}
+/* 첫 화면 — 체험판 띠·작은 링크 */
+.tvband{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:var(--soft);border:1px solid var(--brandline);color:var(--brand-deep);border-radius:999px;padding:6px 12px;font-size:0.8125rem;font-weight:900;line-height:1.35;margin:0 0 14px}
+.linkish{align-self:center;background:none;border:0;color:var(--brand);font-weight:900;font-size:0.9375rem;text-decoration:underline;text-underline-offset:3px;padding:8px 6px;margin:0 0 12px;text-align:center;min-height:48px}
+/* 시작 직후 이름 띠 */
+.name-band{flex-wrap:wrap}
+.name-band .nb-row{flex-basis:100%;display:flex;gap:8px;justify-content:flex-end;margin-top:2px}
+/* 예시 가게 띠 — 위 고정 바 안에 들어가 어느 화면에서도 보인다 */
+.demo-bar{display:none;align-items:center;gap:8px;max-width:560px;margin:0 auto;padding:7px 12px;background:var(--warnbg);border-bottom:1px solid var(--warnline);color:var(--warn);font-size:0.8125rem;font-weight:900;line-height:1.35}
+body.demo .demo-bar{display:flex}
+.demo-bar .sp{flex:1;min-width:0}
+.demo-bar button{flex:none;background:#fff;border:1px solid var(--warnline);border-radius:10px;padding:8px 10px;font-size:0.8125rem;font-weight:900;color:var(--warn);min-height:40px}
 
 /* 배너 */
 .banner{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--warnline);border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:0.875rem;font-weight:800;color:var(--warn);line-height:1.4}
@@ -319,6 +337,7 @@ body.has-undo #toast{bottom:calc(142px + env(safe-area-inset-bottom))}
 <body>
 <div id="app">
   <header class="app-head">
+    <div class="demo-bar" id="demoBar" role="status"><span aria-hidden="true">🧪</span><span class="sp">예시 화면이에요 · 기록은 예시 공간에만 저장됩니다</span><button type="button" data-act="demo-exit" data-t="demo-exit">내 가게로 시작</button></div>
     <div class="head-row">
       <button type="button" class="tb-btn" id="btnBack" data-act="back" aria-label="이전 화면">← 이전</button>
       <div class="tb-mid"><span class="tb-title" id="tbTitle">장사의 비서</span><span class="tb-sub" id="tbSub">불러오는 중…</span></div>
@@ -341,8 +360,11 @@ body.has-undo #toast{bottom:calc(142px + env(safe-area-inset-bottom))}
    장사의 비서 v3 — 공통 헬퍼 / 상수
    ============================================================ */
 'use strict';
-var APP_VERSION = '2026-12-15a';
-var DB_NAME = 'yls_boss_v3', DB_VER = 1;
+var APP_VERSION = '2026-12-15b';
+/* 예시 가게(?demo=1)는 저장소·설정·임시저장을 모두 '_demo'로 따로 쓴다 — 실제 장부와 절대 섞이지 않는다 */
+var DEMO = /(?:^|[?&])demo=1(?:&|$)/.test(location.search||'');
+var SUF = DEMO ? '_demo' : '';
+var DB_NAME = 'yls_boss_v3' + SUF, DB_VER = 1;
 var VIEWS = {}; var AFTER = {}; var ACTIONS = {};
 var LS = {
   v2: 'yls_boss_v2',
@@ -353,6 +375,9 @@ var LS = {
   unlocked: 'yls_boss_v3_unlocked',
   seen: 'yls_boss_v3_seen'
 };
+/* 예시 모드에서는 브라우저 저장 키도 전부 따로 쓴다 */
+Object.keys(LS).forEach(function(k){ LS[k]=LS[k]+SUF });
+var LOCAL_KEY = 'yls_boss_v3_data' + SUF;
 var STORES = ['entries','closes','vendors','staff','shifts','payslips','photos','reminders','customers','items','archive','meta','oplog'];
 
 var TYPES = [
@@ -627,6 +652,7 @@ async function put(name,obj,op){
     if(i>=0) arr[i]=obj; else arr.push(obj);
     ok=await idbPut(name,obj);
   }
+  if(name==='entries' && (op||'put')==='create' && !DEMO){ if(window.__lcStep){ try{ window.__lcStep('first') }catch(e){} } }
   await logOp(name, obj.id||obj.date, op||'put');
   SAVE_INFO.last=Date.now(); SAVE_INFO.ok=ok;
   if(IDB_MODE==='local'){ localFallbackSave(); SAVE_INFO.ok=true }
@@ -1094,7 +1120,14 @@ VIEWS.home=function(){
     {k:'settings', ic:'💾', t:'백업·설정', s:'내보내기 · 잠금'}
   ];
   var backupBanner=(sinceBackupDays()>30)?'<div class="banner" data-t="backup-banner"><span>💾</span><span class="sp">'+(S.settings.lastBackup?('마지막 백업 '+daysAgo(S.settings.lastBackup)+'일 전'):'아직 백업한 적이 없어요')+'</span><button data-act="nav" data-arg="settings" data-t="backup-go">백업하기</button></div>':'';
+  var nameBand='';
+  if(!DEMO && S.profile && S.profile.stage==='run' && !S.settings.nameBandDone && (!S.settings.store||S.settings.store==='우리 가게')){
+    var bp=PRESETS.filter(function(x){return x.k===(S.settings.preset||'food')})[0]||PRESETS[0];
+    nameBand='<div class="banner name-band" data-t="name-band"><span aria-hidden="true">🏷</span><span class="sp"><b>'+esc(bp.name)+'</b>으로 시작했어요</span>'
+      +'<div class="nb-row"><button type="button" data-act="name-open" data-t="name-open">이름 넣기</button><button type="button" data-act="nav" data-arg="start">업종 바꾸기</button><button type="button" data-act="name-close" aria-label="닫기">✕</button></div></div>';
+  }
   return '<div class="sec home">'
+    +nameBand
     +backupBanner
     +'<div class="home-collapsed" data-t="home-collapsed"><span>오늘 요약 · 판 돈 '+shortWon(t.sales)+' · 받을 돈 '+shortWon(du.total)+'</span><button class="btn sm line" data-act="why" data-arg="sales">펼치기</button></div>'
     +'<div class="home-cards">'
@@ -1119,6 +1152,26 @@ ACTIONS['next-go']=function(t){
   try{ a=JSON.parse(t.getAttribute('data-arg')||'{}') }catch(e){}
   if(g==='home'){ toast('오늘 할 일이 없어요'); return }
   go(g,a&&Object.keys(a).length?a:null);
+};
+/* 시작 직후 한 번만 뜨는 이름 띠 */
+ACTIONS['name-open']=function(){
+  var cur=(S.settings.store&&S.settings.store!=='우리 가게')?S.settings.store:'';
+  openSheet('<div class="sheet-h"><b>가게 이름 넣기</b><button class="sheet-x" data-act="sheet-close" aria-label="닫기">✕</button></div>'
+    +'<p class="small muted">홈 맨 위에 이 이름이 보입니다. 비워 두어도 괜찮아요.</p>'
+    +'<div class="field"><label for="homeStore">가게 이름</label><input class="input" id="homeStore" value="'+esc(cur)+'" placeholder="예: 딜러리 분식" autocomplete="off" data-t="home-store"></div>'
+    +'<button class="btn brand big" data-act="name-save" data-t="name-save">저장</button>');
+};
+ACTIONS['name-save']=async function(){
+  var nm=(inputVal('homeStore')||'').trim();
+  if(nm) S.settings.store=clampStr(nm,40);
+  S.settings.nameBandDone=1;
+  await saveSettings(); closeSheet(); render();
+  toast(nm?'가게 이름을 넣었어요':'이름은 나중에 넣어도 돼요');
+};
+ACTIONS['name-close']=function(){
+  S.settings.nameBandDone=1;
+  try{ saveSettings() }catch(e){}
+  render();
 };
 
 function whySheet(kind){
@@ -2709,6 +2762,22 @@ ACTIONS['trash-restore']=async function(t,a,id){
 /* ── 백업·설정 ── */
 VIEWS.settings=function(){
   var st=S.settings||{};
+  if(DEMO){
+    return '<div class="sec">'
+      +'<div class="card" style="border-color:var(--warnline);background:var(--warnbg)"><b style="color:var(--warn)">예시 화면이에요</b>'
+        +'<p class="small" style="margin-top:4px;line-height:1.7">예시 기록이 진짜 파일로 나가지 않도록 <b>백업·내보내기·잠금</b>은 숨겨 두었습니다. 예시 기록은 실제 장부와 섞이지 않아요.</p>'
+        +'<button class="btn brand big" data-act="demo-exit" data-t="demo-exit2" style="margin-top:10px">내 가게로 시작</button></div>'
+      +'<div class="card"><div class="sec-h" style="margin:0 0 6px"><h2>가게</h2></div>'
+        +'<div class="field"><label for="setStore">가게 이름</label><input class="input" id="setStore" value="'+esc(st.store||'')+'"></div>'
+        +'<div class="chips" style="margin-bottom:8px">'+PRESETS.map(function(p){ return '<button class="chip'+(st.preset===p.k?' on':'')+'" data-act="set-preset" data-arg="'+p.k+'">'+p.ic+' '+esc(p.name)+'</button>' }).join('')+'</div>'
+        +'<button class="btn line" data-act="set-save">저장</button></div>'
+      +'<div class="card"><div class="sec-h" style="margin:0 0 6px"><h2>고지</h2></div>'
+        +'<p class="small" style="line-height:1.7">이 앱은 장부와 급여 기록을 정리해 주는 수첩입니다. 세금 신고를 대신 하거나 세무·노무 상담을 해 드리는 앱이 아닙니다.</p>'
+        +'<button class="btn line" data-act="nav" data-arg="plans">요금·약속 보기</button>'
+        +'<div style="height:8px"></div><button class="btn line" data-act="legal-open">약관·개인정보 처리방침 보기</button></div>'
+      +'<p class="tiny" style="text-align:center;margin:16px 0">예시 화면 · '+esc(APP_VERSION)+' · YL 솔루션</p>'
+      +'</div>';
+  }
   return '<div class="sec">'
     +'<div class="card" id="setBackup"><div class="sec-h" style="margin:0 0 6px"><h2>백업·내보내기</h2></div>'
       +'<div class="kv"><span class="k">마지막 백업</span><span class="v">'+(st.lastBackup?esc(new Date(st.lastBackup).toLocaleDateString('ko-KR'))+' ('+daysAgo(st.lastBackup)+'일 전)':'아직 없음')+'</span></div>'
@@ -2767,6 +2836,7 @@ ACTIONS['set-vatrate']=async function(t,a){ S.settings.vatRate=Number(a)||15; aw
 ACTIONS['set-mask']=async function(t,a){ S.settings.mask=(a==='1'); await saveSettings(); render(); toast(S.settings.mask?'금액을 가립니다':'금액을 보여줍니다') };
 ACTIONS['pin-open']=function(){ openPinSetup() };
 ACTIONS['export-json']=async function(){
+  if(DEMO){ toast('예시 화면에서는 내보내지 않아요. 내 가게로 시작한 뒤에 쓸 수 있습니다',3200); return }
   var pack=exportPack(true);
   var name='장사의비서-백업-'+ymd(new Date())+'.json';
   download(name,JSON.stringify(pack),'application/json;charset=utf-8');
@@ -2774,6 +2844,7 @@ ACTIONS['export-json']=async function(){
   render(); toast('JSON으로 내보냈어요 · '+pack.entries.length+'건');
 };
 ACTIONS['export-csv']=function(){
+  if(DEMO){ toast('예시 화면에서는 내보내지 않아요. 내 가게로 시작한 뒤에 쓸 수 있습니다',3200); return }
   download('장부-'+ymd(new Date())+'.csv',exportCSV(),'text/csv;charset=utf-8');
   toast('CSV로 내보냈어요');
 };
@@ -2881,7 +2952,7 @@ function updatedLabel(){
 function updateHead(){
   var st=S.settings||{};
   var onHome=(view==='home');
-  $('tbTitle').textContent=onHome?(st.store||'우리 가게'):(VIEW_TITLES[view]||'장사의 비서');
+  $('tbTitle').textContent=onHome?(st.store||'우리 가게'):((DEMO&&view==='settings')?'설정':(VIEW_TITLES[view]||'장사의 비서'));
   var today=ymd();
   var closed=!!closeOf(bizToday());
   var sub=(onHome?((closed?'오늘 마감 완료':'영업중')+' · '):'')+updatedLabel()+(SAVE_INFO.ok?'':' · ⚠️ 저장 안 됨');
@@ -2927,6 +2998,7 @@ function render(){
   updateHead();
   applyDrafts();
   if(AFTER[view]){ try{ AFTER[view](arg) }catch(e){ console.error(e) } }
+  if(view==='home' && !DEMO && !window.__lcHomeSent){ window.__lcHomeSent=1; if(window.__lcStep){ try{ window.__lcStep('home') }catch(e){} } }
 }
 
 /* ── 새로고침 후에도 남는 임시저장 ── */
@@ -3077,17 +3149,20 @@ function onClick(ev){
 
 var ACTIONS = ACTIONS || {};
 
-/* 인트로 */
+/* 인트로 — 한 장. 업종 버튼이 곧 시작 버튼이다(1탭). */
 VIEWS.intro=function(){
   return '<div class="intro">'
+    +'<div class="tvband">🧪 체험판 화면입니다 · 의견은 카톡 한 줄로</div>'
     +'<div class="logo" aria-hidden="true">🧾</div>'
-    +'<h1>혼자 일하는 사장님의<br>장부 앱</h1>'
-    +'<p class="lead">오늘 얼마 벌었는지, 내일 얼마 들어오는지,<br>이번 주 누구 월급을 얼마 줘야 하는지 —<br>폰 한 화면에서 확인하세요.</p>'
-    +'<div class="promise">광고 없이 씁니다. <b>매일 쓰는 장부·시재·알바 기록은 계속 무료</b>입니다.<br>자동 연결·세무 연동 같은 확장 기능은 아직 없고, 유료로 낼 때는 미리 알려 드립니다.<br>앱을 지워도 <b>내보낸 파일</b>은 그대로 남습니다.</div>'
-    +'<div class="spacer"></div>'
-    +'<button class="btn brand big" data-act="nav" data-arg="start" data-t="start">사장님, 시작할게요</button>'
-    +'<div style="height:10px"></div>'
-    +'<p class="tiny">기록은 이 폰에 저장됩니다. 회원가입 없이 시작할 수 있어요.<br>세금 신고를 대신 하거나 세무·노무 상담을 해 드리는 앱이 아닙니다.</p>'
+    +'<h1>사장님 장부,<br>폰 하나로</h1>'
+    +'<p class="lead">오늘 판 돈 · 줄 월급 · 마감까지<br>한 화면에서 정리합니다</p>'
+    +'<div class="glist" role="group" aria-label="우리 가게 업종을 누르면 바로 시작합니다">'+PRESETS.map(function(p){
+      return '<button type="button" class="gbtn" data-act="preset-start" data-arg="'+p.k+'" data-t="preset-start-'+p.k+'">'
+        +'<span class="ic" aria-hidden="true">'+p.ic+'</span><span class="tx"><b>'+esc(p.name)+'</b><span>'+esc(p.hint)+'</span></span><span class="go" aria-hidden="true">›</span></button>';
+    }).join('')+'</div>'
+    +'<button type="button" class="linkish" data-act="nav" data-arg="start" data-t="start">우리 가게가 없어요 → 직접 고르기</button>'
+    +'<a class="btn line big" href="?demo=1" data-act="demo-go" data-t="demo-go">예시 가게부터 둘러볼게요</a>'
+    +'<p class="tiny" style="margin:12px 0 0">회원가입 없음 · 기록은 이 폰에만 저장됩니다. 광고 없음 · 매일 쓰는 핵심은 계속 무료.<br>세금 신고를 대신 하거나 세무·노무 상담을 해 드리는 앱이 아닙니다.</p>'
     +'</div>';
 };
 VIEWS.start=function(){
@@ -3095,8 +3170,8 @@ VIEWS.start=function(){
   var sel=(UI.startPreset&&PRESETS.some(function(p){return p.k===UI.startPreset}))?UI.startPreset:'';
   var nm=st.store&&st.store!=='우리 가게'?st.store:'';
   return '<div class="intro" style="padding-top:24px">'
-    +'<h1 style="font-size:1.5rem">어떤 가게인가요?</h1>'
-    +'<p class="lead">업종을 고르면 기본 칸을 맞춰 둘게요. 나중에 바꿀 수 있어요.</p>'
+    +'<h1 style="font-size:1.5rem">직접 고를게요</h1>'
+    +'<p class="lead">업종을 고르고 가게 이름을 넣으면 기본 칸을 맞춰 둘게요. 나중에 바꿀 수 있어요.</p>'
     +'<div class="glist">'+PRESETS.map(function(p){
       return '<button type="button" class="gbtn" data-act="preset" data-arg="'+p.k+'" data-t="preset-'+p.k+'" aria-pressed="'+(sel===p.k)+'">'
         +'<span class="ic" aria-hidden="true">'+p.ic+'</span><span class="tx"><b>'+esc(p.name)+'</b><span>'+esc(p.hint)+'</span></span>'
@@ -3105,20 +3180,39 @@ VIEWS.start=function(){
     +'<div class="field"><label for="storeName">가게 이름</label><input class="input" id="storeName" data-d="store" value="'+esc(nm)+'" placeholder="예: 딜러리 분식" autocomplete="off"></div>'
     +'<button class="btn brand big" data-act="start-go" data-t="start-go"'+(sel?'':' disabled')+'>'+(sel?'이 업종으로 시작하기':'업종을 골라 주세요')+'</button>'
     +'<p class="tiny" style="margin:8px 0 0">가게 이름은 비워 두어도 됩니다(나중에 바꿀 수 있어요).</p>'
-    +'<div style="height:10px"></div><button class="btn line big" data-act="nav" data-arg="intro">뒤로</button>'
+    +'<div style="height:10px"></div><button class="btn line big" data-act="nav" data-arg="intro">← 처음으로</button>'
     +'</div>';
 };
-ACTIONS.preset=function(t,a){ UI.startPreset=a; S.settings.preset=a; var el=$('storeName'); if(el) S.settings.store=el.value; saveSettings(); render() };
+ACTIONS.preset=function(t,a){
+  UI.startPreset=a; S.settings.preset=a;
+  var el=$('storeName'); if(el) S.settings.store=el.value;
+  if(window.__lcStep){ try{ window.__lcStep('press') }catch(e){} }
+  saveSettings(); render();
+};
+/* 업종이 정해져 앱으로 들어간다 — 옛 카운터 신호(window.__lcPick)도 이 지점에서 되살린다 */
+async function beginApp(preset){
+  S.settings.preset=preset;
+  S.profile={stage:'run', preset:preset, store:S.settings.store||'우리 가게', at:Date.now()};
+  try{ await saveSettings() }catch(e){}
+  await putMeta('profile',S.profile,false);
+  if(window.__lcPick){ try{ window.__lcPick() }catch(e){} }
+  view='home'; arg=null; stack=[{v:'home',a:null}];
+  render();
+  var pp=PRESETS.filter(function(x){return x.k===preset})[0];
+  toast((pp?pp.name:'내 업종')+'으로 시작했어요 · 업종은 설정에서 바꿀 수 있어요',3000);
+}
+ACTIONS['preset-start']=async function(t,a){
+  if(!a) return;
+  if(window.__lcStep){ try{ window.__lcStep('press') }catch(e){} }
+  UI.startPreset=a;
+  await beginApp(a);
+};
+ACTIONS['demo-go']=function(){ location.href=location.pathname+'?demo=1' };
 ACTIONS['start-go']=async function(){
   if(!UI.startPreset){ toast('업종을 먼저 골라 주세요',3000); return }
   var nm=($('storeName')&&$('storeName').value||'').trim();
-  S.settings.store=clampStr(nm||'우리 가게',40); S.settings.preset=UI.startPreset;
-  await saveSettings();
-  S.profile={stage:'run', preset:S.settings.preset, store:S.settings.store, at:Date.now()};
-  await putMeta('profile',S.profile,false);
-  view='home'; arg=null; stack=[{v:'home',a:null}];
-  render();
-  toast('시작했어요. 오늘 기록을 한 건 남겨 보세요');
+  S.settings.store=clampStr(nm||'우리 가게',40);
+  await beginApp(UI.startPreset);
 };
 
 function openLegal(){
@@ -3218,9 +3312,53 @@ async function undoEntry(prev){
 /* ============================================================
    부팅
    ============================================================ */
+/* ── 예시 가게(?demo=1) — 가상 분식집 한 벌. 이름은 전부 가상 ── */
+async function seedDemoIfEmpty(){
+  if(S.profile && S.profile.demo && S.profile.stage==='run') return;
+  var today=bizToday(), tmr=shiftYmd(today,1), ws=weekStart(today);
+  var base=parseYmd(today).getTime()+12*3600000;
+  function ent(kind,type,amount,method,extra){
+    var o={id:uid(), v:3, source:'demo', kind:kind, type:type, amount:amount, bizDate:today, tradeDate:today,
+      t:base, method:method, channel:(type==='배달'?'배달':'홀'), counterparty:'', memo:'', evidenceType:'',
+      settle:'', settleDue:'', fee:0, photoId:'', createdAt:Date.now(), updatedAt:Date.now(), history:[{at:Date.now(),op:'create',reason:'예시 데이터'}]};
+    if(extra) Object.keys(extra).forEach(function(k){ o[k]=extra[k] });
+    return o;
+  }
+  await put('entries', ent('in','매출',250000,'카드',{counterparty:'점심 카드', memo:'카드 매출 6건', evidenceType:'카드'}),'create');
+  await put('entries', ent('in','매출',87000,'현금',{counterparty:'현금 매출', memo:'현금 매출 4건'}),'create');
+  await put('entries', ent('in','배달',50000,'배달',{counterparty:'배달앱 정산', memo:'배달 주문 3건 · 수수료 뺀 32,000원이 내일 들어와요', settle:'예정', settleDue:tmr, fee:18000}),'create');
+  await put('entries', ent('out','사입',120000,'이체',{counterparty:'가락시장', memo:'식자재', evidenceType:'세금계산서'}),'create');
+  await put('entries', ent('out','알바비',90000,'현금',{counterparty:'김알바', memo:'주말 알바 4시간', evidenceType:'일반영수증'}),'create');
+  var s1={id:uid(),name:'김알바',payType:'시급',wage:10320,weeklyHours:0,workDays:[1,3,5],dayStart:'09:00',dayEnd:'13:00',breakMin:0,holidayIncluded:'별도',deduct:'3.3%',hireDate:shiftYmd(today,-120),active:true,createdAt:Date.now()};
+  var s2={id:uid(),name:'이알바',payType:'시급',wage:10320,weeklyHours:0,workDays:[2,6],dayStart:'17:00',dayEnd:'21:00',breakMin:0,holidayIncluded:'별도',deduct:'3.3%',hireDate:shiftYmd(today,-60),active:true,createdAt:Date.now()};
+  await put('staff',s1,'create'); await put('staff',s2,'create');
+  var shifts=[
+    {staffId:s1.id,date:ws,planStart:'09:00',planEnd:'13:00',breakMin:0,status:'ok'},
+    {staffId:s1.id,date:shiftYmd(ws,1),planStart:'09:00',planEnd:'13:00',breakMin:0,status:'ok'},
+    {staffId:s1.id,date:shiftYmd(ws,3),planStart:'09:00',planEnd:'13:00',breakMin:0,status:'plan'},
+    {staffId:s2.id,date:shiftYmd(ws,4),planStart:'17:00',planEnd:'21:00',breakMin:0,status:'plan'}
+  ];
+  for(var i=0;i<shifts.length;i++){ var sh=shifts[i]; sh.id=uid(); sh.createdAt=Date.now(); sh.updatedAt=Date.now(); await put('shifts',sh,'create') }
+  await put('closes',{date:today,start:100000,counted:94000,reason:'거스름돈',source:'demo',createdAt:Date.now()},'create');
+  await put('customers',{id:uid(),name:'단골 김사장',phone:'',next:'',status:'단골',memo:'점심 매일'},'create');
+  await put('items',{id:uid(),name:'밀가루',status:'부족',memo:'내일 사입'},'create');
+  await put('items',{id:uid(),name:'김치',status:'충분',memo:''},'create');
+  S.settings.store='딜러리 분식'; S.settings.preset='food'; S.settings.vatType='normal';
+  S.settings.nameBandDone=1; S.settings.lastBackup=Date.now();
+  await saveSettings();
+  S.profile={stage:'run',demo:1,preset:'food',store:'딜러리 분식',at:Date.now()};
+  await putMeta('profile',S.profile,false);
+}
+ACTIONS['demo-exit']=async function(){
+  try{ if(IDB&&IDB.close) IDB.close() }catch(e){}
+  try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf('yls_boss_v3_demo')===0) localStorage.removeItem(k) }) }catch(e){}
+  try{ indexedDB.deleteDatabase('yls_boss_v3_demo') }catch(e){}
+  setTimeout(function(){ location.replace(location.pathname) },150);
+};
+
 function localFallbackLoad(){
   try{
-    var j=JSON.parse(localStorage.getItem('yls_boss_v3_data')||'null'); if(!j) return;
+    var j=JSON.parse(localStorage.getItem(LOCAL_KEY)||'null'); if(!j) return;
     DB.entries=j.entries||[]; DB.closes=j.closes||{}; DB.vendors=j.vendors||[]; DB.staff=j.staff||[]; DB.shifts=j.shifts||[];
     DB.payslips=j.payslips||[]; DB.photos=j.photos||{}; DB.reminders=j.reminders||[]; DB.customers=j.customers||[]; DB.items=j.items||[];
     DB.archive=j.archive||[]; DB.meta=j.meta||{};
@@ -3228,16 +3366,19 @@ function localFallbackLoad(){
 }
 function localFallbackSave(){
   if(IDB_MODE!=='local') return;
-  try{ localStorage.setItem('yls_boss_v3_data', JSON.stringify(DB)) }catch(e){}
+  try{ localStorage.setItem(LOCAL_KEY, JSON.stringify(DB)) }catch(e){}
 }
 async function boot(){
   $('main').innerHTML='<div class="card" style="margin-top:30px"><b>불러오는 중…</b><p class="small muted">이 폰에 저장된 장부를 확인하고 있어요.</p></div>';
-  IDB=await idbOpen();
-  if(!IDB){ IDB_MODE='local'; localFallbackLoad() }
+  /* 저장소가 응답하지 않는 브라우저(카톡 인앱 등)에서도 첫 화면이 뜨도록 3초 제한 */
+  IDB=await Promise.race([idbOpen(), new Promise(function(res){ setTimeout(function(){ res('slow') },3000) })]);
+  if(IDB==='slow'){ IDB=null; IDB_MODE='local'; localFallbackLoad() }
+  else if(!IDB){ IDB_MODE='local'; localFallbackLoad() }
   else await loadAll();
   await migrateIfNeeded();
   S.settings=settingsFromDB();
   S.profile=DB.meta.profile||S.profile||null;
+  if(DEMO){ document.body.classList.add('demo'); if(window.__lcStep){ try{ window.__lcStep('demo') }catch(e){} } try{ await seedDemoIfEmpty() }catch(e){ console.error(e) } }
   if(!S.settings.store||S.settings.store==='우리 가게'){ if(S.profile&&S.profile.store) S.settings.store=S.profile.store }
   loadDraftStore();
   checkZoom();
@@ -3246,6 +3387,14 @@ async function boot(){
   }
   if(!S.profile||S.profile.stage!=='run'){ view='intro'; stack=[{v:'intro',a:null}] } else { view='home'; stack=[{v:'home',a:null}] }
   render();
+  /* 첫 화면이 그려진 뒤 3초 — 아직 그 화면에 있을 때만 '읽을 마음이 있었다'로 센다 */
+  if(!DEMO && (view==='intro'||view==='start')){
+    setTimeout(function(){
+      try{
+        if((view==='intro'||view==='start') && document.visibilityState!=='hidden' && window.__lcStep) window.__lcStep('3s');
+      }catch(e){}
+    },3000);
+  }
   bindInputDrafts();
   bindFileInputs();
   document.addEventListener('click',onClick);
@@ -3262,12 +3411,23 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 
 </script>
 <!-- ===== 접속 카운터 (체험판 전용·개인정보 없음) =====
-     두 가지 신호만 보냅니다. ① 페이지가 열렸다(company) ② 업종을 골랐다(company:업종선택)
-     이름·전화번호·IP·기기 고유값·위치·앱 안의 기록은 보내지 않습니다. -->
+     보내는 것은 아래 글자 몇 개와 시각뿐입니다. 이름·전화번호·IP·기기 고유값·위치·앱 안의 기록은 보내지 않습니다.
+       company            링크가 열렸다
+       company:3초        첫 화면이 그려진 뒤 3초를 넘겨 봤다
+       company:시작누름   업종 버튼을 처음 눌렀다
+       company:업종선택   업종이 정해져 앱으로 들어왔다 (옛 시트와 이어지는 값)
+       company:홈도착     홈이 처음 그려졌다
+       company:첫기록     첫 기록을 저장했다
+       company:예시보기   예시 가게를 열었다
+     한 탭 안에서는 같은 칸을 한 번만 보냅니다(새로고침해도 다시 세지 않음).
+     주소에 notrack=1 을 붙이면 보내지 않고 콘솔 기록만 남깁니다(점검용). -->
 <script>
 (function(){
   var F="https://docs.google.com/forms/d/e/1FAIpQLSckv9wX797-K5tNbA5gGrp7ZcRZAk_RBRuuFtGUy7V-SLJPEA/formResponse";
   var Q="entry.1136097302";
+  var NAMES={open:"company","3s":"company:3초",press:"company:시작누름",pick:"company:업종선택",home:"company:홈도착",first:"company:첫기록",demo:"company:예시보기"};
+  var OFF=/(?:^|[?&])notrack=1(?:&|$)/.test(location.search||"");
+  window.__lcLog=[];
   function framePost(v){
     var f=document.getElementById("lcFrame");
     if(!f){f=document.createElement("iframe");f.name="lcFrame";f.id="lcFrame";f.style.display="none";f.setAttribute("aria-hidden","true");f.setAttribute("tabindex","-1");document.body.appendChild(f);}
@@ -3276,17 +3436,32 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
     document.body.appendChild(fm);fm.submit();
     setTimeout(function(){try{fm.remove();}catch(e){}},6000);
   }
-  function hit(v){
-    if(navigator.onLine===false)return;
-    if(/^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(location.hostname))return;
+  function send(v){
     try{
       var p=new URLSearchParams();p.append(Q,v);
       fetch(F,{method:"POST",mode:"no-cors",body:p,keepalive:true}).catch(function(){try{framePost(v);}catch(e){}});
     }catch(e){try{framePost(v);}catch(e2){}}
   }
-  window.__lcHit=hit;
-  window.__lcPick=function(){ if(window.__lcPicked) return; window.__lcPicked=1; hit("company:업종선택"); };
-  hit("company");
+  function hit(v){
+    window.__lcLog.push(v);
+    if(OFF) return;
+    if(navigator.onLine===false)return;
+    if(/^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(location.hostname))return;
+    send(v);
+  }
+  function once(key){
+    try{
+      if(sessionStorage.getItem("ylc:"+key)) return false;
+      sessionStorage.setItem("ylc:"+key,"1");
+    }catch(e){}
+    return true;
+  }
+  window.__lcStep=function(k){
+    var v=NAMES[k]; if(!v) return;
+    if(once(k)) hit(v);
+  };
+  window.__lcPick=function(){ window.__lcStep("pick") };
+  window.__lcStep("open");
 })();
 </script>
 <script>
