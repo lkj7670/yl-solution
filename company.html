@@ -413,10 +413,11 @@ html.ug-lock,html.ug-lock body{overflow:hidden!important}
    장사의 비서 v3 — 공통 헬퍼 / 상수
    ============================================================ */
 'use strict';
-var APP_VERSION = '2026-12-16a';
-/* 피클 초대 링크 — 초대 링크를 받으면 이 한 줄만 채우면 화면에 「초대 링크 열기」 버튼이 함께 뜹니다.
-   비어 있어도 「피클이 아직 없다면?」 안내 카드(앱스토어 안내)는 늘 보입니다. 링크를 지어내지 마세요. */
-var PICKLE_INVITE_URL = "";
+var APP_VERSION = '2026-12-16b';
+/* 피클 초대 링크 — 채워져 있으면 「🤖 AI 비서 연결」 화면의 「피클이 아직 없다면?」 카드에
+   [🔗 피클 초대 링크로 시작하기] 버튼이 함께 뜹니다. 비어 있어도 같은 카드(앱스토어 안내)는 늘 보입니다.
+   링크를 지어내지 마세요. (2026-12-16 받은 초대 링크) */
+var PICKLE_INVITE_URL = 'https://pickle.com/i/K2LFB6S2SVWL';
 /* 예시 가게(?demo=1)는 저장소·설정·임시저장을 모두 '_demo'로 따로 쓴다 — 실제 장부와 절대 섞이지 않는다 */
 var DEMO = /(?:^|[?&])demo=1(?:&|$)/.test(location.search||'');
 var SUF = DEMO ? '_demo' : '';
@@ -2781,6 +2782,7 @@ VIEWS.tax=function(){
    · 자동 연결이 아니다: 사장님이 누를 때만 파일이 만들어지고, 보낼 곳도 사장님이 고른다.
    · 서버 없음: 장부는 폰 안에만 있고, 파일은 사장님이 고른 AI 앱으로 간다.
    · v2026-12-16a: 초대 링크가 비어 있어도 「피클이 아직 없다면?」 카드와 3단계 안내가 보인다.
+   · v2026-12-16b: PICKLE_INVITE_URL(피클 초대 링크)을 채워 「피클이 아직 없다면?」 카드에 초대 링크 버튼을 띄운다. 비어 있으면 버튼은 숨는다.
    ============================================================ */
 function aiRangeInfo(range){
   var today=bizToday();
@@ -3042,9 +3044,9 @@ VIEWS.ai=function(){
       +'<b>피클이 아직 없다면?</b>'
       +'<p class="small muted" style="margin:4px 0 10px;line-height:1.8">피클(Pickle)은 휴대폰 AI 비서 앱이에요. 이 앱과는 별개로, 다른 회사가 만든 앱입니다.<br>'
         +'· <b>이미 피클 앱을 쓰고 계시면</b> — 위 [🤖 요약 파일 만들어 보내기]를 눌러 공유 화면에서 피클을 고르면 바로 연결됩니다.<br>'
-        +'· <b>아직 피클이 없다면</b> — 앱스토어·플레이스토어에서 「피클」을 검색해 설치한 뒤, 위 순서대로 한 번만 해 보세요.</p>'
-      +(PICKLE_INVITE_URL?'<a class="btn line big" href="'+esc(PICKLE_INVITE_URL)+'" target="_blank" rel="noopener" data-t="ai-invite-open">초대 링크 열기</a>'
-        +'<p class="tiny" style="margin-top:6px">만든 사람의 초대 링크입니다. 이 링크로 시작하시면 만든 사람도 앱에서 혜택을 받습니다.</p>':'')
+        +'· <b>아직 피클이 없다면</b> — '+(PICKLE_INVITE_URL?'아래 <b>[🔗 피클 초대 링크로 시작하기]</b>를 누르거나, ':'')+'앱스토어·플레이스토어에서 「피클」을 검색해 설치한 뒤, 위 순서대로 한 번만 해 보세요.</p>'
+      +(PICKLE_INVITE_URL?'<a class="btn line big" href="'+esc(PICKLE_INVITE_URL)+'" target="_blank" rel="noopener noreferrer" data-t="ai-invite-open">🔗 피클 초대 링크로 시작하기</a>'
+        +'<p class="tiny" style="margin-top:6px">새 창에서 피클 초대 페이지가 열립니다. 이 링크로 피클을 처음 시작하시면 만든 사람도 피클 앱에서 혜택을 받습니다. 이미 피클을 쓰고 계시면 이 버튼은 필요 없어요.</p>':'')
     +'</div>'
     +'</div>';
   return h;
