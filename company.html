@@ -413,7 +413,7 @@ html.ug-lock,html.ug-lock body{overflow:hidden!important}
    장사의 비서 v3 — 공통 헬퍼 / 상수
    ============================================================ */
 'use strict';
-var APP_VERSION = '2026-12-17a';
+var APP_VERSION = '2026-12-17b';
 /* 피클 초대 링크 — 채워져 있으면 「🤖 AI 비서 연결」 화면의 「피클이 아직 없다면?」 카드에
    [🔗 피클 초대 링크로 시작하기] 버튼이 함께 뜹니다. 비어 있어도 같은 카드(앱스토어 안내)는 늘 보입니다.
    링크를 지어내지 마세요. (2026-12-16 받은 초대 링크) */
@@ -3318,6 +3318,11 @@ VIEWS.help=function(){
       +'<p class="small" style="line-height:1.9;margin-top:6px"><b>1일차</b> — 오늘 판 돈 한 건, 나간 돈 한 건만 넣어 보세요.<br><b>2일차</b> — 마감에서 카드·현금·배달 3숫자를 확인하고 저장하세요.<br><b>3일차</b> — 직원을 등록하고 [오늘 그대로]를 눌러 보세요.</p></div>'
     +'<div class="card"><b>인원 관리 — 위 4칸만 알면 됩니다</b><p class="small" style="line-height:1.8;margin-top:6px">· <b>오늘</b> — 오늘 나오는 직원의 출근·퇴근을 한 화면에서. [오늘 그대로]를 누르면 예정대로 기록됩니다.<br>· <b>주간 일정</b> — 이번 주 누가 언제 나오는지 보고, 그 자리에서 시간을 바꿉니다(대타 승인 포함).<br>· <b>월 정산</b> — 이번 달 시간·주휴·급여를 모아 보여 주고, 임금명세서 교부까지 이어집니다.<br>· <b>계산기</b> — 직원이 없어도 3.3%와 4대보험·퇴직금·일용세를 나란히 계산해 볼 수 있어요.</p></div>'
     +'<div class="card"><b>AI에게 물어보기 — 모두의 AI · 피클 연결</b><p class="small" style="line-height:1.8;margin-top:6px">· <b>모두의 AI</b> — [세무 체크]에서 <b>[🌐 모두의 AI에 묻기 (무료)]</b>를 누르면 정부·통신사 AI로 이어 드려요. 무료이고, 답은 참고로만 보세요.<br>· <b>피클 연결</b> — <b>전체메뉴 → 🤖 AI 비서 연결</b>에서 이번 달·지난달·최근 31일 장부를 요약 파일 하나로 만들어, 폰 공유 화면에서 피클에게 보냅니다. 사장님이 누르기 전에는 아무것도 나가지 않아요.<br>· <b>내 무료 키</b> — 설정 → 🤖 내 AI 연결 → 3순위에서 Google AI Studio 무료 키를 넣으면 사진에서 금액·거래처 읽기가 이 앱 안에서 바로 됩니다. 키는 이 폰에만 저장됩니다.<br>· <b>AI가 정리한 파일</b> — 피클이 JSON으로 정리해 주면 <b>[📥 AI가 정리한 파일 가져오기]</b>로 <b>미리보기 → 이대로 저장</b> 순서로 넣습니다. 바로 저장되지 않습니다.<br>· 직원 이름·연락처·생년월일·사진·PIN은 요약 파일에 넣지 않습니다.</p></div>'
+    +'<div class="card" data-t="help-pickle"><b>🤖 피클(내 AI 비서)을 붙이면 이렇게 편해요</b><p class="small" style="line-height:1.85;margin-top:6px">복잡한 장부·미수금·세금 숫자를 혼자 붙들고 있지 않아도 됩니다. 이번 달 장부를 <b>내 AI 비서(피클)</b>에게 보내면 사장님 상황에 맞춰 <b>쉬운 말로 풀어서</b> 정리해 줘요. 피클이 정리해 준 파일은 <b>[📥 AI가 정리한 파일 가져오기]</b>로 <b>미리보기 → 이대로 저장</b> 순서를 거쳐 장부에 바로 넣을 수 있습니다.</p>'
+    +'<p class="small" style="line-height:1.85;margin-top:8px"><b>쉬운 사용법 3단계</b><br><b>①</b> <b>[전체메뉴 → 🤖 AI 비서 연결]</b>을 눌러요.<br><b>②</b> <b>[📋 요약 글 복사하기]</b>를 누르고 피클 채팅창에 붙여넣으면 피클이 알아서 정리해 줘요. 파일로 보내려면 [🤖 요약 파일 만들어 보내기]를 쓰세요.<br><b>③</b> 피클이 아직 없다면 아래 <b>[🔗 피클 초대 링크로 시작하기]</b>로 시작해요. 대신 <b>모두의 AI·제미나이·챗GPT</b>를 열어 그대로 쓰셔도 됩니다.</p>'
+    +'<a class="btn line big" href="'+esc(PICKLE_INVITE_URL)+'" target="_blank" rel="noopener noreferrer" data-t="help-pickle-invite" style="margin-top:10px">🔗 피클 초대 링크로 시작하기</a>'
+    +'<p class="tiny" style="margin-top:6px"><a href="'+esc(PICKLE_INVITE_URL)+'" target="_blank" rel="noopener noreferrer" style="color:#2563eb;text-decoration:underline;overflow-wrap:anywhere;word-break:break-all">'+esc(PICKLE_INVITE_URL)+'</a> · 길게 눌러 복사할 수 있어요</p>'
+    +'<p class="tiny" style="margin-top:6px">원하면 내 무료 키를 직접 넣어 이 앱 안에서만 쓰셔도 됩니다(선택). 장부·기록은 <b>이 폰에만</b> 저장되고, 사장님이 복사하거나 보내기를 누르기 전에는 어디로도 나가지 않아요. 피클(Pickle)은 이 앱과 별개로 다른 회사가 만든 휴대폰 AI 비서 앱입니다.</p></div>'
     +'<div class="card"><b>예시 가게부터 둘러보기</b><p class="small" style="line-height:1.8;margin-top:6px">첫 화면에서 <b>[예시 가게부터 둘러볼게요]</b>를 누르면 가상 분식집 장부가 채워진 화면(?demo=1)이 열립니다. 실제 기록과 섞이지 않아 마음 놓고 눌러 볼 수 있고, 예시에서는 백업·내보내기·잠금이 숨겨집니다. 위쪽 <b>[내 가게로 시작]</b>을 누르면 빈 장부로 시작합니다.</p></div>'
     +'<div class="card"><b>자주 묻는 것</b><p class="small" style="line-height:1.8;margin-top:6px">· <b>새로고침</b>은 화면만 다시 그립니다. 기록은 지워지지 않아요. 작성 중이던 입력은 그대로 돌아옵니다.<br>· <b>← 이전</b>을 두 번 누르면 홈입니다.<br>· 마감에서 <b>안 셈</b>을 고르면 차액을 계산하지 않아요. 매일 세지 않아도 됩니다.<br>· 지운 기록은 <b>휴지통</b>에서 되돌릴 수 있어요(30일).<br>· 폰을 바꾸기 전에 <b>JSON 내보내기</b>를 해 두세요.</p></div>'
     +'<div class="card"><b>법·세무 안내</b><p class="small" style="line-height:1.8;margin-top:6px">세금 신고·세무 상담은 이 앱이 하지 않습니다. 신고·판단은 사장님과 세무사가 해 주세요. 급여·수당 계산은 참고 금액이며, 실제 근로자성·4대보험·퇴직금은 세무·노무 확인이 필요합니다. 3.3%는 실제 독립 사업자일 때만 맞습니다.</p></div>'
