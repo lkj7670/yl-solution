@@ -274,8 +274,12 @@ body.has-undo #toast{bottom:calc(142px + env(safe-area-inset-bottom))}
 .gbtn .tx b{display:block;font-size:1.0625rem}
 .gbtn .tx span{display:block;font-size:0.8125rem;color:var(--muted);font-weight:700}
 .gbtn .go{color:var(--line2);font-size:1.25rem;font-weight:900;flex:none}
-/* 첫 화면 — 체험판 띠·작은 링크 */
-.tvband{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:var(--soft);border:1px solid var(--brandline);color:var(--brand-deep);border-radius:999px;padding:6px 12px;font-size:0.8125rem;font-weight:900;line-height:1.35;margin:0 0 14px}
+/* 첫 화면 — 안내 띠·작은 링크 */
+.tvband{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;flex-wrap:wrap;background:var(--soft);border:1px solid var(--brandline);color:var(--brand-deep);border-radius:999px;padding:6px 12px;font-size:0.8125rem;font-weight:900;line-height:1.35;margin:0 0 14px}
+.tvband a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.ylfoot{margin-top:auto;padding-top:20px;font-size:0.8125rem;line-height:1.6;color:var(--muted);word-break:keep-all}
+.ylfoot p{margin:0 0 6px}
+.ylfoot a{color:var(--brand);font-weight:800;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
 .linkish{align-self:center;background:none;border:0;color:var(--brand);font-weight:900;font-size:0.9375rem;text-decoration:underline;text-underline-offset:3px;padding:8px 6px;margin:0 0 12px;text-align:center;min-height:48px}
 /* 시작 직후 이름 띠 */
 .name-band{flex-wrap:wrap}
@@ -413,7 +417,7 @@ html.ug-lock,html.ug-lock body{overflow:hidden!important}
    장사의 비서 v3 — 공통 헬퍼 / 상수
    ============================================================ */
 'use strict';
-var APP_VERSION = '2026-12-17b';
+var APP_VERSION = '2026-12-25a';
 /* 피클 초대 링크 — 채워져 있으면 「🤖 AI 비서 연결」 화면의 「피클이 아직 없다면?」 카드에
    [🔗 피클 초대 링크로 시작하기] 버튼이 함께 뜹니다. 비어 있어도 같은 카드(앱스토어 안내)는 늘 보입니다.
    링크를 지어내지 마세요. (2026-12-16 받은 초대 링크) */
@@ -450,14 +454,28 @@ var CHANNELS = ['홀','배달','온라인'];
 var EVIDENCES = ['세금계산서','카드','현금영수증','일반영수증','명세서만','없음'];
 var REASONS = ['거스름돈','환불','출금 누락','직원 교대','모름','직접 입력'];
 var RECON5 = ['반품·결품 미차감','단가 변동','이중 기재','누락(미입고·미기록)','세금계산서 미발행·수정 필요'];
+/* 업종 카드 문구는 지금 실제로 되는 공통 기능만 적는다 — 업종별 전용 칸(객수·원두·시술 등)은 아직 없어서 뺐다(2026-12-25 P0) */
+var PRESET_HINT = '매출·지출·외상·마감·급여';
 var PRESETS = [
-  {k:'food',   name:'음식점·분식', ic:'🍚', hint:'배달·홀·객수'},
-  {k:'cafe',   name:'카페·베이커리', ic:'☕', hint:'원두·폐기·테이크아웃'},
-  {k:'beauty', name:'미용실·네일', ic:'💇', hint:'시술·고객유형·디자이너'},
-  {k:'laundry',name:'세탁·빨래방', ic:'🧺', hint:'기계별·동전·미수금'},
-  {k:'mart',   name:'마트·정육·반찬', ic:'🥩', hint:'외상·손님별 잔액'},
-  {k:'solo',   name:'1인 사업·현장', ic:'🧰', hint:'미수·미지급·마진'}
+  {k:'food',   name:'음식점·분식', ic:'🍚', hint:PRESET_HINT},
+  {k:'cafe',   name:'카페·베이커리', ic:'☕', hint:PRESET_HINT},
+  {k:'beauty', name:'미용실·네일', ic:'💇', hint:PRESET_HINT},
+  {k:'laundry',name:'세탁·빨래방', ic:'🧺', hint:PRESET_HINT},
+  {k:'mart',   name:'마트·정육·반찬', ic:'🥩', hint:PRESET_HINT},
+  {k:'solo',   name:'1인 사업·현장', ic:'🧰', hint:PRESET_HINT}
 ];
+/* 사업자 정보·문의처·환불 안내 — 약관(legal/terms.html)과 개인정보 처리방침(legal/privacy.html)에 적힌 확정값만 쓴다. 없는 값은 지어내지 않는다. */
+var BIZ_INFO = {
+  name:'주식회사 와이엘솔루션', ceo:'임숙경', no:'743-86-03239', addr:'경기도 평택시 고덕면',
+  tel:'010-8119-5113', telHref:'tel:01081195113',
+  form:'https://docs.google.com/forms/d/e/1FAIpQLSfAZ3ujwj0LRDtZjG9NAzmE_VSINbyLi-mIIluf0-_ixp9mgQ/viewform'
+};
+function bizInfoHTML(cls){
+  cls = cls || 'small';
+  return '<p class="'+cls+'" style="line-height:1.75;margin-top:4px" data-t="biz-info">상호: <b>'+BIZ_INFO.name+'</b> · 대표자: '+BIZ_INFO.ceo+' · 사업자등록번호: '+BIZ_INFO.no+'<br>소재지: '+BIZ_INFO.addr+' · 업태: 기타 · 종목: 도급업</p>'
+    +'<p class="'+cls+'" style="line-height:1.75" data-t="biz-contact">문의: 전화 <a href="'+BIZ_INFO.telHref+'">'+BIZ_INFO.tel+'</a> · <a href="'+BIZ_INFO.form+'" target="_blank" rel="noopener">문의·의견 보내기</a></p>'
+    +'<p class="'+cls+'" style="line-height:1.75" data-t="biz-refund"><b>환불 안내</b> — 지금은 모든 기능이 무료라 결제·환불이 없습니다. 유료 기능을 내놓을 때는 결제 전에 가격·결제 방법·환불(청약철회) 조건을 알리고 동의한 경우에만 청구합니다. 결제 후 7일 안에는 전자상거래법에 따른 청약철회를 안내하고, 환불은 신청일부터 3영업일 안에 결제하신 수단으로 돌려 드립니다.</p>';
+}
 var ATT = [
   {k:'late',   name:'늦음',   ic:'🕘', cls:'warn', note:'지각은 결근이 아니에요. 주휴는 그대로.'},
   {k:'early',  name:'일찍 감', ic:'🕔', cls:'warn', note:'조퇴도 결근이 아니에요. 주휴는 그대로.'},
@@ -2592,11 +2610,11 @@ VIEWS.calendar=function(){
 };
 ACTIONS['cal-move']=function(t,a){ UI.calMonth=addMonths(UI.calMonth||thisMonth(),Number(a)||1); render() };
 ACTIONS['cal-day']=function(t,a){
-  var list=entriesOn(a), c=closeCalc(a);
+  var list=entriesOn(a), c=closeCalc(a);   /* c.diff — 2026-12-25 F-01: 템플릿이 cc.diff를 써서 마감 저장한 날만 ReferenceError가 났다 */
   openSheet('<div class="sheet-h"><b>'+esc(ymdKo(a))+' '+esc(wdKo(a))+'</b><button class="sheet-x" data-act="sheet-close" aria-label="닫기">✕</button></div>'
     +'<div class="kv"><span class="k">판 돈</span><span class="v in">'+money(salesOn(a))+'</span></div>'
     +'<div class="kv"><span class="k">나간 돈</span><span class="v">'+money(expenseOn(a))+'</span></div>'
-    +'<div class="kv"><span class="k">마감</span><span class="v">'+(closeOf(a)?('차액 '+(cc.diff===null?'안 셈':money(cc.diff))):'안 함')+'</span></div>'
+    +'<div class="kv"><span class="k">마감</span><span class="v">'+(closeOf(a)?('차액 '+(c.diff===null?'안 셈':(c.diff>0?'+':'')+money(c.diff))):'안 함')+'</span></div>'
     +'<div class="sec-h"><h2>기록</h2></div>'
     +(list.length?list.map(rowHTML).join(''):'<p class="small muted">기록이 없어요.</p>')
     +'<div class="btn-row" style="margin-top:10px"><button class="btn line" data-act="nav" data-arg="cash">마감 보기</button><button class="btn brand" data-act="cal-add" data-arg="'+esc(a)+'">이 날 기록 추가</button></div>');
@@ -3100,13 +3118,14 @@ ACTIONS['ai-share']=async function(){
   if(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
     try{
       await navigator.share({files:[file], title:'장사의 비서 장부 요약'});
+      try{ if(window.DEALERI_AI&&window.DEALERI_AI.markShare) window.DEALERI_AI.markShare(); }catch(e){}
       toast('공유 화면을 열었어요 · 피클을 고르고 전송을 눌러 주세요');
       return;
     }catch(e){ if(e&&e.name==='AbortError') return }
   }
   download(rep.filename, rep.text, 'text/plain;charset=utf-8');
   var copied=false;
-  try{ await navigator.clipboard.writeText(rep.text); copied=true }catch(e){}
+  try{ await navigator.clipboard.writeText(rep.text); copied=true; try{ if(window.DEALERI_AI&&window.DEALERI_AI.markShare) window.DEALERI_AI.markShare(); }catch(e){} }catch(e){}
   openSheet('<div class="sheet-h"><b>요약 파일을 만들었어요</b><button class="sheet-x" data-act="sheet-close" aria-label="닫기">✕</button></div>'
     +'<div class="okbox">'+esc(rep.filename)+' · 매출 '+rep.inCount+'건 · 지출 '+rep.outCount+'건</div>'
     +'<p class="small">이 브라우저에서는 공유 화면이 열리지 않아 파일을 내려받았어요. AI 채팅창에 파일을 첨부하거나, 아래 글을 복사해 붙여 넣으세요.'+(copied?' <b>요약 글도 복사해 뒀습니다.</b>':'')+'</p>'
@@ -3116,7 +3135,7 @@ ACTIONS['ai-share']=async function(){
 ACTIONS['ai-copy']=async function(){
   var rep;
   try{ rep=makeAiReport(UI.aiRange||'this') }catch(e){ toast('요약을 만들지 못했어요: '+(e.message||e),4000); return }
-  try{ await navigator.clipboard.writeText(rep.text); toast('요약 글을 복사했어요 · AI 채팅창에 붙여 넣으세요'); }
+  try{ await navigator.clipboard.writeText(rep.text); try{ if(window.DEALERI_AI&&window.DEALERI_AI.markShare) window.DEALERI_AI.markShare(); }catch(e2){} toast('요약 글을 복사했어요 · AI 채팅창에 붙여 넣으세요'); }
   catch(e){
     openSheet('<div class="sheet-h"><b>요약 글</b><button class="sheet-x" data-act="sheet-close" aria-label="닫기">✕</button></div>'
       +'<p class="small">자동 복사가 안 돼요. 아래 글을 길게 눌러 복사해 주세요.</p>'
@@ -3211,6 +3230,7 @@ VIEWS.settings=function(){
         +'<button class="btn line" data-act="set-save">저장</button></div>'
       +'<div class="card"><div class="sec-h" style="margin:0 0 6px"><h2>고지</h2></div>'
         +'<p class="small" style="line-height:1.7">이 앱은 장부와 급여 기록을 정리해 주는 수첩입니다. 세금 신고를 대신 하거나 세무·노무 상담을 해 드리는 앱이 아닙니다.</p>'
+        +'<div style="margin:8px 0 10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#FAFBFD">'+bizInfoHTML('small')+'</div>'
         +'<button class="btn line" data-act="nav" data-arg="plans">요금·약속 보기</button>'
         +'<div style="height:8px"></div><button class="btn line" data-act="legal-open">약관·개인정보 처리방침 보기</button></div>'
       +'<p class="tiny" style="text-align:center;margin:16px 0">예시 화면 · '+esc(APP_VERSION)+' · YL 솔루션</p>'
@@ -3246,10 +3266,11 @@ VIEWS.settings=function(){
       +'<div class="chips" style="margin-top:8px"><button class="chip" data-act="nav" data-arg="trash">휴지통</button><button class="chip" data-act="nav" data-arg="archive">보존함</button></div></div>'
     +'<div class="card" id="setAiCard"><div class="sec-h" style="margin:0 0 6px"><h2>🤖 내 AI 연결</h2></div>'
       +'<p class="small" style="margin:6px 0 0"><b>지금 상태</b> · <span id="setAiState">확인 중</span></p>'
+      +'<p class="small" id="setAiLast" style="margin:2px 0 0">마지막으로 피클에 보낸 날: 아직 없음</p>'
       +'<p class="small" style="line-height:1.85;margin-top:6px"><b>1순위 · 내 AI 비서(피클)</b> — 장부 요약 파일을 만들어 피클에게 보냅니다. 사장님이 누를 때만 나갑니다<br><b>2순위 · 내 AI 앱</b> — 모두의 AI 3종·제미나이·챗GPT를 바로 엽니다<br><b>3순위 · 내 무료 키</b> — 넣으면 사진에서 금액·거래처 읽기를 이 앱 안에서 바로 합니다</p>'
       +'<button class="btn brand big" id="setAiConnectBtn" style="margin-top:8px">🤖 내 AI 연결하기 (피클 · AI 앱 · 무료 키)</button>'
       +'<div style="height:8px"></div><button class="btn line big" id="setAiKeyBtn">⚙️ 내 무료 AI 키 넣기 · 지우기</button>'
-      +'<p class="tiny" style="margin-top:8px">키는 이 폰 브라우저에만 저장되고, 이 앱·YL솔루션 서버로 보내지 않습니다. 사진의 이름·주민번호·계좌번호는 보내기 전에 가립니다.</p>'
+      +'<p class="tiny" style="margin-top:8px">키는 이 폰 브라우저에만 저장되고, 이 앱·YL솔루션 서버로 보내지 않습니다. 사진의 이름·주민번호·계좌번호는 <b>보내기 전에 손가락으로 문질러 가려 주세요</b>(자동으로 가려 주지 않습니다).</p>'
       +'<div style="height:8px"></div><button class="btn line big" id="setAiBtn">AI 안내 · 끄기</button></div>'
     +'<div class="card" id="setPickleCard"><div class="sec-h" style="margin:0 0 6px"><h2>🤖 AI 비서 연결</h2></div>'
       +'<p class="small muted">이번 달(또는 지난달·최근 31일) 장부를 요약 파일로 만들어, 사장님이 쓰는 AI 비서(피클 등)에게 보낼 수 있어요. 자동으로 나가지 않고, 직원 이름·연락처·사진·PIN은 요약에 넣지 않습니다.</p>'
@@ -3260,7 +3281,11 @@ VIEWS.settings=function(){
       +'<details style="margin:8px 0"><summary class="small" style="font-weight:900;cursor:pointer">법령 근거 보기</summary><p class="tiny" style="margin-top:6px">세무사법 제20조 제3항에 따라 세무대리로 오인될 표현을 쓰지 않습니다. 임금명세서 교부 의무(근로기준법 제48조)는 앱이 대신하지 않고, 사장님이 보내실 수 있게 도와드립니다.</p></details>'
       +'<button class="btn line" data-act="nav" data-arg="plans">요금·약속 보기</button>'
       +'<div style="height:8px"></div><button class="btn line" data-act="legal-open" data-t="legal-open">약관·개인정보 처리방침 보기</button>'
+      +'<div class="card" style="background:#FAFBFD;margin:10px 0 0" data-t="set-biz"><b>사업자 정보 · 문의 · 환불</b>'+bizInfoHTML('small')+'</div>'
       +'<div style="height:8px"></div><button class="uglink" style="margin-top:0" data-ug="open">❓ 사용법 다시 보기</button></div>'
+    +'<div class="card" id="setWipeCard"><div class="sec-h" style="margin:0 0 6px"><h2>내 기록 모두 지우기</h2></div>'
+      +'<p class="small muted">이 폰에 저장된 장부·마감·직원·급여·사진·설정을 모두 지웁니다. 지운 기록은 되돌릴 수 없어요. 먼저 [JSON으로 내보내기]로 백업해 두세요.</p>'
+      +'<button class="btn line big" data-act="wipe-open" data-t="wipe-open" style="margin-top:8px">🗑 내 기록 모두 지우기</button></div>'
     +'<p class="tiny" style="text-align:center;margin:16px 0">버전 '+esc(APP_VERSION)+' · YL 솔루션</p>'
     +'</div>';
 };
@@ -3297,6 +3322,30 @@ ACTIONS['export-csv']=function(){
   download('장부-'+ymd(new Date())+'.csv',exportCSV(),'text/csv;charset=utf-8');
   toast('CSV로 내보냈어요');
 };
+/* 내 기록 모두 지우기 — 2026-12-25 P0(F-04·H-13). 개인정보 처리방침 제7조의 「앱의 데이터 초기화」와 실제 동작을 맞춘다.
+   실수로 날리지 않게 확인 창을 반드시 두 번 거친다. */
+ACTIONS['wipe-open']=function(){
+  openSheet('<div class="sheet-h"><b>내 기록을 모두 지울까요?</b><button class="sheet-x" data-act="sheet-close" aria-label="닫기">✕</button></div>'
+    +'<p class="small" style="line-height:1.7">이 폰에 저장된 <b>장부·마감·직원·급여·거래처·사진·설정</b>이 모두 지워집니다. 지운 기록은 되돌릴 수 없어요.</p>'
+    +'<div class="warnbox">지우기 전에 <b>[JSON으로 내보내기]</b>로 백업해 두시길 권해요. 새 폰에서 다시 가져올 수 있어요.</div>'
+    +'<button class="btn line big" data-act="export-json">JSON으로 내보내기 (백업)</button>'
+    +'<button class="btn bad big" data-act="wipe-step2" data-t="wipe-step2" style="margin-top:8px">계속 — 한 번 더 확인</button>'
+    +'<button class="btn line big" data-act="sheet-close" style="margin-top:8px">그만두기</button>');
+};
+ACTIONS['wipe-step2']=function(){
+  openSheet('<div class="sheet-h"><b>마지막 확인 — 정말 지울까요?</b><button class="sheet-x" data-act="sheet-close" aria-label="닫기">✕</button></div>'
+    +'<p class="small" style="line-height:1.7">이 폰의 <b>장사의 비서 기록이 전부 사라집니다.</b> 회사 서버에는 기록이 없어서 복구할 수 없어요.</p>'
+    +'<button class="btn bad big" data-act="wipe-do" data-t="wipe-do">네, 모두 지웁니다</button>'
+    +'<button class="btn line big" data-act="sheet-close" style="margin-top:8px">취소</button>');
+};
+ACTIONS['wipe-do']=async function(){
+  closeSheet();
+  try{ if(IDB&&IDB.close) IDB.close() }catch(e){}
+  try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf('yls_boss_')===0 || k.indexOf('dealeri.')===0) localStorage.removeItem(k) }) }catch(e){}
+  try{ if(window.indexedDB) indexedDB.deleteDatabase(DB_NAME) }catch(e){}
+  toast('이 폰에 저장된 기록을 모두 지웠어요',3000);
+  setTimeout(function(){ location.replace(location.pathname) },600);
+};
 
 /* ── 요금·약속 ── */
 VIEWS.plans=function(){
@@ -3326,7 +3375,7 @@ VIEWS.help=function(){
     +'<div class="card"><b>예시 가게부터 둘러보기</b><p class="small" style="line-height:1.8;margin-top:6px">첫 화면에서 <b>[예시 가게부터 둘러볼게요]</b>를 누르면 가상 분식집 장부가 채워진 화면(?demo=1)이 열립니다. 실제 기록과 섞이지 않아 마음 놓고 눌러 볼 수 있고, 예시에서는 백업·내보내기·잠금이 숨겨집니다. 위쪽 <b>[내 가게로 시작]</b>을 누르면 빈 장부로 시작합니다.</p></div>'
     +'<div class="card"><b>자주 묻는 것</b><p class="small" style="line-height:1.8;margin-top:6px">· <b>새로고침</b>은 화면만 다시 그립니다. 기록은 지워지지 않아요. 작성 중이던 입력은 그대로 돌아옵니다.<br>· <b>← 이전</b>을 두 번 누르면 홈입니다.<br>· 마감에서 <b>안 셈</b>을 고르면 차액을 계산하지 않아요. 매일 세지 않아도 됩니다.<br>· 지운 기록은 <b>휴지통</b>에서 되돌릴 수 있어요(30일).<br>· 폰을 바꾸기 전에 <b>JSON 내보내기</b>를 해 두세요.</p></div>'
     +'<div class="card"><b>법·세무 안내</b><p class="small" style="line-height:1.8;margin-top:6px">세금 신고·세무 상담은 이 앱이 하지 않습니다. 신고·판단은 사장님과 세무사가 해 주세요. 급여·수당 계산은 참고 금액이며, 실제 근로자성·4대보험·퇴직금은 세무·노무 확인이 필요합니다. 3.3%는 실제 독립 사업자일 때만 맞습니다.</p></div>'
-    +'<p class="tiny" style="text-align:center">버전 '+esc(APP_VERSION)+' · 문의는 YL 솔루션으로</p>'
+    +'<p class="tiny" style="text-align:center">버전 '+esc(APP_VERSION)+' · 문의는 <a href="'+BIZ_INFO.telHref+'" style="color:var(--brand);text-decoration:underline">'+BIZ_INFO.tel+'</a> · YL 솔루션</p>'
     +'</div>';
 };
 
@@ -3602,7 +3651,7 @@ function onClick(ev){
     case 'lock-recovery-go': recoveryGo(); break;
     default: break;
   }
-  if(ACTIONS[act]){ try{ ACTIONS[act](t,a,id,ev) }catch(e){ console.error(e); toast('처리하지 못했어요: '+(e.message||e)) } }
+  if(ACTIONS[act]){ try{ ACTIONS[act](t,a,id,ev) }catch(e){ console.error(e); toast('처리하지 못했어요. 잠시 후 다시 해 주세요',3200) } }
 }
 
 var ACTIONS = ACTIONS || {};
@@ -3610,7 +3659,7 @@ var ACTIONS = ACTIONS || {};
 /* 인트로 — 한 장. 업종 버튼이 곧 시작 버튼이다(1탭). */
 VIEWS.intro=function(){
   return '<div class="intro">'
-    +'<div class="tvband">🧪 체험판 화면입니다 · 의견은 카톡 한 줄로</div>'
+    +'<div class="tvband" data-t="intro-band">🎁 지금은 모든 기능 무료 · 의견은 <a href="'+BIZ_INFO.telHref+'">'+BIZ_INFO.tel+'</a></div>'
     +'<div class="logo" aria-hidden="true">🧾</div>'
     +'<h1>사장님 장부,<br>폰 하나로</h1>'
     +'<p class="lead">오늘 판 돈 · 줄 월급 · 마감까지<br>한 화면에서 정리합니다</p>'
@@ -3619,9 +3668,14 @@ VIEWS.intro=function(){
       return '<button type="button" class="gbtn" data-act="preset-start" data-arg="'+p.k+'" data-t="preset-start-'+p.k+'">'
         +'<span class="ic" aria-hidden="true">'+p.ic+'</span><span class="tx"><b>'+esc(p.name)+'</b><span>'+esc(p.hint)+'</span></span><span class="go" aria-hidden="true">›</span></button>';
     }).join('')+'</div>'
+    +'<p class="tiny" style="margin:0 0 12px" data-t="preset-note">지금은 어느 업종을 골라도 같은 공통 장부(매출·지출·외상·마감·급여)를 씁니다. 업종별 전용 칸은 다음 단계에서 하나씩 더합니다.</p>'
     +'<button type="button" class="linkish" data-act="nav" data-arg="start" data-t="start">우리 가게가 없어요 → 직접 고르기</button>'
     +'<a class="btn line big" href="?demo=1" data-act="demo-go" data-t="demo-go">예시 가게부터 둘러볼게요</a>' 
     +'<p class="tiny" style="margin:12px 0 0">회원가입 없음 · 기록은 이 폰에만 저장됩니다. 광고 없음 · 매일 쓰는 핵심은 계속 무료.<br>세금 신고를 대신 하거나 세무·노무 상담을 해 드리는 앱이 아닙니다.</p>'
+    +'<div class="ylfoot" data-t="intro-biz">'
+      +bizInfoHTML('tiny')
+      +'<p><a href="legal/terms.html" target="_blank" rel="noopener">이용약관</a> · <a href="legal/privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a></p>'
+    +'</div>'
     +'</div>';
 };
 VIEWS.start=function(){
@@ -3630,7 +3684,7 @@ VIEWS.start=function(){
   var nm=st.store&&st.store!=='우리 가게'?st.store:'';
   return '<div class="intro" style="padding-top:24px">'
     +'<h1 style="font-size:1.5rem">직접 고를게요</h1>'
-    +'<p class="lead">업종을 고르고 가게 이름을 넣으면 기본 칸을 맞춰 둘게요. 나중에 바꿀 수 있어요.</p>'
+    +'<p class="lead">업종을 고르고 가게 이름을 넣어 주세요. 지금은 어느 업종이든 같은 공통 장부를 쓰고, 업종별 전용 칸은 다음 단계에서 더합니다. 나중에 바꿀 수 있어요.</p>'
     +'<div class="glist">'+PRESETS.map(function(p){
       return '<button type="button" class="gbtn" data-act="preset" data-arg="'+p.k+'" data-t="preset-'+p.k+'" aria-pressed="'+(sel===p.k)+'">'
         +'<span class="ic" aria-hidden="true">'+p.ic+'</span><span class="tx"><b>'+esc(p.name)+'</b><span>'+esc(p.hint)+'</span></span>'
@@ -3679,6 +3733,7 @@ function openLegal(){
     +'<div class="card" style="background:#FAFBFD"><p class="small" style="line-height:1.7">이 앱은 사장님의 장부와 급여 기록을 <b>정리해 주는 수첩</b>입니다.<br><br>세금 신고를 대신 하거나 세무·노무 상담을 해 드리는 앱이 아닙니다.<br><br>계산 결과는 참고용이고, 최종 신고와 판단은 사장님이 하셔야 합니다.</p></div>'
     +'<div class="card" style="background:#FAFBFD"><p class="small" style="line-height:1.7">지금은 <b>모든 기능을 무료</b>로 씁니다. 앞으로 자동 연결·세무 연동 같은 확장 기능을 유료로 내놓을 때는 가격·결제·환불 조건을 출시 전에 별도 화면에서 알려 드립니다.</p></div>'
     +'<div class="card" style="background:#FAFBFD"><p class="small" style="line-height:1.7"><b>책임 범위</b> — 회사는 고의 또는 중대한 과실로 생긴 손해를 배상합니다. 가벼운 과실로 생긴 손해는 직접적·통상적 손해 범위에서 배상하고, 특별·간접 손해와 기대이익 상실은 책임지지 않습니다. 자세한 내용은 이용약관 제5조·제11조에 있습니다.</p></div>'
+    +'<div class="card" style="background:#FAFBFD"><b>사업자 정보 · 문의 · 환불</b>'+bizInfoHTML('small')+'<p class="tiny" style="margin-top:4px">호스팅 사업자: GitHub, Inc.(미국)</p></div>'
     +'<a class="btn brand big" href="legal/terms.html" target="_blank" rel="noopener" data-t="legal-terms">이용약관 전문 보기</a>'
     +'<div style="height:8px"></div><a class="btn line big" href="legal/privacy.html" target="_blank" rel="noopener" data-t="legal-privacy">개인정보 처리방침 보기</a>'
     +'<p class="tiny" style="margin-top:10px">새 창에서 열립니다. 앱으로 돌아오려면 브라우저의 뒤로 가기를 눌러 주세요.</p>'
@@ -3882,7 +3937,7 @@ window.YL={db:DB, get state(){return S}, counts:counts, totals:totalsOn, nav:go,
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 
 </script>
-<!-- ===== 접속 카운터 (체험판 전용·개인정보 없음) =====
+<!-- ===== 접속 카운터 (익명·개인정보 없음) =====
      보내는 것은 아래 글자 몇 개와 시각뿐입니다. 이름·전화번호·IP·기기 고유값·위치·앱 안의 기록은 보내지 않습니다.
        company            링크가 열렸다
        company:3초        첫 화면이 그려진 뒤 3초를 넘겨 봤다
@@ -3953,7 +4008,7 @@ try{window.__ylsWarn||(window.__ylsWarn=1,console.log("%cⓒ 2026 YL 솔루션 (
    — AI를 쓰는 세 가지 길 (화면에도 이 순서로 보여 줍니다)
        1순위  내 AI 비서(피클) — 앱이 만든 요약·질문을 복사해 내 피클에게 붙여넣기
        2순위  내가 이미 쓰는 AI 앱 — 모두의 AI 3종(에이닷올·톡톡박사·이음큐브)·제미나이·챗GPT 열기
-       3순위  내 무료 AI 키 — Google AI Studio(또는 OpenAI) 키를 넣으면 이 앱 안에서 바로 답·사진 읽기
+       3순위  내 무료 AI 키 — Google AI Studio(또는 OpenAI) 키를 넣으면 이 앱 안에서 영수증·명세서 사진 읽기
    — 열쇠(API 키)는 오직 사용자 브라우저 localStorage에만 있습니다.
      이 앱 서버·YL솔루션 서버로 절대 보내지 않습니다. 키가 있으면 브라우저가
      Google/OpenAI로 곧바로 요청합니다.
@@ -3970,11 +4025,15 @@ try{window.__ylsWarn||(window.__ylsWarn=1,console.log("%cⓒ 2026 YL 솔루션 (
   var K_KEY = 'dealeri.ai.mykey.v1';      /* 내 AI 키 (이 브라우저에만) */
   var K_OFF = 'dealeri.ai.off.v1';        /* AI 끄기 */
   var K_CONSENT = 'dealeri.ai.consent.v1'; /* 처음 한 번 동의 */
+  var K_SHARE = 'dealeri.ai.lastshare.v1'; /* 마지막으로 피클에 보낸 날(YYYY-MM-DD) — 2026-12-25 H-01 */
 
   /* ---------------- 저장 ---------------- */
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lss(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function lsd(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function todayYmd() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function lastShare() { return String(ls(K_SHARE) || ''); }
+  function markShare() { lss(K_SHARE, todayYmd()); }
 
   function err(code, msg) {
     var e = new Error(msg || code);
@@ -4210,11 +4269,11 @@ try{window.__ylsWarn||(window.__ylsWarn=1,console.log("%cⓒ 2026 YL 솔루션 (
       /* ---- 3순위 · 내 무료 키 ---- */
       + '<div class="dai-svc">'
       + '<span class="dai-rank">3순위 · 선택</span>'
-      + '<b>🔑 내 무료 AI 키로 이 앱 안에서 바로 쓰기</b>'
-      + '<p>앱 안에서 사진 읽기·질문을 바로 쓰고 싶을 때만 하세요. Google AI Studio <b>무료 키</b>를 1분이면 만들 수 있어요.</p>'
-      + '<p class="dai-small">지금 상태: ' + (hasKey()
-          ? ('연결됨 · ' + esc(providerLabel(k.p)) + ' · ' + esc(maskKey(k.key)))
-          : '아직 연결 안 됨') + '</p>'
+      + '<b>🔑 내 무료 AI 키로 이 앱 안에서 사진 읽기</b>'
+      + '<p>영수증·명세서 사진에서 금액·거래처를 읽는 것만 이 앱 안에서 됩니다. Google AI Studio <b>무료 키</b>를 1분이면 만들 수 있어요.</p>'
+      + '<p class="dai-small">지금 무료 키로 연결: ' + (hasKey()
+          ? ('켜짐 · ' + esc(providerLabel(k.p)) + ' · ' + esc(maskKey(k.key)))
+          : '꺼짐 (피클로 보내기는 위 1순위에서 바로 됩니다)') + '</p>'
       + '<button type="button" class="dai-btn" data-dai="key">' + (hasKey() ? '⚙️ 키 바꾸기 · 지우기' : '⚙️ 무료 키 1분 연결하기') + '</button>'
       + '</div>'
 
@@ -4240,6 +4299,7 @@ try{window.__ylsWarn||(window.__ylsWarn=1,console.log("%cⓒ 2026 YL 솔루션 (
       if (act === 'copyPickle') {
         var text = pickleText(q, { photo: photo, exportText: opts.exportText });
         copyText(text).then(function (ok) {
+          if (ok) { markShare(); }
           t.textContent = ok ? '복사했어요 — 피클 채팅창에 붙여넣으세요' : '복사하지 못했어요. 길게 눌러 복사해 주세요';
         });
         return;
@@ -4328,7 +4388,7 @@ try{window.__ylsWarn||(window.__ylsWarn=1,console.log("%cⓒ 2026 YL 솔루션 (
       if (act === 'del') {
         lsd(K_KEY);
         redraw(p);
-        out.innerHTML = '<div class="dai-ok">키를 지웠어요. 이제 사진 읽기·AI 답변은 하지 않습니다.</div>';
+        out.innerHTML = '<div class="dai-ok">키를 지웠어요. 이제 사진 읽기는 하지 않습니다.</div>';
         return;
       }
       if (act === 'save') {
@@ -4344,7 +4404,7 @@ try{window.__ylsWarn||(window.__ylsWarn=1,console.log("%cⓒ 2026 YL 솔루션 (
         out.innerHTML = '<div class="dai-ok">저장했어요. 이제 키가 맞는지 시험해 봅니다…</div>';
         testKey().then(function (r) {
           giveConsent();
-          out.innerHTML = '<div class="dai-ok">연결됐어요 ✓ ' + esc(r.text ? ('AI가 답했어요: 「' + r.text.slice(0, 40) + '」') : '시험 성공') + '<br>이제 이 앱에서 사진 읽기·질문을 바로 쓸 수 있어요.</div>';
+          out.innerHTML = '<div class="dai-ok">연결됐어요 ✓ ' + esc(r.text ? ('AI가 답했어요: 「' + r.text.slice(0, 40) + '」') : '시험 성공') + '<br>이제 이 앱에서 영수증·명세서 사진의 금액·거래처를 읽을 수 있어요.</div>';
           redraw(p);
         }).catch(function (e3) {
           out.innerHTML = '<div class="dai-bad">' + esc(friendly(e3)) + '</div>';
@@ -4926,6 +4986,8 @@ try{window.__ylsWarn||(window.__ylsWarn=1,console.log("%cⓒ 2026 YL 솔루션 (
     on: on,
     off: off,
     consent: consent,
+    lastShare: lastShare,
+    markShare: markShare,
     turnOff: function () { lss(K_OFF, '1'); },
     turnOn: function () { lsd(K_OFF); },
     resetConsent: function () { lsd(K_CONSENT); },
@@ -5055,9 +5117,18 @@ try{window.__ylsWarn||(window.__ylsWarn=1,console.log("%cⓒ 2026 YL 솔루션 (
     var el = $('setAiState');
     if (!el) { return; }
     var ki = AI.keyInfo();
-    if (AI.off()) { el.textContent = 'AI 꺼짐 (사진 읽기·AI 답변 안 함)'; }
-    else if (ki.has) { el.textContent = '내 AI 연결됨 · ' + ki.masked; }
-    else { el.textContent = '아직 연결 안 됨 — 피클·AI 앱·무료 키 중 하나'; }
+    if (AI.off()) { el.textContent = 'AI 꺼짐 (사진 읽기 안 함)'; }
+    else if (ki.has) { el.textContent = '지금 무료 키로 연결: 켜짐 · ' + ki.masked; }
+    else { el.textContent = '지금 무료 키로 연결: 꺼짐 — 피클로 보내기는 바로 됩니다'; }
+    var el2 = $('setAiLast');
+    if (el2) {
+      var d = '';
+      try { d = String((AI.lastShare && AI.lastShare()) || ''); } catch (e) { d = ''; }
+      var lab = '아직 없음';
+      var m = /^\d{4}-(\d{2})-(\d{2})$/.exec(d);
+      if (m) { lab = (+m[1]) + '월 ' + (+m[2]) + '일'; }
+      el2.textContent = '마지막으로 피클에 보낸 날: ' + lab;
+    }
   }
   setInterval(syncState, 1500);
   syncState();
