@@ -238,6 +238,8 @@ a.btn{text-decoration:none}
 body.sheet-open #toast{top:calc(env(safe-area-inset-top) + 10px);bottom:auto;transform:translate(-50%,-12px)}
 body.sheet-open #toast.show{transform:translate(-50%,0)}
 body.has-undo #toast{bottom:calc(142px + env(safe-area-inset-bottom))}
+/* 시트가 열려 있으면 되돌리기·저장 바가 있어도 위쪽 고정 — bottom이 함께 남으면 top~bottom 사이로 높이가 늘어나 검은 기둥이 된다 */
+body.sheet-open #toast,body.sheet-open.has-undo #toast,body.sheet-open.has-savebar #toast,body.sheet-open.has-savebar.has-undo #toast{bottom:auto}
 #undobar{position:fixed;left:14px;right:14px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:85;display:none;align-items:center;gap:10px;background:#191F28;color:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 #undobar.show{display:flex}
 #undobar .ub-t{flex:1;font-size:0.9375rem;font-weight:800;line-height:1.35}
@@ -417,7 +419,7 @@ html.ug-lock,html.ug-lock body{overflow:hidden!important}
    장사의 비서 v3 — 공통 헬퍼 / 상수
    ============================================================ */
 'use strict';
-var APP_VERSION = '2026-12-25a';
+var APP_VERSION = '2026-12-25b';
 /* 피클 초대 링크 — 채워져 있으면 「🤖 AI 비서 연결」 화면의 「피클이 아직 없다면?」 카드에
    [🔗 피클 초대 링크로 시작하기] 버튼이 함께 뜹니다. 비어 있어도 같은 카드(앱스토어 안내)는 늘 보입니다.
    링크를 지어내지 마세요. (2026-12-16 받은 초대 링크) */
